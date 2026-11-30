@@ -1,12 +1,20 @@
 # Lobby, rooms, and mode recommendations
 
-Version 0.6 · 15 November 2026 · Specification, not implemented
+Updated 30 November 2026 · Public/private simultaneous and normal-turn rooms in v1.2.0
+
+Current behaviour and credentials: [online guide](ONLINE_PLAY.md). Automatic absent-host handover, stale-room expiry, and directory filters remain future refinements. The current directory labels live/asynchronous games and removes full/private/started rooms.
+
+## Current entry flow
+
+Start with three visible choices: Pass-and-play, Live Online and Asynchronous Online. Keep setup, joining, recovery and public lists hidden until a mode is chosen; show only that mode’s relevant controls/games. Invitations and private recovery use separate three-word rulebook phrases, with legacy links and seats supported.
 
 ## Confirmed scope
 
 The lobby lets players join a private room, browse and join public games waiting for more players, and create either a private room or a public game. The current limit is two to seven players. Keep guest access simple: a display name and available player identity, with no compulsory newsletter sign-up or permanent account.
 
-Normal turns are implemented first; the simultaneous-actions variant follows as a selectable mode. **Recommend the simultaneous variant when there are four or more players**, while allowing the host to choose normal turns. The recommendation is guidance, not a rule change or a forced switch.
+**Simultaneous actions default for all new online rooms**, live and asynchronous. The host may select normal turns. Simultaneous play remains recommended at four or more players; this guidance never overrides a reviewed host choice. Existing rooms without the new setting retain normal turns.
+
+Offer live and [asynchronous online play](ASYNCHRONOUS_PLAY.md), labelled separately from normal/simultaneous action resolution. Public listings should expose/filter the pacing and show the agreed response/removal policy. An asynchronous game can be resumed between visits; its participants need not remain connected, and its removal policy does not use the live five-minute clock. The existing shared-device build remains local pass-and-play.
 
 ## Lobby and room flow
 
@@ -34,6 +42,8 @@ While only normal turns have been implemented, do not offer an unusable mode sel
 
 Seat allocation and start are authoritative server operations. Two users requesting the final seat cannot both succeed. The unsuccessful user receives a clear room-full result and an updated directory. Expired reservations are released, while a disconnected player's valid seat-resume credential remains distinct from a new join request.
 
+For asynchronous rooms, readiness means the reviewed roster/settings/policy were accepted; simultaneous connection is not required.
+
 Reset ready flags after material settings or roster changes, including mode, presets, Event variant, starting count, or visibility. Start against the exact roster/settings revision everyone reviewed. Disable double submission while a start is pending. If someone leaves or the roster changes during start, return to a reviewable waiting state rather than creating a partially joined game.
 
 Record visibility, initial host, mode, settings, actual starting roster/count, and the configuration/version used. A host is a room-management role, not an administrator with access to private bids or other players' secrets.
@@ -44,13 +54,13 @@ The server owns the room and game state. A host's browser closing must not delet
 
 Hide stale public listings when no connected participant can host them, and expire empty waiting rooms after a configurable idle period; proposed initial value: 30 minutes. Treat these as lobby cleanup policies, not rules for abandoning an active match.
 
-In an active match, reserve disconnected seats and allow recovery until the reviewed removal policy applies. The designer confirmed **five minutes** and **majority approval by the other active players**: offer an explicit removal option, skip the removed player's remaining turns, and award a win to a sole remaining participant. This is not an automatic kick or an ordinary enforced turn clock. Do not grant the seat to a stranger. [DROPOUTS.md](DROPOUTS.md) specifies server validation and confirmed P02–P05 for stack cleanup, remaining components, delegated choices, bids, and scoring; P01 eligibility details are also confirmed. The waiting-room 120-second grace and empty-room expiry above are separate proposed policies.
+In an active live match, reserve disconnected seats and allow recovery until the reviewed removal policy applies. The designer confirmed **five minutes** and **majority approval by the other active players**: offer an explicit removal option, skip the removed player's remaining turns, and award a win to a sole remaining participant. This is not an automatic kick or an ordinary enforced turn clock. Do not grant the seat to a stranger. [DROPOUTS.md](DROPOUTS.md) specifies server validation and confirmed P02–P05 for stack cleanup, remaining components, delegated choices, bids, and scoring; P01 eligibility details are also confirmed. The waiting-room 120-second grace and empty-room expiry above are separate proposed policies.
 
 Provide plain-text display names/titles, bounded creation/join attempts, host kick controls before start, and a report action routed to the private admin area. Keep public visibility and abuse handling explicit. Public discovery does not require ranked matchmaking or global chat.
 
 ## Required first-play tutorial
 
-[TUTORIAL.md](TUTORIAL.md) specifies the required first-play teaching feature. Offer personal, contextual guidance during the player's first actual game, with skip/dismiss and replay from Help. It must use the same rules and permitted state as ordinary play and must not pause opponents or expose hidden information. Add simultaneous lock/reveal/dependency guidance when that mode is delivered.
+[TUTORIAL.md](TUTORIAL.md) specifies the required first-play teaching feature. Offer personal, contextual guidance during the player's first actual game, with skip/dismiss and replay from Help. It must use the same rules and permitted state as ordinary play and must not pause opponents or expose hidden information. The simultaneous interface explains secret token/slot lock, reveal/review and declaring dependencies; incorporate this into the remaining personal teaching work.
 
 Deliver this with onboarding. The reminder issue is superseded by the specification and closed at the designer's request; implementation is not complete. See [REMINDERS.md](REMINDERS.md).
 

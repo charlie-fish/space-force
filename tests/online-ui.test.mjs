@@ -1,0 +1,791 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { JSDOM } from "jsdom";
+import { createOnlineServer } from "../server/node.mjs";
+import { OnlineClient } from "../work/compiled/online/client.js";
+import { mountGameClient } from "../work/compiled/lobby.js";
+import { botCommand, setup, tech } from "./helpers.mjs";
+
+async function eventually(check) {
+  for (let n = 0; n < 100; n++) {
+    if (await check()) return;
+    await new Promise((r) => setTimeout(r, 10));
+  }
+  assert.fail("The interface did not reach its expected state");
+}
+async function server(options = {}) {
+  const app = createOnlineServer({ path: ":memory:", ...options });
+  await new Promise((r) => app.server.listen(0, "127.0.0.1", r));
+  return { ...app, base: `http://127.0.0.1:${app.server.address().port}/api` };
+}
+function browser(base, options = {}) {
+  const dom = new JSDOM(
+    '<!doctype html><html><body><div id="app"></div></body></html>',
+    { url: options.url ?? "https://space-force.test/" },
+  );
+  dom.window.scrollTo = () => {};
+  const root = dom.window.document.querySelector("#app");
+  let storage;
+  try {
+    storage = dom.window.localStorage;
+  } catch {}
+  const client = new OnlineClient(storage, options.fetcher ?? fetch, base);
+  const app = mountGameClient(root, storage, client);
+  const click = (selector) => {
+    const reminder = root.querySelector('[data-action="online-turn-ok"]');
+    if (reminder && !selector.includes("online-turn-ok"))
+      reminder.dispatchEvent(
+        new dom.window.MouseEvent("click", { bubbles: true }),
+      );
+    const el = root.querySelector(selector);
+    assert.ok(el, selector);
+    assert.equal(el.disabled ?? false, false, `${selector} is disabled`);
+    el.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
+  };
+  const input = (selector, value, event = "input") => {
+    const el = root.querySelector(selector);
+    assert.ok(el, selector);
+    el.value = value;
+    el.dispatchEvent(new dom.window.Event(event, { bubbles: true }));
+  };
+  const submit = (selector) => {
+    const form = root.querySelector(selector);
+    assert.ok(form, selector);
+    form.dispatchEvent(
+      new dom.window.Event("submit", { bubbles: true, cancelable: true }),
+    );
+  };
+  return {
+    dom,
+    root,
+    app,
+    client,
+    click,
+    input,
+    submit,
+    close: () => {
+      app.destroy();
+      dom.window.close();
+    },
+  };
+}
+async function startTwo(a, b, format = "live", actionMode = "normal") {
+  await Promise.all([a.app.ready, b.app.ready]);
+  a.click(`[data-lobby-action="mode"][data-mode="${format}"]`);
+  b.click(`[data-lobby-action="mode"][data-mode="${format}"]`);
+  a.input('#create-room [data-lobby-field="name"]', "Charlie");
+  a.input('[data-room-setting="actionMode"]', actionMode, "change");
+  a.submit("#create-room");
+  await eventually(() => a.app.getSession());
+  const room = a.app.getSession().room;
+  b.input('#join-room [data-lobby-field="name"]', "Delta");
+  b.input('[data-lobby-field="room"]', room);
+  b.submit("#join-room");
+  await eventually(() => b.app.getSession());
+  a.click('[data-lobby-action="ready"]');
+  await eventually(
+    () =>
+      a.app
+        .getSession()
+        .snapshot.room.members.find(
+          (m) => m.id === a.app.getSession().snapshot.you,
+        ).ready,
+  );
+  b.click('[data-lobby-action="ready"]');
+  await eventually(() =>
+    b.app.getSession().snapshot.room.members.every((m) => m.ready),
+  );
+  await a.app.getSession().refresh();
+  a.click('[data-lobby-action="start"]');
+  await eventually(() => a.app.getGameApp()?.getGame());
+  await b.app.getSession().refresh();
+  await eventually(() => b.app.getGameApp()?.getGame());
+  return room;
+}
+
+test("the portable local flow has only random/rulebook Techs, Random/No Events and a blank map code", async () => {
+  const b = browser("/api", { url: "file:///tmp/space-force/index.html" });
+  try {
+    await b.app.ready;
+    assert.equal(b.root.querySelector("#setup-form"), null);
+    assert.equal(b.root.querySelectorAll(".play-mode").length, 3);
+    b.click('[data-lobby-action="mode"][data-mode="local"]');
+    const preset = b.root.querySelector('[data-setting="tech-preset"]');
+    assert.equal(preset.value, "random");
+    assert.deepEqual(
+      [...preset.options].map((o) => o.value),
+      ["random", "family", "aggressive", "cunning", "economic", "peaceful"],
+    );
+    const events = b.root.querySelector('[data-setting="event-mode"]');
+    assert.equal(events.value, "full");
+    assert.deepEqual(
+      [...events.options].map((o) => o.value),
+      ["full", "simpler"],
+    );
+    assert.equal(b.root.querySelector("#map-code").value, "");
+    assert.equal(b.root.querySelector('[data-check="chain-scenario"]'), null);
+    assert.equal(b.root.querySelector('[data-setting="event-batch"]'), null);
+  } finally {
+    b.close();
+  }
+});
+
+test("online mode defaults to simultaneous actions and retains a normal-turn choice", async () => {
+  const s = await server(),
+    b = browser(s.base);
+  try {
+    await b.app.ready;
+    for (const mode of ["live", "async"]) {
+      b.click(`[data-lobby-action="mode"][data-mode="${mode}"]`);
+      const select = b.root.querySelector('[data-room-setting="actionMode"]');
+      assert.equal(select.value, "simultaneous");
+      assert.deepEqual(
+        [...select.options].map((o) => o.value),
+        ["simultaneous", "normal"],
+      );
+      assert.match(b.root.textContent, /secretly/);
+    }
+  } finally {
+    b.close();
+    await s.close();
+  }
+});
+
+test("two interfaces lock private choices, review the reveal and keep an independent Produce draft during peer updates", async () => {
+  const s = await server(),
+    a = browser(s.base),
+    b = browser(s.base);
+  try {
+    const room = await startTwo(a, b, "async", "simultaneous");
+    for (const c of [a, b]) c.app.getSession().stop();
+    let record = await s.service.store.get(room);
+    while (record.game.phase === "homes" || record.game.phase === "plan") {
+      const g = record.game,
+        c = [a, b][g.turn],
+        session = c.app.getSession();
+      await session.refresh();
+      await session.submit(
+        g.phase === "homes"
+          ? botCommand(g)
+          : { type: "plan", system: g.players[g.turn].home },
+        g.revision,
+        { intent: true, reserve: true },
+      );
+      record = await s.service.store.get(room);
+    }
+    await Promise.all([a, b].map((c) => c.app.getSession().refresh()));
+    for (const [owner, c] of [a, b].entries()) {
+      c.click(
+        `#galaxy .system[data-system="${record.game.players[owner].home}"]`,
+      );
+      c.click('[data-action="select-action"][data-kind="produce"]');
+      assert.equal(c.root.querySelector('[data-number="produce-ships"]'), null);
+      c.click('[data-action="sim-lock"]');
+      await eventually(() =>
+        c.app.getSession().snapshot.simultaneous.locked.includes(owner),
+      );
+      if (owner === 0) {
+        await b.app.getSession().refresh();
+        assert.deepEqual(
+          Object.keys(b.app.getSession().snapshot.simultaneous.choices),
+          [],
+        );
+      }
+    }
+    await a.app.getSession().refresh();
+    a.click('[data-action="sim-ready"]');
+    await eventually(() =>
+      a.app.getSession().snapshot.simultaneous.reviewed.includes(0),
+    );
+    b.click('[data-action="sim-ready"]');
+    await eventually(
+      () => b.app.getSession().snapshot.simultaneous.stage === "resolve",
+    );
+    await a.app.getSession().refresh();
+    assert.equal(a.root.querySelector('[data-action="select-action"]'), null);
+    if (a.root.querySelector('[data-action="online-turn-ok"]'))
+      a.click('[data-action="online-turn-ok"]');
+    a.input('[data-number="produce-credits"]', 1, "change");
+    assert.equal(
+      a.root.querySelector('[data-number="produce-credits"]').value,
+      "1",
+    );
+    b.click('[data-check="invest"]');
+    b.click('[data-action="commit-action"]');
+    await eventually(() =>
+      b.app.getSession().snapshot.simultaneous.completed.includes(1),
+    );
+    await a.app.getSession().refresh();
+    assert.equal(
+      a.root.querySelector('[data-number="produce-credits"]').value,
+      "1",
+    );
+    a.click('[data-action="commit-action"]');
+    await eventually(() => a.app.getSession().snapshot.simultaneous.wave === 2);
+    assert.equal((await s.service.store.get(room)).game.players[0].credits, 1);
+  } finally {
+    a.close();
+    b.close();
+    await s.close();
+  }
+});
+
+test("the lobby creates an asynchronous invitation and both devices accept its 48+24 policy before starting", async () => {
+  const s = await server(),
+    a = browser(s.base),
+    b = browser(s.base);
+  try {
+    await startTwo(a, b, "async");
+    const state = a.app.getSession().snapshot;
+    assert.equal(state.room.settings.format, "async");
+    assert.equal(state.room.settings.responseHours, 48);
+    assert.equal(state.room.settings.graceHours, 24);
+    assert.equal(state.game.config.techPreset, "random");
+    assert.equal(state.game.config.events, "full");
+    assert.equal(state.game.config.eventBatch, "standard");
+    assert.equal(state.game.config.scenario, "standard");
+    assert.ok(a.root.querySelector(".online-status"));
+    assert.match(
+      a.root.querySelector(".online-deadline").textContent,
+      /48h|47h/,
+    );
+    assert.match(
+      b.root.querySelector(".turn-instruction").textContent,
+      /Waiting for Charlie/,
+    );
+    assert.equal(b.root.querySelector('[data-action="choose-home"]'), null);
+    assert.equal(a.app.getGameApp().getGame().seed, 0);
+    assert.deepEqual(a.app.getGameApp().getGame().commands, []);
+  } finally {
+    a.close();
+    b.close();
+    await s.close();
+  }
+});
+
+test("board commands reach the server and each online Actions view stays on its own player's supply", async () => {
+  const s = await server(),
+    a = browser(s.base),
+    b = browser(s.base);
+  try {
+    const room = await startTwo(a, b);
+    const home = a.app
+      .getGameApp()
+      .getGame()
+      .systems.find((x) => x.revealed && x.planets.some((p) => p.home));
+    a.click(`#galaxy .system[data-system="${home.id}"]`);
+    a.click('[data-action="choose-home"]');
+    await eventually(() => a.app.getGameApp().getGame().revision === 1);
+    await b.app.getSession().refresh();
+    assert.equal(
+      (await s.service.store.get(room)).game.players[0].home,
+      home.id,
+    );
+    assert.equal(b.app.getSession().snapshot.canAct, true);
+    assert.match(b.root.querySelector(".modal").textContent, /It's your turn/);
+    a.click('[data-view="actions"]');
+    assert.match(
+      a.root.querySelector(".actions-view h2").textContent,
+      /Charlie/,
+    );
+    assert.equal(a.root.querySelector('[data-action="choose-home"]'), null);
+    const second = b.app
+      .getGameApp()
+      .getGame()
+      .systems.find(
+        (x) => x.revealed && x.planets.some((p) => p.home) && x.id !== home.id,
+      );
+    b.click(`#galaxy .system[data-system="${second.id}"]`);
+    b.click('[data-action="choose-home"]');
+    await eventually(() => b.app.getGameApp().getGame().phase === "plan");
+    await a.app.getSession().refresh();
+    assert.equal(a.app.getSession().snapshot.canAct, true);
+  } finally {
+    a.close();
+    b.close();
+    await s.close();
+  }
+});
+
+test("a lost HTTP response keeps the same command ID and Retry cannot commit the home choice twice", async () => {
+  const s = await server();
+  let lose = true;
+  const fetcher = async (url, init) => {
+    const response = await fetch(url, init);
+    if (lose && String(url).endsWith("/command")) {
+      lose = false;
+      await response.text();
+      throw new TypeError("Simulated lost response");
+    }
+    return response;
+  };
+  const a = browser(s.base, { fetcher }),
+    b = browser(s.base);
+  try {
+    const room = await startTwo(a, b);
+    const home = a.app
+      .getGameApp()
+      .getGame()
+      .systems.find((x) => x.revealed && x.planets.some((p) => p.home));
+    a.click(`#galaxy .system[data-system="${home.id}"]`);
+    a.click('[data-action="choose-home"]');
+    await eventually(
+      () =>
+        a.app.getSession().pending &&
+        a.root.querySelector('[data-action="online-retry"]')?.disabled ===
+          false,
+    );
+    assert.equal((await s.service.store.get(room)).game.revision, 1);
+    const original = a.app.getSession().record.pending.id;
+    a.click('[data-action="online-retry"]');
+    await eventually(() => !a.app.getSession().pending);
+    const full = await s.service.store.get(room);
+    assert.equal(full.game.revision, 1);
+    assert.ok(
+      await s.service.store.receipt(
+        room,
+        a.app.getSession().record.member,
+        original,
+      ),
+    );
+  } finally {
+    a.close();
+    b.close();
+    await s.close();
+  }
+});
+
+test("Foresight is private to its current owner and disappears from their UI when the turn moves on", async () => {
+  const s = await server(),
+    a = browser(s.base),
+    b = browser(s.base);
+  try {
+    const room = await startTwo(a, b);
+    const data = await s.service.store.get(room),
+      previous = data.version;
+    const g = setup(2, 7, {
+      techPreset: "random",
+      scenario: "standard",
+      events: "full",
+      eventBatch: "standard",
+    });
+    g.phase = "actions";
+    g.players.forEach((p) => (p.unplaced = 0));
+    g.systems[0].tokens = [0];
+    g.systems[1].tokens = [1];
+    tech(g, 0, "foresight");
+    data.game = g;
+    await s.service.store.save(data, previous, crypto.randomUUID());
+    await a.app.getSession().refresh();
+    await b.app.getSession().refresh();
+    a.click('[data-action="show-peek"]');
+    assert.equal(a.root.querySelectorAll(".foresight-cards figure").length, 2);
+    assert.equal(b.root.querySelector(".foresight-inline"), null);
+    assert.deepEqual(b.app.getSession().snapshot.peek, []);
+    await a.app.getSession().submit(
+      {
+        type: "resolve",
+        system: g.systems[0].id,
+        action: "produce",
+        invest: true,
+      },
+      g.revision,
+      { intent: true, reserve: true },
+    );
+    await a.app.getSession().refresh();
+    assert.equal(a.root.querySelector(".foresight-cards"), null);
+  } finally {
+    a.close();
+    b.close();
+    await s.close();
+  }
+});
+
+test("another browser can recover its exact protected seat and conditional polling returns no duplicate game body", async () => {
+  const s = await server(),
+    a = browser(s.base),
+    b = browser(s.base),
+    recovered = browser(s.base);
+  try {
+    const room = await startTwo(a, b, "async");
+    await recovered.app.ready;
+    recovered.click('[data-lobby-action="mode"][data-mode="async"]');
+    recovered.input(
+      '[data-lobby-field="recovery"]',
+      a.app.getSession().recoveryKey,
+    );
+    recovered.submit("#recover-seat");
+    await eventually(() => recovered.app.getSession());
+    assert.equal(
+      recovered.app.getSession().snapshot.you,
+      a.app.getSession().snapshot.you,
+    );
+    const token = a.app.getSession().record.secret;
+    const one = await fetch(`${s.base}/rooms/${room}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      }),
+      etag = one.headers.get("ETag");
+    const two = await fetch(`${s.base}/rooms/${room}`, {
+      headers: { Authorization: `Bearer ${token}`, "If-None-Match": etag },
+    });
+    assert.equal(two.status, 304);
+    assert.equal(await two.text(), "");
+    const state = await (
+      await fetch(`${s.base}/rooms/${room}/summary`, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+    ).json();
+    assert.equal(state.canAct, true);
+    assert.equal(state.game, undefined);
+    assert.equal(state.peek, undefined);
+  } finally {
+    a.close();
+    b.close();
+    recovered.close();
+    await s.close();
+  }
+});
+
+test("seven independent interfaces recover one finished game with the same scores and all final views", async () => {
+  const s = await server(),
+    browsers = Array.from({ length: 7 }, () => browser(s.base));
+  try {
+    await Promise.all(browsers.map((b) => b.app.ready));
+    const options = {
+      capacity: 7,
+      visibility: "private",
+      format: "async",
+      actionMode: "normal",
+      techPreset: "random",
+      events: "full",
+      responseHours: 48,
+      graceHours: 24,
+    };
+    const host = await browsers[0].client.create("Pilot 1", options),
+      room = host.room;
+    await browsers[0].app.open(host);
+    for (let i = 1; i < 7; i++)
+      await browsers[i].app.open(
+        await browsers[i].client.join(room, `Pilot ${i + 1}`),
+      );
+    for (const b of browsers)
+      await b.app
+        .getSession()
+        .action("ready", { ready: true, settings: options });
+    await host.refresh();
+    await host.action("start", { version: host.snapshot.room.version });
+    await Promise.all(browsers.map((b) => b.app.getSession().refresh()));
+    for (const b of browsers) b.app.getSession().stop();
+    let full = await s.service.store.get(room);
+    for (let n = 0; n < 1800 && full.game.phase !== "finished"; n++) {
+      const b = browsers[full.game.turn],
+        session = b.app.getSession();
+      await session.refresh();
+      const command = botCommand(full.game);
+      const reply = await session.submit(command, full.game.revision, {
+        intent: true,
+        reserve: true,
+      });
+      assert.ok(reply.accepted);
+      // The controller receives the same notification that an ordinary UI command uses.
+      session.onUpdate?.(reply.snapshot);
+      full = await s.service.store.get(room);
+    }
+    assert.equal(full.game.phase, "finished");
+    await Promise.all(browsers.map((b) => b.app.getSession().refresh()));
+    for (const b of browsers) {
+      assert.ok(b.root.querySelector("#expedition-results"));
+      assert.deepEqual(b.app.getGameApp().getGame().scores, full.game.scores);
+      for (const view of ["board", "techs", "event", "actions", "player_aid"]) {
+        b.click(`[data-view="${view}"]`);
+        assert.ok(b.root.querySelector("#game-panel"));
+      }
+    }
+  } finally {
+    browsers.forEach((b) => b.close());
+    await s.close();
+  }
+});
+
+test("three modes reveal only the matching setup, with asynchronous timing hidden from live rooms", async () => {
+  const s = await server(),
+    b = browser(s.base);
+  try {
+    await b.app.ready;
+    assert.equal(b.root.querySelectorAll(".play-mode").length, 3);
+    assert.equal(b.root.querySelector("#create-room"), null);
+    assert.equal(b.root.querySelector("#setup-form"), null);
+    b.click('[data-mode="live"]');
+    assert.ok(b.root.querySelector("#create-room"));
+    assert.equal(
+      b.root.querySelector('[data-room-setting="responseHours"]'),
+      null,
+    );
+    assert.equal(b.root.querySelector('[data-room-setting="format"]'), null);
+    b.click('[data-mode="async"]');
+    assert.equal(
+      b.root.querySelector('[data-room-setting="responseHours"]').value,
+      "48",
+    );
+    b.click('[data-mode="local"]');
+    assert.ok(b.root.querySelector("#setup-form"));
+    assert.equal(b.root.querySelector("#create-room"), null);
+  } finally {
+    b.close();
+    await s.close();
+  }
+});
+
+test("pause requests interrupt peers, a decline notifies the requester, and agreement pauses play", async () => {
+  const s = await server(),
+    a = browser(s.base),
+    b = browser(s.base);
+  try {
+    await startTwo(a, b);
+    a.app.getSession().stop();
+    b.app.getSession().stop();
+    a.click('[data-action="online-pause"]');
+    await eventually(() => a.app.getSession().snapshot.pauseRequest);
+    await b.app.getSession().refresh();
+    assert.match(
+      b.root.querySelector(".modal").textContent,
+      /Charlie would like to pause/,
+    );
+    b.click('[data-action="online-pause-disagree"]');
+    await eventually(() => !b.app.getSession().snapshot.pauseRequest);
+    await a.app.getSession().refresh();
+    assert.match(
+      a.root.querySelector(".modal").textContent,
+      /disagreed.*cancelled/,
+    );
+    a.click('[data-action="online-notice-ok"]');
+    a.click('[data-action="online-pause"]');
+    await eventually(() => a.app.getSession().snapshot.pauseRequest);
+    await b.app.getSession().refresh();
+    b.click('[data-action="online-pause-agree"]');
+    await eventually(() => b.app.getSession().snapshot.paused);
+    await a.app.getSession().refresh();
+    assert.equal(a.app.getSession().snapshot.canAct, false);
+    assert.equal(a.root.querySelector("#status-box .online-status"), null);
+    assert.ok(a.root.querySelector(".game-shell > .online-status"));
+  } finally {
+    a.close();
+    b.close();
+    await s.close();
+  }
+});
+
+test("idle prompts offer removal or a timer reset, then a later vote can end the game", async () => {
+  let now = 1_000_000;
+  const s = await server({ now: () => now }),
+    a = browser(s.base),
+    b = browser(s.base);
+  try {
+    await startTwo(a, b);
+    a.app.getSession().stop();
+    b.app.getSession().stop();
+    now += 300000;
+    await b.app.getSession().refresh();
+    assert.match(
+      b.root.querySelector(".modal").textContent,
+      /Charlie qualifies for idle removal/,
+    );
+    b.click('[data-action="online-vote-reset"]');
+    await eventually(
+      () => !b.app.getSession().snapshot.removals.some((r) => r.eligible),
+    );
+    assert.equal(b.app.getSession().snapshot.clocks[0].dueAt, now + 300000);
+    now += 300000;
+    await b.app.getSession().refresh();
+    b.click('[data-action="online-vote-remove"]');
+    await eventually(
+      () => b.app.getSession().snapshot.game.phase === "finished",
+    );
+    assert.deepEqual(b.app.getSession().snapshot.game.winners, [1]);
+  } finally {
+    a.close();
+    b.close();
+    await s.close();
+  }
+});
+
+test("turn pop-ups acknowledge into Status Box and toggles survive polls, view changes and reopening the game", async () => {
+  const s = await server(),
+    a = browser(s.base),
+    b = browser(s.base);
+  try {
+    const room = await startTwo(a, b);
+    a.app.getSession().stop();
+    b.app.getSession().stop();
+    assert.match(a.root.querySelector(".modal").textContent, /It's your turn/);
+    const scrolls = [];
+    a.dom.window.scrollTo = (value) => scrolls.push(value);
+    a.click('[data-action="online-turn-ok"]');
+    assert.ok(scrolls.length);
+    assert.equal(a.dom.window.document.activeElement.id, "status-box");
+    assert.equal(
+      a.root.querySelector(".view-tabs > button").dataset.action,
+      "to-status",
+    );
+    for (const selector of [
+      ".player-roster",
+      ".since-last-turn",
+      ".history",
+      ".recovery-key",
+    ])
+      a.root.querySelector(selector).open = true;
+    await a.app.getSession().refresh();
+    for (const selector of [
+      ".player-roster",
+      ".since-last-turn",
+      ".history",
+      ".recovery-key",
+    ])
+      assert.equal(a.root.querySelector(selector).open, true, selector);
+    a.click('[data-view="techs"]');
+    for (const selector of [
+      ".player-roster",
+      ".since-last-turn",
+      ".history",
+      ".recovery-key",
+    ])
+      assert.equal(a.root.querySelector(selector).open, true, selector);
+    await a.app.open(await a.client.resume(room));
+    a.app.getSession().stop();
+    for (const selector of [
+      ".player-roster",
+      ".since-last-turn",
+      ".history",
+      ".recovery-key",
+    ])
+      assert.equal(a.root.querySelector(selector).open, true, selector);
+    assert.equal(a.root.querySelector('[data-action="online-turn-ok"]'), null);
+  } finally {
+    a.close();
+    b.close();
+    await s.close();
+  }
+});
+
+test("legacy saved seats receive three-word keys without losing their original recovery credentials", async () => {
+  const s = await server(),
+    b = browser(s.base);
+  try {
+    await b.app.ready;
+    const secret = Buffer.from(
+      crypto.getRandomValues(new Uint8Array(32)),
+    ).toString("base64url");
+    const settings = {
+      capacity: 2,
+      visibility: "private",
+      format: "async",
+      actionMode: "normal",
+      techPreset: "random",
+      events: "full",
+      responseHours: 48,
+      graceHours: 24,
+    };
+    const state = await (
+      await fetch(s.base + "/rooms", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name: "Earlier seat", secret, settings }),
+      })
+    ).json();
+    const oldKey = "planet-action-credits-reserve";
+    const oldInvite = "action-planet-reserve-credits";
+    await s.service.store.db.query(
+      "UPDATE sf_room_codes SET code=? WHERE room_id=?",
+      [oldInvite, state.room.id],
+    );
+    await s.service.registerRecovery(state.room.id, state.you, oldKey);
+    b.client.remember(state, secret, oldKey);
+    const session = await b.client.resume(state.room.id);
+    assert.equal(session.recoveryKey.split("-").length, 3);
+    const viaOldInvite = await b.client.join(oldInvite, "Earlier seat");
+    assert.equal(viaOldInvite.snapshot.you, state.you);
+    assert.equal(viaOldInvite.snapshot.room.members.length, 1);
+    const other = new OnlineClient(undefined, fetch, s.base);
+    const recovered = await other.recover(
+      session.recoveryKey.toUpperCase().replaceAll("-", " "),
+    );
+    assert.equal(recovered.snapshot.you, state.you);
+    assert.equal((await other.recover(oldKey)).snapshot.you, state.you);
+    assert.equal(other.seats[state.room.id].recovery.split("-").length, 3);
+    const legacy = await other.recover(`${state.room.id}.${secret}`);
+    assert.equal(legacy.snapshot.you, state.you);
+    assert.equal(
+      (await b.client.join(session.snapshot.room.code, "Same browser")).snapshot
+        .you,
+      state.you,
+    );
+    await assert.rejects(
+      () => other.recover(session.snapshot.room.code),
+      /invalid/,
+    );
+  } finally {
+    b.close();
+    await s.close();
+  }
+});
+
+test("choosing Pass-and-play while online availability loads keeps the chosen setup open", async () => {
+  const s = await server();
+  let release;
+  const gate = new Promise((resolve) => (release = resolve));
+  const b = browser(s.base, {
+    fetcher: async (url, init) => {
+      if (String(url).endsWith("/health")) await gate;
+      return fetch(url, init);
+    },
+  });
+  try {
+    b.click('[data-mode="local"]');
+    assert.ok(b.root.querySelector("#setup-form"));
+    release();
+    await b.app.ready;
+    assert.ok(b.root.querySelector("#setup-form"));
+    assert.equal(b.root.querySelector("#create-room"), null);
+  } finally {
+    release();
+    b.close();
+    await s.close();
+  }
+});
+
+test("a colliding short recovery code is replaced without duplicating a seat or exposing its owner", async () => {
+  const { freshSecret } = await import("../work/compiled/online/client.js");
+  const s = await server(),
+    a = browser(s.base),
+    b = browser(s.base);
+  try {
+    await Promise.all([a.app.ready, b.app.ready]);
+    const options = {
+      capacity: 2,
+      visibility: "private",
+      format: "async",
+      actionMode: "normal",
+      techPreset: "random",
+      events: "full",
+      responseHours: 48,
+      graceHours: 24,
+    };
+    const host = await a.client.create("One", options);
+    b.client.pendingJoin = {
+      room: host.room,
+      name: "Two",
+      secret: freshSecret(),
+      recovery: host.recoveryKey,
+    };
+    const guest = await b.client.join(host.room, "Two");
+    assert.equal(guest.snapshot.room.members.length, 2);
+    assert.notEqual(guest.recoveryKey, host.recoveryKey);
+    assert.equal(guest.recoveryKey.split("-").length, 3);
+    const resumed = await a.client.recover(host.recoveryKey);
+    assert.equal(resumed.snapshot.you, host.snapshot.you);
+  } finally {
+    a.close();
+    b.close();
+    await s.close();
+  }
+});
