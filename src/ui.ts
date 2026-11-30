@@ -65,6 +65,7 @@ import {
 import { restoreGame } from "./persistence.js";
 import { RELEASE_VERSION } from "./version.js";
 import { escape } from "./html.js";
+import { DisclosureState } from "./disclosure.js";
 import { PUBLIC_PRESETS } from "./online/protocol.js";
 import type { OnlineSnapshot, CommandReply } from "./online/protocol.js";
 import { renderGame } from "./online/client.js";
@@ -245,6 +246,9 @@ export function mountApp(
   let remoteBusy = false,
     destroyed = false;
   let connectionMessage = "";
+  let turnReminder: string | null = null,
+    wasActing = false,
+    idleReview: string | null = null;
   let onlineQuestion: {
     action: "resign" | "vote-remove";
     member?: string;
@@ -356,6 +360,48 @@ export function mountApp(
       autosave = false;
     }
   };
+  const onlineMemoryKey = remote
+    ? `space-force.online.prompts.${remote.room}.${remote.snapshot.you}`
+    : "";
+  let promptMemory: { decision?: string; seen?: string[] } = {};
+  try {
+    promptMemory = JSON.parse(read(onlineMemoryKey) ?? "{}");
+  } catch {
+    /* Session fallback. */
+  }
+  if (!promptMemory || typeof promptMemory !== "object") promptMemory = {};
+  const disclosures = remote
+    ? new DisclosureState(
+        storage,
+        `space-force.online.details.${remote.room}.${remote.snapshot.you}`,
+      )
+    : null;
+  function rememberPrompts() {
+    if (remote) write(onlineMemoryKey, JSON.stringify(promptMemory));
+  }
+  function syncOnlinePrompts() {
+    if (!remote || !game) return;
+    const state = remote.snapshot;
+    if (
+      state.canAct &&
+      !wasActing &&
+      state.decisionId !== promptMemory.decision
+    ) {
+      turnReminder = state.decisionId;
+      disclosures?.set("player-roster", false);
+      disclosures?.set("since-last-turn", false);
+    } else if (
+      state.canAct &&
+      wasActing &&
+      !turnReminder &&
+      state.decisionId !== promptMemory.decision
+    ) {
+      promptMemory.decision = state.decisionId ?? undefined;
+      rememberPrompts();
+    }
+    if (!state.canAct) turnReminder = null;
+    wasActing = state.canAct;
+  }
   savedAvailable = Boolean(read(STORAGE_KEY));
   guide = read("space-force.guide") !== "off";
 
@@ -602,6 +648,7 @@ export function mountApp(
         privatePeek = false;
       } else acceptGame(next, null, old, !snapshot.canAct);
     }
+    if (game && next.revision === game.revision) game.events = next.events;
     if (next.pending?.kind === "bid" && snapshot.canAct)
       privateBidder = next.turn;
     if (!snapshot.canAct) privatePeek = false;
@@ -734,7 +781,7 @@ export function mountApp(
       (r) =>
         r.eligible && r.memberId !== state.you && r.voters.includes(state.you),
     );
-    return `<div class="online-status"><div class="online-status-line"><strong>${state.room.settings.format === "async" ? "Asynchronous" : "Live online"}</strong><span role="status">${remoteBusy ? "Saving…" : connectionMessage ? escape(connectionMessage) : "Connected · saved on the server"}</span>${button("Lobby", "go-lobby", "", false, "quiet")}</div>${state.actingFor !== null ? `<p class="warning">You are deciding on behalf of ${escape(state.game!.players[state.actingFor].name)}. Their resources and effects apply.</p>` : ""}${remote.pending ? `<p class="warning">The last action needs confirmation from the server. ${button("Retry last action", "online-retry", "", remoteBusy, "secondary")}</p>` : ""}${deadline}${clock?.warning && state.room.settings.format === "live" ? button("I'm still here", "online-present", "", remoteBusy, "secondary") : ""}${state.game?.phase !== "finished" && !you.forfeited ? `<div class="online-tools">${state.paused ? button("Resume table", "online-resume", "", remoteBusy, "secondary") : button(state.pauseVotes.includes(state.you) ? "Pause requested" : "Request table pause", "online-pause", "", remoteBusy || state.pauseVotes.includes(state.you), "quiet")}${button("Resign", "online-ask-resign", "", remoteBusy, "quiet")}</div>` : ""}${state.paused ? "<p>The table is paused. Inactivity and response clocks are frozen.</p>" : state.pauseVotes.length ? `<p>Pause agreement: ${state.pauseVotes.length} / ${state.room.members.filter((m) => !m.forfeited).length}.</p>` : ""}${removals.map((r) => `<p class="removal-vote">${escape(state.room.members.find((m) => m.id === r.memberId)!.name)} qualifies for idle removal. ${r.yes.length} / ${r.needed} approvals. ${button(r.yes.includes(state.you) ? "Approved" : "Review removal", "online-ask-remove", `data-member="${r.memberId}"`, r.yes.includes(state.you) || remoteBusy, "secondary")}</p>`).join("")}<details class="recovery-key"><summary>Private seat recovery</summary><p>Keep this key private. It lets you resume this seat on another device.</p><input readonly aria-label="Private recovery key" value="${attrs(remote.recoveryKey)}"/>${button("Copy recovery key", "online-copy-key", "", false, "quiet")}</details></div>`;
+    return `<div class="online-status"><div class="online-status-line"><strong>${state.room.settings.format === "async" ? "Asynchronous" : "Live online"}</strong><span role="status">${remoteBusy ? "Saving…" : connectionMessage ? escape(connectionMessage) : "Connected · saved on the server"}</span>${button("Lobby", "go-lobby", "", false, "quiet")}</div>${state.actingFor !== null ? `<p class="warning">You are deciding on behalf of ${escape(state.game!.players[state.actingFor].name)}. Their resources and effects apply.</p>` : ""}${remote.pending ? `<p class="warning">The last action needs confirmation from the server. ${button("Retry last action", "online-retry", "", remoteBusy, "secondary")}</p>` : ""}${deadline}${clock?.warning && state.room.settings.format === "live" ? button("I'm still here", "online-present", "", remoteBusy, "secondary") : ""}${state.game?.phase !== "finished" && !you.forfeited ? `<div class="online-tools">${state.paused ? button("Resume table", "online-resume", "", remoteBusy, "secondary") : button(state.pauseVotes.includes(state.you) ? "Pause requested" : "Request table pause", "online-pause", "", remoteBusy || state.pauseVotes.includes(state.you), "quiet")}${button("Resign", "online-ask-resign", "", remoteBusy, "quiet")}</div>` : ""}${state.paused ? "<p>The table is paused. Inactivity and response clocks are frozen.</p>" : state.pauseVotes.length ? `<p>Pause agreement: ${state.pauseVotes.length} / ${state.room.members.filter((m) => !m.forfeited).length}.</p>` : ""}${removals.map((r) => `<p class="removal-vote">${escape(state.room.members.find((m) => m.id === r.memberId)!.name)} qualifies for idle removal. Remove: ${r.yes.length} / ${r.needed} · Reset: ${r.reset.length} / ${r.needed}. ${button("Review vote", "online-ask-remove", `data-member="${r.memberId}"`, remoteBusy, "secondary")}</p>`).join("")}<details class="recovery-key"><summary>Private seat recovery</summary><p>Keep this key private. It lets you resume this seat on another device.</p><input readonly aria-label="Private recovery key" value="${attrs(remote.recoveryKey)}"/>${button("Copy recovery key", "online-copy-key", "", false, "quiet")}</details></div>`;
   }
   function start() {
     privatePeek = false;
@@ -2120,7 +2167,12 @@ export function mountApp(
     root
       .querySelector<HTMLElement>("#status-box")
       ?.focus({ preventScroll: true });
-    root.ownerDocument.defaultView?.scrollTo({ top: 0, behavior: "auto" });
+    const win = root.ownerDocument.defaultView;
+    const top = remote
+      ? (root.querySelector("#status-box")?.getBoundingClientRect().top ?? 0) +
+        (win?.scrollY ?? 0)
+      : 0;
+    win?.scrollTo({ top, behavior: "auto" });
   }
   function stackOrder(g: Game, s: System) {
     return !s.tokens.length
@@ -2532,7 +2584,91 @@ export function mountApp(
         "",
       )}</tbody></table></div><div class="commit-row">${button("Export game record", "export", "", false, "secondary")}${button("New expedition", "new-game", "", false, "primary")}</div></section>`;
   }
+  function onlinePrompt() {
+    if (!remote || !game || remote.pending) return "";
+    const state = remote.snapshot,
+      you = state.room.members.find((m) => m.id === state.you)!;
+    const dialog = (title: string, body: string, buttons: string) =>
+      `<div class="modal-scrim"><section class="modal online-prompt" role="dialog" aria-modal="true" aria-label="${attrs(title)}"><h2>${escape(title)}</h2>${body}<div class="commit-row">${buttons}</div></section></div>`;
+    const request = state.pauseRequest;
+    if (request && !you.forfeited && !state.pauseVotes.includes(state.you)) {
+      const requester = state.room.members.find(
+        (m) => m.id === request.requester,
+      )!;
+      return dialog(
+        "Pause requested",
+        `<p>${escape(requester.name)} would like to pause the game. Do you agree?</p><p>The pause starts only if every remaining player agrees. A disagreement cancels it.</p>`,
+        button(
+          "Agree",
+          "online-pause-agree",
+          `data-request="${request.id}"`,
+          remoteBusy,
+          "primary",
+        ) +
+          button(
+            "Disagree",
+            "online-pause-disagree",
+            `data-request="${request.id}"`,
+            remoteBusy,
+            "secondary",
+          ),
+      );
+    }
+    const removal = state.removals.find(
+      (r) =>
+        r.eligible &&
+        r.memberId !== state.you &&
+        r.voters.includes(state.you) &&
+        (idleReview === r.memberId ||
+          (!r.yes.includes(state.you) && !r.reset.includes(state.you))),
+    );
+    if (removal && !you.forfeited) {
+      const target = state.room.members.find((m) => m.id === removal.memberId)!;
+      return dialog(
+        "Idle player vote",
+        `<p>${escape(target.name)} qualifies for idle removal. Vote to remove this player or reset their idle timer.</p><p>Either choice needs ${removal.needed} approval${removal.needed === 1 ? "" : "s"}. Remove: ${removal.yes.length}. Reset: ${removal.reset.length}.</p>${state.room.members.filter((m) => !m.forfeited).length === 2 ? "<p>Removing this player ends the game with you as the winner.</p>" : ""}`,
+        button(
+          "Remove player",
+          "online-vote-remove",
+          `data-member="${removal.memberId}" data-ballot="${attrs(removal.ballot)}"`,
+          remoteBusy,
+          "secondary",
+        ) +
+          button(
+            "Reset idle timer",
+            "online-vote-reset",
+            `data-member="${removal.memberId}" data-ballot="${attrs(removal.ballot)}"`,
+            remoteBusy,
+            "primary",
+          ),
+      );
+    }
+    const notice = state.notices.find(
+      (n) => !promptMemory.seen?.includes(n.id),
+    );
+    if (notice)
+      return dialog(
+        "Game update",
+        `<p>${escape(notice.text)}</p>`,
+        button(
+          "Ok",
+          "online-notice-ok",
+          `data-id="${notice.id}"`,
+          false,
+          "primary",
+        ),
+      );
+    if (turnReminder && state.canAct)
+      return dialog(
+        "It's your turn",
+        `<p>${escape(you.name)}, your next decision is ready.${state.actingFor !== null ? ` You are deciding on behalf of ${escape(game.players[state.actingFor].name)}.` : ""}</p>`,
+        button("Ok", "online-turn-ok", "", false, "primary"),
+      );
+    return "";
+  }
   function overlay() {
+    const prompt = onlinePrompt();
+    if (prompt) return prompt;
     if (onlineQuestion && remote) {
       const target = remote.snapshot.room.members.find(
         (m) => m.id === onlineQuestion?.member,
@@ -2580,11 +2716,13 @@ export function mountApp(
         ...g.players.slice(g.first),
         ...g.players.slice(0, g.first),
       ];
-    return `<section id="status-box" class="status-box" tabindex="-1" aria-label="Status Box"><div class="status-overview"><h2 class="status-title"><button data-action="to-status">Status Box<span class="shortcut-hint"> (S)</span></button></h2><div class="eyebrow status-phase">${phaseLabel(g)}</div>${onlineBar()}<div class="turn-bar" tabindex="-1" aria-live="polite">${badge(p.style, p.name)}<span class="turn-instruction">${escape(instruction(g))}</span></div>${foresightControl(g)}<div class="status-supply resource-pills"><span><small>Reserve</small><strong>${p.reserve}</strong></span><span><small>Credits</small><strong>${p.credits}</strong></span></div>${flexibleControl(g)}<details class="player-roster" ${rosterOpen ? "open" : ""}><summary>Players & supply</summary><ul>${orderedPlayers.map((other) => `<li data-player="${other.id}">${badge(other.style, other.name)}${other.forfeited ? "<span class=forfeited-label>Forfeited</span>" : ""}<span>${other.reserve} Reserve</span><span>${other.credits} Credits</span><span>${other.techs.length} Techs</span><strong>${scores.find((s) => s.player === other.id)!.total} points${g.phase === "finished" ? "" : " currently"}</strong><span>${other.used.length}/4 slots used · ${other.investedActions.length} Invested${other.freeInvestments.length ? ` (+${other.freeInvestments.length} from free actions)` : ""}</span></li>`).join("")}</ul></details>${activeEventSummary(g)}${g.players.length >= 4 && g.initialEventCards === 10 ? '<p class="legacy-event-setup">Saved ten-card test game: its original deck and six-round schedule are preserved. Start a new game for the eight-card setup.</p>' : ""}${economyTracker(g)}</div><div class="status-decision">${error ? `<div class="error" role="alert">${escape(error)}</div>` : ""}<details class="since-last-turn"><summary>Since your last turn</summary>${history.length ? `<ol>${history.map((l) => `<li data-log-revision="${l.revision}"><span>Round ${l.round}</span> ${l.player === null ? "" : `<strong>${escape(player(g, l.player).name)}:</strong> `}${escape(l.text)}</li>`).join("")}</ol>` : "<p>No actions have happened since your previous decision.</p>"}</details>${inspector(g)}${g.phase === "plan" && hasTech(g, g.turn, "strategic-stall") ? `<div class="stall-choice">${button("Pass once · Strategic Stall", "plan-pass", "", player(g).stalledRound === g.round, "secondary")}</div>` : ""}</div></section>`;
+    return `<section id="status-box" class="status-box" tabindex="-1" aria-label="Status Box"><div class="status-overview"><h2 class="status-title"><button data-action="to-status">Status Box<span class="shortcut-hint"> (S)</span></button></h2><div class="eyebrow status-phase">${phaseLabel(g)}</div><div class="turn-bar" tabindex="-1" aria-live="polite">${badge(p.style, p.name)}<span class="turn-instruction">${escape(instruction(g))}</span></div>${foresightControl(g)}<div class="status-supply resource-pills"><span><small>Reserve</small><strong>${p.reserve}</strong></span><span><small>Credits</small><strong>${p.credits}</strong></span></div>${flexibleControl(g)}<details class="player-roster" ${rosterOpen ? "open" : ""}><summary>Players & supply</summary><ul>${orderedPlayers.map((other) => `<li data-player="${other.id}">${badge(other.style, other.name)}${other.forfeited ? "<span class=forfeited-label>Forfeited</span>" : ""}<span>${other.reserve} Reserve</span><span>${other.credits} Credits</span><span>${other.techs.length} Techs</span><strong>${scores.find((s) => s.player === other.id)!.total} points${g.phase === "finished" ? "" : " currently"}</strong><span>${other.used.length}/4 slots used · ${other.investedActions.length} Invested${other.freeInvestments.length ? ` (+${other.freeInvestments.length} from free actions)` : ""}</span></li>`).join("")}</ul></details>${activeEventSummary(g)}${g.players.length >= 4 && g.initialEventCards === 10 ? '<p class="legacy-event-setup">Saved ten-card test game: its original deck and six-round schedule are preserved. Start a new game for the eight-card setup.</p>' : ""}${economyTracker(g)}</div><div class="status-decision">${error ? `<div class="error" role="alert">${escape(error)}</div>` : ""}<details class="since-last-turn"><summary>Since your last turn</summary>${history.length ? `<ol>${history.map((l) => `<li data-log-revision="${l.revision}"><span>Round ${l.round}</span> ${l.player === null ? "" : `<strong>${escape(player(g, l.player).name)}:</strong> `}${escape(l.text)}</li>`).join("")}</ol>` : "<p>No actions have happened since your previous decision.</p>"}</details>${inspector(g)}${g.phase === "plan" && hasTech(g, g.turn, "strategic-stall") ? `<div class="stall-choice">${button("Pass once · Strategic Stall", "plan-pass", "", player(g).stalledRound === g.round, "secondary")}</div>` : ""}</div></section>`;
   }
 
   function render() {
     if (destroyed) return;
+    disclosures?.capture(root);
+    syncOnlinePrompts();
     const focused = root.ownerDocument.activeElement as HTMLElement | null;
     const focusKey = focused?.getAttribute("data-number"),
       focusId = focused?.getAttribute("data-id"),
@@ -2622,7 +2760,7 @@ export function mountApp(
         actions: "A",
         player_aid: "P",
       };
-      root.innerHTML = `<div class="game-shell">${sharedArt(g)}<header class="game-header"><button class="wordmark" data-action="help" aria-label="Space Force help"><span>SPACE</span><span>FORCE</span></button><div class="round-status"><span class="eyebrow">${remote ? (remote.snapshot.room.settings.format === "async" ? "Asynchronous" : "Live online") : "Local"} ${TECH_PRESETS[g.config.techPreset].label} game · ${g.config.events === "full" ? "full Events & bidding" : g.config.events === "foresight-test" ? "Tech playtest Events" : "simpler Events"}${g.config.scenario === "five-tech-chain" ? " · R01 scenario" : ""}</span><strong>Round ${g.round} / ${g.roundLimit}</strong><span>${phaseLabel(g)}</span></div><div class="header-player">${badge(p.style, p.name)}<div class="resource-pills"><span><small>Reserve</small><strong>${p.reserve}</strong></span><span><small>Credits</small><strong>${p.credits}</strong></span></div></div><div class="header-tools">${button("?", "help", 'aria-label="Open Help"')}${appOptions.onLobby && !remote ? button("Lobby", "go-lobby", "", false, "quiet") : ""}${button(remote ? "Lobby" : "New", remote ? "go-lobby" : "new-game", "", false, "quiet")}</div></header>${statusBox(g)}${g.phase === "finished" ? finalScores(g) : tutorial(g)}<nav class="view-tabs" aria-label="Game views" role="tablist">${(Object.keys(VIEW_LABELS) as View[]).map((v) => `<button id="tab-${v}" role="tab" aria-selected="${view === v}" aria-controls="game-panel" data-view="${v}" class="${view === v ? "active" : ""}"><span aria-hidden="true">${{ board: "⬡", techs: "✧", event: "◷", actions: "↗", player_aid: "▤" }[v]}</span>${VIEW_LABELS[v]}<span class="shortcut-hint"> (${shortcuts[v]})</span></button>`).join("")}</nav><main id="game-panel" class="main-panel" role="tabpanel" aria-labelledby="tab-${view}" tabindex="-1">${panel}</main><footer class="game-footer"><span>${remote ? "Saved on the server" : autosave ? "Autosaved on this device" : "Session only · local storage unavailable"}</span><span>Normal turns · ${g.players.length} players · revision ${g.revision}</span>${button("Game record ↓", "export", "", false, "text-link")}<details class="history"><summary>Recent game history</summary><ol>${g.log
+      root.innerHTML = `<div class="game-shell">${sharedArt(g)}<header class="game-header"><button class="wordmark" data-action="help" aria-label="Space Force help"><span>SPACE</span><span>FORCE</span></button><div class="round-status"><span class="eyebrow">${remote ? (remote.snapshot.room.settings.format === "async" ? "Asynchronous" : "Live online") : "Local"} ${TECH_PRESETS[g.config.techPreset].label} game · ${g.config.events === "full" ? "full Events & bidding" : g.config.events === "foresight-test" ? "Tech playtest Events" : "simpler Events"}${g.config.scenario === "five-tech-chain" ? " · R01 scenario" : ""}</span><strong>Round ${g.round} / ${g.roundLimit}</strong><span>${phaseLabel(g)}</span></div><div class="header-player">${badge(p.style, p.name)}<div class="resource-pills"><span><small>Reserve</small><strong>${p.reserve}</strong></span><span><small>Credits</small><strong>${p.credits}</strong></span></div></div><div class="header-tools">${button("?", "help", 'aria-label="Open Help"')}${appOptions.onLobby && !remote ? button("Lobby", "go-lobby", "", false, "quiet") : ""}${button(remote ? "Lobby" : "New", remote ? "go-lobby" : "new-game", "", false, "quiet")}</div></header>${onlineBar()}${statusBox(g)}${g.phase === "finished" ? finalScores(g) : tutorial(g)}<nav class="view-tabs" aria-label="Game views" role="tablist"><button type="button" class="status-shortcut" data-action="to-status" aria-controls="status-box">Status Box<span class="shortcut-hint"> (S)</span></button>${(Object.keys(VIEW_LABELS) as View[]).map((v) => `<button id="tab-${v}" role="tab" aria-selected="${view === v}" aria-controls="game-panel" data-view="${v}" class="${view === v ? "active" : ""}"><span aria-hidden="true">${{ board: "⬡", techs: "✧", event: "◷", actions: "↗", player_aid: "▤" }[v]}</span>${VIEW_LABELS[v]}<span class="shortcut-hint"> (${shortcuts[v]})</span></button>`).join("")}</nav><main id="game-panel" class="main-panel" role="tabpanel" aria-labelledby="tab-${view}" tabindex="-1">${panel}</main><footer class="game-footer"><span>${remote ? "Saved on the server" : autosave ? "Autosaved on this device" : "Session only · local storage unavailable"}</span><span>Normal turns · ${g.players.length} players · revision ${g.revision}</span>${button("Game record ↓", "export", "", false, "text-link")}<details class="history"><summary>Recent game history</summary><ol>${g.log
         .slice(-30)
         .reverse()
         .map(
@@ -2631,6 +2769,7 @@ export function mountApp(
         )
         .join("")}</ol></details></footer></div>${overlay()}`;
     }
+    disclosures?.restore(root);
     if (remote && (remoteBusy || remote.pending)) {
       root
         .querySelectorAll<
@@ -3249,6 +3388,36 @@ export function mountApp(
       void onlineAction("ack-presence");
       return;
     }
+    if (action === "online-turn-ok") {
+      promptMemory.decision = remote?.snapshot.decisionId ?? undefined;
+      turnReminder = null;
+      rememberPrompts();
+      render();
+      scrollToStatus();
+      return;
+    }
+    if (action === "online-notice-ok") {
+      promptMemory.seen = [...(promptMemory.seen ?? []), data.id!].slice(-100);
+      rememberPrompts();
+      render();
+      return;
+    }
+    if (action === "online-pause-agree" || action === "online-pause-disagree") {
+      void onlineAction("pause", {
+        requestId: data.request,
+        agree: action === "online-pause-agree",
+      });
+      return;
+    }
+    if (action === "online-vote-remove" || action === "online-vote-reset") {
+      idleReview = null;
+      void onlineAction("vote-remove", {
+        member: data.member,
+        ballot: data.ballot,
+        choice: action === "online-vote-reset" ? "reset" : "remove",
+      });
+      return;
+    }
     if (action === "online-pause") {
       void onlineAction("pause");
       return;
@@ -3263,7 +3432,7 @@ export function mountApp(
       return;
     }
     if (action === "online-ask-remove") {
-      onlineQuestion = { action: "vote-remove", member: data.member };
+      idleReview = data.member ?? null;
       render();
       return;
     }
@@ -4237,6 +4406,7 @@ export function mountApp(
   root.addEventListener("change", input);
   root.addEventListener("input", liveInput);
   root.addEventListener("submit", submit);
+  if (disclosures) root.addEventListener("toggle", disclosures.toggle, true);
   root.ownerDocument.addEventListener("keydown", key);
   root.addEventListener("pointerdown", down);
   root.addEventListener("pointermove", move);
@@ -4297,6 +4467,8 @@ export function mountApp(
       root.removeEventListener("change", input);
       root.removeEventListener("input", liveInput);
       root.removeEventListener("submit", submit);
+      if (disclosures)
+        root.removeEventListener("toggle", disclosures.toggle, true);
       root.ownerDocument.removeEventListener("keydown", key);
       root.removeEventListener("pointerdown", down);
       root.removeEventListener("pointermove", move);

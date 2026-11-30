@@ -23,6 +23,7 @@ import type {
 } from "./protocol.js";
 import { RoomStore } from "./store.js";
 import type { Member, Presence, RoomRecord } from "./store.js";
+import { isWordCode, normalizeCode } from "./codes.js";
 
 const MINUTE = 60_000,
   HOUR = 60 * MINUTE,
@@ -262,9 +263,11 @@ function summary(
   room: RoomRecord,
   presences: Record<string, Presence>,
   now: number,
+  code: string,
 ): RoomSummary {
   return {
     id: room.id,
+    code,
     host: room.host,
     status: room.status,
     settings: { ...room.settings },
@@ -292,13 +295,17 @@ function clocks(
     const member = memberOf(room, memberId),
       p = presences[memberId];
     const live = room.settings.format === "live";
-    const since = live
+    const reset = room.idleResets?.[memberId];
+    const priorSince = live
       ? Math.max(clock.since, p?.respondedAt ?? clock.since)
       : clock.since;
+    const since = Math.max(priorSince, reset?.at ?? 0);
     const pauseBase =
-      live && p && p.respondedAt > clock.since
-        ? p.responsePauseBaseline
-        : clock.pauseBaseline;
+      reset && reset.at > priorSince
+        ? reset.pauseBaseline
+        : live && p && p.respondedAt > clock.since
+          ? p.responsePauseBaseline
+          : clock.pauseBaseline;
     const duration = live ? 5 * MINUTE : room.settings.responseHours * HOUR;
     const dueAt = since + duration + total - pauseBase;
     return {
@@ -326,19 +333,46 @@ function removalStates(
     if (room.settings.format !== "live") return false;
     const p = presences[m.id];
     return (
-      p && now >= p.seenAt + CONNECTED + 5 * MINUTE + total - p.pauseBaseline
+      p &&
+      now >=
+        Math.max(
+          p.seenAt + CONNECTED + total - p.pauseBaseline,
+          (room.idleResets?.[m.id]?.at ?? 0) +
+            total -
+            (room.idleResets?.[m.id]?.pauseBaseline ?? total),
+        ) +
+          5 * MINUTE
     );
   };
   return active.map((m) => {
     const voters = active
       .filter((other) => other.id !== m.id && !qualifies(other))
       .map((other) => other.id);
+    const clock = turnClocks.find((c) => c.memberId === m.id),
+      p = presences[m.id],
+      reset = room.idleResets?.[m.id];
+    const absentAt =
+      p && room.settings.format === "live"
+        ? Math.max(
+            p.seenAt + CONNECTED + total - p.pauseBaseline,
+            (reset?.at ?? 0) + total - (reset?.pauseBaseline ?? total),
+          ) +
+          5 * MINUTE
+        : Infinity;
+    const ballot = `${m.id}:${Math.min(clock?.eligibleAt ?? Infinity, absentAt)}`;
+    const current = !room.ballots?.[m.id] || room.ballots[m.id] === ballot;
     return {
+      ballot,
+      reset: current
+        ? (room.resetVotes?.[m.id] ?? []).filter((v) => voters.includes(v))
+        : [],
       memberId: m.id,
       eligible: qualifies(m),
       voters,
       needed: Math.floor(voters.length / 2) + 1,
-      yes: (room.votes[m.id] ?? []).filter((v) => voters.includes(v)),
+      yes: current
+        ? (room.votes[m.id] ?? []).filter((v) => voters.includes(v))
+        : [],
     };
   });
 }
@@ -348,6 +382,44 @@ export class OnlineService {
     readonly store: RoomStore,
     readonly now: () => number = Date.now,
   ) {}
+  async resolveRoom(value: string): Promise<string> {
+    if (/^[a-f0-9-]{36}$/.test(value)) return value;
+    const code = normalizeCode(value);
+    requireApi(isWordCode(code), "Room not found.", 404);
+    const room = await this.store.resolveRoom(code);
+    requireApi(room, "Room not found.", 404);
+    return room;
+  }
+  async registerRecovery(room: string, member: string, value: unknown) {
+    if (value === undefined) return; // Older clients can keep their existing credentials.
+    requireApi(
+      typeof value === "string" && isWordCode(normalizeCode(value)),
+      "Enter four rulebook words for the private recovery key.",
+    );
+    await this.store.registerRecovery(
+      await digest(normalizeCode(value)),
+      room,
+      member,
+    );
+  }
+  async recover(value: unknown, newSecret: unknown) {
+    requireApi(
+      typeof value === "string" && isWordCode(normalizeCode(value)),
+      "Enter the four words of your private recovery key.",
+      401,
+    );
+    const owner = await this.store.recovery(await digest(normalizeCode(value)));
+    requireApi(owner, "This private recovery key is invalid.", 401);
+    const room = await this.store.get(owner.roomId);
+    requireApi(room, "This private recovery key is invalid.", 401);
+    memberOf(room, owner.memberId);
+    await this.store.addCredential(
+      await digest(secret(newSecret)),
+      owner.roomId,
+      owner.memberId,
+    );
+    return this.get(owner.roomId, owner.memberId);
+  }
   async state(room: RoomRecord, viewer: string): Promise<OnlineSnapshot> {
     const now = this.now(),
       presence = await this.store.presences(room.id),
@@ -370,7 +442,7 @@ export class OnlineService {
       visible.auction.bids[member.playerId] =
         game.auction!.bids[member.playerId];
     return {
-      room: summary(room, presence, now),
+      room: summary(room, presence, now, await this.store.roomCode(room.id)),
       serverTime: now,
       you: viewer,
       historyFrom: member.historyFrom ?? 0,
@@ -384,6 +456,15 @@ export class OnlineService {
       removals: removalStates(room, presence, now),
       paused: room.pause.since !== null,
       pauseVotes: room.pause.votes.slice(),
+      pauseRequest:
+        room.pause.requestId &&
+        room.pause.requester &&
+        room.pause.since === null
+          ? { id: room.pause.requestId, requester: room.pause.requester }
+          : null,
+      notices: (room.notices ?? [])
+        .filter((notice) => notice.member === viewer)
+        .map(({ id, text }) => ({ id, text })),
       game: visible,
       peek:
         canAct &&
@@ -463,19 +544,30 @@ export class OnlineService {
       (await this.store.publicRooms())
         .filter((room) => room.members.length < room.settings.capacity)
         .map(async (room) =>
-          summary(room, await this.store.presences(room.id), this.now()),
+          summary(
+            room,
+            await this.store.presences(room.id),
+            this.now(),
+            await this.store.roomCode(room.id),
+          ),
         ),
     );
     return rooms.filter((room) =>
       room.members.some((member) => member.connected),
     );
   }
-  async create(body: { name: unknown; secret: unknown; settings: unknown }) {
+  async create(body: {
+    name: unknown;
+    secret: unknown;
+    settings: unknown;
+    recovery?: unknown;
+  }) {
     const hash = await digest(secret(body.secret)),
       existing = await this.store.authenticate(hash);
     if (existing) {
       const room = await this.store.get(existing.roomId);
       requireApi(room, "Room not found.", 404);
+      await this.registerRecovery(room.id, existing.memberId, body.recovery);
       return this.state(room, existing.memberId);
     }
     const now = this.now(),
@@ -506,12 +598,21 @@ export class OnlineService {
     } catch (error) {
       const recovered = await this.store.authenticate(hash);
       if (!recovered) throw error;
+      await this.registerRecovery(
+        recovered.roomId,
+        recovered.memberId,
+        body.recovery,
+      );
       return this.get(recovered.roomId, recovered.memberId);
     }
     await this.touch(room, member.id);
+    await this.registerRecovery(room.id, member.id, body.recovery);
     return this.state(room, member.id);
   }
-  async join(roomId: string, body: { name: unknown; secret: unknown }) {
+  async join(
+    roomId: string,
+    body: { name: unknown; secret: unknown; recovery?: unknown },
+  ) {
     const hash = await digest(secret(body.secret)),
       existing = await this.store.authenticate(hash);
     if (existing) {
@@ -520,6 +621,7 @@ export class OnlineService {
         "Use a separate private key for this room.",
         409,
       );
+      await this.registerRecovery(roomId, existing.memberId, body.recovery);
       return this.get(roomId, existing.memberId);
     }
     const newMember = id();
@@ -531,6 +633,7 @@ export class OnlineService {
           "Use a separate private key for this room.",
           409,
         );
+        await this.registerRecovery(roomId, recovered.memberId, body.recovery);
         return this.get(roomId, recovered.memberId);
       }
       const room = await this.store.get(roomId);
@@ -562,6 +665,7 @@ export class OnlineService {
         })
       ) {
         await this.touch(room, newMember);
+        await this.registerRecovery(room.id, newMember, body.recovery);
         return this.state(room, newMember);
       }
     }
@@ -802,7 +906,8 @@ export class OnlineService {
       room.game = stabilize(next);
       room.status = room.game.phase === "finished" ? "finished" : "playing";
       room.updatedAt = now;
-      room.votes = {};
+      delete room.votes[who];
+      if (room.resetVotes) delete room.resetVotes[who];
       syncClocks(room, now);
       room.audit.push({
         at: now,
@@ -858,20 +963,61 @@ export class OnlineService {
             room.pause.total += now - room.pause.since;
           room.pause.since = null;
           room.pause.votes = [];
+          delete room.pause.requestId;
+          delete room.pause.requester;
         } else {
-          room.pause.votes = [...new Set([...room.pause.votes, who])];
-          if (
-            room.members
-              .filter((m) => !isForfeited(room, m))
-              .every((m) => room.pause.votes.includes(m.id))
-          )
-            room.pause.since = now;
+          requireApi(
+            room.pause.since === null,
+            "The table is already paused.",
+            409,
+          );
+          if (body.requestId !== undefined)
+            requireApi(
+              body.requestId === room.pause.requestId,
+              "This pause request has changed.",
+              409,
+            );
+          if (body.agree === false) {
+            requireApi(
+              room.pause.requestId && room.pause.requester,
+              "There is no pause request to decline.",
+              409,
+            );
+            room.notices = [
+              ...(room.notices ?? []),
+              {
+                id: id(),
+                member: room.pause.requester,
+                text: `${member.name} disagreed. Your pause request was cancelled.`,
+              },
+            ].slice(-50);
+            room.pause.votes = [];
+            delete room.pause.requestId;
+            delete room.pause.requester;
+          } else {
+            if (!room.pause.requestId) {
+              room.pause.requestId = id();
+              room.pause.requester = who;
+              room.pause.votes = [];
+            }
+            room.pause.votes = [...new Set([...room.pause.votes, who])];
+            if (
+              room.members
+                .filter((m) => !isForfeited(room, m))
+                .every((m) => room.pause.votes.includes(m.id))
+            )
+              room.pause.since = now;
+          }
         }
         room.audit.push({
           at: now,
           member: who,
           action:
-            body.resume === true ? "Table resumed" : "Table pause requested",
+            body.resume === true
+              ? "Table resumed"
+              : body.agree === false
+                ? "Table pause declined"
+                : "Table pause requested",
           details: {
             paused: room.pause.since !== null,
             approvals: room.pause.votes.slice(),
@@ -896,22 +1042,65 @@ export class OnlineService {
             "This removal vote is not currently available.",
             409,
           );
-          state.yes = [...new Set([...state.yes, who])];
+          if (body.ballot !== undefined)
+            requireApi(
+              body.ballot === state.ballot,
+              "This idle-removal vote has changed.",
+              409,
+            );
+          requireApi(
+            body.choice === undefined ||
+              body.choice === "remove" ||
+              body.choice === "reset",
+            "Choose removal or a timer reset.",
+          );
+          const reset = body.choice === "reset";
+          state.yes = state.yes.filter((v) => v !== who);
+          state.reset = state.reset.filter((v) => v !== who);
+          (reset ? state.reset : state.yes).push(who);
           room.votes[target.id] = state.yes;
+          (room.resetVotes ??= {})[target.id] = state.reset;
+          (room.ballots ??= {})[target.id] = state.ballot;
           room.audit.push({
             at: now,
             member: who,
-            action: "Idle removal vote",
+            action: reset ? "Idle timer reset vote" : "Idle removal vote",
             details: {
               target: target.id,
               electorate: state.voters,
               approvals: state.yes,
+              resets: state.reset,
               needed: state.needed,
               format: room.settings.format,
               decision: room.clocks[target.id] ?? null,
-              settings: room.settings,
             },
           });
+          if (state.reset.length >= state.needed) {
+            (room.idleResets ??= {})[target.id] = {
+              at: now,
+              pauseBaseline: pauseTotal(room, now),
+            };
+            delete room.votes[target.id];
+            delete room.resetVotes[target.id];
+            delete room.ballots[target.id];
+            room.audit.push({
+              at: now,
+              member: who,
+              action: `Idle timer reset: ${target.name}`,
+            });
+            room.notices = [
+              ...(room.notices ?? []),
+              {
+                id: id(),
+                member: target.id,
+                text: "The other players voted to reset your idle timer.",
+              },
+            ].slice(-50);
+            room.updatedAt = now;
+            if (await this.store.save(room, previous, id()))
+              return this.state(room, who);
+            continue;
+          }
           if (state.yes.length < state.needed) {
             room.updatedAt = now;
             if (await this.store.save(room, previous, id()))
@@ -936,7 +1125,11 @@ export class OnlineService {
           room.host = room.members.find((m) => m.playerId === nextHost)!.id;
         }
         room.votes = {};
+        room.resetVotes = {};
+        room.ballots = {};
         room.pause.votes = [];
+        delete room.pause.requestId;
+        delete room.pause.requester;
         syncClocks(room, now);
         room.audit.push({
           at: now,

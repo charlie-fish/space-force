@@ -697,3 +697,173 @@ test("a removed first player still receives a delegated home and the remaining g
     t.close();
   }
 });
+
+test("a disagreement cancels a pause, notifies the requester and rejects stale agreements", async () => {
+  const t = await table();
+  try {
+    let state = await t.api.playAction(t.roomId, t.players[0].id, "pause", {});
+    const request = state.pauseRequest.id;
+    assert.equal(state.paused, false);
+    assert.equal(state.pauseRequest.requester, t.players[0].id);
+    await t.api.playAction(t.roomId, t.players[1].id, "pause", {
+      requestId: request,
+      agree: false,
+    });
+    state = await t.api.get(t.roomId, t.players[0].id);
+    assert.equal(state.pauseRequest, null);
+    assert.deepEqual(state.pauseVotes, []);
+    assert.match(state.notices[0].text, /disagreed.*cancelled/);
+    await assert.rejects(
+      () =>
+        t.api.playAction(t.roomId, t.players[2].id, "pause", {
+          requestId: request,
+          agree: true,
+        }),
+      /changed/,
+    );
+    state = await t.api.playAction(t.roomId, t.players[0].id, "pause", {});
+    const next = state.pauseRequest.id;
+    assert.notEqual(next, request);
+    state = await t.api.playAction(t.roomId, t.players[1].id, "pause", {
+      requestId: next,
+      agree: true,
+    });
+    assert.equal(state.paused, false);
+    state = await t.api.playAction(t.roomId, t.players[2].id, "pause", {
+      requestId: next,
+      agree: true,
+    });
+    assert.equal(state.paused, true);
+    assert.equal(state.pauseRequest, null);
+  } finally {
+    t.close();
+  }
+});
+
+test("idle voters can reset either pacing's timer by majority and stale ballots cannot remove the player", async () => {
+  for (const format of ["live", "async"]) {
+    const t = await table(3, { settings: { format } });
+    try {
+      const duration = format === "live" ? 5 * MINUTE : 72 * HOUR;
+      t.advance(duration);
+      for (const p of t.players.slice(1)) await t.api.get(t.roomId, p.id);
+      let state = await t.api.get(t.roomId, t.players[1].id);
+      const target = t.players[0].id,
+        ballot = state.removals.find((r) => r.memberId === target).ballot;
+      state = await t.api.playAction(t.roomId, t.players[1].id, "vote-remove", {
+        member: target,
+        ballot,
+        choice: "reset",
+      });
+      assert.equal(
+        state.removals.find((r) => r.memberId === target).reset.length,
+        1,
+      );
+      assert.equal(
+        state.removals.find((r) => r.memberId === target).eligible,
+        true,
+      );
+      state = await t.api.playAction(t.roomId, t.players[2].id, "vote-remove", {
+        member: target,
+        ballot,
+        choice: "reset",
+      });
+      assert.equal(
+        state.removals.find((r) => r.memberId === target).eligible,
+        false,
+      );
+      assert.equal(state.game.players[0].forfeited, undefined);
+      assert.equal(state.clocks[0].eligibleAt, t.time() + duration);
+      await assert.rejects(
+        () =>
+          t.api.playAction(t.roomId, t.players[1].id, "vote-remove", {
+            member: target,
+            ballot,
+            choice: "remove",
+          }),
+        /not currently available|changed/,
+      );
+      t.advance(duration);
+      for (const p of t.players.slice(1)) await t.api.get(t.roomId, p.id);
+      state = await t.api.get(t.roomId, t.players[1].id);
+      const next = state.removals.find((r) => r.memberId === target).ballot;
+      assert.notEqual(next, ballot);
+      await assert.rejects(
+        () =>
+          t.api.playAction(t.roomId, t.players[1].id, "vote-remove", {
+            member: target,
+            ballot,
+            choice: "remove",
+          }),
+        /changed/,
+      );
+      for (const p of t.players.slice(1))
+        state = await t.api.playAction(t.roomId, p.id, "vote-remove", {
+          member: target,
+          ballot: next,
+          choice: "remove",
+        });
+      assert.equal(state.game.players[0].forfeited, true);
+    } finally {
+      t.close();
+    }
+  }
+});
+
+test("four rulebook words identify invitations and private recovery independently, retaining old credentials", async () => {
+  const { wordCode, isWordCode } =
+    await import("../work/compiled/online/codes.js");
+  const db = sqliteStore(),
+    api = new OnlineService(db.store),
+    original = key(),
+    recovery = wordCode();
+  try {
+    const state = await api.create({
+      name: "Pilot",
+      secret: original,
+      recovery,
+      settings: settings(),
+    });
+    assert.ok(isWordCode(state.room.code));
+    assert.notEqual(state.room.code, recovery);
+    assert.equal(await api.resolveRoom(state.room.code), state.room.id);
+    assert.equal(await api.resolveRoom(state.room.id), state.room.id);
+    const replacement = key();
+    const resumed = await api.recover(
+      recovery.toUpperCase().replaceAll("-", " "),
+      replacement,
+    );
+    assert.equal(resumed.you, state.you);
+    assert.equal(resumed.room.id, state.room.id);
+    assert.equal(await api.authenticate(state.room.id, original), state.you);
+    assert.equal(await api.authenticate(state.room.id, replacement), state.you);
+    await assert.rejects(() => api.recover(state.room.code, key()), /invalid/);
+    const stored = JSON.stringify(
+      (await db.store.db.query("SELECT * FROM sf_recovery")).results,
+    );
+    assert.ok(!stored.includes(recovery));
+    assert.ok(!stored.includes(original));
+  } finally {
+    db.close();
+  }
+});
+
+test("an existing room's unanswered legacy pause keeps its proposer and accepts the remaining votes", async () => {
+  const t = await table();
+  try {
+    const room = await t.db.store.get(t.roomId);
+    room.pause = { since: null, total: 0, votes: [t.players[0].id] };
+    await t.db.store.save(room, room.version, crypto.randomUUID());
+    let state = await t.api.get(t.roomId, t.players[1].id);
+    assert.equal(state.pauseRequest.requester, t.players[0].id);
+    const request = state.pauseRequest.id;
+    for (const p of t.players.slice(1))
+      state = await t.api.playAction(t.roomId, p.id, "pause", {
+        requestId: request,
+        agree: true,
+      });
+    assert.equal(state.paused, true);
+  } finally {
+    t.close();
+  }
+});

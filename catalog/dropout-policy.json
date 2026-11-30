@@ -85,5 +85,16 @@
   "all_details_confirmed": true,
   "scope": "live_online_play",
   "asynchronous_policy_reference": "../docs/ASYNCHRONOUS_PLAY.md",
-  "live_timeout_applies_to_asynchronous": false
+  "live_timeout_applies_to_asynchronous": false,
+  "online_controls": {
+    "pause": "unanimous_agreement_popup",
+    "decline": "cancel_and_notify_requester",
+    "idle_vote_choices": [
+      "remove",
+      "reset_timer"
+    ],
+    "either_choice_threshold": "strict_majority_of_eligible_other_players",
+    "reset_duration": "full_configured_response_and_grace_window",
+    "stale_ballots_rejected": true
+  }
 }

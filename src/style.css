@@ -2973,3 +2973,35 @@ svg.poker-chip {
     align-items: flex-start;
   }
 }
+
+/* Select the pacing before exposing its setup and joining controls. */
+.play-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 1.75rem;
+}
+.play-mode {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  padding: 1.25rem;
+  min-height: 7.5rem;
+  text-align: left;
+  background: #fff;
+  border: 2px solid #c6c1ca;
+  border-radius: 14px;
+  color: #272332;
+}
+.play-mode strong { font-size: max(10pt, 1.15rem); }
+.play-mode span { font-size: max(10pt, 1rem); font-weight: 400; }
+.play-mode.selected { border-color: #95531e; background: #fff5e5; box-shadow: 0 0 0 2px #95531e22; }
+.local-mode-heading { padding-bottom: 0; }
+.game-shell > .online-status { margin: 1rem 0; border-radius: 14px; padding: 1rem 1.25rem; }
+.view-tabs .status-shortcut { border-right: 1px solid #bfb6c9; }
+.online-prompt { max-width: 34rem; }
+@media (max-width: 680px) {
+  .play-modes { grid-template-columns: 1fr; gap: .65rem; }
+  .play-mode { min-height: 0; padding: 1rem; }
+  .game-shell > .online-status { margin: .65rem 0; padding: .85rem; }
+}

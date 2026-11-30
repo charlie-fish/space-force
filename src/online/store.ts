@@ -2,6 +2,7 @@ import type { Game } from "../types.js";
 import { restoreGame } from "../persistence.js";
 import { RELEASE_VERSION } from "../version.js";
 import type { RoomSettings } from "./protocol.js";
+import { wordCode } from "./codes.js";
 
 export interface Member {
   id: string;
@@ -23,7 +24,17 @@ export interface RoomRecord {
   updatedAt: number;
   clocks: Record<string, { key: string; since: number; pauseBaseline: number }>;
   votes: Record<string, string[]>;
-  pause: { since: number | null; total: number; votes: string[] };
+  resetVotes?: Record<string, string[]>;
+  ballots?: Record<string, string>;
+  idleResets?: Record<string, { at: number; pauseBaseline: number }>;
+  notices?: { id: string; member: string; text: string }[];
+  pause: {
+    since: number | null;
+    total: number;
+    votes: string[];
+    requestId?: string;
+    requester?: string;
+  };
   audit: {
     at: number;
     member: string | null;
@@ -51,12 +62,75 @@ export interface Presence {
 }
 export class RoomStore {
   constructor(readonly db: SqlDriver) {}
+  async roomCode(room: string): Promise<string> {
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const existing = (
+        await this.db.query("SELECT code FROM sf_room_codes WHERE room_id=?", [
+          room,
+        ])
+      ).results[0];
+      if (existing) return String(existing.code);
+      await this.db.query(
+        "INSERT OR IGNORE INTO sf_room_codes(room_id,code) VALUES(?,?)",
+        [room, wordCode()],
+      );
+    }
+    throw Error("Could not assign a room code.");
+  }
+  async resolveRoom(code: string): Promise<string | null> {
+    const row = (
+      await this.db.query("SELECT room_id FROM sf_room_codes WHERE code=?", [
+        code,
+      ])
+    ).results[0];
+    return row ? String(row.room_id) : null;
+  }
+  async registerRecovery(hash: string, room: string, member: string) {
+    await this.db.query(
+      "INSERT OR IGNORE INTO sf_recovery(recovery_hash,room_id,member_id) VALUES(?,?,?)",
+      [hash, room, member],
+    );
+    const owner = await this.recovery(hash);
+    if (!owner || owner.roomId !== room || owner.memberId !== member)
+      throw Error("Please generate another private recovery key.");
+  }
+  async recovery(
+    hash: string,
+  ): Promise<{ roomId: string; memberId: string } | null> {
+    const row = (
+      await this.db.query(
+        "SELECT room_id,member_id FROM sf_recovery WHERE recovery_hash=?",
+        [hash],
+      )
+    ).results[0];
+    return row
+      ? { roomId: String(row.room_id), memberId: String(row.member_id) }
+      : null;
+  }
+  async addCredential(hash: string, room: string, member: string) {
+    await this.db.query(
+      "INSERT OR IGNORE INTO sf_credentials(token_hash,room_id,member_id) VALUES(?,?,?)",
+      [hash, room, member],
+    );
+    const owner = await this.authenticate(hash, room);
+    if (!owner || owner.memberId !== member)
+      throw Error("Please retry seat recovery.");
+  }
   async get(id: string): Promise<RoomRecord | null> {
     const row = (
       await this.db.query("SELECT data FROM sf_rooms WHERE id=?", [id])
     ).results[0];
     if (!row) return null;
     const room = JSON.parse(String(row.data)) as RoomRecord;
+    // Preserve an unanswered pause that was requested before proposal IDs existed.
+    if (
+      room.pause.since === null &&
+      room.pause.votes.length &&
+      !room.pause.requestId
+    ) {
+      room.pause.requestId = `legacy:${room.id}:${room.version}`;
+      room.pause.requester = room.pause.votes[0];
+    }
     if (room.game && room.game.engine !== RELEASE_VERSION)
       room.game = restoreGame(room.game);
     return room;

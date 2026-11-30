@@ -37,6 +37,7 @@ export interface PublicMember {
 }
 export interface RoomSummary {
   id: string;
+  code: string;
   host: string;
   status: "waiting" | "playing" | "finished";
   settings: RoomSettings;
@@ -75,6 +76,12 @@ export interface RemovalState {
   yes: string[];
   voters: string[];
   needed: number;
+  reset: string[];
+  ballot: string;
+}
+export interface OnlineNotice {
+  id: string;
+  text: string;
 }
 export interface OnlineSnapshot {
   room: RoomSummary;
@@ -89,6 +96,8 @@ export interface OnlineSnapshot {
   removals: RemovalState[];
   paused: boolean;
   pauseVotes: string[];
+  pauseRequest: { id: string; requester: string } | null;
+  notices: OnlineNotice[];
   game: VisibleGame | null;
   peek: string[];
 }

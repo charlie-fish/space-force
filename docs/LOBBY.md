@@ -4,6 +4,10 @@ Updated 23 November 2026 · Public/private normal-turn lobby implemented in v1.1
 
 Current behaviour and credentials: [online guide](ONLINE_PLAY.md). Automatic absent-host handover, stale-room expiry, directory filters and simultaneous recommendations remain future refinements. The current directory labels live/asynchronous games and removes full/private/started rooms.
 
+## Current entry flow
+
+Start with three visible choices: Pass-and-play, Live Online and Asynchronous Online. Keep setup, joining, recovery and public lists hidden until a mode is chosen; show only that mode’s relevant controls/games. Invitations and private recovery use separate four-word rulebook phrases, with legacy links and seats supported.
+
 ## Confirmed scope
 
 The lobby lets players join a private room, browse and join public games waiting for more players, and create either a private room or a public game. The current limit is two to seven players. Keep guest access simple: a display name and available player identity, with no compulsory newsletter sign-up or permanent account.

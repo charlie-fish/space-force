@@ -73,3 +73,7 @@ Policy data: [dropout-policy.json](../catalog/dropout-policy.json). All details 
 ## v1.1 implementation notes
 
 The server implements P01–P05 for normal turns, live and asynchronous rooms. Live disconnection detection allows 45 seconds without a heartbeat before the five-minute absence clock starts. Pauses require unanimous agreement and any active player can resume. Mandatory pre-game home assignment is delegated so later home-based effects cannot stall. Online game records retain the original setup, commands, timestamps, removed seats, completion/end reason and position scores. See [online play](ONLINE_PLAY.md). Simultaneous locked-choice cleanup remains part of that future mode.
+
+## Online voting controls — 30 November 2026
+
+When a seat qualifies, eligible other players receive a pop-up offering removal or resetting the timer. Either choice needs the established strict majority. Resetting starts a fresh five minutes in live rooms or the full configured response-plus-grace window asynchronously. A ballot identifies its eligibility period; a response, reconnect or reset invalidates old submissions. Pause requests use Agree/Disagree pop-ups: unanimity starts the pause, while any disagreement cancels the proposal and notifies its requester.

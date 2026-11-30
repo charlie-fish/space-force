@@ -106,5 +106,21 @@
   },
   "implemented_action_resolution_modes": [
     "normal_turns"
-  ]
+  ],
+  "entry_selection": {
+    "choices": [
+      "local_pass_and_play",
+      "online_live",
+      "online_asynchronous"
+    ],
+    "options_hidden_until_selection": true,
+    "only_relevant_options_expanded": true
+  },
+  "four_word_codes": {
+    "vocabulary": "../src/online/rulebook-words.json",
+    "source": "Space Force rules v1.80",
+    "words": 4,
+    "private_recovery_distinct_from_invitation": true,
+    "legacy_credentials_supported": true
+  }
 }

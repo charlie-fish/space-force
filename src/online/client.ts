@@ -1,4 +1,5 @@
 import type { Command, Game } from "../types.js";
+import { isWordCode, normalizeCode, wordCode } from "./codes.js";
 import type {
   CommandReply,
   CommandRequest,
@@ -16,6 +17,8 @@ export interface SeatRecord {
   format: string;
   updatedAt: number;
   pending: CommandRequest | null;
+  recovery?: string;
+  code?: string;
 }
 export class ConnectionError extends Error {
   constructor(
@@ -44,6 +47,7 @@ export class OnlineClient {
     secret: string;
     name: string;
     settings?: RoomSettings;
+    recovery: string;
   } | null = null;
   constructor(
     readonly storage?: StorageLike,
@@ -168,7 +172,7 @@ export class OnlineClient {
     );
     this.save();
   }
-  remember(snapshot: OnlineSnapshot, secret: string) {
+  remember(snapshot: OnlineSnapshot, secret: string, recovery?: string) {
     const member = snapshot.room.members.find((m) => m.id === snapshot.you)!;
     const old = this.seats[snapshot.room.id];
     this.seats[snapshot.room.id] = {
@@ -179,6 +183,8 @@ export class OnlineClient {
       format: snapshot.room.settings.format,
       updatedAt: snapshot.serverTime,
       pending: old?.pending ?? null,
+      recovery: recovery ?? old?.recovery,
+      code: snapshot.room.code,
     };
     this.save();
   }
@@ -189,37 +195,55 @@ export class OnlineClient {
       this.pendingJoin.name !== name ||
       JSON.stringify(this.pendingJoin.settings) !== JSON.stringify(settings)
     )
-      this.pendingJoin = { room: null, name, settings, secret: freshSecret() };
+      this.pendingJoin = {
+        room: null,
+        name,
+        settings,
+        secret: freshSecret(),
+        recovery: wordCode(),
+      };
     const join = this.pendingJoin;
     const snapshot = (
       await this.request("/rooms", "POST", {
         name,
         settings,
         secret: join.secret,
+        recovery: join.recovery,
       })
     ).data as OnlineSnapshot;
-    this.remember(snapshot, join.secret);
+    this.remember(snapshot, join.secret, join.recovery);
     this.pendingJoin = null;
     return new RoomSession(this, snapshot.room.id, snapshot);
   }
   async join(room: string, name: string): Promise<RoomSession> {
+    room = normalizeCode(room);
+    const previous = Object.values(this.seats).find(
+      (seat) => seat.code === room,
+    );
+    if (previous) return this.resume(previous.room);
     if (this.seats[room]) return this.resume(room);
     if (
       !this.pendingJoin ||
       this.pendingJoin.room !== room ||
       this.pendingJoin.name !== name
     )
-      this.pendingJoin = { room, name, secret: freshSecret() };
+      this.pendingJoin = {
+        room,
+        name,
+        secret: freshSecret(),
+        recovery: wordCode(),
+      };
     const join = this.pendingJoin;
     const snapshot = (
       await this.request(`/rooms/${room}/join`, "POST", {
         name,
         secret: join.secret,
+        recovery: join.recovery,
       })
     ).data as OnlineSnapshot;
-    this.remember(snapshot, join.secret);
+    this.remember(snapshot, join.secret, join.recovery);
     this.pendingJoin = null;
-    return new RoomSession(this, room, snapshot);
+    return new RoomSession(this, snapshot.room.id, snapshot);
   }
   async resume(room: string): Promise<RoomSession> {
     const record = this.seats[room];
@@ -232,9 +256,33 @@ export class OnlineClient {
       await this.request(`/rooms/${room}`, "GET", undefined, record.secret)
     ).data as OnlineSnapshot;
     this.remember(snapshot, record.secret);
+    await this.ensureRecovery(room);
     return new RoomSession(this, room, snapshot);
   }
+  private async ensureRecovery(room: string) {
+    const record = this.seats[room];
+    if (!record.recovery) {
+      const recovery = wordCode();
+      await this.request(
+        `/rooms/${room}/recovery`,
+        "POST",
+        { key: recovery },
+        record.secret,
+      );
+      record.recovery = recovery;
+      this.save();
+    }
+  }
   async recover(value: string): Promise<RoomSession> {
+    const words = normalizeCode(value);
+    if (isWordCode(words)) {
+      const token = freshSecret();
+      const snapshot = (
+        await this.request("/recover", "POST", { key: words, secret: token })
+      ).data as OnlineSnapshot;
+      this.remember(snapshot, token, words);
+      return new RoomSession(this, snapshot.room.id, snapshot);
+    }
     const [room, secret] = value.trim().split(".");
     if (
       !/^[a-f0-9-]{36}$/.test(room ?? "") ||
@@ -248,6 +296,7 @@ export class OnlineClient {
       await this.request(`/rooms/${room}`, "GET", undefined, secret)
     ).data as OnlineSnapshot;
     this.remember(snapshot, secret);
+    await this.ensureRecovery(room);
     return new RoomSession(this, room, snapshot);
   }
   forget(room: string) {
@@ -278,7 +327,7 @@ export class RoomSession {
     return Boolean(this.record?.pending);
   }
   get recoveryKey() {
-    return `${this.room}.${this.record.secret}`;
+    return this.record.recovery ?? `${this.room}.${this.record.secret}`;
   }
   async refresh(): Promise<OnlineSnapshot> {
     const result = await this.client.request(

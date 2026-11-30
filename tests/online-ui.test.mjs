@@ -13,8 +13,8 @@ async function eventually(check) {
   }
   assert.fail("The interface did not reach its expected state");
 }
-async function server() {
-  const app = createOnlineServer({ path: ":memory:" });
+async function server(options = {}) {
+  const app = createOnlineServer({ path: ":memory:", ...options });
   await new Promise((r) => app.server.listen(0, "127.0.0.1", r));
   return { ...app, base: `http://127.0.0.1:${app.server.address().port}/api` };
 }
@@ -32,6 +32,11 @@ function browser(base, options = {}) {
   const client = new OnlineClient(storage, options.fetcher ?? fetch, base);
   const app = mountGameClient(root, storage, client);
   const click = (selector) => {
+    const reminder = root.querySelector('[data-action="online-turn-ok"]');
+    if (reminder && !selector.includes("online-turn-ok"))
+      reminder.dispatchEvent(
+        new dom.window.MouseEvent("click", { bubbles: true }),
+      );
     const el = root.querySelector(selector);
     assert.ok(el, selector);
     assert.equal(el.disabled ?? false, false, `${selector} is disabled`);
@@ -66,9 +71,9 @@ function browser(base, options = {}) {
 }
 async function startTwo(a, b, format = "live") {
   await Promise.all([a.app.ready, b.app.ready]);
+  a.click(`[data-lobby-action="mode"][data-mode="${format}"]`);
+  b.click(`[data-lobby-action="mode"][data-mode="${format}"]`);
   a.input('#create-room [data-lobby-field="name"]', "Charlie");
-  if (format === "async")
-    a.input('#create-room [data-room-setting="format"]', "async", "change");
   a.submit("#create-room");
   await eventually(() => a.app.getSession());
   const room = a.app.getSession().room;
@@ -101,6 +106,9 @@ test("the portable local flow has only random/rulebook Techs, Random/No Events a
   const b = browser("/api", { url: "file:///tmp/space-force/index.html" });
   try {
     await b.app.ready;
+    assert.equal(b.root.querySelector("#setup-form"), null);
+    assert.equal(b.root.querySelectorAll(".play-mode").length, 3);
+    b.click('[data-lobby-action="mode"][data-mode="local"]');
     const preset = b.root.querySelector('[data-setting="tech-preset"]');
     assert.equal(preset.value, "random");
     assert.deepEqual(
@@ -173,6 +181,7 @@ test("board commands reach the server and each online Actions view stays on its 
       home.id,
     );
     assert.equal(b.app.getSession().snapshot.canAct, true);
+    assert.match(b.root.querySelector(".modal").textContent, /It's your turn/);
     a.click('[data-view="actions"]');
     assert.match(
       a.root.querySelector(".actions-view h2").textContent,
@@ -299,6 +308,7 @@ test("another browser can recover its exact protected seat and conditional polli
   try {
     const room = await startTwo(a, b, "async");
     await recovered.app.ready;
+    recovered.click('[data-lobby-action="mode"][data-mode="async"]');
     recovered.input(
       '[data-lobby-field="recovery"]',
       a.app.getSession().recoveryKey,
@@ -391,6 +401,235 @@ test("seven independent interfaces recover one finished game with the same score
     }
   } finally {
     browsers.forEach((b) => b.close());
+    await s.close();
+  }
+});
+
+test("three modes reveal only the matching setup, with asynchronous timing hidden from live rooms", async () => {
+  const s = await server(),
+    b = browser(s.base);
+  try {
+    await b.app.ready;
+    assert.equal(b.root.querySelectorAll(".play-mode").length, 3);
+    assert.equal(b.root.querySelector("#create-room"), null);
+    assert.equal(b.root.querySelector("#setup-form"), null);
+    b.click('[data-mode="live"]');
+    assert.ok(b.root.querySelector("#create-room"));
+    assert.equal(
+      b.root.querySelector('[data-room-setting="responseHours"]'),
+      null,
+    );
+    assert.equal(b.root.querySelector('[data-room-setting="format"]'), null);
+    b.click('[data-mode="async"]');
+    assert.equal(
+      b.root.querySelector('[data-room-setting="responseHours"]').value,
+      "48",
+    );
+    b.click('[data-mode="local"]');
+    assert.ok(b.root.querySelector("#setup-form"));
+    assert.equal(b.root.querySelector("#create-room"), null);
+  } finally {
+    b.close();
+    await s.close();
+  }
+});
+
+test("pause requests interrupt peers, a decline notifies the requester, and agreement pauses play", async () => {
+  const s = await server(),
+    a = browser(s.base),
+    b = browser(s.base);
+  try {
+    await startTwo(a, b);
+    a.app.getSession().stop();
+    b.app.getSession().stop();
+    a.click('[data-action="online-pause"]');
+    await eventually(() => a.app.getSession().snapshot.pauseRequest);
+    await b.app.getSession().refresh();
+    assert.match(
+      b.root.querySelector(".modal").textContent,
+      /Charlie would like to pause/,
+    );
+    b.click('[data-action="online-pause-disagree"]');
+    await eventually(() => !b.app.getSession().snapshot.pauseRequest);
+    await a.app.getSession().refresh();
+    assert.match(
+      a.root.querySelector(".modal").textContent,
+      /disagreed.*cancelled/,
+    );
+    a.click('[data-action="online-notice-ok"]');
+    a.click('[data-action="online-pause"]');
+    await eventually(() => a.app.getSession().snapshot.pauseRequest);
+    await b.app.getSession().refresh();
+    b.click('[data-action="online-pause-agree"]');
+    await eventually(() => b.app.getSession().snapshot.paused);
+    await a.app.getSession().refresh();
+    assert.equal(a.app.getSession().snapshot.canAct, false);
+    assert.equal(a.root.querySelector("#status-box .online-status"), null);
+    assert.ok(a.root.querySelector(".game-shell > .online-status"));
+  } finally {
+    a.close();
+    b.close();
+    await s.close();
+  }
+});
+
+test("idle prompts offer removal or a timer reset, then a later vote can end the game", async () => {
+  let now = 1_000_000;
+  const s = await server({ now: () => now }),
+    a = browser(s.base),
+    b = browser(s.base);
+  try {
+    await startTwo(a, b);
+    a.app.getSession().stop();
+    b.app.getSession().stop();
+    now += 300000;
+    await b.app.getSession().refresh();
+    assert.match(
+      b.root.querySelector(".modal").textContent,
+      /Charlie qualifies for idle removal/,
+    );
+    b.click('[data-action="online-vote-reset"]');
+    await eventually(
+      () => !b.app.getSession().snapshot.removals.some((r) => r.eligible),
+    );
+    assert.equal(b.app.getSession().snapshot.clocks[0].dueAt, now + 300000);
+    now += 300000;
+    await b.app.getSession().refresh();
+    b.click('[data-action="online-vote-remove"]');
+    await eventually(
+      () => b.app.getSession().snapshot.game.phase === "finished",
+    );
+    assert.deepEqual(b.app.getSession().snapshot.game.winners, [1]);
+  } finally {
+    a.close();
+    b.close();
+    await s.close();
+  }
+});
+
+test("turn pop-ups acknowledge into Status Box and toggles survive polls, view changes and reopening the game", async () => {
+  const s = await server(),
+    a = browser(s.base),
+    b = browser(s.base);
+  try {
+    const room = await startTwo(a, b);
+    a.app.getSession().stop();
+    b.app.getSession().stop();
+    assert.match(a.root.querySelector(".modal").textContent, /It's your turn/);
+    const scrolls = [];
+    a.dom.window.scrollTo = (value) => scrolls.push(value);
+    a.click('[data-action="online-turn-ok"]');
+    assert.ok(scrolls.length);
+    assert.equal(a.dom.window.document.activeElement.id, "status-box");
+    assert.equal(
+      a.root.querySelector(".view-tabs > button").dataset.action,
+      "to-status",
+    );
+    for (const selector of [
+      ".player-roster",
+      ".since-last-turn",
+      ".history",
+      ".recovery-key",
+    ])
+      a.root.querySelector(selector).open = true;
+    await a.app.getSession().refresh();
+    for (const selector of [
+      ".player-roster",
+      ".since-last-turn",
+      ".history",
+      ".recovery-key",
+    ])
+      assert.equal(a.root.querySelector(selector).open, true, selector);
+    a.click('[data-view="techs"]');
+    for (const selector of [
+      ".player-roster",
+      ".since-last-turn",
+      ".history",
+      ".recovery-key",
+    ])
+      assert.equal(a.root.querySelector(selector).open, true, selector);
+    await a.app.open(await a.client.resume(room));
+    a.app.getSession().stop();
+    for (const selector of [
+      ".player-roster",
+      ".since-last-turn",
+      ".history",
+      ".recovery-key",
+    ])
+      assert.equal(a.root.querySelector(selector).open, true, selector);
+    assert.equal(a.root.querySelector('[data-action="online-turn-ok"]'), null);
+  } finally {
+    a.close();
+    b.close();
+    await s.close();
+  }
+});
+
+test("legacy saved seats receive four-word keys without losing their original recovery credentials", async () => {
+  const s = await server(),
+    b = browser(s.base);
+  try {
+    await b.app.ready;
+    const secret = Buffer.from(
+      crypto.getRandomValues(new Uint8Array(32)),
+    ).toString("base64url");
+    const settings = {
+      capacity: 2,
+      visibility: "private",
+      format: "async",
+      techPreset: "random",
+      events: "full",
+      responseHours: 48,
+      graceHours: 24,
+    };
+    const state = await (
+      await fetch(s.base + "/rooms", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name: "Earlier seat", secret, settings }),
+      })
+    ).json();
+    b.client.remember(state, secret);
+    const session = await b.client.resume(state.room.id);
+    assert.equal(session.recoveryKey.split("-").length, 4);
+    const other = new OnlineClient(undefined, fetch, s.base);
+    const recovered = await other.recover(
+      session.recoveryKey.toUpperCase().replaceAll("-", " "),
+    );
+    assert.equal(recovered.snapshot.you, state.you);
+    const legacy = await other.recover(`${state.room.id}.${secret}`);
+    assert.equal(legacy.snapshot.you, state.you);
+    assert.equal(
+      (await b.client.join(state.room.code, "Same browser")).snapshot.you,
+      state.you,
+    );
+    await assert.rejects(() => other.recover(state.room.code), /invalid/);
+  } finally {
+    b.close();
+    await s.close();
+  }
+});
+
+test("choosing Pass-and-play while online availability loads keeps the chosen setup open", async () => {
+  const s = await server();
+  let release;
+  const gate = new Promise((resolve) => (release = resolve));
+  const b = browser(s.base, {
+    fetcher: async (url, init) => {
+      if (String(url).endsWith("/health")) await gate;
+      return fetch(url, init);
+    },
+  });
+  try {
+    b.click('[data-mode="local"]');
+    assert.ok(b.root.querySelector("#setup-form"));
+    release();
+    await b.app.ready;
+    assert.ok(b.root.querySelector("#setup-form"));
+    assert.equal(b.root.querySelector("#create-room"), null);
+  } finally {
+    release();
+    b.close();
     await s.close();
   }
 });

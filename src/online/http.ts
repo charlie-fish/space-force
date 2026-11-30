@@ -90,6 +90,23 @@ export async function handleApi(
       return json({ rooms: await service.list(), serverTime: service.now() });
     }
     const parts = url.pathname.split("/").filter(Boolean);
+    if (request.method === "POST" && url.pathname === "/api/recover") {
+      if (
+        !(await service.store.limit(
+          `recover:${await digest(peer)}`,
+          service.now(),
+          10,
+          60_000,
+        )) ||
+        !(await service.store.limit("recover:all", service.now(), 100, 60_000))
+      )
+        throw new ApiError(
+          429,
+          "Please wait before trying another private recovery key.",
+        );
+      const data = await body(request);
+      return json(await service.recover(data.key, data.secret));
+    }
     if (parts[1] !== "rooms") throw new ApiError(404, "Not found.");
     if (request.method === "POST" && parts.length === 2) {
       if (
@@ -110,13 +127,24 @@ export async function handleApi(
           name: data.name,
           secret: data.secret,
           settings: data.settings,
+          recovery: data.recovery,
         }),
         201,
       );
     }
-    const roomId = parts[2];
-    if (!roomId || !/^[a-f0-9-]{36}$/.test(roomId))
-      throw new ApiError(404, "Room not found.");
+    if (!parts[2]) throw new ApiError(404, "Room not found.");
+    if (
+      !/^[a-f0-9-]{36}$/.test(parts[2]) &&
+      (!(await service.store.limit(
+        `code:${await digest(peer)}`,
+        service.now(),
+        30,
+        60_000,
+      )) ||
+        !(await service.store.limit("code:all", service.now(), 300, 60_000)))
+    )
+      throw new ApiError(429, "Please wait before trying another room code.");
+    const roomId = await service.resolveRoom(decodeURIComponent(parts[2]));
     if (request.method === "POST" && parts[3] === "join") {
       if (
         !(await service.store.limit(
@@ -132,7 +160,11 @@ export async function handleApi(
         );
       const data = await body(request);
       return json(
-        await service.join(roomId, { name: data.name, secret: data.secret }),
+        await service.join(roomId, {
+          name: data.name,
+          secret: data.secret,
+          recovery: data.recovery,
+        }),
         201,
       );
     }
@@ -187,6 +219,10 @@ export async function handleApi(
       throw new ApiError(429, "Too many actions. Please wait a moment.");
     const data = await body(request),
       action = parts[3];
+    if (action === "recovery") {
+      await service.registerRecovery(roomId, member, data.key);
+      return json({ registered: true });
+    }
     if (action === "command")
       return json(
         await service.command(
