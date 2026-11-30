@@ -1,5 +1,9 @@
 # Change log
 
+## Latest update — 2026-11-30
+
+- Clarify the empty-ATTACK confirmation to ask about attacking no Ships or Settlements.
+
 ## 1.1.0 — 2026-11-23
 
 - Implement live and asynchronous normal-turn multiplayer for 2–7 protected guest seats, with private invitations, public waiting discovery, reviewed readiness/settings, concurrent bidding and handover on lobby leave.
