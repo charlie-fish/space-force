@@ -54,6 +54,20 @@ import {
   WARP_HEIGHT,
 } from "./geometry.js";
 import { RELEASE_VERSION, GAME_SCHEMA, GAME_CONTENT } from "./version.js";
+import {
+  ACTION_ORDER,
+  actionView,
+  advanceSimultaneous,
+  assertSimultaneous,
+  canDeclareDependency,
+  finishSimultaneousAction,
+  forfeitSimultaneous,
+  handleSimultaneousCommand,
+  nextSimultaneousInsurance,
+  simultaneousMode,
+  simultaneousOwners,
+  startSimultaneousWave,
+} from "./simultaneous.js";
 
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 function requireRule(test: unknown, message: string): asserts test {
@@ -158,6 +172,8 @@ function initializeGame(
   requireRule(
     Object.prototype.hasOwnProperty.call(TECH_PRESETS, config.techPreset) &&
       ["standard", "five-tech-chain"].includes(config.scenario) &&
+      (config.actionMode === undefined ||
+        ["normal", "simultaneous"].includes(config.actionMode)) &&
       (config.events === undefined ||
         ["simpler", "foresight-test", "full"].includes(config.events)),
     "Choose a supported test setup.",
@@ -319,31 +335,42 @@ function initializeGame(
     !batch || config.events === "full",
     "Event test batches require full Events.",
   );
-  g.events = shuffle(
-    g,
-    batch
-      ? batch.cards.map((id) => `event.${id}`)
-      : CARDS.filter((c) => c.type === "event").map((c) => c.id),
-  ).slice(0, eventCount);
+  const legalEvents = CARDS.filter(
+    (c) =>
+      c.type === "event" &&
+      (config.actionMode !== "simultaneous" || c.id !== "event.cyber-attack"),
+  ).map((c) => c.id);
+  let eventPool = batch
+    ? batch.cards
+        .map((id) => `event.${id}`)
+        .filter((id) => legalEvents.includes(id))
+    : legalEvents;
+  if (eventPool.length < eventCount)
+    eventPool = [
+      ...eventPool,
+      ...legalEvents.filter((id) => !eventPool.includes(id)),
+    ];
+  g.events = shuffle(g, eventPool).slice(0, eventCount);
+  const excludedTech = (id: string) =>
+    (id === "tech.foresight" && g.config.events === "simpler") ||
+    (id === "tech.gravity-drive" && config.actionMode === "simultaneous");
   if (config.techPreset === "random")
     g.market = shuffle(
       g,
-      IMPLEMENTED_TECHS.filter(
-        (id) => id !== "tech.foresight" || g.config.events !== "simpler",
-      ),
+      IMPLEMENTED_TECHS.filter((id) => !excludedTech(id)),
     ).slice(0, 10);
-  if (g.config.events === "simpler" && g.market.includes("tech.foresight")) {
+  for (const excluded of g.market.filter(excludedTech)) {
     const legal = IMPLEMENTED_TECHS.filter(
       (id) =>
         !g.market.includes(id) &&
-        id !== "tech.foresight" &&
+        !excludedTech(id) &&
         [2, 3].includes(Number(CARD_MAP[id].cost)),
     );
     const replacement = shuffle(g, legal)[0];
-    g.market[g.market.indexOf("tech.foresight")] = replacement;
+    g.market[g.market.indexOf(excluded)] = replacement;
     log(
       g,
-      `Simpler Events excludes Foresight; replaced it with ${CARD_MAP[replacement].title} under R08.`,
+      `${excluded === "tech.foresight" ? "Simpler Events excludes Foresight" : "Simultaneous actions excludes Gravity Drive"}; replaced it with ${CARD_MAP[replacement].title} under R08.`,
       null,
     );
   }
@@ -651,13 +678,24 @@ function startActions(g: Game) {
   g.phase = "actions";
   advanceActions(g, (g.first + g.players.length - 1) % g.players.length);
 }
+function beginEconomy(g: Game) {
+  g.phase = "investments";
+  g.turn = g.first;
+  skipEmptyAllocation(g);
+}
+const simultaneousHooks = { hasTech, log, economy: beginEconomy };
 function advanceActions(g: Game, after: number, remaining = g.players.length) {
   g.pending = null;
   g.context = null;
+  if (simultaneousMode(g)) {
+    if (g.simultaneous?.stage === "resolve") finishSimultaneousAction(g, after);
+    else if (g.simultaneous?.stage === "insurance")
+      nextSimultaneousInsurance(g, simultaneousHooks);
+    else startSimultaneousWave(g, simultaneousHooks);
+    return;
+  }
   if (g.systems.every((s) => s.tokens.length === 0)) {
-    g.phase = "investments";
-    g.turn = g.first;
-    skipEmptyAllocation(g);
+    beginEconomy(g);
     return;
   }
   for (let step = 1; step <= remaining; step++) {
@@ -2652,6 +2690,7 @@ function forfeitPlayer(g: Game, id: number) {
   );
   const active = activePlayerIds(g);
   if (active.length === 1) {
+    delete g.simultaneous;
     g.phase = "finished";
     g.turn = active[0];
     g.pending = null;
@@ -2671,6 +2710,12 @@ function forfeitPlayer(g: Game, id: number) {
   if (g.pending?.kind === "bid") {
     g.auction!.bids[id] = null;
     settleBids(g, (g.first + g.players.length - 1) % g.players.length);
+    return;
+  }
+  if (g.simultaneous && g.phase === "actions") {
+    forfeitSimultaneous(g, id);
+    if (g.turn === id && g.pending?.kind === "insurance")
+      nextSimultaneousInsurance(g, simultaneousHooks);
     return;
   }
   if (g.turn !== id) return;
@@ -2706,6 +2751,9 @@ export function applyCommand(
   );
   requireRule(
     (actor === state.turn ||
+      simultaneousOwners(state).includes(actor) ||
+      (command.type === "simDependency" &&
+        canDeclareDependency(state, actor)) ||
       command.type === "returnCredits" ||
       (command.type === "bid" &&
         state.pending?.kind === "bid" &&
@@ -2715,8 +2763,23 @@ export function applyCommand(
   );
   command = clone(command);
   const g = clone(state);
+  const focused =
+    command.type !== "forfeit" &&
+    state.simultaneous?.stage === "resolve" &&
+    simultaneousOwners(state).includes(actor)
+      ? actor
+      : null;
+  const wave = state.simultaneous?.wave;
+  if (focused !== null) {
+    const view = actionView(g, focused);
+    g.turn = view.turn;
+    g.pending = view.pending;
+    g.context = view.context;
+  }
   const p = player(g, actor);
-  if (command.type === "forfeit") forfeitPlayer(g, command.player);
+  if (handleSimultaneousCommand(g, actor, command, simultaneousHooks)) {
+    /* Shared reveal/selection protocol. */
+  } else if (command.type === "forfeit") forfeitPlayer(g, command.player);
   else if (command.type === "bid") {
     requireRule(
       g.phase === "event" &&
@@ -2950,9 +3013,14 @@ export function applyCommand(
       "Resolve an available action token.",
     );
     const s = system(g, command.system);
+    const simultaneous = g.simultaneous;
+    const reserved =
+      simultaneous?.stage === "resolve" ? simultaneous.choices[actor] : null;
     requireRule(
-      eligibleTokens(g, actor).some((o) => o.id === s.id),
-      "Only a stack with your chip on top can be resolved.",
+      reserved
+        ? reserved.system === s.id && !simultaneous!.frames[actor].started
+        : !simultaneous && eligibleTokens(g, actor).some((o) => o.id === s.id),
+      "Resolve your revealed action, or lock a secret choice before resolving it.",
     );
     const slot = command.slot ?? command.action;
     requireRule(
@@ -2964,14 +3032,19 @@ export function applyCommand(
       "The active Event requires this action to be Invested.",
     );
     requireRule(
-      ["move", "settle", "produce", "attack"].includes(command.action) &&
-        ["move", "settle", "produce", "attack"].includes(slot) &&
-        !p.used.includes(slot),
+      ACTION_ORDER.includes(command.action) &&
+        ACTION_ORDER.includes(slot) &&
+        (reserved
+          ? reserved.slot === slot && reserved.action === command.action
+          : !p.used.includes(slot)),
       "Choose an unused action slot.",
     );
-    const tokenOwner = s.tokens.pop()!;
-    p.used.push(slot);
-    (p.slotOwners ??= {})[slot] = tokenOwner;
+    if (reserved) simultaneous!.frames[actor].started = true;
+    else {
+      const tokenOwner = s.tokens.pop()!;
+      p.used.push(slot);
+      (p.slotOwners ??= {})[slot] = tokenOwner;
+    }
     g.context = {
       actor,
       system: s.id,
@@ -3321,13 +3394,28 @@ export function applyCommand(
     );
   } else if (command.type === "feature") chooseFeature(g, command);
   else throw new Error("Unknown game command.");
+  if (
+    focused !== null &&
+    g.simultaneous &&
+    g.simultaneous.wave === wave &&
+    g.simultaneous.stage === "resolve"
+  ) {
+    const frame = g.simultaneous.frames[focused];
+    frame.pending = g.pending;
+    frame.context = g.context;
+    frame.version++;
+  }
+  advanceSimultaneous(g, simultaneousHooks);
   g.commands.push({ actor, command: clone(command) });
   g.revision++;
   applyConfirmedTechRules(g);
   applyActiveReserveRules(g);
   if (g.phase !== "finished")
     g.decisions.push({
-      player: command.type === "returnCredits" ? actor : g.turn,
+      player:
+        state.simultaneous || g.simultaneous || command.type === "returnCredits"
+          ? actor
+          : g.turn,
       revision: g.revision,
     });
   assertInvariants(g);
@@ -3384,6 +3472,7 @@ export function replayGame(
 }
 
 export function assertInvariants(g: Game) {
+  assertSimultaneous(g);
   requireRule(
     g.schema === GAME_SCHEMA &&
       g.engine === RELEASE_VERSION &&
@@ -3417,6 +3506,8 @@ export function assertInvariants(g: Game) {
     g.config &&
       Object.prototype.hasOwnProperty.call(TECH_PRESETS, g.config.techPreset) &&
       ["standard", "five-tech-chain"].includes(g.config.scenario) &&
+      (g.config.actionMode === undefined ||
+        ["normal", "simultaneous"].includes(g.config.actionMode)) &&
       ["simpler", "foresight-test", "full"].includes(g.config.events ?? "") &&
       (g.config.eventBatch === undefined ||
         g.config.eventBatch === "standard" ||

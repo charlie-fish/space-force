@@ -21,6 +21,8 @@ export interface RoomSettings {
   capacity: number;
   visibility: "public" | "private";
   format: PlayFormat;
+  /** Missing on pre-variant saved rooms, which retain normal turns. */
+  actionMode?: "simultaneous" | "normal";
   techPreset: PublicPreset;
   events: "full" | "simpler";
   responseHours: number;
@@ -55,7 +57,14 @@ export type VisibleSystem = Omit<System, "template" | "planets"> & {
 };
 export type VisibleGame = Omit<
   Game,
-  "seed" | "rng" | "events" | "exploreBag" | "commands" | "systems" | "auction"
+  | "seed"
+  | "rng"
+  | "events"
+  | "exploreBag"
+  | "commands"
+  | "systems"
+  | "auction"
+  | "simultaneous"
 > & {
   systems: VisibleSystem[];
   eventsRemaining: number;
@@ -100,6 +109,19 @@ export interface OnlineSnapshot {
   notices: OnlineNotice[];
   game: VisibleGame | null;
   peek: string[];
+  simultaneous?: {
+    wave: number;
+    stage: "insurance" | "choose" | "review" | "resolve";
+    participants: number[];
+    locked: number[];
+    reviewed: number[];
+    completed: number[];
+    ordered: boolean;
+    dependencies: number[];
+    choices: Record<number, import("../types.js").SimultaneousChoice>;
+    started: boolean;
+    canDeclareDependency: boolean;
+  };
 }
 export interface CommandRequest {
   id: string;
@@ -114,8 +136,10 @@ export interface ConfirmationReply {
   snapshot: OnlineSnapshot;
 }
 export type CommandReply =
-  { snapshot: OnlineSnapshot; accepted: string } | ConfirmationReply;
-export const normalConfig = (settings: RoomSettings): GameConfig => ({
+  | { snapshot: OnlineSnapshot; accepted: string }
+  | ConfirmationReply;
+export const roomConfig = (settings: RoomSettings): GameConfig => ({
+  actionMode: settings.actionMode ?? "normal",
   techPreset: settings.techPreset,
   scenario: "standard",
   events: settings.events,

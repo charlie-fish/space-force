@@ -36,7 +36,7 @@ Review priorities and next steps: [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md).
 - [x] Apply the [0.17 corrections](PLAYTEST_CHANGES_0.17.md): fixed Mercenaries/Rapid Advance order, Insurance eligibility/home rewards, Flexible economy subheading and Go back warnings, and Sabotage wording/payment.
 - [x] C01–C04 confirmed by the designer; record them with R01–R08 in the rules catalogue.
 - [x] Implement home double-click/double-tap, inline Foresight/Flexible Economy, resumable Reserve-limited effects, Filibuster stack-position labels, Sabotage contrast/X reset/minimum payment and corrected Death Sun groups. See [the 0.16 guide](PLAYTEST_CHANGES_0.16.md).
-- [ ] Designer-playtest combined Tech/Event interactions in online rooms and later simultaneous mode. The three test scenarios are retired from new-game setup at the designer’s request.
+- [ ] Designer-playtest combined Tech/Event interactions in online rooms and simultaneous mode. The three test scenarios are retired from new-game setup at the designer’s request.
 - [x] Designer completed phone playtesting, following desktop testing (30 November 2026). Device/browser and detailed coverage were not specified.
 - [ ] Complete broader browser/device, accessibility and multiplayer recovery checks; the initial phone check is now done. See [phone instructions](PHONE_TESTING.md) and [validation](PROTOTYPE.md#validation).
 - [x] Implement the confirmed five-minute majority-removal core with reviewed phase handling, skipped turns, audit records, and automatic last-player victory.
@@ -44,7 +44,9 @@ Review priorities and next steps: [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md).
 - [ ] Complete the personal first-play tutorial in [TUTORIAL.md](TUTORIAL.md). An initial skippable/replayable local phase guide is implemented. Reminder issue #1 stays closed; per-seat progress and later multiplayer teaching remain outstanding.
 - [x] Implement [asynchronous normal turns](ASYNCHRONOUS_PLAY.md) with protected resume, catch-up history and the confirmed 48-hour response plus 24-hour grace default; live five-minute inactivity does not apply.
 - [x] Build the public/private normal-turn lobby with reviewed readiness/settings, protected seats and fair reconnect handling.
-- [ ] Add selectable simultaneous actions and recommend that delivered mode at 4+ players; add directory filters, absent-host handover and stale-room expiry.
+- [x] Implement selectable simultaneous actions, default for all new online rooms, with 4+ guidance and normal-turn choice.
+- [ ] Playtest simultaneous privacy/review/dependency/Tech-chain/dropout behaviour on separate devices.
+- [ ] Add directory filters, absent-host handover and stale-room expiry.
 - [ ] Prepare approved component images/models from the TTS references, verify their versions against the PDFs/rulings, and create optimised self-hosted web assets. The ZIP contains a preview, not the full linked art/model files.
 
 - [x] Prepare web assets and centre anchors from `13th hex.pdf`: **Asimov only for six players, Adams only for seven**. The supplied Asimov artwork replaces the old blank-hex task.

@@ -243,6 +243,7 @@ export function mountApp(
   }
   let game: Game | null = null;
   const remote = appOptions.remote;
+  let remoteDecision = remote?.snapshot.decisionId ?? null;
   let remoteBusy = false,
     destroyed = false;
   let connectionMessage = "";
@@ -548,6 +549,7 @@ export function mountApp(
     command: Command | null,
     old: Game,
     preserveView = false,
+    renderNow = true,
   ) {
     const previousView = view,
       previousSystem = selected;
@@ -559,7 +561,7 @@ export function mountApp(
       if (game.pending?.kind === "bid")
         bidAmount = Math.min(bidAmount, player(game).credits);
       save();
-      render();
+      if (renderNow) render();
       return;
     }
     game = next;
@@ -620,24 +622,38 @@ export function mountApp(
       draft.invest = forcedInvestment(game, game.pending.action);
       draft.bank = game.context?.bank ?? false;
     }
+    initializeSimultaneousDraft(game);
+    remoteDecision = remote?.snapshot.decisionId ?? null;
     save();
-    render();
-    if (!preserveView)
-      (
-        root.querySelector<HTMLElement>(".modal button:not(:disabled)") ??
-        (game.phase === "finished"
-          ? root.querySelector<HTMLElement>("#expedition-results")
-          : root.querySelector<HTMLElement>(".turn-bar"))
-      )?.focus({ preventScroll: true });
+    if (renderNow) render();
+    if (renderNow && !preserveView) focusDecision();
+  }
+  function focusDecision() {
+    (
+      root.querySelector<HTMLElement>(".modal button:not(:disabled)") ??
+      root.querySelector<HTMLElement>(
+        game?.phase === "finished" ? "#expedition-results" : ".turn-bar",
+      )
+    )?.focus({ preventScroll: true });
   }
   function receiveRemote(snapshot: OnlineSnapshot) {
     if (!remote || !snapshot.game || destroyed) return;
     const next = renderGame(snapshot),
       old = game;
-    if (!old) acceptGame(next, null, next);
-    else if (next.revision !== old.revision || next.turn !== old.turn) {
+    let focus = false;
+    if (!old) {
+      acceptGame(next, null, next, false, false);
+      focus = true;
+    } else if (next.revision !== old.revision || next.turn !== old.turn) {
       confirmation = null;
       if (
+        snapshot.simultaneous &&
+        snapshot.decisionId === remoteDecision &&
+        snapshot.canAct
+      ) {
+        // Another player's independent command must not erase this player's draft.
+        game = next;
+      } else if (
         old.pending?.kind === "bid" &&
         next.pending?.kind === "bid" &&
         snapshot.canAct
@@ -646,13 +662,18 @@ export function mountApp(
         game = next;
         bidAmount = Math.min(amount, player(next).credits);
         privatePeek = false;
-      } else acceptGame(next, null, old, !snapshot.canAct);
+      } else {
+        acceptGame(next, null, old, !snapshot.canAct, false);
+        focus = snapshot.canAct;
+      }
     }
     if (game && next.revision === game.revision) game.events = next.events;
     if (next.pending?.kind === "bid" && snapshot.canAct)
       privateBidder = next.turn;
     if (!snapshot.canAct) privatePeek = false;
+    remoteDecision = snapshot.decisionId;
     render();
+    if (focus) focusDecision();
   }
   function finishRemote(reply: CommandReply, command: Command) {
     if (!remote || !game || destroyed) return;
@@ -781,7 +802,7 @@ export function mountApp(
       (r) =>
         r.eligible && r.memberId !== state.you && r.voters.includes(state.you),
     );
-    return `<div class="online-status"><div class="online-status-line"><strong>${state.room.settings.format === "async" ? "Asynchronous" : "Live online"}</strong><span role="status">${remoteBusy ? "Saving…" : connectionMessage ? escape(connectionMessage) : "Connected · saved on the server"}</span>${button("Lobby", "go-lobby", "", false, "quiet")}</div>${state.actingFor !== null ? `<p class="warning">You are deciding on behalf of ${escape(state.game!.players[state.actingFor].name)}. Their resources and effects apply.</p>` : ""}${remote.pending ? `<p class="warning">The last action needs confirmation from the server. ${button("Retry last action", "online-retry", "", remoteBusy, "secondary")}</p>` : ""}${deadline}${clock?.warning && state.room.settings.format === "live" ? button("I'm still here", "online-present", "", remoteBusy, "secondary") : ""}${state.game?.phase !== "finished" && !you.forfeited ? `<div class="online-tools">${state.paused ? button("Resume table", "online-resume", "", remoteBusy, "secondary") : button(state.pauseVotes.includes(state.you) ? "Pause requested" : "Request table pause", "online-pause", "", remoteBusy || state.pauseVotes.includes(state.you), "quiet")}${button("Resign", "online-ask-resign", "", remoteBusy, "quiet")}</div>` : ""}${state.paused ? "<p>The table is paused. Inactivity and response clocks are frozen.</p>" : state.pauseVotes.length ? `<p>Pause agreement: ${state.pauseVotes.length} / ${state.room.members.filter((m) => !m.forfeited).length}.</p>` : ""}${removals.map((r) => `<p class="removal-vote">${escape(state.room.members.find((m) => m.id === r.memberId)!.name)} qualifies for idle removal. Remove: ${r.yes.length} / ${r.needed} · Reset: ${r.reset.length} / ${r.needed}. ${button("Review vote", "online-ask-remove", `data-member="${r.memberId}"`, remoteBusy, "secondary")}</p>`).join("")}<details class="recovery-key"><summary>Private seat recovery</summary><p>Keep this key private. It lets you resume this seat on another device.</p><input readonly aria-label="Private recovery key" value="${attrs(remote.recoveryKey)}"/>${button("Copy recovery key", "online-copy-key", "", false, "quiet")}</details></div>`;
+    return `<div class="online-status"><div class="online-status-line"><strong>${state.room.settings.format === "async" ? "Asynchronous" : "Live online"}</strong><span role="status">${remoteBusy ? "Saving…" : connectionMessage ? escape(connectionMessage) : "Connected · saved on the server"}</span>${button("Lobby", "go-lobby", "", false, "quiet")}</div>${state.actingFor !== null ? `<p class="warning">You are deciding on behalf of ${escape(state.game!.players[state.actingFor].name)}. Their resources and effects apply.</p>` : ""}${remote.pending ? `<p class="warning">The last action needs confirmation from the server. ${button("Retry last action", "online-retry", "", remoteBusy, "secondary")}</p>` : ""}${deadline}${state.simultaneous?.canDeclareDependency ? button("Declare dependency · resolve in order", "online-dependency", "", remoteBusy || state.paused, "secondary") : ""}${clock?.warning && state.room.settings.format === "live" ? button("I'm still here", "online-present", "", remoteBusy, "secondary") : ""}${state.game?.phase !== "finished" && !you.forfeited ? `<div class="online-tools">${state.paused ? button("Resume table", "online-resume", "", remoteBusy, "secondary") : button(state.pauseVotes.includes(state.you) ? "Pause requested" : "Request table pause", "online-pause", "", remoteBusy || state.pauseVotes.includes(state.you), "quiet")}${button("Resign", "online-ask-resign", "", remoteBusy, "quiet")}</div>` : ""}${state.paused ? "<p>The table is paused. Inactivity and response clocks are frozen.</p>" : state.pauseVotes.length ? `<p>Pause agreement: ${state.pauseVotes.length} / ${state.room.members.filter((m) => !m.forfeited).length}.</p>` : ""}${removals.map((r) => `<p class="removal-vote">${escape(state.room.members.find((m) => m.id === r.memberId)!.name)} qualifies for idle removal. Remove: ${r.yes.length} / ${r.needed} · Reset: ${r.reset.length} / ${r.needed}. ${button("Review vote", "online-ask-remove", `data-member="${r.memberId}"`, remoteBusy, "secondary")}</p>`).join("")}<details class="recovery-key"><summary>Private seat recovery</summary><p>Keep this key private. It lets you resume this seat on another device.</p><input readonly aria-label="Private recovery key" value="${attrs(remote.recoveryKey)}"/>${button("Copy recovery key", "online-copy-key", "", false, "quiet")}</details></div>`;
   }
   function start() {
     privatePeek = false;
@@ -875,6 +896,28 @@ export function mountApp(
     }[g.phase];
   }
   function instruction(g: Game) {
+    const sim = remote?.snapshot.simultaneous;
+    if (
+      sim &&
+      sim.stage !== "insurance" &&
+      !remote!.snapshot.paused &&
+      !g.players[remote!.snapshot.playerId!]?.forfeited
+    ) {
+      if (sim.stage === "choose")
+        return remote!.snapshot.canAct
+          ? "Choose a stack with your token on top and an unused action slot. Only these choices are secret."
+          : sim.locked.includes(remote!.snapshot.playerId!)
+            ? "Your token and slot are locked. Waiting for the remaining secret choices."
+            : "Waiting for players with a token on top to choose their token and slot.";
+      if (sim.stage === "review")
+        return "Review the revealed choices. Declare a dependency if the actions need to happen in order.";
+      if (!remote!.snapshot.canAct)
+        return sim.ordered
+          ? "Waiting for the next action in dependency order."
+          : sim.completed.includes(remote!.snapshot.playerId!)
+            ? "Your action is complete. Waiting for the remaining actions."
+            : "Waiting for this turn's actions to finish.";
+    }
     if (remote && !remote.snapshot.canAct && g.phase !== "finished") {
       if (remote.snapshot.paused) return "The table is paused.";
       if (
@@ -1063,7 +1106,7 @@ export function mountApp(
       (!remote || remote.snapshot.canAct) &&
       g.phase === "actions" &&
       !g.pending &&
-      eligibleTokens(g).some((o) => o.id === s.id);
+      selectableStacks(g).some((o) => o.id === s.id);
     const legal =
       !miniature &&
       (!remote || remote.snapshot.canAct) &&
@@ -1764,14 +1807,9 @@ export function mountApp(
     if (explicit) return explicit;
     const best = targets
       .filter((t) => Number(CARD_MAP[t.tech].cost) <= player(g).credits)
-      .reduce<(typeof targets)[number] | undefined>(
-        (best, t) =>
-          !best ||
-          Number(CARD_MAP[t.tech].cost) > Number(CARD_MAP[best.tech].cost)
-            ? t
-            : best,
-        undefined,
-      );
+      .reduce<
+        (typeof targets)[number] | undefined
+      >((best, t) => (!best || Number(CARD_MAP[t.tech].cost) > Number(CARD_MAP[best.tech].cost) ? t : best), undefined);
     return best &&
       !purchaseReason(
         g,
@@ -2013,6 +2051,8 @@ export function mountApp(
       : "";
   }
   function inspector(g: Game) {
+    const simultaneous = simultaneousPanel(g);
+    if (simultaneous !== null) return simultaneous;
     if (remote && !remote.snapshot.canAct) return observerInspector(g);
     const eventControls = eventDecision(g);
     if (eventControls !== null) return eventControls;
@@ -2141,7 +2181,7 @@ export function mountApp(
       controls = `<p>${canPlan(g, s) ? "Select any system to change your mind, then confirm with Place chip here." : escape(planReason(g, s))}</p>${button("Place chip here", "place-chip", "", !canPlan(g, s), "primary")}`;
     else if (
       g.phase === "actions" &&
-      eligibleTokens(g).some((o) => o.id === s.id)
+      selectableStacks(g).some((o) => o.id === s.id)
     )
       controls = `<div class="action-grid">${(Object.keys(ACTION_LABELS) as Action[]).map((action) => button(ACTION_LABELS[action], "select-action", `data-kind="${action}" aria-pressed="${draft.action === action}"`, !eventIs(g, "flexibility", g.turn) && player(g).used.includes(action), draft.action === action ? "selected" : "")).join("")}</div>${
         eventIs(g, "flexibility", g.turn) && draft.action
@@ -2155,12 +2195,65 @@ export function mountApp(
               )
               .join("")}</select></label>`
           : ""
-      }${draft.action ? `${actionEventReminders(g, s)}${techEffectPreview(g)}${actionForm(g, s)}${!draft.invest && hasTech(g, g.turn, "banking") && g.phase === "actions" ? `<label class="check-row"><input type="checkbox" data-check="bank" ${draft.bank ? "checked" : ""}/>Banking: also Invest if Reserve allows</label>` : ""}${investmentChoice(g)}<div class="commit-row">${button("Commit action", "commit-action", "", false, "primary")}</div><small>Change your selection freely before Commit. Hidden reveals and committed moves stay locked.</small>` : "<p>Select an unused action slot.</p>"}`;
+      }${draft.action ? rootActionControls(g, s) : "<p>Select an unused action slot.</p>"}`;
     else if (g.phase === "actions")
       controls = eventIs(g, "cyber-attack")
         ? "<p>Cyber Attack: Select a stack with any player's colour on top</p>"
         : "<p>Select a stack with your colour on top.</p>";
     return `<section id="system-status" class="console"><span class="eyebrow">System status</span><h2>${escape(nameOf(s))}</h2>${info}${stackOrder(g, s)}${controls}</section>`;
+  }
+
+  function selectableStacks(g: Game) {
+    const sim = remote?.snapshot.simultaneous;
+    return sim && sim.stage !== "choose" ? [] : eligibleTokens(g);
+  }
+  function initializeSimultaneousDraft(g: Game) {
+    const sim = remote?.snapshot.simultaneous,
+      choice = sim?.choices[g.turn];
+    if (
+      sim?.stage === "resolve" &&
+      !sim.started &&
+      remote?.snapshot.canAct &&
+      choice
+    ) {
+      selected = choice.system;
+      draft.action = choice.action;
+      draft.slot = choice.slot;
+      draft.invest = defaultInvest(g, system(g, choice.system), choice.action);
+    }
+  }
+  function rootActionControls(g: Game, s: System) {
+    return `${actionEventReminders(g, s)}${techEffectPreview(g)}${actionForm(g, s)}${!draft.invest && hasTech(g, g.turn, "banking") && g.phase === "actions" ? `<label class="check-row"><input type="checkbox" data-check="bank" ${draft.bank ? "checked" : ""}/>Banking: also Invest if Reserve allows</label>` : ""}${investmentChoice(g)}<div class="commit-row">${button("Commit action", "commit-action", "", false, "primary")}</div><small>Change your selection freely before Commit. Hidden reveals and committed moves stay locked.</small>`;
+  }
+  function simultaneousPanel(g: Game): string | null {
+    const state = remote?.snapshot,
+      sim = state?.simultaneous;
+    if (!state || !sim || sim.stage === "insurance") return null;
+    const names = (ids: number[]) =>
+      ids.map((id) => escape(player(g, id).name)).join(", ");
+    const revealed = sim.stage !== "choose";
+    const choices = sim.participants
+      .map((id) => {
+        const choice = sim.choices[id];
+        return `<li>${badge(player(g, id).style, player(g, id).name)}: ${choice ? `${escape(nameOf(system(g, choice.system)))} · ${ACTION_LABELS[choice.slot]}${choice.action !== choice.slot ? ` → ${ACTION_LABELS[choice.action]}` : ""}` : sim.locked.includes(id) ? "choice locked" : "choosing"}${sim.completed.includes(id) ? " · complete" : sim.reviewed.includes(id) ? " · ready" : ""}</li>`;
+      })
+      .join("");
+    const summary = `<section class="console simultaneous-turn"><span class="eyebrow">Simultaneous turn ${sim.wave}</span><h2>${sim.stage === "choose" ? "Secret token and slot choices" : sim.stage === "review" ? "Choices revealed · check dependencies" : sim.ordered ? "Resolve in dependency order" : "Resolve actions together"}</h2><ul class="simultaneous-choices">${choices}</ul>${sim.ordered ? `<p>MOVE INTO → SETTLE → PRODUCE → ATTACK; ties follow player order. Dependency declared by ${names(sim.dependencies)}.</p>` : revealed ? "<p>Actions can resolve together. Declare a dependency before any action starts if the group needs to resolve in order.</p>" : "<p>Other players see whether you have locked a choice, but cannot see your system or slot until everyone has chosen. Choose quantities after the reveal.</p>"}`;
+    if (!state.canAct)
+      return `${summary}<p>${state.paused ? "The table is paused." : "Waiting for the remaining players."}</p></section>${observerInspector(g)}`;
+    if (sim.stage === "choose") {
+      const s = selected ? system(g, selected) : null,
+        valid = s && eligibleTokens(g).some((t) => t.id === s.id);
+      return `${summary}${s ? `<h3>${escape(nameOf(s))}</h3>${stackOrder(g, s)}` : ""}${valid ? `<div class="action-grid">${(Object.keys(ACTION_LABELS) as Action[]).map((action) => button(ACTION_LABELS[action], "select-action", `data-kind="${action}" aria-pressed="${draft.action === action}"`, player(g).used.includes(action), draft.action === action ? "selected" : "secondary")).join("")}</div>${button("Lock secret choice", "sim-lock", "", !draft.action || player(g).used.includes(draft.action), "primary")}` : "<p>Select a stack with your token on top.</p>"}</section>`;
+    }
+    if (sim.stage === "review") {
+      const choice = sim.choices[g.turn];
+      return `${summary}${eventIs(g, "flexibility", g.turn) ? `<p>Flexibility: choose the action to perform using your reserved ${ACTION_LABELS[choice.slot]} slot.</p><div class="action-grid">${(Object.keys(ACTION_LABELS) as Action[]).map((action) => button(ACTION_LABELS[action], "sim-action", `data-kind="${action}" aria-pressed="${(draft.action ?? choice.action) === action}"`, false, (draft.action ?? choice.action) === action ? "selected" : "secondary")).join("")}</div>` : ""}${button("Ready to act", "sim-ready", "", false, "primary")}${button("Declare dependency · resolve in order", "sim-ordered", "", false, "secondary")}</section>`;
+    }
+    if (g.pending) return null;
+    const choice = sim.choices[g.turn],
+      s = system(g, choice.system);
+    return `${summary}</section><section id="system-status" class="console"><span class="eyebrow">System status</span><h2>${ACTION_LABELS[choice.action]} · ${escape(nameOf(s))}</h2><p>Your token and ${ACTION_LABELS[choice.slot]} slot are committed. Choose the action's effect or Invest.</p>${rootActionControls(g, s)}</section>`;
   }
 
   function scrollToStatus() {
@@ -2760,7 +2853,7 @@ export function mountApp(
         actions: "A",
         player_aid: "P",
       };
-      root.innerHTML = `<div class="game-shell">${sharedArt(g)}<header class="game-header"><button class="wordmark" data-action="help" aria-label="Space Force help"><span>SPACE</span><span>FORCE</span></button><div class="round-status"><span class="eyebrow">${remote ? (remote.snapshot.room.settings.format === "async" ? "Asynchronous" : "Live online") : "Local"} ${TECH_PRESETS[g.config.techPreset].label} game · ${g.config.events === "full" ? "full Events & bidding" : g.config.events === "foresight-test" ? "Tech playtest Events" : "simpler Events"}${g.config.scenario === "five-tech-chain" ? " · R01 scenario" : ""}</span><strong>Round ${g.round} / ${g.roundLimit}</strong><span>${phaseLabel(g)}</span></div><div class="header-player">${badge(p.style, p.name)}<div class="resource-pills"><span><small>Reserve</small><strong>${p.reserve}</strong></span><span><small>Credits</small><strong>${p.credits}</strong></span></div></div><div class="header-tools">${button("?", "help", 'aria-label="Open Help"')}${appOptions.onLobby && !remote ? button("Lobby", "go-lobby", "", false, "quiet") : ""}${button(remote ? "Lobby" : "New", remote ? "go-lobby" : "new-game", "", false, "quiet")}</div></header>${onlineBar()}${statusBox(g)}${g.phase === "finished" ? finalScores(g) : tutorial(g)}<nav class="view-tabs" aria-label="Game views" role="tablist"><button type="button" class="status-shortcut" data-action="to-status" aria-controls="status-box">Status Box<span class="shortcut-hint"> (S)</span></button>${(Object.keys(VIEW_LABELS) as View[]).map((v) => `<button id="tab-${v}" role="tab" aria-selected="${view === v}" aria-controls="game-panel" data-view="${v}" class="${view === v ? "active" : ""}"><span aria-hidden="true">${{ board: "⬡", techs: "✧", event: "◷", actions: "↗", player_aid: "▤" }[v]}</span>${VIEW_LABELS[v]}<span class="shortcut-hint"> (${shortcuts[v]})</span></button>`).join("")}</nav><main id="game-panel" class="main-panel" role="tabpanel" aria-labelledby="tab-${view}" tabindex="-1">${panel}</main><footer class="game-footer"><span>${remote ? "Saved on the server" : autosave ? "Autosaved on this device" : "Session only · local storage unavailable"}</span><span>Normal turns · ${g.players.length} players · revision ${g.revision}</span>${button("Game record ↓", "export", "", false, "text-link")}<details class="history"><summary>Recent game history</summary><ol>${g.log
+      root.innerHTML = `<div class="game-shell">${sharedArt(g)}<header class="game-header"><button class="wordmark" data-action="help" aria-label="Space Force help"><span>SPACE</span><span>FORCE</span></button><div class="round-status"><span class="eyebrow">${remote ? (remote.snapshot.room.settings.format === "async" ? "Asynchronous" : "Live online") : "Local"} ${TECH_PRESETS[g.config.techPreset].label} game · ${g.config.events === "full" ? "full Events & bidding" : g.config.events === "foresight-test" ? "Tech playtest Events" : "simpler Events"}${g.config.scenario === "five-tech-chain" ? " · R01 scenario" : ""}</span><strong>Round ${g.round} / ${g.roundLimit}</strong><span>${phaseLabel(g)}</span></div><div class="header-player">${badge(p.style, p.name)}<div class="resource-pills"><span><small>Reserve</small><strong>${p.reserve}</strong></span><span><small>Credits</small><strong>${p.credits}</strong></span></div></div><div class="header-tools">${button("?", "help", 'aria-label="Open Help"')}${appOptions.onLobby && !remote ? button("Lobby", "go-lobby", "", false, "quiet") : ""}${button(remote ? "Lobby" : "New", remote ? "go-lobby" : "new-game", "", false, "quiet")}</div></header>${onlineBar()}${statusBox(g)}${g.phase === "finished" ? finalScores(g) : tutorial(g)}<nav class="view-tabs" aria-label="Game views" role="tablist"><button type="button" class="status-shortcut" data-action="to-status" aria-controls="status-box">Status Box<span class="shortcut-hint"> (S)</span></button>${(Object.keys(VIEW_LABELS) as View[]).map((v) => `<button id="tab-${v}" role="tab" aria-selected="${view === v}" aria-controls="game-panel" data-view="${v}" class="${view === v ? "active" : ""}"><span aria-hidden="true">${{ board: "⬡", techs: "✧", event: "◷", actions: "↗", player_aid: "▤" }[v]}</span>${VIEW_LABELS[v]}<span class="shortcut-hint"> (${shortcuts[v]})</span></button>`).join("")}</nav><main id="game-panel" class="main-panel" role="tabpanel" aria-labelledby="tab-${view}" tabindex="-1">${panel}</main><footer class="game-footer"><span>${remote ? "Saved on the server" : autosave ? "Autosaved on this device" : "Session only · local storage unavailable"}</span><span>${g.config.actionMode === "simultaneous" ? "Simultaneous actions" : "Normal turns"} · ${g.players.length} players · revision ${g.revision}</span>${button("Game record ↓", "export", "", false, "text-link")}<details class="history"><summary>Recent game history</summary><ol>${g.log
         .slice(-30)
         .reverse()
         .map(
@@ -2774,9 +2867,7 @@ export function mountApp(
       root
         .querySelectorAll<
           HTMLInputElement | HTMLButtonElement | HTMLSelectElement
-        >(
-          '.status-decision input,.status-decision select,.status-decision button,.flexible-inline button,button[data-action="buy"],button[data-action="buy-full"],.modal button',
-        )
+        >('.status-decision input,.status-decision select,.status-decision button,.flexible-inline button,button[data-action="buy"],button[data-action="buy-full"],.modal button')
         .forEach((el) => {
           el.disabled = true;
         });
@@ -3059,7 +3150,7 @@ export function mountApp(
       g.phase === "actions" &&
       draft.action &&
       s.id === selected &&
-      eligibleTokens(g).some((o) => o.id === s.id)
+      selectableStacks(g).some((o) => o.id === s.id)
     )
       return choice(
         "commit-action",
@@ -3078,7 +3169,8 @@ export function mountApp(
     if (
       previousSystem !== hit.system &&
       !game.pending &&
-      game.phase === "actions"
+      game.phase === "actions" &&
+      remote?.snapshot.simultaneous?.stage !== "resolve"
     )
       draft = freshDraft();
     if (game.pending?.kind === "eventChoice" && previousSystem !== hit.system)
@@ -3296,7 +3388,11 @@ export function mountApp(
   function commitDraft() {
     if (!game || !selected || !draft.action) return;
     const active =
-      game.pending?.kind === "action" ? game.pending.system : selected;
+      game.pending?.kind === "action"
+        ? game.pending.system
+        : remote?.snapshot.simultaneous?.stage === "resolve"
+          ? remote.snapshot.simultaneous.choices[game.turn].system
+          : selected;
     const command: Command = {
       type: "resolve",
       system: active,
@@ -3599,6 +3695,21 @@ export function mountApp(
         perform({ type: "home", system: selected });
       else if (action === "place-chip" && selected)
         perform({ type: "plan", system: selected });
+      else if (action === "sim-lock" && selected && draft.action)
+        perform({ type: "simSelect", system: selected, slot: draft.action });
+      else if (action === "sim-action") {
+        draft.action = data.kind as Action;
+        render();
+      } else if (action === "sim-ready" || action === "sim-ordered")
+        perform({
+          type: "simReady",
+          dependency: action === "sim-ordered",
+          ...(draft.action ? { action: draft.action } : {}),
+        });
+      else if (action === "online-dependency" && remote?.snapshot.simultaneous)
+        void onlineAction("dependency", {
+          wave: remote.snapshot.simultaneous.wave,
+        });
       else if (action === "select-action" && selected) {
         draft = freshDraft();
         draft.action = data.kind as Action;

@@ -259,8 +259,33 @@ export interface Game {
   activeReserveChecksFrom: number;
   endReason?: "last_player_remaining";
   forfeitCycle?: { round: number; phase: Phase; first: number };
+  simultaneous?: Simultaneous;
+}
+export interface SimultaneousChoice {
+  system: string;
+  slot: Action;
+  action: Action;
+}
+export interface SimultaneousFrame {
+  pending: Pending | null;
+  context: ActionContext | null;
+  started: boolean;
+  done: boolean;
+  version: number;
+}
+export interface Simultaneous {
+  wave: number;
+  stage: "insurance" | "choose" | "review" | "resolve";
+  participants: number[];
+  choices: Record<number, SimultaneousChoice>;
+  reviewed: number[];
+  dependencies: number[];
+  ordered: boolean;
+  frames: Record<number, SimultaneousFrame>;
+  insurance: number[];
 }
 export interface GameConfig {
+  actionMode?: "normal" | "simultaneous";
   techPreset:
     | "family"
     | "chains"
@@ -306,6 +331,9 @@ export interface ActionChoices {
   replacements?: Replacements;
 }
 export type Command =
+  | { type: "simSelect"; system: string; slot: Action }
+  | { type: "simReady"; dependency: boolean; action?: Action }
+  | { type: "simDependency"; wave: number }
   | { type: "forfeit"; player: number }
   | { type: "bid"; amount: number }
   | { type: "selectEvent"; event: string }

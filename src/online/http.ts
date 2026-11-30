@@ -257,7 +257,7 @@ export async function handleApi(
       ["ready", "settings", "leave", "remove-waiting", "start"].includes(action)
     )
       return json(await service.lobbyAction(roomId, member, action, data));
-    if (["ack-presence", "pause", "resign", "vote-remove"].includes(action))
+    if (["ack-presence", "pause", "resign", "vote-remove", "dependency"].includes(action))
       return json(await service.playAction(roomId, member, action, data));
     throw new ApiError(404, "Not found.");
   } catch (error) {

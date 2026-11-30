@@ -69,11 +69,12 @@ function browser(base, options = {}) {
     },
   };
 }
-async function startTwo(a, b, format = "live") {
+async function startTwo(a, b, format = "live", actionMode = "normal") {
   await Promise.all([a.app.ready, b.app.ready]);
   a.click(`[data-lobby-action="mode"][data-mode="${format}"]`);
   b.click(`[data-lobby-action="mode"][data-mode="${format}"]`);
   a.input('#create-room [data-lobby-field="name"]', "Charlie");
+  a.input('[data-room-setting="actionMode"]', actionMode, "change");
   a.submit("#create-room");
   await eventually(() => a.app.getSession());
   const room = a.app.getSession().room;
@@ -126,6 +127,106 @@ test("the portable local flow has only random/rulebook Techs, Random/No Events a
     assert.equal(b.root.querySelector('[data-setting="event-batch"]'), null);
   } finally {
     b.close();
+  }
+});
+
+test("online mode defaults to simultaneous actions and retains a normal-turn choice", async () => {
+  const s = await server(),
+    b = browser(s.base);
+  try {
+    await b.app.ready;
+    for (const mode of ["live", "async"]) {
+      b.click(`[data-lobby-action="mode"][data-mode="${mode}"]`);
+      const select = b.root.querySelector('[data-room-setting="actionMode"]');
+      assert.equal(select.value, "simultaneous");
+      assert.deepEqual(
+        [...select.options].map((o) => o.value),
+        ["simultaneous", "normal"],
+      );
+      assert.match(b.root.textContent, /secretly/);
+    }
+  } finally {
+    b.close();
+    await s.close();
+  }
+});
+
+test("two interfaces lock private choices, review the reveal and keep an independent Produce draft during peer updates", async () => {
+  const s = await server(),
+    a = browser(s.base),
+    b = browser(s.base);
+  try {
+    const room = await startTwo(a, b, "async", "simultaneous");
+    for (const c of [a, b]) c.app.getSession().stop();
+    let record = await s.service.store.get(room);
+    while (record.game.phase === "homes" || record.game.phase === "plan") {
+      const g = record.game,
+        c = [a, b][g.turn],
+        session = c.app.getSession();
+      await session.refresh();
+      await session.submit(
+        g.phase === "homes"
+          ? botCommand(g)
+          : { type: "plan", system: g.players[g.turn].home },
+        g.revision,
+        { intent: true, reserve: true },
+      );
+      record = await s.service.store.get(room);
+    }
+    await Promise.all([a, b].map((c) => c.app.getSession().refresh()));
+    for (const [owner, c] of [a, b].entries()) {
+      c.click(
+        `#galaxy .system[data-system="${record.game.players[owner].home}"]`,
+      );
+      c.click('[data-action="select-action"][data-kind="produce"]');
+      assert.equal(c.root.querySelector('[data-number="produce-ships"]'), null);
+      c.click('[data-action="sim-lock"]');
+      await eventually(() =>
+        c.app.getSession().snapshot.simultaneous.locked.includes(owner),
+      );
+      if (owner === 0) {
+        await b.app.getSession().refresh();
+        assert.deepEqual(
+          Object.keys(b.app.getSession().snapshot.simultaneous.choices),
+          [],
+        );
+      }
+    }
+    await a.app.getSession().refresh();
+    a.click('[data-action="sim-ready"]');
+    await eventually(() =>
+      a.app.getSession().snapshot.simultaneous.reviewed.includes(0),
+    );
+    b.click('[data-action="sim-ready"]');
+    await eventually(
+      () => b.app.getSession().snapshot.simultaneous.stage === "resolve",
+    );
+    await a.app.getSession().refresh();
+    assert.equal(a.root.querySelector('[data-action="select-action"]'), null);
+    if (a.root.querySelector('[data-action="online-turn-ok"]'))
+      a.click('[data-action="online-turn-ok"]');
+    a.input('[data-number="produce-credits"]', 1, "change");
+    assert.equal(
+      a.root.querySelector('[data-number="produce-credits"]').value,
+      "1",
+    );
+    b.click('[data-check="invest"]');
+    b.click('[data-action="commit-action"]');
+    await eventually(() =>
+      b.app.getSession().snapshot.simultaneous.completed.includes(1),
+    );
+    await a.app.getSession().refresh();
+    assert.equal(
+      a.root.querySelector('[data-number="produce-credits"]').value,
+      "1",
+    );
+    a.click('[data-action="commit-action"]');
+    await eventually(() => a.app.getSession().snapshot.simultaneous.wave === 2);
+    assert.equal((await s.service.store.get(room)).game.players[0].credits, 1);
+  } finally {
+    a.close();
+    b.close();
+    await s.close();
   }
 });
 
@@ -354,6 +455,7 @@ test("seven independent interfaces recover one finished game with the same score
       capacity: 7,
       visibility: "private",
       format: "async",
+      actionMode: "normal",
       techPreset: "random",
       events: "full",
       responseHours: 48,
@@ -577,6 +679,7 @@ test("legacy saved seats receive three-word keys without losing their original r
       capacity: 2,
       visibility: "private",
       format: "async",
+      actionMode: "normal",
       techPreset: "random",
       events: "full",
       responseHours: 48,
@@ -661,6 +764,7 @@ test("a colliding short recovery code is replaced without duplicating a seat or 
       capacity: 2,
       visibility: "private",
       format: "async",
+      actionMode: "normal",
       techPreset: "random",
       events: "full",
       responseHours: 48,

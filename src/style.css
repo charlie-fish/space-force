@@ -3005,3 +3005,15 @@ svg.poker-chip {
   .play-mode { min-height: 0; padding: 1rem; }
   .game-shell > .online-status { margin: .65rem 0; padding: .85rem; }
 }
+.simultaneous-choices {
+  display: grid;
+  gap: 0.65rem;
+  list-style: none;
+  padding: 0;
+}
+.simultaneous-choices li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}

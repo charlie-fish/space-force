@@ -2,13 +2,15 @@
 
 A browser implementation of Charlie Fish's board game for **2–7 players**, on desktop or phone.
 
-**v1.1.0: online normal turns.** Create private invitations or public waiting games, play live or asynchronously, and resume your protected seat on another device. Local pass-and-play remains available. All 30 Techs and 30 Events are implemented. The simultaneous secret-action variant and Apple/Android apps remain later milestones.
+**v1.2.0: simultaneous online actions.** Create private invitations or public waiting games, play live or asynchronously, and resume your protected seat on another device. Local pass-and-play remains available. All 30 Techs and 30 Events are implemented. Live and asynchronous rooms default to simultaneous actions; normal turns remain selectable. Apple/Android apps remain later milestones.
 
 ## Play and setup
 
 Choose **Random Techs** (default) or Family, Aggressive, Cunning, Economic or Peaceful from the rulebook. Events are **Random Events** (default) or **No Events (simple version)**. The map-code field starts blank for local games; a supplied code makes their setup repeatable. Online setup uses a server-private random seed. Test scenarios are removed from new-game controls; existing saved test games still load.
 
 Choose Pass-and-play, Live Online or Asynchronous Online first; the lobby then reveals that mode’s setup and joining controls. Invitations and private recovery keys each use three random rulebook words, with existing links/seats retained. Use the lobby to create a room, join a public waiting game, or enter a private invitation. Everyone reviews the settings and presses Ready; the host starts with the reviewed roster. The actual player count determines the board: Asimov is the six-player centre and Adams is the seven-player centre/home. Two/three players have ten Events and six normal rounds; four to seven have eight and five rounds. Ragnarök can shorten play.
+
+During simultaneous ACTIONS, eligible players lock only a token and slot privately, reveal together, then review dependencies and choose action details publicly. A dependency orders the whole group MOVE INTO, SETTLE, PRODUCE, ATTACK, breaking ties in player order. Gravity Drive and Cyber Attack are excluded, with legal preset replacements. Existing rooms retain normal turns. See [the simultaneous playtest guide](docs/PLAYTEST_CHANGES_1.2.md).
 
 Live games use the confirmed five-minute idle policy. Asynchronous rooms default to the designer-confirmed **48-hour response window plus 24-hour grace period**, configurable before starting. Eligible removal requires a strict majority of eligible other players; disconnection alone never forfeits a game. See [online play and recovery](docs/ONLINE_PLAY.md).
 
@@ -43,7 +45,7 @@ Select Local pass-and-play in the lobby, or run `npm run dev` without the server
 
 Board, Techs, Event, Actions and Supply, and Player aid remain available through final scoring. Use B/T/E/A/P on desktop, S for the Status Box, touch pan/pinch/swipe on phones, and labelled button alternatives. Change draft selections before Commit; committed moves and hidden reveals cannot be undone. The contextual guide can be dismissed and replayed.
 
-Online commands are validated by the server against the current decision and protected seat. A retry uses the same command ID, so lost responses cannot spend resources twice. Unrevealed systems, Explore effects, Event decks, seed/RNG and other players' unrevealed bids stay server-side. Foresight is returned only to its authorised current owner. Public listings contain waiting-room metadata, not game secrets or credentials.
+Online commands are validated by the server against the current decision and protected seat. A retry uses the same command ID, so lost responses cannot spend resources twice. Unrevealed systems, Explore effects, Event decks, seed/RNG other players' unrevealed bids, and secret token/slot choices stay server-side. Foresight is returned only to its authorised current owner. Public listings contain waiting-room metadata, not game secrets or credentials.
 
 ## Verify and build
 
@@ -61,6 +63,6 @@ DOM/HTTP tests exercise independent sessions and complete games; they do not rep
 
 [Project brief](docs/PROJECT_BRIEF.md) · [Rules and designer rulings](docs/RULES_REVIEW.md) · [Dropouts](docs/DROPOUTS.md) · [Asynchronous play](docs/ASYNCHRONOUS_PLAY.md) · [Review checklist](docs/REVIEW_CHECKLIST.md) · [Reminders](docs/REMINDERS.md) · [Change log](CHANGELOG.md)
 
-The owner admin area, feedback management, publication-news consent/export, full personal tutorial, simultaneous-action variant and native apps remain specified future work. Online game settings, accepted commands, timestamps, end reason and score records are already persisted for the later admin interface.
+The owner admin area, feedback management, publication-news consent/export, full personal tutorial and native apps remain specified future work. Online game settings, accepted commands, timestamps, end reason and score records are already persisted for the later admin interface.
 
 Core code: [rules](src/engine.ts), [interface](src/ui.ts), [lobby](src/lobby.ts), [online service](src/online/service.ts), [transport](src/online/client.ts), [Node server](server/node.mjs), [Worker](src/worker.ts). Artwork, card data, player identities and layout anchors remain separate from the service and rules to support future art and expansions.

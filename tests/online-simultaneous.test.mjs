@@ -1,0 +1,317 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { sqliteStore } from "../server/sqlite.mjs";
+import {
+  OnlineService,
+  decisionOwners,
+  decisionActor,
+} from "../work/compiled/online/service.js";
+import { actionView } from "../work/compiled/simultaneous.js";
+import { applyCommand, replayGame, botCommand, tech } from "./helpers.mjs";
+import { simBot, planned } from "./sim-helpers.mjs";
+
+const key = () =>
+  Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("base64url");
+async function room(count = 3, format = "live") {
+  const db = sqliteStore(),
+    time = { now: Date.now() },
+    api = new OnlineService(db.store, () => time.now);
+  const host = await api.create({
+    name: "Pilot 1",
+    secret: key(),
+    settings: {
+      capacity: count,
+      format,
+      visibility: "private",
+      techPreset: "random",
+      events: "full",
+      responseHours: 48,
+      graceHours: 24,
+    },
+  });
+  const seats = [host.you];
+  for (let i = 1; i < count; i++)
+    seats.push(
+      (await api.join(host.room.id, { name: `Pilot ${i + 1}`, secret: key() }))
+        .you,
+    );
+  for (const seat of seats)
+    await api.lobbyAction(host.room.id, seat, "ready", {
+      ready: true,
+      settings: host.room.settings,
+    });
+  const current = await db.store.get(host.room.id);
+  await api.lobbyAction(host.room.id, host.you, "start", {
+    version: current.version,
+  });
+  return { db, api, seats, id: host.room.id, time };
+}
+async function send(r, owner, command, snapshot) {
+  const s = snapshot ?? (await r.api.get(r.id, r.seats[owner]));
+  return r.api.command(r.id, r.seats[owner], {
+    id: crypto.randomUUID(),
+    revision: s.game.revision,
+    decisionId: s.decisionId,
+    command,
+    confirmIntent: true,
+    confirmReserve: true,
+  });
+}
+async function toActions(r) {
+  let g = (await r.db.store.get(r.id)).game;
+  while (g.phase === "homes" || g.phase === "plan") {
+    const command =
+      g.phase === "homes"
+        ? botCommand(g)
+        : { type: "plan", system: g.players[g.turn].home };
+    await send(r, g.turn, command);
+    g = (await r.db.store.get(r.id)).game;
+  }
+  assert.equal(g.simultaneous.stage, "choose");
+  return g;
+}
+async function lock(r, owner, slot = "produce", snapshot) {
+  const g = (await r.db.store.get(r.id)).game;
+  return send(
+    r,
+    owner,
+    { type: "simSelect", system: g.players[owner].home, slot },
+    snapshot,
+  );
+}
+
+test("live and asynchronous rooms default to simultaneous; saved rooms without the setting retain normal turns", async () => {
+  for (const format of ["live", "async"]) {
+    const r = await room(2, format);
+    try {
+      const state = await r.api.get(r.id, r.seats[0]);
+      assert.equal(state.room.settings.actionMode, "simultaneous");
+      assert.equal(state.game.config.actionMode, "simultaneous");
+      const record = await r.db.store.get(r.id);
+      delete record.settings.actionMode;
+      delete record.game.config.actionMode;
+      record.game.engine = "1.1.0";
+      await r.db.store.save(record, record.version, crypto.randomUUID());
+      const recovered = await r.api.get(r.id, r.seats[0]);
+      assert.equal(recovered.game.config.actionMode, undefined);
+      assert.equal(recovered.game.engine, "1.2.0");
+    } finally {
+      r.db.close();
+    }
+  }
+});
+
+test("seven stale simultaneous submissions are atomically accepted, secret until reveal, then independently resolvable", async () => {
+  const r = await room(7);
+  try {
+    await toActions(r);
+    const snapshots = await Promise.all(
+      r.seats.map((seat) => r.api.get(r.id, seat)),
+    );
+    await lock(r, 6, "produce", snapshots[6]);
+    for (let owner = 0; owner < 7; owner++) {
+      const s = await r.api.get(r.id, r.seats[owner]);
+      assert.equal(s.game.simultaneous, undefined);
+      assert.deepEqual(
+        Object.keys(s.simultaneous.choices),
+        owner === 6 ? ["6"] : [],
+      );
+      assert.ok(!JSON.stringify(s).includes('"frames"'));
+      if (owner !== 6) assert.equal(s.decisionId, snapshots[owner].decisionId);
+    }
+    await Promise.all(
+      snapshots.slice(0, 6).map((s, i) => lock(r, i, "produce", s)),
+    );
+    const revealed = await r.api.get(r.id, r.seats[0]);
+    assert.equal(revealed.simultaneous.stage, "review");
+    assert.equal(Object.keys(revealed.simultaneous.choices).length, 7);
+    const reviews = await Promise.all(
+      r.seats.map((seat) => r.api.get(r.id, seat)),
+    );
+    await Promise.all(
+      reviews.map((s, i) =>
+        send(r, i, { type: "simReady", dependency: false }, s),
+      ),
+    );
+    const resolving = await Promise.all(
+      r.seats.map((seat) => r.api.get(r.id, seat)),
+    );
+    assert.ok(resolving.every((s) => s.canAct));
+    await Promise.all(
+      resolving.map((s, i) =>
+        send(
+          r,
+          i,
+          { type: "resolve", ...s.simultaneous.choices[i], invest: true },
+          s,
+        ),
+      ),
+    );
+    const full = (await r.db.store.get(r.id)).game;
+    assert.equal(full.simultaneous.wave, 2);
+    assert.deepEqual(replayGame(full), full);
+  } finally {
+    r.db.close();
+  }
+});
+
+test("a dependency can be declared after reviewing; every action follows priority and late declarations fail", async () => {
+  const r = await room(3);
+  try {
+    await toActions(r);
+    await lock(r, 0, "attack");
+    await lock(r, 1, "move");
+    await lock(r, 2, "settle");
+    await send(r, 0, { type: "simReady", dependency: false });
+    await r.api.playAction(r.id, r.seats[0], "dependency", { wave: 1 });
+    await send(r, 1, { type: "simReady", dependency: false });
+    await send(r, 2, { type: "simReady", dependency: false });
+    for (const owner of [1, 2, 0]) {
+      const all = await Promise.all(
+        r.seats.map((seat) => r.api.get(r.id, seat)),
+      );
+      assert.deepEqual(
+        all.map((s) => s.canAct),
+        all.map((_, i) => i === owner),
+      );
+      await send(
+        r,
+        owner,
+        {
+          type: "resolve",
+          ...all[owner].simultaneous.choices[owner],
+          invest: true,
+        },
+        all[owner],
+      );
+      if (owner === 1)
+        await assert.rejects(
+          () => r.api.playAction(r.id, r.seats[2], "dependency", { wave: 1 }),
+          /before/,
+        );
+    }
+  } finally {
+    r.db.close();
+  }
+});
+
+test("parallel private pending chains and response clocks survive another actor's accepted action", async () => {
+  const r = await room(3, "async");
+  try {
+    await toActions(r);
+    const record = await r.db.store.get(r.id);
+    tech(record.game, 0, "population-explosion");
+    await r.db.store.save(record, record.version, crypto.randomUUID());
+    for (let owner = 0; owner < 3; owner++) await lock(r, owner);
+    for (let owner = 0; owner < 3; owner++)
+      await send(r, owner, { type: "simReady", dependency: false });
+    let s = await r.api.get(r.id, r.seats[0]);
+    await send(r, 0, { type: "resolve", ...s.simultaneous.choices[0] }, s);
+    s = await r.api.get(r.id, r.seats[0]);
+    assert.ok(s.game.pending);
+    const due = s.clocks.find((c) => c.playerId === 0).dueAt;
+    r.time.now += 60_000;
+    const other = await r.api.get(r.id, r.seats[1]);
+    await send(
+      r,
+      1,
+      { type: "resolve", ...other.simultaneous.choices[1], invest: true },
+      other,
+    );
+    const after = await r.api.get(r.id, r.seats[0]);
+    assert.deepEqual(after.game.pending, s.game.pending);
+    assert.equal(after.decisionId, s.decisionId);
+    assert.equal(after.clocks.find((c) => c.playerId === 0).dueAt, due);
+    assert.equal((await r.api.get(r.id, r.seats[2])).game.pending, null);
+    await send(
+      r,
+      0,
+      botCommand(actionView((await r.db.store.get(r.id)).game, 0)),
+      s,
+    );
+    assert.notEqual(
+      (await r.api.get(r.id, r.seats[0])).decisionId,
+      s.decisionId,
+    );
+  } finally {
+    r.db.close();
+  }
+});
+
+test("forfeiting an unstarted simultaneous choice removes the wait; started mandatory effects are delegated", async () => {
+  const r = await room(4);
+  try {
+    await toActions(r);
+    await lock(r, 0);
+    await r.api.playAction(r.id, r.seats[0], "resign", {});
+    for (const owner of [1, 2, 3]) await lock(r, owner);
+    for (const owner of [1, 2, 3])
+      await send(r, owner, { type: "simReady", dependency: false });
+    const record = await r.db.store.get(r.id);
+    tech(record.game, 1, "population-explosion");
+    await r.db.store.save(record, record.version, crypto.randomUUID());
+    const active = await r.api.get(r.id, r.seats[1]);
+    await send(
+      r,
+      1,
+      { type: "resolve", ...active.simultaneous.choices[1] },
+      active,
+    );
+    assert.equal(
+      (await r.api.get(r.id, r.seats[1])).game.pending.kind,
+      "action",
+    );
+    await r.api.playAction(r.id, r.seats[1], "resign", {});
+    let delegated = await r.api.get(r.id, r.seats[2]);
+    assert.equal(delegated.actingFor, 1);
+    assert.equal(
+      delegated.clocks.filter((c) => c.memberId === r.seats[2]).length,
+      1,
+    );
+    for (let n = 0; delegated.actingFor === 1 && n < 30; n++) {
+      const g = (await r.db.store.get(r.id)).game;
+      await send(r, 2, botCommand(actionView(g, 1)), delegated);
+      delegated = await r.api.get(r.id, r.seats[2]);
+    }
+    assert.equal(delegated.actingFor, null);
+    const full = (await r.db.store.get(r.id)).game;
+    assert.ok(
+      full.systems.every((s) => !s.tokens.includes(0) && !s.tokens.includes(1)),
+    );
+    for (const owner of [2, 3]) {
+      const s = await r.api.get(r.id, r.seats[owner]);
+      await send(
+        r,
+        owner,
+        { type: "resolve", ...s.simultaneous.choices[owner], invest: true },
+        s,
+      );
+    }
+    assert.equal((await r.db.store.get(r.id)).game.simultaneous.wave, 2);
+  } finally {
+    r.db.close();
+  }
+});
+
+test("full live and asynchronous simultaneous rooms retain final state, scores and exact replay", async () => {
+  for (const format of ["live", "async"]) {
+    const r = await room(3, format);
+    try {
+      let g = (await r.db.store.get(r.id)).game;
+      for (let n = 0; g.phase !== "finished" && n < 3000; n++) {
+        const { owner, command } = simBot(g),
+          actor = decisionActor(g, owner);
+        await send(r, actor, command);
+        g = (await r.db.store.get(r.id)).game;
+      }
+      assert.equal(g.phase, "finished");
+      assert.deepEqual(replayGame(g), g);
+      assert.deepEqual(
+        (await r.api.get(r.id, r.seats[0])).game.scores,
+        g.scores,
+      );
+    } finally {
+      r.db.close();
+    }
+  }
+});

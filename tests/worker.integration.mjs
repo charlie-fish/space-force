@@ -97,6 +97,7 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
       capacity: 2,
       visibility: "private",
       format: "async",
+      actionMode: "normal",
       techPreset: "random",
       events: "full",
       responseHours: 48,
@@ -167,6 +168,124 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
     assert.equal(retried.snapshot.game.revision, 1);
     assert.equal(retried.accepted, command.id);
     assert.notEqual(a.you, b.you);
+
+    // Exercise the default variant through the built Worker and persisted D1 JSON.
+    const simultaneousSettings = { ...settings };
+    delete simultaneousSettings.actionMode;
+    const tokens = secrets.map(() =>
+      Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString(
+        "base64url",
+      ),
+    );
+    const first = await (
+      await request("/api/rooms", {
+        name: "Sim One",
+        secret: tokens[0],
+        settings: simultaneousSettings,
+      })
+    ).json();
+    const simRoom = first.room.id;
+    assert.equal(first.room.settings.actionMode, "simultaneous");
+    await request(`/api/rooms/${simRoom}/join`, {
+      name: "Sim Two",
+      secret: tokens[1],
+    });
+    for (const token of tokens)
+      assert.equal(
+        (
+          await request(
+            `/api/rooms/${simRoom}/ready`,
+            { ready: true, settings: first.room.settings },
+            token,
+          )
+        ).status,
+        200,
+      );
+    const ready = await (
+      await request(`/api/rooms/${simRoom}`, null, tokens[0])
+    ).json();
+    assert.equal(
+      (
+        await request(
+          `/api/rooms/${simRoom}/start`,
+          { version: ready.room.version },
+          tokens[0],
+        )
+      ).status,
+      200,
+    );
+    const snapshot = async (owner) =>
+      (await request(`/api/rooms/${simRoom}`, null, tokens[owner])).json();
+    const commit = async (owner, command, state) => {
+      const current = state ?? (await snapshot(owner));
+      const response = await request(
+        `/api/rooms/${simRoom}/command`,
+        {
+          id: crypto.randomUUID(),
+          revision: current.game.revision,
+          decisionId: current.decisionId,
+          command,
+          confirmIntent: true,
+          confirmReserve: true,
+        },
+        tokens[owner],
+      );
+      const result = await response.json();
+      assert.equal(response.status, 200, JSON.stringify(result));
+      return result.snapshot;
+    };
+    let current = await snapshot(0);
+    while (["homes", "plan"].includes(current.game.phase)) {
+      const g = current.game,
+        owner = g.turn;
+      const system =
+        g.phase === "homes"
+          ? g.systems.find(
+              (s) =>
+                s.revealed &&
+                s.planets.some((p) => p.home) &&
+                !g.players.some((p) => p.home === s.id),
+            ).id
+          : g.players[owner].home;
+      await commit(owner, {
+        type: g.phase === "homes" ? "home" : "plan",
+        system,
+      });
+      current = await snapshot(0);
+    }
+    const secretChoices = await Promise.all([0, 1].map(snapshot));
+    await commit(
+      0,
+      {
+        type: "simSelect",
+        system: current.game.players[0].home,
+        slot: "produce",
+      },
+      secretChoices[0],
+    );
+    assert.deepEqual((await snapshot(1)).simultaneous.choices, {});
+    await commit(
+      1,
+      {
+        type: "simSelect",
+        system: current.game.players[1].home,
+        slot: "settle",
+      },
+      secretChoices[1],
+    );
+    for (const owner of [0, 1])
+      await commit(owner, { type: "simReady", dependency: owner === 0 });
+    assert.equal((await snapshot(0)).canAct, false);
+    for (const owner of [1, 0]) {
+      const state = await snapshot(owner);
+      assert.equal(state.canAct, true);
+      await commit(
+        owner,
+        { type: "resolve", ...state.simultaneous.choices[owner], invest: true },
+        state,
+      );
+    }
+    assert.equal((await snapshot(0)).simultaneous.wave, 2);
   } finally {
     database.close();
   }

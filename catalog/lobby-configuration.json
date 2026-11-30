@@ -1,6 +1,6 @@
 {
-  "schema_version": 4,
-  "status": "online_normal_turns_implemented_v1.1.0",
+  "schema_version": 5,
+  "status": "online_simultaneous_and_normal_implemented_v1.2.0",
   "user_requirements_date": "2026-11-15",
   "game_configuration_reference": "game-configuration.json",
   "minimum_players": 2,
@@ -35,7 +35,7 @@
     "requires_mode_delivered": true,
     "host_can_choose_normal_turns": true,
     "automatic_mode_switch": false,
-    "scope": "live_online_play"
+    "scope": "all_online_play"
   },
   "readiness": {
     "all_starting_players_connected_and_ready": true,
@@ -87,7 +87,7 @@
   ],
   "play_format_is_separate_from_action_resolution": true,
   "asynchronous_play": {
-    "status": "normal_turns_implemented_v1.1.0",
+    "status": "both_action_modes_implemented_v1.2.0",
     "specification_reference": "../docs/ASYNCHRONOUS_PLAY.md",
     "normal_turns_first": true,
     "all_players_continuously_connected_required": false,
@@ -105,7 +105,8 @@
     "approval": "strict_majority_of_other_nonremoved_nonoverdue_players"
   },
   "implemented_action_resolution_modes": [
-    "normal_turns"
+    "normal_turns",
+    "simultaneous_actions"
   ],
   "entry_selection": {
     "choices": [
@@ -125,5 +126,7 @@
     "legacy_word_counts": [
       4
     ]
-  }
+  },
+  "online_default_action_resolution": "simultaneous_actions",
+  "legacy_missing_action_resolution": "normal_turns"
 }

@@ -1,8 +1,8 @@
 # Asynchronous play
 
-23 November 2026 · Normal-turn implementation available in v1.1.0
+30 November 2026 · Both action modes available in v1.2.0
 
-Asynchronous rooms let players take decisions on separate visits. They share the same authoritative rules/service as live rooms, with protected seat recovery, persistent pending choices, private sealed bids, catch-up history and server-owned deadlines. Format and action resolution are separate: normal turns are implemented; simultaneous secret choices remain future work.
+Asynchronous rooms let players take decisions on separate visits. They share the same authoritative rules/service as live rooms, with protected seat recovery, persistent pending choices, private sealed bids, catch-up history and server-owned deadlines. Format and action resolution are separate: new rooms default to simultaneous actions, with normal turns selectable. Each secret choice, reveal review and pending action effect persists between visits, with its own response clock; see [the variant guide](PLAYTEST_CHANGES_1.2.md).
 
 The designer confirmed a default **48-hour response window plus 24-hour grace period**. Hosts may configure 1–168 response hours and 1–72 grace hours before the match starts. All players review these settings before Ready; changing settings clears readiness. A required decision starts its own clock. Concurrent bidders each have their own response window. Offline waiting never invokes the live five-minute rule.
 

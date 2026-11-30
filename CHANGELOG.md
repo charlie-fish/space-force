@@ -1,6 +1,15 @@
 # Change log
 
-## Latest update — 2026-11-30
+## 1.2.0 — 2026-11-30
+
+- Default new Live Online and Asynchronous Online rooms to simultaneous actions, with normal turns selectable and existing rooms/saves preserved.
+- Lock only token/slot choices secretly, reveal together, and review dependencies before resolving. One dependency orders every participant MOVE INTO, SETTLE, PRODUCE, ATTACK, with player-order ties. Independent actions retain their own nested Tech/Explore/Reserve continuations.
+- Exclude Gravity Drive and Cyber Attack in this variant; replace excluded preset Techs with distinct legal value-2/3 cards. Keep PLAN, ECONOMY and the player-count Event schedule unchanged.
+- Preserve per-decision clocks and drafts across peer commands, support atomic same-wave submissions/retries, and pass necessary removed-player decisions to the next active player. Insurance rewards blocked players once per simultaneous turn while own tokens remain.
+- Avoid a redundant game-projection player copy and duplicate polling renders; reuse actor views and action order instead of copying histories or allocating player-order arrays during comparisons.
+- Add rules/replay, seven-seat privacy/concurrency, nested-chain/delegation, pacing and two-interface checks. See [the playtest guide](docs/PLAYTEST_CHANGES_1.2.md).
+
+### Other online refinements
 
 - Shorten invitation and recovery codes to three rulebook words, including existing rooms/seats; retain all earlier codes as aliases. Record the designer’s completed phone playtest and update the next-phase checklist.
 

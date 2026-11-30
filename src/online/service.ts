@@ -11,7 +11,13 @@ import {
   revealsHiddenInformation,
 } from "../intent.js";
 import type { Command, Game } from "../types.js";
-import { PUBLIC_PRESETS, normalConfig, viewPlayer } from "./protocol.js";
+import {
+  actionView,
+  canDeclareDependency,
+  simultaneousKey,
+  simultaneousOwners,
+} from "../simultaneous.js";
+import { PUBLIC_PRESETS, roomConfig, viewPlayer } from "./protocol.js";
 import type {
   CommandRequest,
   OnlineSnapshot,
@@ -86,6 +92,12 @@ function settings(value: unknown): RoomSettings {
     "Choose live or asynchronous play.",
   );
   requireApi(
+    v.actionMode === undefined ||
+      v.actionMode === "normal" ||
+      v.actionMode === "simultaneous",
+    "Choose simultaneous or normal actions.",
+  );
+  requireApi(
     PUBLIC_PRESETS.includes(v.techPreset!),
     "Choose Random or a rulebook Tech preset.",
   );
@@ -107,6 +119,7 @@ function settings(value: unknown): RoomSettings {
     capacity: v.capacity!,
     visibility: v.visibility,
     format: v.format,
+    actionMode: v.actionMode ?? "simultaneous",
     techPreset: v.techPreset!,
     events: v.events,
     responseHours: v.responseHours!,
@@ -129,6 +142,7 @@ function pauseTotal(room: RoomRecord, now: number) {
 }
 export function decisionOwners(g: Game): number[] {
   if (g.phase === "finished") return [];
+  if (g.simultaneous) return simultaneousOwners(g);
   if (g.pending?.kind === "bid")
     return activePlayerIds(g).filter(
       (owner) => g.auction!.bids[owner] === null,
@@ -144,6 +158,8 @@ export function decisionActor(g: Game, owner: number): number {
   throw Error("No delegate is available.");
 }
 function decisionKey(g: Game, owner: number) {
+  const simultaneous = simultaneousKey(g, owner);
+  if (simultaneous) return simultaneous;
   return g.pending?.kind === "bid"
     ? `bid:${g.round}:${g.eventHistory.length}`
     : `${g.revision}:${g.phase}:${g.pending?.kind ?? "turn"}:${owner}`;
@@ -154,6 +170,8 @@ function syncClocks(room: RoomRecord, now: number) {
     for (const owner of decisionOwners(room.game)) {
       const actor = decisionActor(room.game, owner),
         member = room.members.find((m) => m.playerId === actor)!;
+      // A delegate may also own an independent action. Time the decision shown first.
+      if (next[member.id]) continue;
       const key = decisionKey(room.game, owner);
       next[member.id] =
         room.clocks[member.id]?.key === key
@@ -188,12 +206,21 @@ function optionalForfeit(g: Game): Command | null {
 export function stabilize(g: Game): Game {
   for (let n = 0; n < 200; n++) {
     if (g.phase === "finished") return g;
-    let command: Command | null = null;
+    let command: Command | null = null,
+      owner = g.turn;
     if (g.phase === "event" && !g.pending) command = { type: "continueEvent" };
     else if (g.phase === "pass") command = { type: "nextRound" };
-    else if (g.players[g.turn].forfeited) command = optionalForfeit(g);
+    else {
+      const removed = decisionOwners(g).find(
+        (id) => g.players[id].forfeited && optionalForfeit(actionView(g, id)),
+      );
+      if (removed !== undefined) {
+        owner = removed;
+        command = optionalForfeit(actionView(g, removed));
+      }
+    }
     if (!command) return g;
-    g = applyCommand(g, g.turn, command);
+    g = applyCommand(g, owner, command);
   }
   throw Error("Automatic resolution did not finish.");
 }
@@ -206,12 +233,14 @@ function project(g: Game): VisibleGame {
     commands: _commands,
     systems,
     auction,
+    simultaneous: _simultaneous,
+    players,
     ...rest
   } = g;
   // Explicitly strip all engine secrets before adapting the existing renderer.
   return {
     ...copy(rest),
-    players: g.players.map(viewPlayer),
+    players: players.map(viewPlayer),
     systems: systems.map((s) => ({
       id: s.id,
       template: s.revealed ? s.template : null,
@@ -446,7 +475,9 @@ export class OnlineService {
       owner !== undefined &&
       room.pause.since === null &&
       !isForfeited(room, member);
-    const visible = game ? project(game) : null;
+    const visible = game
+      ? project(actionView(game, owner ?? member.playerId ?? game.turn))
+      : null;
     if (
       visible?.auction &&
       game?.pending?.kind === "bid" &&
@@ -479,6 +510,35 @@ export class OnlineService {
         .filter((notice) => notice.member === viewer)
         .map(({ id, text }) => ({ id, text })),
       game: visible,
+      ...(game?.simultaneous
+        ? {
+            simultaneous: (() => {
+              const s = game.simultaneous!,
+                self = member.playerId;
+              return {
+                wave: s.wave,
+                stage: s.stage,
+                participants: s.participants.slice(),
+                locked: Object.keys(s.choices).map(Number),
+                reviewed: s.reviewed.slice(),
+                completed: s.participants.filter((id) => s.frames[id]?.done),
+                ordered: s.ordered,
+                dependencies: s.dependencies.slice(),
+                choices: copy(
+                  s.stage === "choose" || s.stage === "insurance"
+                    ? self !== null && s.choices[self]
+                      ? { [self]: s.choices[self] }
+                      : {}
+                    : s.choices,
+                ),
+                started:
+                  owner !== undefined && Boolean(s.frames[owner]?.started),
+                canDeclareDependency:
+                  self !== null && canDeclareDependency(game, self),
+              };
+            })(),
+          }
+        : {}),
       peek:
         canAct &&
         game &&
@@ -714,7 +774,12 @@ export class OnlineService {
           "Only the room host can change settings.",
           403,
         );
-        const next = settings(body.settings);
+        const requested = body.settings as Partial<RoomSettings>;
+        const next = settings({
+          ...requested,
+          actionMode:
+            requested?.actionMode ?? room.settings.actionMode ?? "normal",
+        });
         requireApi(
           next.capacity >= room.members.length,
           "There are more players than seats.",
@@ -771,7 +836,7 @@ export class OnlineService {
           room.members.length,
           random[0],
           room.members.map((m) => m.name),
-          normalConfig(room.settings),
+          roomConfig(room.settings),
         );
         room.status = "playing";
         syncClocks(room, now);
@@ -838,7 +903,9 @@ export class OnlineService {
         409,
       );
       requireApi(
-        request.revision === g.revision || request.command.type === "bid",
+        request.revision === g.revision ||
+          request.command.type === "bid" ||
+          Boolean(simultaneousKey(g, owner)),
         "The game changed. Refresh your choices.",
         409,
       );
@@ -851,9 +918,11 @@ export class OnlineService {
           error instanceof Error ? error.message : "This choice is not legal.",
         );
       }
-      const recovery = next.pending?.kind === "reserve" ? next.pending : null;
+      const before = actionView(g, owner),
+        after = actionView(next, owner);
+      const recovery = after.pending?.kind === "reserve" ? after.pending : null;
       const notice =
-        reserveNotice(next) ??
+        reserveNotice(after) ??
         (recovery
           ? {
               title: "Reserve shortfall",
@@ -871,32 +940,32 @@ export class OnlineService {
         notice &&
         request.command.type !== "completeReserve" &&
         (!recovery || recovery.owner === owner) &&
-        next.turn === g.turn &&
-        !revealsHiddenInformation(g, next);
+        after.turn === before.turn &&
+        !revealsHiddenInformation(before, after);
       const warnings = request.confirmIntent
         ? []
-        : intentWarnings(g, request.command);
+        : intentWarnings(before, request.command);
       if (predictable && !request.confirmReserve)
         warnings.push(...notice.messages);
       if (
         request.command.type === "completeReserve" &&
-        g.pending?.kind === "reserve" &&
+        before.pending?.kind === "reserve" &&
         !request.confirmReserve
       ) {
         const available = Math.min(
-          g.players[g.pending.owner].reserve,
-          g.pending.remaining,
+          before.players[before.pending.owner].reserve,
+          before.pending.remaining,
         );
         const applied =
-          g.pending.effect.kind === "reinforce"
+          before.pending.effect.kind === "reinforce"
             ? Object.values(request.command.ships ?? {}).reduce(
                 (a, b) => a + b,
                 0,
               )
             : available;
-        if (applied < g.pending.remaining)
+        if (applied < before.pending.remaining)
           warnings.push(
-            `${g.pending.label} needs ${g.pending.remaining} more rockets; only ${applied} will be applied. Flexible economy can return Credits to Reserve before applying this effect.`,
+            `${before.pending.label} needs ${before.pending.remaining} more rockets; only ${applied} will be applied. Flexible economy can return Credits to Reserve before applying this effect.`,
           );
       }
       if (warnings.length)
@@ -911,9 +980,9 @@ export class OnlineService {
           snapshot: await this.state(room, who),
         };
       if (predictable && request.confirmReserve)
-        next = applyCommand(next, next.turn, {
+        next = applyCommand(next, owner, {
           type:
-            next.pending?.kind === "reserve" ? "finishReserve" : "acknowledge",
+            after.pending?.kind === "reserve" ? "finishReserve" : "acknowledge",
         });
       member.historyFrom = g.revision;
       room.game = stabilize(next);
@@ -970,7 +1039,27 @@ export class OnlineService {
       if (action === "ack-presence") {
         return this.state(await this.touch(room, who, true), who);
       }
-      if (action === "pause") {
+      if (action === "dependency") {
+        requireApi(room.pause.since === null, "The game is paused.", 409);
+        requireApi(
+          body.wave === room.game.simultaneous?.wave &&
+            canDeclareDependency(room.game, member.playerId),
+          "Declare a dependency before this group's actions start.",
+          409,
+        );
+        if (room.game.simultaneous!.dependencies.includes(member.playerId))
+          return this.state(room, who);
+        room.game = applyCommand(room.game, member.playerId, {
+          type: "simDependency",
+          wave: Number(body.wave),
+        });
+        syncClocks(room, now);
+        room.audit.push({
+          at: now,
+          member: who,
+          action: "Declared a simultaneous action dependency",
+        });
+      } else if (action === "pause") {
         if (body.resume === true) {
           if (room.pause.since !== null)
             room.pause.total += now - room.pause.since;

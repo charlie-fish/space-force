@@ -20,6 +20,7 @@ const settings = (overrides = {}) => ({
   capacity: 7,
   visibility: "public",
   format: "live",
+  actionMode: "normal",
   techPreset: "random",
   events: "full",
   responseHours: 48,

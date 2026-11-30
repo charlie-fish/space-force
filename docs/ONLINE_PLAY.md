@@ -1,6 +1,6 @@
-# Online play and hosting — v1.1.0
+# Online play and hosting — v1.2.0
 
-23 November 2026. Live and asynchronous rooms both use the existing normal-turn rules. The simultaneous variant with secret token/slot choices remains a separate future option.
+30 November 2026. New live and asynchronous rooms default to simultaneous actions, with normal turns selectable. Existing rooms keep their recorded mode. Local pass-and-play keeps normal turns. See [simultaneous controls and checks](PLAYTEST_CHANGES_1.2.md).
 
 ## Join, start and resume
 
@@ -12,6 +12,16 @@
 Room/invitation codes and private recovery keys each use three independently random words from the supplied v1.80 rulebook. Hyphens and spaces are accepted, without case sensitivity. Invitation words join an empty seat; only the different private recovery words resume an occupied seat. Existing four-word codes, hexadecimal invitations and earlier recovery credentials still work. Older rooms receive a new three-word invitation while retaining the previous code as an alias; saved seats receive a three-word recovery key when resumed, without revoking their old key.
 
 A public directory lists waiting games with free seats and a connected participant. Full, private and started games are excluded. A host leaving a waiting room passes control to the next seated player. A removed waiting player returns to the lobby; active seats cannot be claimed by newcomers. Automatic absent-host handover and stale-room expiry remain operational follow-up work.
+
+## Simultaneous actions
+
+PLAN and ECONOMY are unchanged. Each ACTIONS turn, every player with a top token chooses its system and an unused slot, then presses **Lock secret choice**. Other players see readiness only. Once everyone locks, all token/slot choices are revealed and reserved; quantities and targets are chosen afterward.
+
+Review the revealed group and press **Ready to act**, or **Declare dependency**. Any participant may declare a dependency until the first action starts. A dependency orders the whole group MOVE INTO, SETTLE, PRODUCE, ATTACK; ties follow current player order. Otherwise each player resolves their action and nested Tech/Explore decisions independently. All must finish before the next shared turn begins. Flexibility's beneficiary chooses the performed action publicly during review.
+
+Gravity Drive and Cyber Attack are removed. Presets replace an excluded Tech with a random distinct legal value-2/3 Tech. Insurance rewards a blocked player once per shared turn while their tokens remain; resolve these rewards in player order before secret choices. Players exposed by removing a top token act on the next shared turn. Removed players' necessary pending decisions are delegated, and unstarted choices are skipped.
+
+Each newly available choice/review/effect has its own response deadline. Another player's command does not reset yours or erase your draft. Online pause, removal, seat recovery, hidden-information and commit rules continue to apply.
 
 ## Timing and removal
 

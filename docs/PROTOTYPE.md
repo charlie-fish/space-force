@@ -1,10 +1,10 @@
-# Space Force v1.1.0 — implemented scope
+# Space Force v1.2.0 — implemented scope
 
 23 November 2026. The [project brief](PROJECT_BRIEF.md) retains the complete intended product; this page describes what is playable now.
 
 ## Playable scope
 
-Two to seven players can share a local device, join a live online room or take asynchronous normal turns over separate visits. All 30 Techs and all 30 Events, sealed bidding, correct player-count layouts, four actions, nested free-action chains, Economy, final scoring and designer rulings are implemented. Online rooms run the same rules engine authoritatively on the server.
+Two to seven players can share a local device, join a live online room or take asynchronous games over separate visits, with simultaneous actions default online and normal turns selectable. All 30 Techs and all 30 Events, sealed bidding, correct player-count layouts, four actions, nested free-action chains, Economy, final scoring and designer rulings are implemented. Online rooms run the same rules engine authoritatively on the server.
 
 New setups offer Random Techs (default) or Family/Aggressive/Cunning/Economic/Peaceful, plus Random Events (default) or No Events. Local map codes start blank; online seeds stay private. New 2–3-player games use ten Events/six normal rounds; 4–7 use eight/five. Test scenarios are removed from new-game controls. Existing supported saves retain their original configurations and histories, including historical ten-card test schedules.
 
@@ -28,6 +28,6 @@ The designer reports completing phone playtesting on 30 November 2026, following
 
 ## Remaining product scope
 
-The simultaneous secret-action variant and its 4+ recommendation, full personal tutorial, owner admin UI, feedback management, optional GDPR-aware publication-news collection/export, operational launch hardening and native Apple/Android apps remain future milestones. Game/audit records already persist for the admin work. Optional email/push reminders are not implemented and no notifications are sent.
+The full personal tutorial, owner admin UI, feedback management, optional GDPR-aware publication-news collection/export, operational launch hardening and native Apple/Android apps remain future milestones. Game/audit records already persist for the admin work. Optional email/push reminders are not implemented and no notifications are sent.
 
-Current changes: [v1.1](PLAYTEST_CHANGES_1.1.md). Historical local milestone: [v1.0](PLAYTEST_CHANGES_1.0.md). Detailed earlier Event/Tech iteration notes remain linked from [CHANGELOG](../CHANGELOG.md).
+Current changes: [v1.2](PLAYTEST_CHANGES_1.2.md); [v1.1](PLAYTEST_CHANGES_1.1.md) records the initial online milestone. Historical local milestone: [v1.0](PLAYTEST_CHANGES_1.0.md). Detailed earlier Event/Tech iteration notes remain linked from [CHANGELOG](../CHANGELOG.md).

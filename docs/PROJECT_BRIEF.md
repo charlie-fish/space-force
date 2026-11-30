@@ -120,9 +120,9 @@ Run multiplayer integration tests with seven independent browser contexts, inclu
 
 ## Current implementation
 
-Version 1.0.0 is the saved major local-prototype milestone, following the designer's Tech approval and Event/interface iterations. It implements all 30 Techs, all 30 Events, bidding, all seven player counts, editable drafts, pending-choice saves, complete scoring and replay. The efficiency review preserves rules, UI and content/state formats while reducing read-only board copies, repeated rule work and artwork-layout allocations. Existing 0.22 saves retain committed choices/private bids through the major version change. See [the milestone record](PLAYTEST_CHANGES_1.0.md) and [PROTOTYPE.md](PROTOTYPE.md).
+Version 1.2.0 delivers simultaneous actions as the default for new live and asynchronous online rooms, retaining selectable normal turns and unchanged local pass-and-play. It builds on all 30 Techs/Events, sealed bidding, seven-player layouts, durable protected seats, exact replay and confirmed dropout handling. The variant excludes Gravity Drive/Cyber Attack and implements secret token/slot lock, public reveal/review and all-group dependency order. See [current scope](PROTOTYPE.md) and [v1.2 playtesting](PLAYTEST_CHANGES_1.2.md).
 
-All new games draw ten Events for 2–3 players or eight for 4–7, including test batches (E05). The current rocket appearances are approved; the STL handoff remains closed. Designer Event-combination and formal browser/device checks remain outstanding. The [next coding phase](NEXT_PHASE.md) is authoritative remote normal-turn play, alongside continued Event/phone checks. Native apps are now part of the product specification and follow that shared service.
+The v1.0.0 major local milestone and historical releases remain unchanged. New 2–3-player games use ten Events/six rounds; 4–7 use eight/five. The STL handoff remains closed. The next product milestone is owner administration/feedback, alongside multiplayer combination/device checks and personal tutorial/operational work; native apps follow the shared service.
 
 ## Delivery stages
 

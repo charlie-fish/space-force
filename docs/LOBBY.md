@@ -1,8 +1,8 @@
 # Lobby, rooms, and mode recommendations
 
-Updated 23 November 2026 · Public/private normal-turn lobby implemented in v1.1.0; future variant/cleanup notes retained
+Updated 30 November 2026 · Public/private simultaneous and normal-turn rooms in v1.2.0
 
-Current behaviour and credentials: [online guide](ONLINE_PLAY.md). Automatic absent-host handover, stale-room expiry, directory filters and simultaneous recommendations remain future refinements. The current directory labels live/asynchronous games and removes full/private/started rooms.
+Current behaviour and credentials: [online guide](ONLINE_PLAY.md). Automatic absent-host handover, stale-room expiry, and directory filters remain future refinements. The current directory labels live/asynchronous games and removes full/private/started rooms.
 
 ## Current entry flow
 
@@ -12,7 +12,7 @@ Start with three visible choices: Pass-and-play, Live Online and Asynchronous On
 
 The lobby lets players join a private room, browse and join public games waiting for more players, and create either a private room or a public game. The current limit is two to seven players. Keep guest access simple: a display name and available player identity, with no compulsory newsletter sign-up or permanent account.
 
-Normal turns are implemented first; the simultaneous-actions variant follows as a selectable mode. **Recommend the simultaneous variant when there are four or more players**, while allowing the host to choose normal turns. The recommendation is guidance, not a rule change or a forced switch.
+**Simultaneous actions default for all new online rooms**, live and asynchronous. The host may select normal turns. Simultaneous play remains recommended at four or more players; this guidance never overrides a reviewed host choice. Existing rooms without the new setting retain normal turns.
 
 Offer live and [asynchronous online play](ASYNCHRONOUS_PLAY.md), labelled separately from normal/simultaneous action resolution. Public listings should expose/filter the pacing and show the agreed response/removal policy. An asynchronous game can be resumed between visits; its participants need not remain connected, and its removal policy does not use the live five-minute clock. The existing shared-device build remains local pass-and-play.
 
@@ -60,7 +60,7 @@ Provide plain-text display names/titles, bounded creation/join attempts, host ki
 
 ## Required first-play tutorial
 
-[TUTORIAL.md](TUTORIAL.md) specifies the required first-play teaching feature. Offer personal, contextual guidance during the player's first actual game, with skip/dismiss and replay from Help. It must use the same rules and permitted state as ordinary play and must not pause opponents or expose hidden information. Add simultaneous lock/reveal/dependency guidance when that mode is delivered.
+[TUTORIAL.md](TUTORIAL.md) specifies the required first-play teaching feature. Offer personal, contextual guidance during the player's first actual game, with skip/dismiss and replay from Help. It must use the same rules and permitted state as ordinary play and must not pause opponents or expose hidden information. The simultaneous interface explains secret token/slot lock, reveal/review and declaring dependencies; incorporate this into the remaining personal teaching work.
 
 Deliver this with onboarding. The reminder issue is superseded by the specification and closed at the designer's request; implementation is not complete. See [REMINDERS.md](REMINDERS.md).
 

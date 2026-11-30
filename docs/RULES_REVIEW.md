@@ -96,7 +96,7 @@ The designer requested a way to continue without a player who does not return, a
 
 **Simpler Events, p12:** use Event cards only as a round tracker, ignore their effects, skip the auction, and exclude Foresight from the Tech pool. Treat this as an explicit game setting.
 
-**Delivery order agreed:** implement normal turns first, then add this variant as a selectable game setting. Up to seven players can be connected in either mode. **Recommend simultaneous play for four or more seated players once the variant is available.** The host may choose normal turns; this recommendation changes no rules or card exclusions. See [LOBBY.md](LOBBY.md).
+**Delivery order fulfilled:** normal turns shipped first, followed by the selectable variant in v1.2.0. **Latest designer instruction (30 November 2026): simultaneous actions default for all new online games**, live and asynchronous; normal turns remain selectable. Up to seven players can be connected in either mode. **Recommend simultaneous play for four or more seated players once the variant is available.** The host may choose normal turns; this recommendation changes no rules or card exclusions. See [LOBBY.md](LOBBY.md).
 
 **Simultaneous actions, p14:** remove Cyber Attack from Events and Gravity Drive from Techs. PLAN and ECONOMY remain unchanged. During ACTIONS, every eligible player selects a top token, then assigns it secretly to an unused action slot. **Only token/slot choices are secret.** Reveal together, then players carry out their actions simultaneously; action parameters are not separately committed in secret. Any player can declare a dependency, which switches resolution to the disambiguation order **for all participating players**: MOVE INTO before SETTLE before PRODUCE before ATTACK, with player order where needed.
 
@@ -106,7 +106,7 @@ Online implementation needs separate selection, assignment, reveal, and resoluti
 
 ## Designer rulings — R01–R08 resolved
 
-Source: the designer's follow-up message on 13 November 2026, with subsequent confirmed edge cases recorded below. Keep these rulings versioned with the game content; a machine-readable reference is in [rules-clarifications.json](../catalog/rules-clarifications.json). The local engine implements all 30 Techs and all 30 Events with bidding; remote/simultaneous interactions remain later work.
+Source: the designer's follow-up message on 13 November 2026, with subsequent confirmed edge cases recorded below. Keep these rulings versioned with the game content; a machine-readable reference is in [rules-clarifications.json](../catalog/rules-clarifications.json). The local engine implements all 30 Techs and all 30 Events with bidding; remote play and simultaneous interactions are implemented; designer combination playtesting continues.
 
 | ID | Confirmed ruling | Reference / implementation consequence |
 | --- | --- | --- |
