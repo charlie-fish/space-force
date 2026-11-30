@@ -1,10 +1,10 @@
 # Next development phase
 
-23 November 2026 · Following v1.1.0 online normal turns
+30 November 2026 · Following online normal turns and designer phone testing
 
 Live and asynchronous normal-turn multiplayer, protected public/private rooms, durable/private server state and confirmed dropout handling are implemented. The v1.0.0 local milestone remains unchanged as a reference. The [v1.1 guide](PLAYTEST_CHANGES_1.1.md) explains current scope.
 
-1. **Run a multiplayer playtest across real devices.** Complete two-player and seven-player games using desktop Chrome/Firefox/Safari, iPhone Safari and Android Chrome. Check touch/camera controls, phone sleep, reconnect, device recovery, private bids/Foresight and final scores. Automated DOM/HTTP checks do not establish visual or real-device compatibility.
+1. **Finish the multiplayer alpha checks.** The designer has completed desktop and phone testing. Verify complete two-player and seven-player online games, phone sleep/reconnect, recovery on a second device, pause/idle votes, private bids/Foresight and final scores. Retain a wider browser/device and accessibility matrix; the initial phone playtest is no longer an outstanding handoff.
 2. **Add the selectable simultaneous-action variant.** Preserve secret token/slot choices until reveal, then allow declared dependencies to switch everyone to ordered resolution. Recommend it at four or more seated players once delivered; never enable an unavailable mode. Reuse the protected seats, transaction/retry, projection and pacing service.
 3. **Build the owner administration and feedback milestone.** Expose the persisted game/settings/completion/end-reason/scores/audit records, a change log and managed game-linked feedback. Add separate optional publication-news consent and export with an approved controller/privacy/retention notice. Choose owner authentication and launch policies before collecting addresses.
 4. **Finish the personal first-play tutorial and production readiness.** Retain the current contextual guide; add per-seat progress and useful in-game teaching without delaying opponents. Complete accessibility, browser/device coverage, operational monitoring, capacity tests, retention/cleanup and backup/restore rehearsal.

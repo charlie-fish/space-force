@@ -145,6 +145,27 @@ export async function handleApi(
     )
       throw new ApiError(429, "Please wait before trying another room code.");
     const roomId = await service.resolveRoom(decodeURIComponent(parts[2]));
+    if (
+      request.method === "GET" &&
+      parts.length === 4 &&
+      parts[3] === "identity"
+    ) {
+      if (
+        !(await service.store.limit(
+          `identity:${await digest(peer)}`,
+          service.now(),
+          30,
+          60_000,
+        ))
+      )
+        throw new ApiError(
+          429,
+          "Please wait before looking up another invitation.",
+        );
+      const room = await service.store.get(roomId);
+      if (!room) throw new ApiError(404, "Room not found.");
+      return json({ id: roomId, code: await service.store.roomCode(roomId) });
+    }
     if (request.method === "POST" && parts[3] === "join") {
       if (
         !(await service.store.limit(
@@ -189,6 +210,7 @@ export async function handleApi(
       const state = await service.state(room, member);
       return json({
         room: state.room.id,
+        code: state.room.code,
         status: state.room.status,
         format: state.room.settings.format,
         canAct: state.canAct,

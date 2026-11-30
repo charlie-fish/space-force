@@ -394,18 +394,31 @@ export class OnlineService {
     if (value === undefined) return; // Older clients can keep their existing credentials.
     requireApi(
       typeof value === "string" && isWordCode(normalizeCode(value)),
-      "Enter four rulebook words for the private recovery key.",
+      "Enter three rulebook words for the private recovery key.",
     );
-    await this.store.registerRecovery(
-      await digest(normalizeCode(value)),
-      room,
-      member,
+    const hash = await digest(normalizeCode(value)),
+      existing = await this.store.recovery(hash);
+    if (existing?.roomId === room && existing.memberId === member) return;
+    requireApi(
+      await this.store.limit(
+        `recovery-setup:${room}:${member}`,
+        this.now(),
+        10,
+        1_800_000,
+      ),
+      "Please wait before changing this private recovery code again.",
+      429,
+    );
+    requireApi(
+      await this.store.registerRecovery(hash, room, member),
+      "Private recovery code already in use.",
+      409,
     );
   }
   async recover(value: unknown, newSecret: unknown) {
     requireApi(
       typeof value === "string" && isWordCode(normalizeCode(value)),
-      "Enter the four words of your private recovery key.",
+      "Enter the three words of your private recovery key.",
       401,
     );
     const owner = await this.store.recovery(await digest(normalizeCode(value)));

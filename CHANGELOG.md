@@ -2,10 +2,12 @@
 
 ## Latest update — 2026-11-30
 
+- Shorten invitation and recovery codes to three rulebook words, including existing rooms/seats; retain all earlier codes as aliases. Record the designer’s completed phone playtest and update the next-phase checklist.
+
 - Start the lobby with Pass-and-play, Live Online and Asynchronous Online; reveal only the selected mode's controls and public games.
 - Add peer pause-agreement pop-ups, unanimous pause start, disagreement cancellation and a notification to the requester. Add majority votes to remove an idle player or reset their timer, with stale-ballot protection.
 - Announce newly available online turns in a pop-up; Ok scrolls to Status Box. Move online controls into a strip above it and add Status Box (S) first in the navigation bar.
-- Use four random words from the supplied rulebook for invitations and private recovery. Keep recovery distinct from invitations, retain protected internal session tokens, hash recovery keys, rate-limit lookups and preserve legacy seats/links.
+- Use three random words from the supplied rulebook for invitations and private recovery. Keep recovery distinct from invitations, retain protected internal session tokens, hash recovery keys, rate-limit lookups and preserve legacy seats/links.
 - Preserve expanded online disclosures during polling, view changes and page reloads. Add schema-only invitation/recovery tables without replacing existing game records.
 
 - Clarify the empty-ATTACK confirmation to ask about attacking no Ships or Settlements.

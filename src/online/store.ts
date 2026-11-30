@@ -69,20 +69,41 @@ export class RoomStore {
           room,
         ])
       ).results[0];
-      if (existing) return String(existing.code);
+      if (existing) {
+        const previous = String(existing.code);
+        if (previous.split("-").length === 3) return previous;
+        await this.db.batch([
+          {
+            sql: "INSERT OR IGNORE INTO sf_room_code_aliases(code,room_id) SELECT code,room_id FROM sf_room_codes WHERE room_id=? AND code=?",
+            params: [room, previous],
+          },
+          {
+            sql: "UPDATE OR IGNORE sf_room_codes SET code=? WHERE room_id=? AND code=?",
+            params: [wordCode("room"), room, previous],
+          },
+        ]);
+        continue;
+      }
       await this.db.query(
         "INSERT OR IGNORE INTO sf_room_codes(room_id,code) VALUES(?,?)",
-        [room, wordCode()],
+        [room, wordCode("room")],
       );
     }
     throw Error("Could not assign a room code.");
   }
   async resolveRoom(code: string): Promise<string | null> {
-    const row = (
+    let row = (
       await this.db.query("SELECT room_id FROM sf_room_codes WHERE code=?", [
         code,
       ])
     ).results[0];
+    if (!row)
+      row = (
+        await this.db.query(
+          "SELECT room_id FROM sf_room_code_aliases WHERE code=?",
+          [code],
+        )
+      ).results[0];
     return row ? String(row.room_id) : null;
   }
   async registerRecovery(hash: string, room: string, member: string) {
@@ -91,8 +112,7 @@ export class RoomStore {
       [hash, room, member],
     );
     const owner = await this.recovery(hash);
-    if (!owner || owner.roomId !== room || owner.memberId !== member)
-      throw Error("Please generate another private recovery key.");
+    return Boolean(owner && owner.roomId === room && owner.memberId === member);
   }
   async recovery(
     hash: string,

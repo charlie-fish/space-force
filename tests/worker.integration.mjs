@@ -8,7 +8,11 @@ import worker from "../dist/server/index.js";
 // applied separately, matching hosted migration ownership rather than requests.
 test("the built Worker serves cached assets and uses the migrated D1 binding for protected game transactions", async () => {
   const database = new DatabaseSync(":memory:");
-  for (const migration of ["0000_online", "0001_word_codes"])
+  for (const migration of [
+    "0000_online",
+    "0001_word_codes",
+    "0002_legacy_code_aliases",
+  ])
     database.exec(
       readFileSync(
         new URL(`../drizzle/${migration}.sql`, import.meta.url),

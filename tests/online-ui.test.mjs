@@ -565,7 +565,7 @@ test("turn pop-ups acknowledge into Status Box and toggles survive polls, view c
   }
 });
 
-test("legacy saved seats receive four-word keys without losing their original recovery credentials", async () => {
+test("legacy saved seats receive three-word keys without losing their original recovery credentials", async () => {
   const s = await server(),
     b = browser(s.base);
   try {
@@ -589,21 +589,37 @@ test("legacy saved seats receive four-word keys without losing their original re
         body: JSON.stringify({ name: "Earlier seat", secret, settings }),
       })
     ).json();
-    b.client.remember(state, secret);
+    const oldKey = "planet-action-credits-reserve";
+    const oldInvite = "action-planet-reserve-credits";
+    await s.service.store.db.query(
+      "UPDATE sf_room_codes SET code=? WHERE room_id=?",
+      [oldInvite, state.room.id],
+    );
+    await s.service.registerRecovery(state.room.id, state.you, oldKey);
+    b.client.remember(state, secret, oldKey);
     const session = await b.client.resume(state.room.id);
-    assert.equal(session.recoveryKey.split("-").length, 4);
+    assert.equal(session.recoveryKey.split("-").length, 3);
+    const viaOldInvite = await b.client.join(oldInvite, "Earlier seat");
+    assert.equal(viaOldInvite.snapshot.you, state.you);
+    assert.equal(viaOldInvite.snapshot.room.members.length, 1);
     const other = new OnlineClient(undefined, fetch, s.base);
     const recovered = await other.recover(
       session.recoveryKey.toUpperCase().replaceAll("-", " "),
     );
     assert.equal(recovered.snapshot.you, state.you);
+    assert.equal((await other.recover(oldKey)).snapshot.you, state.you);
+    assert.equal(other.seats[state.room.id].recovery.split("-").length, 3);
     const legacy = await other.recover(`${state.room.id}.${secret}`);
     assert.equal(legacy.snapshot.you, state.you);
     assert.equal(
-      (await b.client.join(state.room.code, "Same browser")).snapshot.you,
+      (await b.client.join(session.snapshot.room.code, "Same browser")).snapshot
+        .you,
       state.you,
     );
-    await assert.rejects(() => other.recover(state.room.code), /invalid/);
+    await assert.rejects(
+      () => other.recover(session.snapshot.room.code),
+      /invalid/,
+    );
   } finally {
     b.close();
     await s.close();
@@ -629,6 +645,42 @@ test("choosing Pass-and-play while online availability loads keeps the chosen se
     assert.equal(b.root.querySelector("#create-room"), null);
   } finally {
     release();
+    b.close();
+    await s.close();
+  }
+});
+
+test("a colliding short recovery code is replaced without duplicating a seat or exposing its owner", async () => {
+  const { freshSecret } = await import("../work/compiled/online/client.js");
+  const s = await server(),
+    a = browser(s.base),
+    b = browser(s.base);
+  try {
+    await Promise.all([a.app.ready, b.app.ready]);
+    const options = {
+      capacity: 2,
+      visibility: "private",
+      format: "async",
+      techPreset: "random",
+      events: "full",
+      responseHours: 48,
+      graceHours: 24,
+    };
+    const host = await a.client.create("One", options);
+    b.client.pendingJoin = {
+      room: host.room,
+      name: "Two",
+      secret: freshSecret(),
+      recovery: host.recoveryKey,
+    };
+    const guest = await b.client.join(host.room, "Two");
+    assert.equal(guest.snapshot.room.members.length, 2);
+    assert.notEqual(guest.recoveryKey, host.recoveryKey);
+    assert.equal(guest.recoveryKey.split("-").length, 3);
+    const resumed = await a.client.recover(host.recoveryKey);
+    assert.equal(resumed.snapshot.you, host.snapshot.you);
+  } finally {
+    a.close();
     b.close();
     await s.close();
   }

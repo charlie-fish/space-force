@@ -116,11 +116,14 @@
     "options_hidden_until_selection": true,
     "only_relevant_options_expanded": true
   },
-  "four_word_codes": {
+  "word_codes": {
     "vocabulary": "../src/online/rulebook-words.json",
     "source": "Space Force rules v1.80",
-    "words": 4,
+    "words": 3,
     "private_recovery_distinct_from_invitation": true,
-    "legacy_credentials_supported": true
+    "legacy_credentials_supported": true,
+    "legacy_word_counts": [
+      4
+    ]
   }
 }

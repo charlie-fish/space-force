@@ -2,12 +2,15 @@
 
 23 November 2026 · v1.1.0 online playtest
 
+Phone playtesting was completed by the designer on 30 November 2026, following desktop testing. The specific device/browser and test coverage have not been recorded.
+
 ## Check now
 
 - [ ] Use [the online play guide](ONLINE_PLAY.md) to create a private live room and an asynchronous room from separate devices. Check invitations, public waiting discovery, Ready/settings resets and correct setup for the actual count.
 - [ ] Confirm new-game options are Random/printed Tech presets and Random/No Events, with no test scenarios and a blank local map code.
 - [ ] Play complete two-player and seven-player games, including Tech/Event combinations and sealed bidding in different submission orders. Verify the agreed round counts and final scores/views.
-- [ ] On iPhone Safari and Android Chrome, test tapping/double-tapping, gestures, small-screen readability, phone sleep, refresh during a decision and reconnect. See [phone instructions](PHONE_TESTING.md). Narrow desktop testing does not replace this.
+- [x] Designer has tested the game on a phone (30 November 2026).
+- [ ] Complete the wider browser/device and accessibility matrix, including phone sleep, refresh during a decision and reconnect. See [phone instructions](PHONE_TESTING.md).
 - [ ] Resume one protected seat in another browser using its private recovery key. Never include that key in feedback. Verify private bids and Foresight from each player's perspective.
 - [ ] Exercise live warning/removal, resignation, delegated mandatory choices, unresolved stack-token removal and last-player victory. Async defaults are confirmed at 48 hours plus 24 hours grace; closing/reopening must not extend the deadline.
 - [ ] Check catch-up history and inspect all five views while another player acts. Report the room format, player count, round/decision and observed behaviour.
@@ -25,7 +28,7 @@ Code and current guide: [repository branch](https://github.com/charlie-fish/spac
 
 ## Following implementation
 
-1. Review multiplayer on real devices, then implement selectable simultaneous secret planning and ordered dependency resolution; recommend it for four or more players when available.
+1. Complete multi-device group/recovery checks alongside implementing selectable simultaneous secret planning and ordered dependency resolution; recommend it for four or more players when available.
 2. Build owner administration for the already-persisted game/audit/results records, feedback and separate consented news export.
 3. Finish personal teaching/accessibility and production operations, then deliver Apple/Android apps using the shared service.
 

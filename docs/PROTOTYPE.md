@@ -20,11 +20,11 @@ The service runs on Node 24 with persistent SQLite or as a Worker with migrated 
 
 ## Validation
 
-All 356 automated checks pass, alongside the separate built-Worker smoke check. The suite retains all rules/Tech/Event, supply-conservation, legacy-save and exact replay checks from v1.0.0, including its 190 completed seeded local games. Added checks cover HTTP authorisation/projections, concurrent seats/bids, reviewed setup, duplicate/lost responses, restart, live and asynchronous timing/voting/pause, delegated/forfeited play and complete seven-player games. Independent DOM clients verify seat recovery, own supply controls, private peeks, final scores and final views. A separate built-Worker smoke test applies committed SQL migrations before exercising D1-backed transactions and cached assets.
+Automated rules, DOM and HTTP checks pass, alongside the separate built-Worker smoke check. The suite retains all rules/Tech/Event, supply-conservation, legacy-save and exact replay checks from v1.0.0, including its 190 completed seeded local games. Added checks cover HTTP authorisation/projections, concurrent seats/bids, reviewed setup, duplicate/lost responses, restart, live and asynchronous timing/voting/pause, delegated/forfeited play and complete seven-player games. Independent DOM clients verify seat recovery, own supply controls, private peeks, final scores and final views. A separate built-Worker smoke test applies committed SQL migrations before exercising D1-backed transactions and cached assets.
 
 Strict TypeScript, static/portable builds, artwork references and the initial compressed-load budget are checked. GitHub Actions runs the suite, packaging and Worker adapter checks. Historical version guides retain their original validation counts; v1.1 adds service and interface coverage.
 
-Visual browser/device QA has not been completed in this environment: the managed browser helper is unavailable. DOM/API checks are not a Safari/Android visual or gesture test. Use [PHONE_TESTING.md](PHONE_TESTING.md) and the [review checklist](REVIEW_CHECKLIST.md).
+The designer reports completing phone playtesting on 30 November 2026, following desktop testing. Device/browser details and the extent of coverage were not specified. The managed browser helper remains unavailable in this environment; automated DOM/API checks do not certify the full Safari/Android or accessibility matrix. Use [PHONE_TESTING.md](PHONE_TESTING.md) and the [review checklist](REVIEW_CHECKLIST.md).
 
 ## Remaining product scope
 

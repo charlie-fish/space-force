@@ -8,4 +8,5 @@ export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS sf_limits (bucket TEXT PRIMARY KEY, reset_at INTEGER NOT NULL, count INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS sf_room_codes (room_id TEXT PRIMARY KEY, code TEXT NOT NULL UNIQUE)`,
   `CREATE TABLE IF NOT EXISTS sf_recovery (recovery_hash TEXT PRIMARY KEY, room_id TEXT NOT NULL, member_id TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS sf_room_code_aliases (code TEXT PRIMARY KEY, room_id TEXT NOT NULL)`,
 ];

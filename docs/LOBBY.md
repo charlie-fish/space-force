@@ -6,7 +6,7 @@ Current behaviour and credentials: [online guide](ONLINE_PLAY.md). Automatic abs
 
 ## Current entry flow
 
-Start with three visible choices: Pass-and-play, Live Online and Asynchronous Online. Keep setup, joining, recovery and public lists hidden until a mode is chosen; show only that mode’s relevant controls/games. Invitations and private recovery use separate four-word rulebook phrases, with legacy links and seats supported.
+Start with three visible choices: Pass-and-play, Live Online and Asynchronous Online. Keep setup, joining, recovery and public lists hidden until a mode is chosen; show only that mode’s relevant controls/games. Invitations and private recovery use separate three-word rulebook phrases, with legacy links and seats supported.
 
 ## Confirmed scope
 

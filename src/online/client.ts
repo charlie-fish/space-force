@@ -40,6 +40,10 @@ const commandId = () =>
   Array.from(crypto.getRandomValues(new Uint8Array(16)))
     .map((n) => n.toString(16).padStart(2, "0"))
     .join("");
+const recoveryConflict = (error: unknown) =>
+  error instanceof ConnectionError &&
+  error.status === 409 &&
+  error.message === "Private recovery code already in use.";
 export class OnlineClient {
   readonly seats: Record<string, SeatRecord> = {};
   private pendingJoin: {
@@ -166,8 +170,12 @@ export class OnlineClient {
               undefined,
               record.secret,
             )
-          ).data as { canAct: boolean; status: string };
-          Object.assign(record, { yourTurn: info.canAct, status: info.status });
+          ).data as { canAct: boolean; status: string; code?: string };
+          Object.assign(record, {
+            yourTurn: info.canAct,
+            status: info.status,
+            code: info.code ?? record.code,
+          });
         }),
     );
     this.save();
@@ -203,14 +211,7 @@ export class OnlineClient {
         recovery: wordCode(),
       };
     const join = this.pendingJoin;
-    const snapshot = (
-      await this.request("/rooms", "POST", {
-        name,
-        settings,
-        secret: join.secret,
-        recovery: join.recovery,
-      })
-    ).data as OnlineSnapshot;
+    const snapshot = await this.joinRequest("/rooms", join);
     this.remember(snapshot, join.secret, join.recovery);
     this.pendingJoin = null;
     return new RoomSession(this, snapshot.room.id, snapshot);
@@ -222,6 +223,13 @@ export class OnlineClient {
     );
     if (previous) return this.resume(previous.room);
     if (this.seats[room]) return this.resume(room);
+    if (!/^[a-f0-9-]{36}$/.test(room)) {
+      room = (
+        (await this.request(`/rooms/${encodeURIComponent(room)}/identity`))
+          .data as { id: string }
+      ).id;
+      if (this.seats[room]) return this.resume(room);
+    }
     if (
       !this.pendingJoin ||
       this.pendingJoin.room !== room ||
@@ -234,16 +242,36 @@ export class OnlineClient {
         recovery: wordCode(),
       };
     const join = this.pendingJoin;
-    const snapshot = (
-      await this.request(`/rooms/${room}/join`, "POST", {
-        name,
-        secret: join.secret,
-        recovery: join.recovery,
-      })
-    ).data as OnlineSnapshot;
+    const snapshot = await this.joinRequest(`/rooms/${room}/join`, join);
     this.remember(snapshot, join.secret, join.recovery);
     this.pendingJoin = null;
     return new RoomSession(this, snapshot.room.id, snapshot);
+  }
+  private async joinRequest(
+    path: string,
+    join: {
+      name: string;
+      secret: string;
+      recovery: string;
+      settings?: RoomSettings;
+    },
+  ): Promise<OnlineSnapshot> {
+    for (let attempt = 0; attempt < 8; attempt++) {
+      try {
+        return (
+          await this.request(path, "POST", {
+            name: join.name,
+            settings: join.settings,
+            secret: join.secret,
+            recovery: join.recovery,
+          })
+        ).data as OnlineSnapshot;
+      } catch (error) {
+        if (!recoveryConflict(error) || attempt === 7) throw error;
+        join.recovery = wordCode(); // Keep the original seat token so a retry cannot claim a second seat.
+      }
+    }
+    throw new ConnectionError("Please try joining again.");
   }
   async resume(room: string): Promise<RoomSession> {
     const record = this.seats[room];
@@ -261,16 +289,23 @@ export class OnlineClient {
   }
   private async ensureRecovery(room: string) {
     const record = this.seats[room];
-    if (!record.recovery) {
-      const recovery = wordCode();
-      await this.request(
-        `/rooms/${room}/recovery`,
-        "POST",
-        { key: recovery },
-        record.secret,
-      );
-      record.recovery = recovery;
-      this.save();
+    if (!record.recovery || record.recovery.split("-").length !== 3) {
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const recovery = wordCode();
+        try {
+          await this.request(
+            `/rooms/${room}/recovery`,
+            "POST",
+            { key: recovery },
+            record.secret,
+          );
+          record.recovery = recovery;
+          this.save();
+          return;
+        } catch (error) {
+          if (!recoveryConflict(error) || attempt === 7) throw error;
+        }
+      }
     }
   }
   async recover(value: string): Promise<RoomSession> {
@@ -281,6 +316,7 @@ export class OnlineClient {
         await this.request("/recover", "POST", { key: words, secret: token })
       ).data as OnlineSnapshot;
       this.remember(snapshot, token, words);
+      await this.ensureRecovery(snapshot.room.id);
       return new RoomSession(this, snapshot.room.id, snapshot);
     }
     const [room, secret] = value.trim().split(".");

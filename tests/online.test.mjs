@@ -810,7 +810,7 @@ test("idle voters can reset either pacing's timer by majority and stale ballots 
   }
 });
 
-test("four rulebook words identify invitations and private recovery independently, retaining old credentials", async () => {
+test("three rulebook words identify invitations and private recovery independently, retaining old credentials", async () => {
   const { wordCode, isWordCode } =
     await import("../work/compiled/online/codes.js");
   const db = sqliteStore(),
@@ -825,6 +825,8 @@ test("four rulebook words identify invitations and private recovery independentl
       settings: settings(),
     });
     assert.ok(isWordCode(state.room.code));
+    assert.equal(state.room.code.split("-").length, 3);
+    assert.equal(recovery.split("-").length, 3);
     assert.notEqual(state.room.code, recovery);
     assert.equal(await api.resolveRoom(state.room.code), state.room.id);
     assert.equal(await api.resolveRoom(state.room.id), state.room.id);
@@ -863,6 +865,29 @@ test("an existing room's unanswered legacy pause keeps its proposer and accepts 
         agree: true,
       });
     assert.equal(state.paused, true);
+  } finally {
+    t.close();
+  }
+});
+
+test("three-word room codes replace existing four-word invitations while preserving the old link", async () => {
+  const { wordCode } = await import("../work/compiled/online/codes.js");
+  const t = await table(2);
+  try {
+    const old = wordCode() + "-planet";
+    await t.db.store.db.query(
+      "UPDATE sf_room_codes SET code=? WHERE room_id=?",
+      [old, t.roomId],
+    );
+    const [a, b] = await Promise.all([
+      t.api.get(t.roomId, t.players[0].id),
+      t.api.get(t.roomId, t.players[1].id),
+    ]);
+    assert.equal(a.room.code.split("-").length, 3);
+    assert.equal(a.room.code, b.room.code);
+    assert.equal(await t.api.resolveRoom(old), t.roomId);
+    assert.equal(await t.api.resolveRoom(a.room.code), t.roomId);
+    assert.equal(a.game.revision, 0);
   } finally {
     t.close();
   }

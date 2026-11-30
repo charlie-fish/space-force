@@ -37,7 +37,8 @@ Review priorities and next steps: [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md).
 - [x] C01–C04 confirmed by the designer; record them with R01–R08 in the rules catalogue.
 - [x] Implement home double-click/double-tap, inline Foresight/Flexible Economy, resumable Reserve-limited effects, Filibuster stack-position labels, Sabotage contrast/X reset/minimum payment and corrected Death Sun groups. See [the 0.16 guide](PLAYTEST_CHANGES_0.16.md).
 - [ ] Designer-playtest combined Tech/Event interactions in online rooms and later simultaneous mode. The three test scenarios are retired from new-game setup at the designer’s request.
-- [ ] Complete formal browser/phone and accessibility playtests. The designer has tested desktop/narrow-window layouts; a real Safari phone run remains outstanding. See [phone instructions](PHONE_TESTING.md) and [validation](PROTOTYPE.md#validation).
+- [x] Designer completed phone playtesting, following desktop testing (30 November 2026). Device/browser and detailed coverage were not specified.
+- [ ] Complete broader browser/device, accessibility and multiplayer recovery checks; the initial phone check is now done. See [phone instructions](PHONE_TESTING.md) and [validation](PROTOTYPE.md#validation).
 - [x] Implement the confirmed five-minute majority-removal core with reviewed phase handling, skipped turns, audit records, and automatic last-player victory.
 
 - [ ] Complete the personal first-play tutorial in [TUTORIAL.md](TUTORIAL.md). An initial skippable/replayable local phase guide is implemented. Reminder issue #1 stays closed; per-seat progress and later multiplayer teaching remain outstanding.
