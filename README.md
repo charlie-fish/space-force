@@ -2,7 +2,7 @@
 
 A browser implementation of Charlie Fish's board game for **2–7 players**, on desktop or phone.
 
-**v1.2.0: simultaneous online actions.** Create private invitations or public waiting games, play live or asynchronously, and resume your protected seat on another device. Local pass-and-play remains available. All 30 Techs and 30 Events are implemented. Live and asynchronous rooms default to simultaneous actions; normal turns remain selectable. Apple/Android apps remain later milestones.
+**v1.2.1: simultaneous online actions.** Create private invitations or public waiting games, play live or asynchronously, and resume your protected seat on another device. Local pass-and-play remains available. All 30 Techs and 30 Events are implemented. Live and asynchronous rooms default to simultaneous actions; normal turns remain selectable. Apple/Android apps remain later milestones.
 
 ## Play and setup
 
@@ -10,7 +10,7 @@ Choose **Random Techs** (default) or Family, Aggressive, Cunning, Economic or Pe
 
 Choose Pass-and-play, Live Online or Asynchronous Online first; the lobby then reveals that mode’s setup and joining controls. Invitations and private recovery keys each use three random rulebook words, with existing links/seats retained. Use the lobby to create a room, join a public waiting game, or enter a private invitation. Everyone reviews the settings and presses Ready; the host starts with the reviewed roster. The actual player count determines the board: Asimov is the six-player centre and Adams is the seven-player centre/home. Two/three players have ten Events and six normal rounds; four to seven have eight and five rounds. Ragnarök can shorten play.
 
-During simultaneous ACTIONS, eligible players lock only a token and slot privately, reveal together, then review dependencies and choose action details publicly. A dependency orders the whole group MOVE INTO, SETTLE, PRODUCE, ATTACK, breaking ties in player order. Gravity Drive and Cyber Attack are excluded, with legal preset replacements. Existing rooms retain normal turns. See [the simultaneous playtest guide](docs/PLAYTEST_CHANGES_1.2.md).
+During simultaneous ACTIONS, eligible players lock only a token and slot privately, reveal together, then review dependencies and choose action details publicly. MOVE INTO, SETTLE and PRODUCE resolve in parallel first, including their follow-up effects; ATTACK actions then resolve in parallel. Waiting attackers see an explanation and receive their response clock when unlocked. A dependency orders the whole group MOVE INTO, SETTLE, PRODUCE, ATTACK, breaking ties in player order. Gravity Drive and Cyber Attack are excluded, with legal preset replacements. Existing rooms retain normal turns. See [the simultaneous playtest guide](docs/PLAYTEST_CHANGES_1.2.md).
 
 Live games use the confirmed five-minute idle policy. Asynchronous rooms default to the designer-confirmed **48-hour response window plus 24-hour grace period**, configurable before starting. Eligible removal requires a strict majority of eligible other players; disconnection alone never forfeits a game. See [online play and recovery](docs/ONLINE_PLAY.md).
 

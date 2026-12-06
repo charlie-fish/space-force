@@ -27,9 +27,14 @@ export function restoreGame(value: unknown): Game {
     reserveRecoveryFrom?: number;
     confirmedTechRulesFrom?: number;
   };
-  if (["0.22.0", "1.0.0", "1.1.0"].includes(stored.engine)) {
+  if (["0.22.0", "1.0.0", "1.1.0", "1.2.0"].includes(stored.engine)) {
     // Additive online-mode fields preserve normal-turn saves and their committed history.
     const compatible: Game = { ...(value as Game), engine: RELEASE_VERSION };
+    if (
+      compatible.config.actionMode === "simultaneous" &&
+      compatible.simultaneousAttackOrderFrom === undefined
+    )
+      compatible.simultaneousAttackOrderFrom = compatible.revision;
     assertInvariants(compatible);
     return compatible;
   }

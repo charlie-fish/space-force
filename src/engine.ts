@@ -218,6 +218,9 @@ function initializeGame(
     reserveRecoveryFrom: 0,
     confirmedTechRulesFrom: 0,
     activeReserveChecksFrom: 0,
+    ...(config.actionMode === "simultaneous"
+      ? { simultaneousAttackOrderFrom: 0 }
+      : {}),
   };
   g.players = Array.from({ length: count }, (_, id) => ({
     id,
@@ -2750,7 +2753,8 @@ export function applyCommand(
     "The game changed. Refresh your choices.",
   );
   requireRule(
-    (actor === state.turn ||
+    ((actor === state.turn &&
+      (!state.simultaneous || command.type === "forfeit")) ||
       simultaneousOwners(state).includes(actor) ||
       (command.type === "simDependency" &&
         canDeclareDependency(state, actor)) ||
@@ -3440,6 +3444,7 @@ export function replayGame(
     | "reserveRecoveryFrom"
     | "confirmedTechRulesFrom"
     | "activeReserveChecksFrom"
+    | "simultaneousAttackOrderFrom"
   > &
     Partial<Pick<Game, "initialEventCards">>,
 ): Game {
@@ -3466,6 +3471,13 @@ export function replayGame(
     record.activeReserveChecksFrom,
     record.commands.length,
   );
+  if (record.simultaneousAttackOrderFrom === undefined)
+    delete game.simultaneousAttackOrderFrom;
+  else
+    game.simultaneousAttackOrderFrom = integer(
+      record.simultaneousAttackOrderFrom,
+      record.commands.length,
+    );
   for (const { actor, command } of record.commands)
     game = applyCommand(game, actor, command);
   return game;
@@ -3685,6 +3697,8 @@ export function assertInvariants(g: Game) {
   integer(g.reserveRecoveryFrom, Number.MAX_SAFE_INTEGER);
   integer(g.confirmedTechRulesFrom, Number.MAX_SAFE_INTEGER);
   integer(g.activeReserveChecksFrom, Number.MAX_SAFE_INTEGER);
+  if (g.simultaneousAttackOrderFrom !== undefined)
+    integer(g.simultaneousAttackOrderFrom, Number.MAX_SAFE_INTEGER);
   if (g.pending?.kind === "reserve") {
     const recovery = g.pending;
     requireRule(

@@ -1,5 +1,11 @@
 # Change log
 
+## 1.2.1 — 2026-12-06
+
+- Resolve simultaneous MOVE INTO, SETTLE and PRODUCE actions in parallel first, including their complete follow-up chains; then unlock all ATTACK actions in parallel. Declared dependencies retain full action/player order.
+- Tell waiting attackers why their action is unavailable and start their response clocks only when ATTACK becomes available. Clear obsolete waiting-attack clocks when upgrading an ongoing room.
+- Preserve v1.2 committed history and replay; already-started ATTACK effects may finish while new ATTACK actions wait. Update contextual help and the simultaneous guide.
+
 ## 1.2.0 — 2026-11-30
 
 - Default new Live Online and Asynchronous Online rooms to simultaneous actions, with normal turns selectable and existing rooms/saves preserved.

@@ -257,6 +257,8 @@ export interface Game {
   reserveRecoveryFrom: number;
   confirmedTechRulesFrom: number;
   activeReserveChecksFrom: number;
+  /** Preserve historical simultaneous ATTACK timing before this revision. */
+  simultaneousAttackOrderFrom?: number;
   endReason?: "last_player_remaining";
   forfeitCycle?: { round: number; phase: Phase; first: number };
   simultaneous?: Simultaneous;

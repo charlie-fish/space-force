@@ -24,6 +24,31 @@ const top = (g: Game, player: number) =>
 export const simultaneousMode = (g: Game) =>
   g.config.actionMode === "simultaneous";
 
+function otherActionsBeforeAttacks(g: Game): number[] {
+  const s = g.simultaneous;
+  if (
+    !s ||
+    s.stage !== "resolve" ||
+    g.simultaneousAttackOrderFrom === undefined ||
+    g.revision < g.simultaneousAttackOrderFrom
+  )
+    return [];
+  return s.participants.filter(
+    (id) => !s.frames[id].done && s.choices[id].action !== "attack",
+  );
+}
+
+export function attackWaitingFor(g: Game, owner: number): number[] {
+  const s = g.simultaneous,
+    frame = s?.frames[owner];
+  return s?.choices[owner]?.action === "attack" &&
+    frame &&
+    !frame.started &&
+    !frame.done
+    ? otherActionsBeforeAttacks(g)
+    : [];
+}
+
 export function simultaneousOwners(g: Game): number[] {
   const s = g.simultaneous;
   if (!s) return [];
@@ -35,7 +60,13 @@ export function simultaneousOwners(g: Game): number[] {
   const owners = s.participants.filter(
     (id) => s.frames[id] && !s.frames[id].done,
   );
-  if (!s.ordered) return owners;
+  if (!s.ordered) {
+    if (!otherActionsBeforeAttacks(g).length) return owners;
+    // Finish already-committed historical ATTACK effects, but do not start new ones.
+    return owners.filter(
+      (id) => s.choices[id].action !== "attack" || s.frames[id].started,
+    );
+  }
   const position = (id: number) =>
     (id - g.first + g.players.length) % g.players.length;
   owners.sort(

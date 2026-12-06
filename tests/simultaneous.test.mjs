@@ -12,9 +12,129 @@ import {
 import {
   actionView,
   simultaneousOwners,
+  attackWaitingFor,
 } from "../work/compiled/simultaneous.js";
+import oldAttack from "./fixtures/v1.2-parallel-attack-checkpoint.json" with { type: "json" };
+import { restoreGame } from "../work/compiled/persistence.js";
 
 import { planned, choose, ready, simBot } from "./sim-helpers.mjs";
+
+test("MOVE INTO, SETTLE and PRODUCE run together, then all ATTACK actions unlock together after complete effect chains", () => {
+  let g = planned(5);
+  tech(g, 3, "population-explosion");
+  for (const [owner, slot] of [
+    [0, "attack"],
+    [1, "move"],
+    [2, "settle"],
+    [3, "produce"],
+    [4, "attack"],
+  ])
+    g = applyCommand(g, owner, {
+      type: "simSelect",
+      system: g.players[owner].home,
+      slot,
+    });
+  g = ready(g);
+  assert.deepEqual(simultaneousOwners(g), [1, 2, 3]);
+  for (const owner of [0, 4]) {
+    assert.deepEqual(attackWaitingFor(g, owner), [1, 2, 3]);
+    // Even a historical canonical cursor cannot authorise a blocked attacker.
+    assert.throws(
+      () =>
+        applyCommand({ ...g, turn: owner }, owner, {
+          type: "resolve",
+          ...g.simultaneous.choices[owner],
+          invest: true,
+        }),
+      /turn/,
+    );
+  }
+  g = applyCommand(g, 3, { type: "resolve", ...g.simultaneous.choices[3] });
+  assert.ok(actionView(g, 3).pending);
+  for (const owner of [2, 1])
+    g = applyCommand(g, owner, {
+      type: "resolve",
+      ...g.simultaneous.choices[owner],
+      invest: true,
+    });
+  assert.deepEqual(simultaneousOwners(g), [3]);
+  assert.deepEqual(attackWaitingFor(g, 0), [3]);
+  for (let n = 0; g.simultaneous.frames[3].done === false && n < 30; n++)
+    g = applyCommand(g, 3, botCommand(actionView(g, 3)));
+  assert.deepEqual(simultaneousOwners(g), [0, 4]);
+  for (const owner of [4, 0])
+    g = applyCommand(g, owner, {
+      type: "resolve",
+      ...g.simultaneous.choices[owner],
+      invest: true,
+    });
+  assert.equal(g.simultaneous.wave, 2);
+});
+
+test("an all-ATTACK group can resolve immediately without a declaration or player-order queue", () => {
+  let g = ready(choose(planned(3), ["attack"]));
+  assert.deepEqual(simultaneousOwners(g), [0, 1, 2]);
+  assert.deepEqual(attackWaitingFor(g, 0), []);
+  g = applyCommand(g, 2, {
+    type: "resolve",
+    ...g.simultaneous.choices[2],
+    invest: true,
+  });
+  assert.deepEqual(simultaneousOwners(g), [0, 1]);
+});
+
+test("a genuine v1.2 early-ATTACK checkpoint keeps exact history while its remaining attacks adopt the new barrier", () => {
+  assert.equal(oldAttack.engine, "1.2.0");
+  const restored = restoreGame(structuredClone(oldAttack));
+  assert.deepEqual(restored, {
+    ...oldAttack,
+    engine: "1.2.1",
+    simultaneousAttackOrderFrom: oldAttack.revision,
+  });
+  assert.deepEqual(replayGame(restored), restored);
+  assert.deepEqual(simultaneousOwners(restored), [1]);
+  assert.throws(
+    () =>
+      applyCommand(restored, 2, {
+        type: "resolve",
+        ...restored.simultaneous.choices[2],
+        invest: true,
+      }),
+    /turn/,
+  );
+  const next = applyCommand(restored, 1, {
+    type: "resolve",
+    ...restored.simultaneous.choices[1],
+    invest: true,
+  });
+  assert.deepEqual(simultaneousOwners(next), [2]);
+  assert.deepEqual(replayGame(next), next);
+});
+
+test("a historical ATTACK already in progress can finish its committed effects while new ATTACK actions wait", () => {
+  let g = planned(3);
+  delete g.simultaneousAttackOrderFrom;
+  tech(g, 0, "cloaking");
+  for (const [owner, slot] of [
+    [0, "attack"],
+    [1, "produce"],
+    [2, "attack"],
+  ])
+    g = applyCommand(g, owner, {
+      type: "simSelect",
+      system: g.players[owner].home,
+      slot,
+    });
+  g = ready(g);
+  g = applyCommand(g, 0, { type: "resolve", ...g.simultaneous.choices[0] });
+  assert.ok(actionView(g, 0).pending);
+  g.simultaneousAttackOrderFrom = g.revision;
+  assert.deepEqual(simultaneousOwners(g), [0, 1]);
+  assert.deepEqual(attackWaitingFor(g, 0), []);
+  assert.deepEqual(attackWaitingFor(g, 2), [1]);
+  g = applyCommand(g, 0, botCommand(actionView(g, 0)));
+  assert.deepEqual(simultaneousOwners(g), [1]);
+});
 
 test("choices reserve slots only on reveal, then independently resolve one shared turn", () => {
   let g = planned(7),

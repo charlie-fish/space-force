@@ -286,6 +286,37 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
       );
     }
     assert.equal((await snapshot(0)).simultaneous.wave, 2);
+    for (const [owner, slot] of [
+      [0, "attack"],
+      [1, "move"],
+    ]) {
+      const state = await snapshot(owner);
+      await commit(
+        owner,
+        { type: "simSelect", system: state.game.players[owner].home, slot },
+        state,
+      );
+    }
+    for (const owner of [0, 1])
+      await commit(owner, { type: "simReady", dependency: false });
+    const waiting = await snapshot(0);
+    assert.equal(waiting.canAct, false);
+    assert.deepEqual(waiting.simultaneous.attackWaitingFor, [1]);
+    const moving = await snapshot(1);
+    await commit(
+      1,
+      { type: "resolve", ...moving.simultaneous.choices[1], invest: true },
+      moving,
+    );
+    const attacking = await snapshot(0);
+    assert.equal(attacking.canAct, true);
+    assert.deepEqual(attacking.simultaneous.attackWaitingFor, []);
+    await commit(
+      0,
+      { type: "resolve", ...attacking.simultaneous.choices[0], invest: true },
+      attacking,
+    );
+    assert.equal((await snapshot(0)).simultaneous.wave, 3);
   } finally {
     database.close();
   }

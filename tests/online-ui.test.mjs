@@ -151,6 +151,85 @@ test("online mode defaults to simultaneous actions and retains a normal-turn cho
   }
 });
 
+test("ATTACK players see the waiting message and receive their turn only after MOVE INTO, SETTLE and PRODUCE finish", async () => {
+  const s = await server(),
+    a = browser(s.base),
+    b = browser(s.base);
+  try {
+    const room = await startTwo(a, b, "async", "simultaneous");
+    for (const c of [a, b]) c.app.getSession().stop();
+    let record = await s.service.store.get(room);
+    while (["homes", "plan"].includes(record.game.phase)) {
+      const g = record.game,
+        c = [a, b][g.turn],
+        session = c.app.getSession();
+      await session.refresh();
+      await session.submit(
+        g.phase === "homes"
+          ? botCommand(g)
+          : { type: "plan", system: g.players[g.turn].home },
+        g.revision,
+        { intent: true, reserve: true },
+      );
+      record = await s.service.store.get(room);
+    }
+    await Promise.all([a, b].map((c) => c.app.getSession().refresh()));
+    for (const [owner, c] of [a, b].entries()) {
+      c.click(
+        `#galaxy .system[data-system="${record.game.players[owner].home}"]`,
+      );
+      c.click(
+        `[data-action="select-action"][data-kind="${owner === 0 ? "attack" : "produce"}"]`,
+      );
+      c.click('[data-action="sim-lock"]');
+      await eventually(() =>
+        c.app.getSession().snapshot.simultaneous.locked.includes(owner),
+      );
+    }
+    await a.app.getSession().refresh();
+    a.click('[data-action="sim-ready"]');
+    await eventually(() =>
+      a.app.getSession().snapshot.simultaneous.reviewed.includes(0),
+    );
+    b.click('[data-action="sim-ready"]');
+    await eventually(
+      () => b.app.getSession().snapshot.simultaneous.stage === "resolve",
+    );
+    await a.app.getSession().refresh();
+    assert.equal(a.app.getSession().snapshot.canAct, false);
+    assert.match(
+      a.root.querySelector(".turn-instruction").textContent,
+      /Wait until all MOVE INTO, SETTLE and PRODUCE actions have been fully resolved/,
+    );
+    assert.match(
+      a.root.querySelector(".simultaneous-turn").textContent,
+      /before resolving your ATTACK action/,
+    );
+    assert.equal(a.root.querySelector('[data-action="commit-action"]'), null);
+    assert.equal(a.root.querySelector('[data-action="online-turn-ok"]'), null);
+    b.click('[data-check="invest"]');
+    b.click('[data-action="commit-action"]');
+    await eventually(() =>
+      b.app.getSession().snapshot.simultaneous.completed.includes(1),
+    );
+    await a.app.getSession().refresh();
+    assert.equal(a.app.getSession().snapshot.canAct, true);
+    assert.ok(a.root.querySelector('[data-action="online-turn-ok"]'));
+    a.click('[data-action="online-turn-ok"]');
+    assert.ok(a.root.querySelector('[data-action="commit-action"]'));
+    assert.doesNotMatch(
+      a.root.querySelector(".turn-instruction").textContent,
+      /Wait until all/,
+    );
+    a.click('[data-action="commit-action"]');
+    await eventually(() => a.app.getSession().snapshot.simultaneous.wave === 2);
+  } finally {
+    a.close();
+    b.close();
+    await s.close();
+  }
+});
+
 test("two interfaces lock private choices, review the reveal and keep an independent Produce draft during peer updates", async () => {
   const s = await server(),
     a = browser(s.base),

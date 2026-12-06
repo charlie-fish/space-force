@@ -1,4 +1,4 @@
-# Online play and hosting — v1.2.0
+# Online play and hosting — v1.2.1
 
 30 November 2026. New live and asynchronous rooms default to simultaneous actions, with normal turns selectable. Existing rooms keep their recorded mode. Local pass-and-play keeps normal turns. See [simultaneous controls and checks](PLAYTEST_CHANGES_1.2.md).
 
@@ -17,11 +17,11 @@ A public directory lists waiting games with free seats and a connected participa
 
 PLAN and ECONOMY are unchanged. Each ACTIONS turn, every player with a top token chooses its system and an unused slot, then presses **Lock secret choice**. Other players see readiness only. Once everyone locks, all token/slot choices are revealed and reserved; quantities and targets are chosen afterward.
 
-Review the revealed group and press **Ready to act**, or **Declare dependency**. Any participant may declare a dependency until the first action starts. A dependency orders the whole group MOVE INTO, SETTLE, PRODUCE, ATTACK; ties follow current player order. Otherwise each player resolves their action and nested Tech/Explore decisions independently. All must finish before the next shared turn begins. Flexibility's beneficiary chooses the performed action publicly during review.
+Review the revealed group and press **Ready to act**, or **Declare dependency**. Any participant may declare a dependency until the first action starts. A dependency orders the whole group MOVE INTO, SETTLE, PRODUCE, ATTACK; ties follow current player order. Otherwise MOVE INTO, SETTLE and PRODUCE resolve in parallel, including their full nested Tech/Explore/Reserve chains. Only when they finish do all ATTACK actions become available in parallel. Waiting attackers receive a clear message and no action-response clock until unlocked. All must finish before the next shared turn begins. Flexibility's beneficiary chooses the performed action publicly during review.
 
 Gravity Drive and Cyber Attack are removed. Presets replace an excluded Tech with a random distinct legal value-2/3 Tech. Insurance rewards a blocked player once per shared turn while their tokens remain; resolve these rewards in player order before secret choices. Players exposed by removing a top token act on the next shared turn. Removed players' necessary pending decisions are delegated, and unstarted choices are skipped.
 
-Each newly available choice/review/effect has its own response deadline. Another player's command does not reset yours or erase your draft. Online pause, removal, seat recovery, hidden-information and commit rules continue to apply.
+Each newly available choice/review/effect has its own response deadline. Another player's command does not reset yours or erase your draft. Existing v1.2 games adopt the timing rule for unstarted attacks; committed history and already-started effects remain intact. Online pause, removal, seat recovery, hidden-information and commit rules continue to apply.
 
 ## Timing and removal
 

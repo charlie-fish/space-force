@@ -13,6 +13,7 @@ import {
 import type { Command, Game } from "../types.js";
 import {
   actionView,
+  attackWaitingFor,
   canDeclareDependency,
   simultaneousKey,
   simultaneousOwners,
@@ -467,6 +468,8 @@ export class OnlineService {
       presence = await this.store.presences(room.id),
       member = memberOf(room, viewer),
       game = room.game;
+    // Older saves may contain clocks for ATTACK choices that must now wait.
+    syncClocks(room, now);
     const owners = game ? decisionOwners(game) : [],
       owner = game
         ? owners.find((o) => decisionActor(game, o) === member.playerId)
@@ -535,6 +538,8 @@ export class OnlineService {
                   owner !== undefined && Boolean(s.frames[owner]?.started),
                 canDeclareDependency:
                   self !== null && canDeclareDependency(game, self),
+                attackWaitingFor:
+                  self === null ? [] : attackWaitingFor(game, self),
               };
             })(),
           }
@@ -873,6 +878,7 @@ export class OnlineService {
         previous = room.version,
         g = room.game,
         now = this.now();
+      syncClocks(room, now);
       requireApi(
         g && room.status !== "waiting",
         "The game has not started.",
@@ -1036,6 +1042,7 @@ export class OnlineService {
         "This seat has forfeited.",
         403,
       );
+      syncClocks(room, now);
       if (action === "ack-presence") {
         return this.state(await this.touch(room, who, true), who);
       }

@@ -80,6 +80,126 @@ async function lock(r, owner, slot = "produce", snapshot) {
   );
 }
 
+test("the server blocks early ATTACK commands and starts all attackers' async clocks only after the other actions finish", async () => {
+  const r = await room(5, "async");
+  try {
+    await toActions(r);
+    for (const [owner, slot] of [
+      [0, "attack"],
+      [1, "move"],
+      [2, "produce"],
+      [3, "settle"],
+      [4, "attack"],
+    ])
+      await lock(r, owner, slot);
+    for (let owner = 0; owner < 5; owner++)
+      await send(r, owner, { type: "simReady", dependency: false });
+    // An ongoing v1.2 room could already have running clocks for its attackers.
+    const legacy = await r.db.store.get(r.id);
+    legacy.game.engine = "1.2.0";
+    delete legacy.game.simultaneousAttackOrderFrom;
+    for (const owner of [0, 4])
+      legacy.clocks[r.seats[owner]] = {
+        key: `sim:1:1:resolve:${owner}:0`,
+        since: r.time.now - 100 * 3_600_000,
+        pauseBaseline: 0,
+      };
+    await r.db.store.save(legacy, legacy.version, crypto.randomUUID());
+    const before = await Promise.all(
+      r.seats.map((seat) => r.api.get(r.id, seat)),
+    );
+    assert.deepEqual(
+      before.map((s) => s.canAct),
+      [false, true, true, true, false],
+    );
+    for (const owner of [0, 4]) {
+      assert.deepEqual(before[owner].simultaneous.attackWaitingFor, [1, 2, 3]);
+      assert.ok(!before[owner].clocks.some((c) => c.playerId === owner));
+      assert.equal(
+        before[owner].removals.find((v) => v.memberId === r.seats[owner])
+          .eligible,
+        false,
+      );
+      await assert.rejects(
+        () =>
+          send(
+            r,
+            owner,
+            {
+              type: "resolve",
+              ...before[owner].simultaneous.choices[owner],
+              invest: true,
+            },
+            before[owner],
+          ),
+        /not your decision/,
+      );
+    }
+    r.time.now += 49 * 3_600_000;
+    for (const owner of [3, 1, 2]) {
+      const s = await r.api.get(r.id, r.seats[owner]);
+      await send(
+        r,
+        owner,
+        { type: "resolve", ...s.simultaneous.choices[owner], invest: true },
+        s,
+      );
+    }
+    const attacks = await Promise.all(
+      [0, 4].map((owner) => r.api.get(r.id, r.seats[owner])),
+    );
+    for (const s of attacks) {
+      assert.equal(s.canAct, true);
+      assert.deepEqual(s.simultaneous.attackWaitingFor, []);
+      assert.equal(
+        s.clocks.find((c) => c.playerId === s.playerId).dueAt,
+        r.time.now + 48 * 3_600_000,
+      );
+    }
+    await Promise.all(
+      attacks.map((s, i) =>
+        send(
+          r,
+          [0, 4][i],
+          {
+            type: "resolve",
+            ...s.simultaneous.choices[s.playerId],
+            invest: true,
+          },
+          s,
+        ),
+      ),
+    );
+    assert.equal((await r.db.store.get(r.id)).game.simultaneous.wave, 2);
+  } finally {
+    r.db.close();
+  }
+});
+
+test("removing the last unresolved non-attacker releases all waiting ATTACK actions", async () => {
+  const r = await room(3);
+  try {
+    await toActions(r);
+    for (const [owner, slot] of [
+      [0, "attack"],
+      [1, "produce"],
+      [2, "attack"],
+    ])
+      await lock(r, owner, slot);
+    for (let owner = 0; owner < 3; owner++)
+      await send(r, owner, { type: "simReady", dependency: false });
+    assert.equal((await r.api.get(r.id, r.seats[0])).canAct, false);
+    await r.api.playAction(r.id, r.seats[1], "resign", {});
+    for (const owner of [0, 2]) {
+      const s = await r.api.get(r.id, r.seats[owner]);
+      assert.equal(s.canAct, true);
+      assert.deepEqual(s.simultaneous.attackWaitingFor, []);
+    }
+  } finally {
+    r.db.close();
+  }
+});
+
 test("live and asynchronous rooms default to simultaneous; saved rooms without the setting retain normal turns", async () => {
   for (const format of ["live", "async"]) {
     const r = await room(2, format);
@@ -94,7 +214,7 @@ test("live and asynchronous rooms default to simultaneous; saved rooms without t
       await r.db.store.save(record, record.version, crypto.randomUUID());
       const recovered = await r.api.get(r.id, r.seats[0]);
       assert.equal(recovered.game.config.actionMode, undefined);
-      assert.equal(recovered.game.engine, "1.2.0");
+      assert.equal(recovered.game.engine, "1.2.1");
     } finally {
       r.db.close();
     }
