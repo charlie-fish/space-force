@@ -166,6 +166,19 @@ export function botCommand(g) {
         ...(target ? { system: target.id } : { skip: true }),
       };
     }
+    if (key === "migration") {
+      if (g.revision < (g.migrationRulesFrom ?? 0))
+        return { type: "eventChoice", system: p.home };
+      const systems = g.systems
+        .filter((s) => s.revealed)
+        .slice(0, 2)
+        .map((s) => s.id);
+      return {
+        type: "eventChoice",
+        systems,
+        ...(systems.length < 2 ? { skip: true } : {}),
+      };
+    }
     if (key === "alliance")
       return { type: "eventChoice", player: (g.turn + 1) % g.players.length };
     return {

@@ -14,6 +14,13 @@ import { RELEASE_VERSION, GAME_SCHEMA, GAME_CONTENT } from "./version.js";
 
 /** Replay compatible older records, accepting only the newly added pauses. */
 export function restoreGame(value: unknown): Game {
+  const original = value as Game;
+  if (
+    original.engine !== RELEASE_VERSION &&
+    original.config?.events === "full" &&
+    original.migrationRulesFrom === undefined
+  )
+    value = { ...original, migrationRulesFrom: original.revision };
   const stored = value as {
     engine: string;
     schema: number;
@@ -27,7 +34,7 @@ export function restoreGame(value: unknown): Game {
     reserveRecoveryFrom?: number;
     confirmedTechRulesFrom?: number;
   };
-  if (["0.22.0", "1.0.0", "1.1.0", "1.2.0"].includes(stored.engine)) {
+  if (["0.22.0", "1.0.0", "1.1.0", "1.2.0", "1.2.1"].includes(stored.engine)) {
     // Additive online-mode fields preserve normal-turn saves and their committed history.
     const compatible: Game = { ...(value as Game), engine: RELEASE_VERSION };
     if (

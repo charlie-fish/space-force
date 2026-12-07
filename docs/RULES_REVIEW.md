@@ -179,3 +179,9 @@ Include the reviewed idle-removal scenarios for every phase, majority thresholds
 | E04 | **Earth First overrides Disruptor targeting an opponent home system** for the affected PLAN phase; choosing that target has no blocking effect. The Tech phase must warn the buyer. Confirmed 20 November 2026. |
 
 The rocket STL handoff is closed; the current seven rocket appearances are approved. [The 0.20 guide](PLAYTEST_CHANGES_0.20.md) records Event test batches and implementation conventions for review.
+
+## Migration replacement card — designer update, 7 December 2026
+
+The Event selector may choose exactly two different face-up systems and redistribute all Settlements across those systems. Preserve each player’s combined total, planet capacities (including the single shared Arcologies space), and all other components. This relocation is not a SETTLE or MOVE INTO action and does not resolve Explore tokens. The effect is optional. Earlier one-system Migration commands remain historical during replay; unresolved choices adopt the new effect.
+
+The eight accompanying replacements (Rapid Advance, Insurance, Multicultural Tension, Spacetime Rip, Vorsprung, Hive Mind, El Mayarah, Alliance) are graphical updates only; their implemented effects are unchanged. The nine original image files are still required for the asset import; inline previews are visible in chat but not available as workspace files.

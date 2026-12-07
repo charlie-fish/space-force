@@ -69,6 +69,7 @@ import { DisclosureState } from "./disclosure.js";
 import { PUBLIC_PRESETS } from "./online/protocol.js";
 import type { OnlineSnapshot, CommandReply } from "./online/protocol.js";
 import { renderGame } from "./online/client.js";
+import { migrationPlan } from "./migration.js";
 import type { RoomSession } from "./online/client.js";
 import {
   intentWarnings,
@@ -111,6 +112,7 @@ interface Draft {
   eventTech?: string;
   autoStealth?: boolean;
   eventPlanets?: string[];
+  eventSystems?: string[];
   eventSettlements?: Record<string, number[]>;
   invest: boolean;
   bank: boolean;
@@ -1203,7 +1205,7 @@ export function mountApp(
       )
       .join("");
     const background = `<g class="system-background" data-background-system="${s.id}" transform="translate(${x} ${y})"><g transform="rotate(${s.revealed ? rotation * 60 : 0})"><image href="${s.revealed ? art.image : ART.backs.system.image}" x="${-W / 2}" y="-100" width="${W}" height="200" clip-path="url(#hex-clip)"/></g>${!s.revealed ? '<circle class="blank-sun" cx="0" cy="0" r="25"/>' : ""}</g>`;
-    const pieces = `<g transform="translate(${x} ${y})" class="${miniature ? "system-snapshot" : "system"} ${!miniature && selected === s.id ? "chosen" : ""} ${eligible ? "eligible" : ""} ${legal ? "legal-placement" : ""}" ${miniature ? `data-snapshot-system="${s.id}"` : `data-system="${s.id}" role="button" tabindex="0"`} aria-label="${attrs(nameOf(s))}${
+    const pieces = `<g transform="translate(${x} ${y})" class="${miniature ? "system-snapshot" : "system"} ${!miniature && (g.pending?.kind === "eventChoice" && g.pending.event === "event.migration" ? draft.eventSystems?.includes(s.id) : selected === s.id) ? "chosen" : ""} ${eligible ? "eligible" : ""} ${legal ? "legal-placement" : ""}" ${miniature ? `data-snapshot-system="${s.id}"` : `data-system="${s.id}" role="button" tabindex="0"`} aria-label="${attrs(nameOf(s))}${
       s.tokens.length
         ? `, stack top to bottom: ${s.tokens
             .slice()
@@ -2586,49 +2588,73 @@ export function mountApp(
           );
         })
         .join("")}</div>`;
+    } else if (key === "migration") {
+      const ids = draft.eventSystems ?? [];
+      const choices = g.systems.filter((s) => s.revealed);
+      const targets = ids.map((id) => system(g, id));
+      controls = `<p>Choose two different face-up systems (${ids.length}/2 selected). Choosing a third system replaces the second; changing the pair resets the distribution.</p><div class="feature-options">${choices.map((s) => button(`${systemIllustration(g, s)}<span>${escape(nameOf(s))}${ids.includes(s.id) ? ` · selected ${ids.indexOf(s.id) + 1}` : ""}</span>`, "event-system", `data-system-id="${s.id}" aria-pressed="${ids.includes(s.id)}"`, false, `secondary system-target ${ids.includes(s.id) ? "selected" : ""}`)).join("")}</div><div class="commit-row">${targets.map((s) => button(`Remove ${escape(nameOf(s))}`, "remove-migration-system", `data-system-id="${s.id}"`, false, "quiet")).join("")}</div>`;
+      ready = ids.length === 2;
+      if (ready) {
+        const planets = targets.flatMap((s) => s.planets);
+        const values =
+          draft.eventSettlements ??
+          Object.fromEntries(planets.map((p) => [p.id, p.owners.slice()]));
+        const originalTotals = g.players.map((owner) =>
+          sumOwners(planets.map((p) => p.owners[owner.id])),
+        );
+        controls += `<div class="migration-totals"><h3>Settlements before Migration · both systems</h3><ul>${g.players.map((owner) => `<li data-owner="${owner.id}">${badge(owner.style, owner.name)}<span>${originalTotals[owner.id]} originally · ${sumOwners(Object.values(values).map((owners) => owners[owner.id]))} currently assigned</span></li>`).join("")}</ul></div><p>Preserve each player's combined total across both systems. Reduce one planet before adding elsewhere. Relocation does not trigger SETTLE Techs or Explore tokens.</p>${targets
+          .map(
+            (target) =>
+              `<section class="migration-system" data-migration-system="${target.id}"><h3>${escape(nameOf(target))}</h3><p>Originally here: ${g.players.map((owner) => `${escape(owner.name)} ${sumOwners(target.planets.map((planet) => planet.owners[owner.id]))}`).join(" · ")}</p><div class="migration-grid">${target.planets
+                .filter((p) => !p.blocked)
+                .map(
+                  (planet) =>
+                    `<div class="planet-choice ${selectedPlanet === planet.id ? "highlight" : ""}">${planetIllustration(target, target.planets.indexOf(planet))}<div>${g.players
+                      .filter((owner) => originalTotals[owner.id] > 0)
+                      .map((owner) =>
+                        numberControl(
+                          `${rocket(owner.style)} ${escape(owner.name)}`,
+                          "event-migration",
+                          values[planet.id][owner.id],
+                          originalTotals[owner.id],
+                          `data-id="${owner.id}" data-planet="${planet.id}"`,
+                        ),
+                      )
+                      .join("")}</div></div>`,
+                )
+                .join("")}</div></section>`,
+          )
+          .join("")}`;
+        try {
+          migrationPlan(g, ids, values);
+        } catch (cause) {
+          ready = false;
+          controls += `<p class="warning" role="status">${escape(cause instanceof Error ? cause.message : "Check this distribution.")}</p>`;
+        }
+      }
     } else {
-      const choices = g.systems.filter((s) =>
-        key === "galactic-summit"
-          ? !s.planets.some((p) => p.home)
-          : key === "migration"
-            ? s.revealed
-            : true,
+      const choices = g.systems.filter(
+        (s) => key !== "galactic-summit" || !s.planets.some((p) => p.home),
       );
       controls = eventSystemChoices(g, choices);
       ready = choices.some((s) => s.id === selected);
-      if (key === "migration" && ready) {
-        const target = system(g, selected!),
-          values =
-            draft.eventSettlements ??
-            Object.fromEntries(
-              target.planets.map((p) => [p.id, p.owners.slice()]),
-            );
-        const originalTotals = g.players.map((owner) =>
-          sumOwners(target.planets.map((planet) => planet.owners[owner.id])),
-        );
-        controls += `<div class="migration-totals"><h3>Settlements before Migration</h3><ul>${g.players.map((owner) => `<li data-owner="${owner.id}">${badge(owner.style, owner.name)}<span>${originalTotals[owner.id]} originally · ${sumOwners(Object.values(values).map((owners) => owners[owner.id]))} currently assigned</span></li>`).join("")}</ul></div><p>Preserve each player's total Settlements in this system. Reduce one planet before adding elsewhere. Relocation does not trigger SETTLE Techs or Explore tokens.</p><div class="migration-grid">${target.planets
-          .filter((p) => !p.blocked)
-          .map(
-            (planet) =>
-              `<div class="planet-choice ${selectedPlanet === planet.id ? "highlight" : ""}">${planetIllustration(target, target.planets.indexOf(planet))}<div>${g.players
-                .filter((other) =>
-                  target.planets.some((p) => p.owners[other.id] > 0),
-                )
-                .map((other) =>
-                  numberControl(
-                    `${rocket(other.style)} ${escape(other.name)}`,
-                    "event-migration",
-                    values[planet.id][other.id],
-                    target.planets.reduce((n, p) => n + p.owners[other.id], 0),
-                    `data-id="${other.id}" data-planet="${planet.id}"`,
-                  ),
-                )
-                .join("")}</div></div>`,
-          )
-          .join("")}</div>`;
-      }
     }
     return `<section class="console event-choice"><div class="eyebrow">Event effect · ${escape(p.name)}</div><h2>${escape(title)}</h2><p>${escape(CARD_MAP[id].text)}</p>${controls}<div class="commit-row">${!["politics", "vorsprung", "alliance"].includes(key) ? button(key === "prophecy" ? "Place tokens & reveal all" : "Apply Event effect", "commit-event-effect", "", !ready, "primary") : ""}${skip ? button("Skip optional effect", "skip-event-effect", "", false, "quiet") : ""}</div></section>`;
+  }
+  function selectEventSystem(id: string) {
+    if (!game) return;
+    if (
+      game.pending?.kind === "eventChoice" &&
+      game.pending.event === "event.migration"
+    ) {
+      if (!system(game, id).revealed) return;
+      const ids = draft.eventSystems ?? [];
+      if (!ids.includes(id)) {
+        draft.eventSystems = ids.length < 2 ? [...ids, id] : [ids[0], id];
+        draft.eventSettlements = undefined;
+      }
+    } else if (selected !== id) draft.eventSettlements = undefined;
+    selected = id;
   }
   function commitEventEffect() {
     if (!game || game.pending?.kind !== "eventChoice") return;
@@ -2639,6 +2665,7 @@ export function mountApp(
       amount: draft.eventAmount ?? Math.min(10, player(game).reserve),
       planets: draft.eventPlanets ?? [],
       settlements: draft.eventSettlements,
+      systems: draft.eventSystems,
     });
   }
 
@@ -3104,8 +3131,16 @@ export function mountApp(
           : null;
       if (["event.all-your-base", "event.consolidation"].includes(event))
         return choice("commit-event-effect");
-      if (event === "event.migration")
-        return s.revealed ? choice("commit-event-effect") : null;
+      if (event === "event.migration") {
+        if (!s.revealed || !(draft.eventSystems ?? []).includes(s.id))
+          return null;
+        try {
+          migrationPlan(g, draft.eventSystems ?? [], draft.eventSettlements);
+        } catch {
+          return null;
+        }
+        return choice("commit-event-effect");
+      }
       if (event === "event.galactic-summit")
         return !s.planets.some((p) => p.home)
           ? choice("commit-event-effect")
@@ -3177,7 +3212,11 @@ export function mountApp(
       remote?.snapshot.simultaneous?.stage !== "resolve"
     )
       draft = freshDraft();
-    if (game.pending?.kind === "eventChoice" && previousSystem !== hit.system)
+    if (
+      game.pending?.kind === "eventChoice" &&
+      game.pending.event !== "event.migration" &&
+      previousSystem !== hit.system
+    )
       draft.eventSettlements = undefined;
     if (game.pending?.kind === "filibuster") {
       const tokens = system(game, hit.system).tokens;
@@ -3193,6 +3232,11 @@ export function mountApp(
               : undefined;
     }
     selected = hit.system;
+    if (
+      game.pending?.kind === "eventChoice" &&
+      game.pending.event === "event.migration"
+    )
+      selectEventSystem(hit.system);
     selectedPlanet = hit.planet ?? null;
     selectedEdge = hit.edge ?? null;
     error = "";
@@ -3668,8 +3712,15 @@ export function mountApp(
       else if (action === "select-event")
         perform({ type: "selectEvent", event: data.event! });
       else if (action === "event-system") {
-        if (selected !== data.systemId) draft.eventSettlements = undefined;
-        selected = data.systemId!;
+        selectEventSystem(data.systemId!);
+        render();
+      } else if (action === "remove-migration-system") {
+        draft.eventSystems = (draft.eventSystems ?? []).filter(
+          (id) => id !== data.systemId,
+        );
+        draft.eventSettlements = undefined;
+        if (selected === data.systemId)
+          selected = draft.eventSystems.at(-1) ?? null;
         render();
       } else if (action === "commit-event-effect") commitEventEffect();
       else if (action === "skip-event-effect")
@@ -3940,7 +3991,9 @@ export function mountApp(
     if (el.dataset.number === "event-amount") draft.eventAmount = n;
     if (el.dataset.number === "event-migration" && selected) {
       draft.eventSettlements ??= Object.fromEntries(
-        system(game, selected).planets.map((p) => [p.id, p.owners.slice()]),
+        (draft.eventSystems ?? [])
+          .flatMap((id) => system(game!, id).planets)
+          .map((p) => [p.id, p.owners.slice()]),
       );
       draft.eventSettlements[el.dataset.planet!][Number(id)] = n;
     }

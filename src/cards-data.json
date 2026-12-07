@@ -804,10 +804,10 @@
       "title": "Migration",
       "type": "event",
       "cost": null,
-      "text": "Immediately, the player who selected this Event may select a system and redistribute all Settlements however they want within that system.",
+      "text": "Immediately, the player who selected this Event may select any 2 face-up systems and redistribute all Settlements within those systems however they want.",
       "timing": "immediate_selector",
       "restrictions": [
-        "Redistribute within the selected system; the card does not move Settlements between systems."
+        "Choose exactly two distinct face-up systems. Settlements may move between them; preserve each player’s combined total and planet capacities. No SETTLE hooks or Explore rewards."
       ],
       "simultaneousAllowed": true,
       "source": {

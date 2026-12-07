@@ -69,14 +69,16 @@ export function completePosition(count, batch) {
     events: "full",
     eventBatch: batch,
   });
+  g.migrationRulesFrom = Number.MAX_SAFE_INTEGER;
   for (let n = 0; n < 1800 && g.phase !== "finished"; n++)
     g = step(g, botCommand(g));
   if (g.phase !== "finished")
     throw Error(`Game did not complete: ${count}/${batch}`);
+  g.migrationRulesFrom = g.revision;
   return g;
 }
 
 export function unchangedState(g) {
-  const { engine, ...state } = g;
+  const { engine, migrationRulesFrom, ...state } = g;
   return state;
 }

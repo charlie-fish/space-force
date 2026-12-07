@@ -88,7 +88,7 @@ test("a genuine v1.2 early-ATTACK checkpoint keeps exact history while its remai
   const restored = restoreGame(structuredClone(oldAttack));
   assert.deepEqual(restored, {
     ...oldAttack,
-    engine: "1.2.1",
+    engine: "1.3.0",
     simultaneousAttackOrderFrom: oldAttack.revision,
   });
   assert.deepEqual(replayGame(restored), restored);

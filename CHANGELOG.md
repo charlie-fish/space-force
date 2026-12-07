@@ -1,5 +1,11 @@
 # Change log
 
+## Unreleased — 2026-12-07
+
+- Prepare Migration’s new effect: select two different face-up systems and redistribute Settlements across them, preserving each player’s combined total and legal capacities without action hooks or Explore rewards.
+- Add two-system board selection, combined/per-system reminders, editable distributions and shared validation; preserve historical single-system Migration replays.
+- Nine replacement card images were supplied as inline previews. Their original image files are required before the graphical update and publication can be completed. The other eight card effects are unchanged.
+
 ## 1.2.1 — 2026-12-06
 
 - Resolve simultaneous MOVE INTO, SETTLE and PRODUCE actions in parallel first, including their complete follow-up chains; then unlock all ATTACK actions in parallel. Declared dependencies retain full action/player order.

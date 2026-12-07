@@ -259,6 +259,8 @@ export interface Game {
   activeReserveChecksFrom: number;
   /** Preserve historical simultaneous ATTACK timing before this revision. */
   simultaneousAttackOrderFrom?: number;
+  /** First revision using the two-system Migration effect; missing means current rules. */
+  migrationRulesFrom?: number;
   endReason?: "last_player_remaining";
   forfeitCycle?: { round: number; phase: Phase; first: number };
   simultaneous?: Simultaneous;
@@ -310,6 +312,7 @@ export interface EventReward {
 }
 export interface EventChoices {
   system?: string;
+  systems?: string[];
   planet?: string;
   action?: Action;
   player?: number;

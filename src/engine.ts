@@ -54,6 +54,7 @@ import {
   WARP_HEIGHT,
 } from "./geometry.js";
 import { RELEASE_VERSION, GAME_SCHEMA, GAME_CONTENT } from "./version.js";
+import { historicalMigration, migrationPlan } from "./migration.js";
 import {
   ACTION_ORDER,
   actionView,
@@ -1549,47 +1550,20 @@ function chooseEventEffect(g: Game, choice: EventChoices) {
       `${label}: relocated every Ship to ${nameOf(target)}. This is not a MOVE INTO action.`,
     );
   } else if (key === "migration") {
-    const target = system(g, choice.system!),
-      placements = choice.settlements ?? {};
-    requireRule(target.revealed, "Choose a face-up system.");
-    requireRule(
-      Object.keys(placements).every((id) =>
-        target.planets.some((planet) => planet.id === id),
-      ),
-      "Choose planets in this system only.",
+    const legacy = historicalMigration(g);
+    const plan = migrationPlan(
+      g,
+      legacy ? [choice.system!] : (choice.systems ?? []),
+      choice.settlements,
     );
-    const totals = g.players.map((other) =>
-      sum(target.planets.map((planet) => planet.owners[other.id])),
-    );
-    const actual = g.players.map(() => 0);
-    for (const planet of target.planets) {
-      const owners = placements[planet.id] ?? planet.owners;
-      requireRule(
-        owners.length === g.players.length,
-        "Preserve every player's Settlement ownership.",
-      );
-      owners.forEach((n, id) => {
-        integer(n, 40);
-        actual[id] += n;
-      });
-      const allowed =
-        planet.capacity +
-        (owners.some((n, id) => n > 0 && hasTech(g, id, "arcologies")) ? 1 : 0);
-      requireRule(
-        sum(owners) <= (planet.blocked ? 0 : allowed) ||
-          owners.every((n, id) => n === planet.owners[id]),
-        "These Settlements exceed planet capacity.",
-      );
-    }
-    requireRule(
-      totals.every((n, id) => n === actual[id]),
-      "Preserve each player's total Settlements in the selected system.",
-    );
-    for (const planet of target.planets)
-      planet.owners = (placements[planet.id] ?? planet.owners).slice();
+    for (const target of plan.systems)
+      for (const planet of target.planets)
+        planet.owners = plan.placements[planet.id];
     log(
       g,
-      `${label}: redistributed Settlements within ${nameOf(target)}; ownership totals are unchanged.`,
+      legacy
+        ? `${label}: redistributed Settlements within ${nameOf(plan.systems[0])}; ownership totals are unchanged.`
+        : `${label}: redistributed Settlements across ${plan.systems.map(nameOf).join(" and ")}; ownership totals are unchanged.`,
     );
   } else if (key === "prophecy") {
     const selected = choice.planets ?? [];
@@ -3445,6 +3419,7 @@ export function replayGame(
     | "confirmedTechRulesFrom"
     | "activeReserveChecksFrom"
     | "simultaneousAttackOrderFrom"
+    | "migrationRulesFrom"
   > &
     Partial<Pick<Game, "initialEventCards">>,
 ): Game {
@@ -3476,6 +3451,11 @@ export function replayGame(
   else
     game.simultaneousAttackOrderFrom = integer(
       record.simultaneousAttackOrderFrom,
+      record.commands.length,
+    );
+  if (record.migrationRulesFrom !== undefined)
+    game.migrationRulesFrom = integer(
+      record.migrationRulesFrom,
       record.commands.length,
     );
   for (const { actor, command } of record.commands)
@@ -3697,6 +3677,8 @@ export function assertInvariants(g: Game) {
   integer(g.reserveRecoveryFrom, Number.MAX_SAFE_INTEGER);
   integer(g.confirmedTechRulesFrom, Number.MAX_SAFE_INTEGER);
   integer(g.activeReserveChecksFrom, Number.MAX_SAFE_INTEGER);
+  if (g.migrationRulesFrom !== undefined)
+    integer(g.migrationRulesFrom, Number.MAX_SAFE_INTEGER);
   if (g.simultaneousAttackOrderFrom !== undefined)
     integer(g.simultaneousAttackOrderFrom, Number.MAX_SAFE_INTEGER);
   if (g.pending?.kind === "reserve") {

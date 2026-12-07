@@ -207,20 +207,44 @@ test("Flexibility lets a player reuse the performed action in a different unused
   h.close();
 });
 
-test("Migration edits preserve a pending draft until commitment and reject lost settlements", () => {
+test("Migration selects two systems and keeps the distribution draft until it is valid and committed", () => {
   const h = harness(),
-    g = effect("migration");
+    g = effect("migration"),
+    home = system(g, g.players[0].home),
+    other = system(g, g.players[1].home);
   h.app.setGame(g);
-  const home = system(g, g.players[0].home),
-    p = home.planets.find((p) => p.home);
   h.click(`[data-action="event-system"][data-system-id="${home.id}"]`);
+  assert.equal(
+    h.root.querySelector('[data-action="commit-event-effect"]').disabled,
+    true,
+  );
+  h.click(`[data-action="event-system"][data-system-id="${other.id}"]`);
+  const origin = home.planets.find((p) => p.home),
+    destination = other.planets.find((p) => !p.home);
   h.input(
-    `[data-number="event-migration"][data-planet="${p.id}"][data-id="0"]`,
-    "2",
+    `[data-number="event-migration"][data-planet="${origin.id}"][data-id="0"]`,
+    2,
+  );
+  assert.equal(h.app.getGame(), g);
+  assert.equal(
+    h.root.querySelector('[data-action="commit-event-effect"]').disabled,
+    true,
+  );
+  h.input(
+    `[data-number="event-migration"][data-planet="${destination.id}"][data-id="0"]`,
+    1,
+  );
+  assert.equal(
+    h.root.querySelector('[data-action="commit-event-effect"]').disabled,
+    false,
   );
   h.click('[data-action="commit-event-effect"]');
-  assert.equal(h.app.getGame(), g);
-  assert.match(h.root.textContent, /Preserve each player's total/);
+  assert.equal(
+    system(h.app.getGame(), other.id).planets.find(
+      (p) => p.id === destination.id,
+    ).owners[0],
+    1,
+  );
   h.close();
 });
 

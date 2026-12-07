@@ -79,3 +79,8 @@ Review priorities and next steps: [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md).
 - [x] R01–R08 resolved and the Prophecy/asteroid-warp edge cases recorded.
 
 The outstanding file handoffs do not block rules-engine development using the approved rocket artwork and recorded rulings. Check and update this list during subsequent project iterations.
+
+## 7 December card artwork update
+
+- [ ] Obtain the nine original card image files (a ZIP is suitable): Rapid Advance, Insurance, Multicultural Tension, Spacetime Rip, Vorsprung, Migration, Hive Mind, El Mayarah and Alliance. The inline images are readable in chat but their binary files are not exposed to the workspace.
+- [ ] Import and publish the supplied artwork together with the prepared two-system Migration effect; preserve the other eight effects.

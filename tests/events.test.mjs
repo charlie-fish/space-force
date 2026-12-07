@@ -362,36 +362,150 @@ test("Turtling returns Credits and gives each player a home-only allocation; Fam
   assert.equal(system(g, s.id).planets.find((x) => x.id === p.id).owners[0], 1);
 });
 
-test("Migration preserves owner totals and capacity, with no Reserve conversion or SETTLE hooks", () => {
-  let g = selected("migration"),
-    s = system(g, g.players[0].home),
-    home = s.planets.find((p) => p.home),
-    other = s.planets.find((p) => !p.home);
-  const placements = Object.fromEntries(
-    s.planets.map((p) => [p.id, p.owners.slice()]),
-  );
-  placements[home.id][0]--;
-  placements[other.id][0]++;
-  const before = g.players[0].reserve;
-  g = step(g, { type: "eventChoice", system: s.id, settlements: placements });
-  assert.equal(g.players[0].reserve, before);
+test("Migration moves Settlements between two face-up systems without changing ownership totals or triggering actions", () => {
+  let g = selected("migration");
+  const source = system(g, g.players[0].home),
+    target = system(g, g.players[1].home);
+  const origin = source.planets.find((p) => p.home),
+    destination = target.planets.find((p) => !p.home);
+  tech(g, 0, "population-explosion");
+  tech(g, 0, "government-incentives");
+  tech(g, 0, "frontier-pioneer");
+  destination.explore = g.exploreBag.pop();
+  const placements = {
+    [origin.id]: origin.owners.slice(),
+    [destination.id]: destination.owners.slice(),
+  };
+  placements[origin.id][0]--;
+  placements[destination.id][0]++;
+  const before = structuredClone(g);
+  g = step(g, {
+    type: "eventChoice",
+    systems: [source.id, target.id],
+    settlements: placements,
+  });
   assert.equal(
-    system(g, s.id).planets.find((p) => p.id === other.id).owners[0],
+    system(g, source.id).planets.find((p) => p.id === origin.id).owners[0],
+    2,
+  );
+  assert.equal(
+    system(g, target.id).planets.find((p) => p.id === destination.id).owners[0],
     1,
   );
-  g = selected("migration");
-  s = system(g, g.players[0].home);
+  assert.deepEqual(g.players, before.players);
+  assert.deepEqual(g.exploreBag, before.exploreBag);
+  for (const prior of before.systems) {
+    const after = system(g, prior.id);
+    assert.deepEqual(after.ships, prior.ships);
+    assert.deepEqual(after.tokens, prior.tokens);
+    assert.deepEqual(
+      after.planets.map((p) => p.explore),
+      prior.planets.map((p) => p.explore),
+    );
+    if (![source.id, target.id].includes(prior.id))
+      assert.deepEqual(after, prior);
+  }
+  assert.equal(g.context, null);
+});
+
+test("Migration requires exactly two distinct face-up systems and validates the whole distribution", () => {
+  const g = selected("migration"),
+    ids = [g.players[0].home, g.players[1].home];
+  for (const systems of [
+    [],
+    [ids[0]],
+    [ids[0], ids[0]],
+    [...ids, g.players[2].home],
+  ])
+    assert.throws(
+      () => step(g, { type: "eventChoice", systems }),
+      /exactly two/,
+    );
+  const hidden = g.systems.find((s) => !s.revealed);
+  assert.throws(
+    () => step(g, { type: "eventChoice", systems: [ids[0], hidden.id] }),
+    /face-up/,
+  );
+  const outside = system(g, g.players[2].home).planets[0];
   assert.throws(
     () =>
       step(g, {
         type: "eventChoice",
-        system: s.id,
-        settlements: Object.fromEntries(
-          s.planets.map((p) => [p.id, p.owners.map(() => 0)]),
-        ),
+        systems: ids,
+        settlements: { [outside.id]: outside.owners.slice() },
+      }),
+    /selected systems/,
+  );
+  const source = system(g, ids[0]).planets.find((p) => p.home),
+    target = system(g, ids[1]).planets.find((p) => !p.home);
+  assert.throws(
+    () =>
+      step(g, {
+        type: "eventChoice",
+        systems: ids,
+        settlements: { [source.id]: source.owners.map(() => 0) },
       }),
     /Preserve each/,
   );
+  const values = {
+    [source.id]: source.owners.slice(),
+    [target.id]: target.owners.slice(),
+  };
+  values[source.id][0]--;
+  values[target.id][1]++;
+  assert.throws(
+    () => step(g, { type: "eventChoice", systems: ids, settlements: values }),
+    /Preserve each/,
+  );
+  values[target.id][1]--;
+  values[target.id][0] = 0.5;
+  assert.throws(
+    () => step(g, { type: "eventChoice", systems: ids, settlements: values }),
+    /whole numbers/,
+  );
+  const before = structuredClone(g);
+  values[source.id][0] = 0;
+  values[target.id][0] = 3;
+  assert.throws(
+    () => step(g, { type: "eventChoice", systems: ids, settlements: values }),
+    /capacity/,
+  );
+  assert.deepEqual(g, before);
+});
+
+test("Migration respects the single shared Arcologies space and blocked planets", () => {
+  let g = selected("migration"),
+    ids = [g.players[0].home, g.players[1].home];
+  tech(g, 0, "arcologies");
+  const source = system(g, ids[0]).planets.find((p) => p.home),
+    target = system(g, ids[1]).planets.find((p) => !p.home);
+  const count = target.capacity + 1;
+  const placements = {
+    [source.id]: source.owners.slice(),
+    [target.id]: target.owners.slice(),
+  };
+  placements[source.id][0] -= count;
+  placements[target.id][0] += count;
+  g = step(g, { type: "eventChoice", systems: ids, settlements: placements });
+  assert.equal(
+    system(g, ids[1]).planets.find((p) => p.id === target.id).owners[0],
+    count,
+  );
+  g = selected("migration");
+  const blocked = system(g, ids[1]).planets.find((p) => !p.home);
+  blocked.blocked = true;
+  const origin = system(g, ids[0]).planets.find((p) => p.home),
+    invalid = {
+      [origin.id]: origin.owners.slice(),
+      [blocked.id]: blocked.owners.slice(),
+    };
+  invalid[origin.id][0]--;
+  invalid[blocked.id][0]++;
+  assert.throws(
+    () => step(g, { type: "eventChoice", systems: ids, settlements: invalid }),
+    /capacity/,
+  );
+  assert.doesNotThrow(() => step(g, { type: "eventChoice", skip: true }));
 });
 
 test("Prophecy uses distinct empty face-up systems, reveals tokens without applying them, then a later SETTLE applies the revealed reward", () => {
@@ -567,7 +681,7 @@ test("active Events persist through the next Investments and are discarded exact
 
 test("0.19 records migrate without enabling Events or changing pieces and remain exactly replayable", () => {
   const g = restoreGame(oldSave);
-  assert.equal(g.engine, "1.2.1");
+  assert.equal(g.engine, "1.3.0");
   assert.equal(g.config.events, "foresight-test");
   assert.equal(g.activeEvent, null);
   for (const key of ["round", "phase", "turn", "systems"])

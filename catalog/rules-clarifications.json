@@ -368,11 +368,11 @@
     "board_target_single_click": "select_corresponding_status_control",
     "board_target_double_click_or_tap": "use_current_confirmation_button_for_whole_draft",
     "prophecy_explore_reminders": "full_effect_only_for_each_face_up_token",
-    "migration_reminder": "each_player_original_and_currently_assigned_settlements_in_selected_system"
+    "migration_reminder": "each_player_original_and_assigned_combined_total_across_two_face_up_systems_plus_original_per_system_counts"
   },
   "provisional_event_interpretations": {
     "flexibility": "Each resolution may perform any action in an unused receiving slot",
-    "migration": "Relocation preserves ownership totals; no SETTLE hooks or Explore rewards",
+    "migration": "Choose exactly two distinct face-up systems; preserve combined ownership totals and capacities; no SETTLE hooks or Explore rewards. Designer update 2026-12-07.",
     "galactic_summit": "Relocation does not trigger MOVE hooks or black-hole entry losses; hidden targets remain hidden",
     "spacetime_rip": "Non-neighbour systems become adjacent; real shared asteroid edges still apply"
   }

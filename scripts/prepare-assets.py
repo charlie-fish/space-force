@@ -69,7 +69,7 @@ EVENT_TEXT = {
     'vorsprung': 'Immediately, the selecting player may claim an available Tech of printed value up to 6 for free, using a Reserve rocket. Cannot claim Sabotage.',
     'turtling': 'Immediately, all players return Credits to Reserve, then add up to 3 Ships from Reserve into their home system.',
     'gravitational-lensing': 'This round, all players can MOVE INTO through asteroid belts and cannot use warps.',
-    'migration': 'Immediately, the selecting player may redistribute all Settlements within one chosen system.',
+    'migration': 'Immediately, the selecting player may select any 2 face-up systems and redistribute all Settlements across those systems, preserving each player’s total and planet capacities.',
     'recession': 'This round, all players must Invest their PRODUCE action.',
     'hive-mind': 'Immediately, the selecting player may produce 1 Ship from every planet across the board where they and another player both have Settlements.',
     'ammo-shortage': 'This round, each sacrificed attacking Ship destroys only 1 opponent Ship instead of 2.',

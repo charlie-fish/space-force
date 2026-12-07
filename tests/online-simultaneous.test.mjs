@@ -9,6 +9,7 @@ import {
 import { actionView } from "../work/compiled/simultaneous.js";
 import { applyCommand, replayGame, botCommand, tech } from "./helpers.mjs";
 import { simBot, planned } from "./sim-helpers.mjs";
+import oldMigration from "./fixtures/v1.2.1-migration-checkpoint.json" with { type: "json" };
 
 const key = () =>
   Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("base64url");
@@ -214,7 +215,7 @@ test("live and asynchronous rooms default to simultaneous; saved rooms without t
       await r.db.store.save(record, record.version, crypto.randomUUID());
       const recovered = await r.api.get(r.id, r.seats[0]);
       assert.equal(recovered.game.config.actionMode, undefined);
-      assert.equal(recovered.game.engine, "1.2.1");
+      assert.equal(recovered.game.engine, "1.3.0");
     } finally {
       r.db.close();
     }
@@ -433,5 +434,59 @@ test("full live and asynchronous simultaneous rooms retain final state, scores a
     } finally {
       r.db.close();
     }
+  }
+});
+
+test("online Migration validates both systems, persists cross-system placements and retries without moving twice", async () => {
+  const r = await room(3, "async");
+  try {
+    const g = replayGame({
+      ...oldMigration,
+      commands: oldMigration.commands.slice(0, -1),
+    });
+    assert.equal(g.pending.event, "event.migration");
+    const record = await r.db.store.get(r.id);
+    record.game = g;
+    record.settings.actionMode = "normal";
+    await r.db.store.save(record, record.version, crypto.randomUUID());
+    const owner = g.turn,
+      ids = [g.players[owner].home, g.players[(owner + 1) % 3].home];
+    const source = g.systems
+      .find((s) => s.id === ids[0])
+      .planets.find((p) => p.home);
+    const destination = g.systems
+      .find((s) => s.id === ids[1])
+      .planets.find((p) => !p.home);
+    const placements = {
+      [source.id]: source.owners.slice(),
+      [destination.id]: destination.owners.slice(),
+    };
+    placements[source.id][owner]--;
+    placements[destination.id][owner]++;
+    const before = await r.api.get(r.id, r.seats[owner]);
+    await assert.rejects(
+      () => send(r, owner, { type: "eventChoice", systems: [ids[0]] }, before),
+      /two/,
+    );
+    const request = {
+      id: crypto.randomUUID(),
+      revision: g.revision,
+      decisionId: before.decisionId,
+      command: { type: "eventChoice", systems: ids, settlements: placements },
+    };
+    const first = await r.api.command(r.id, r.seats[owner], request);
+    const retry = await r.api.command(r.id, r.seats[owner], request);
+    assert.equal(first.snapshot.game.revision, retry.snapshot.game.revision);
+    const full = (await r.db.store.get(r.id)).game;
+    assert.equal(
+      full.systems
+        .find((s) => s.id === ids[1])
+        .planets.find((p) => p.id === destination.id).owners[owner],
+      destination.owners[owner] + 1,
+    );
+    assert.deepEqual(full.commands.at(-1).command.systems, ids);
+    assert.deepEqual(replayGame(full), full);
+  } finally {
+    r.db.close();
   }
 });

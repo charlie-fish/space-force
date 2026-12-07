@@ -333,56 +333,90 @@ test("face-up Explore reminders disclose all six effects after Prophecy and neve
   h.close();
 });
 
-test("Migration keeps every player's original total visible as the draft changes and resets on a different board system", async () => {
+test("Migration selects two board systems, preserves combined totals while inspecting either, and resets only when the pair changes", () => {
   const h = harness(),
     g = effect("migration"),
-    home = system(g, g.players[0].home);
-  const spare = home.planets.find((p) => !p.home && p.capacity >= 2),
-    origin = home.planets.find((p) => p.home);
+    home = system(g, g.players[0].home),
+    other = system(g, g.players[1].home);
+  const origin = home.planets.find((p) => p.home),
+    destination = other.planets.find((p) => !p.home);
+  const spare = home.planets.find((p) => !p.home && p.capacity >= 2);
   settlement(g, home, home.planets.indexOf(spare), 1, 1);
   settlement(g, home, home.planets.indexOf(spare), 2, 1);
   h.app.setGame(g);
   h.click('[data-view="board"]');
-  mouse(h, tile(home.id));
-  assert.equal(
-    h.root
-      .querySelector('.migration-totals [data-owner="0"]')
-      .textContent.includes("3 originally · 3 currently assigned"),
-    true,
+  mouse(h, tile(home.id), "dblclick", 2);
+  assert.equal(h.app.getGame(), g, "one system cannot be committed");
+  mouse(h, tile(other.id));
+  assert.equal(h.root.querySelectorAll("[data-migration-system]").length, 2);
+  const hidden = g.systems.find((s) => !s.revealed);
+  mouse(h, tile(hidden.id));
+  assert.equal(h.root.querySelectorAll("#galaxy .system.chosen").length, 2);
+  assert.equal(h.root.querySelector(`${tile(hidden.id)}.chosen`), null);
+
+  assert.match(
+    h.root.querySelector('.migration-totals [data-owner="0"]').textContent,
+    /3 originally · 3 currently assigned/,
   );
-  for (const id of [1, 2])
-    assert.match(
-      h.root.querySelector(`.migration-totals [data-owner="${id}"]`)
-        .textContent,
-      /1 originally · 1 currently assigned/,
-    );
+  assert.match(
+    h.root.querySelector('.migration-totals [data-owner="1"]').textContent,
+    /4 originally · 4 currently assigned/,
+  );
+  assert.match(
+    h.root.querySelector('.migration-totals [data-owner="2"]').textContent,
+    /1 originally · 1 currently assigned/,
+  );
   h.input(
     `[data-number="event-migration"][data-planet="${origin.id}"][data-id="0"]`,
     "2",
   );
+  mouse(h, tile(home.id), "dblclick", 2);
+  assert.equal(h.app.getGame(), g, "invalid totals cannot double-confirm");
   assert.match(
     h.root.querySelector('.migration-totals [data-owner="0"]').textContent,
     /3 originally · 2 currently assigned/,
   );
-  mouse(h, tile(home.id), "dblclick", 2);
+  mouse(h, tile(other.id));
   assert.equal(
-    h.app.getGame(),
-    g,
-    "an invalid distribution still uses engine validation",
+    h.root.querySelector(
+      `[data-number="event-migration"][data-planet="${origin.id}"][data-id="0"]`,
+    ).value,
+    "2",
   );
-  await new Promise((resolve) => setTimeout(resolve, 360));
-  mouse(h, tile(g.players[1].home));
-  assert.match(
-    h.root.querySelector('.migration-totals [data-owner="0"]').textContent,
-    /0 originally · 0 currently assigned/,
+  h.input(
+    `[data-number="event-migration"][data-planet="${destination.id}"][data-id="0"]`,
+    "1",
   );
-  assert.match(
-    h.root.querySelector('.migration-totals [data-owner="1"]').textContent,
-    /3 originally · 3 currently assigned/,
-  );
-  mouse(h, tile(g.players[1].home), "click", 2);
+  h.click('[data-action="commit-event-effect"]');
   assert.equal(h.app.getGame().revision, g.revision + 1);
-  assert.equal(h.app.getGame().pending, null);
+  assert.equal(
+    system(h.app.getGame(), other.id).planets.find(
+      (p) => p.id === destination.id,
+    ).owners[0],
+    1,
+  );
+  h.app.setGame(g);
+  h.click('[data-view="board"]');
+  mouse(h, tile(home.id));
+  mouse(h, tile(other.id));
+  h.input(
+    `[data-number="event-migration"][data-planet="${origin.id}"][data-id="0"]`,
+    "2",
+  );
+  mouse(h, tile(g.players[2].home));
+  assert.equal(
+    h.root.querySelector(
+      `[data-number="event-migration"][data-planet="${origin.id}"][data-id="0"]`,
+    ).value,
+    "3",
+  );
+  h.click(
+    `[data-action="remove-migration-system"][data-system-id="${home.id}"]`,
+  );
+  assert.equal(
+    h.root.querySelector('[data-action="commit-event-effect"]').disabled,
+    true,
+  );
   h.close();
 });
 
