@@ -1,10 +1,10 @@
 # Change log
 
-## Unreleased — 2026-12-07
+## 1.3.0 — 2026-12-07
 
-- Prepare Migration’s new effect: select two different face-up systems and redistribute Settlements across them, preserving each player’s combined total and legal capacities without action hooks or Explore rewards.
+- Implement Migration’s new effect: select two different face-up systems and redistribute Settlements across them, preserving each player’s combined total and legal capacities without action hooks or Explore rewards.
 - Add two-system board selection, combined/per-system reminders, editable distributions and shared validation; preserve historical single-system Migration replays.
-- Nine replacement card images were supplied as inline previews. Their original image files are required before the graphical update and publication can be completed. The other eight card effects are unchanged.
+- Import the nine supplied v1.81 PNGs as lossless WebP at their original 733×1182 resolution, verifying identical pixels. Use image hashes in filenames so refreshed clients receive the replacements. The other eight card effects are unchanged.
 
 ## 1.2.1 — 2026-12-06
 

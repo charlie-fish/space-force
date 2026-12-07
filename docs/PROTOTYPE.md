@@ -1,6 +1,6 @@
-# Space Force v1.2.0 — implemented scope
+# Space Force v1.3.0 — implemented scope
 
-23 November 2026. The [project brief](PROJECT_BRIEF.md) retains the complete intended product; this page describes what is playable now.
+7 December 2026. The [project brief](PROJECT_BRIEF.md) retains the complete intended product; this page describes what is playable now.
 
 ## Playable scope
 
@@ -30,4 +30,4 @@ The designer reports completing phone playtesting on 30 November 2026, following
 
 The full personal tutorial, owner admin UI, feedback management, optional GDPR-aware publication-news collection/export, operational launch hardening and native Apple/Android apps remain future milestones. Game/audit records already persist for the admin work. Optional email/push reminders are not implemented and no notifications are sent.
 
-Current changes: [v1.2](PLAYTEST_CHANGES_1.2.md); [v1.1](PLAYTEST_CHANGES_1.1.md) records the initial online milestone. Historical local milestone: [v1.0](PLAYTEST_CHANGES_1.0.md). Detailed earlier Event/Tech iteration notes remain linked from [CHANGELOG](../CHANGELOG.md).
+Current changes: [v1.3](PLAYTEST_CHANGES_1.3.md); [v1.2](PLAYTEST_CHANGES_1.2.md); [v1.1](PLAYTEST_CHANGES_1.1.md) records the initial online milestone. Historical local milestone: [v1.0](PLAYTEST_CHANGES_1.0.md). Detailed earlier Event/Tech iteration notes remain linked from [CHANGELOG](../CHANGELOG.md).

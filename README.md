@@ -2,9 +2,9 @@
 
 A browser implementation of Charlie Fish's board game for **2–7 players**, on desktop or phone.
 
-**v1.3.0 development: Migration across two face-up systems.** Create private invitations or public waiting games, play live or asynchronously, and resume your protected seat on another device. Local pass-and-play remains available. All 30 Techs and 30 Events are implemented. Live and asynchronous rooms default to simultaneous actions; normal turns remain selectable. Apple/Android apps remain later milestones.
+**v1.3.0: updated card artwork and Migration across two face-up systems.** Create private invitations or public waiting games, play live or asynchronously, and resume your protected seat on another device. Local pass-and-play remains available. All 30 Techs and 30 Events are implemented. Live and asynchronous rooms default to simultaneous actions; normal turns remain selectable. Apple/Android apps remain later milestones.
 
-The new Migration effect is prepared in this branch. Its nine-card artwork update awaits downloadable image files, so this update has not been published; the hosted playtest remains v1.2.1.
+Nine supplied v1.81 card faces replace their earlier artwork at the original resolution. Migration now redistributes Settlements across two different face-up systems, preserving each player’s combined total and planet capacities. The other eight card effects are unchanged. See [the v1.3 guide](docs/PLAYTEST_CHANGES_1.3.md).
 
 ## Play and setup
 

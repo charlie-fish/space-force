@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import worker from "../dist/server/index.js";
+import artwork from "../src/art-data.json" with { type: "json" };
 
 // Run the actual deployment bundle with D1's statement/batch API. Schema is
 // applied separately, matching hosted migration ownership rather than requests.
@@ -93,6 +94,27 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
       304,
     );
     assert.equal((await request("/api/health")).status, 200);
+    for (const [id, card] of Object.entries(artwork.cards).filter(
+      ([, card]) => card.source.archive === "Updated card graphics.zip",
+    )) {
+      const response = await request(card.image);
+      assert.equal(response.status, 200, id);
+      assert.equal(response.headers.get("content-type"), "image/webp");
+      assert.deepEqual(
+        Buffer.from(await response.arrayBuffer()),
+        readFileSync(new URL(`../public${card.image}`, import.meta.url)),
+        id,
+      );
+      assert.equal(
+        (
+          await request(card.image, null, null, {
+            "if-none-match": response.headers.get("etag"),
+          })
+        ).status,
+        304,
+        id,
+      );
+    }
     const settings = {
       capacity: 2,
       visibility: "private",

@@ -1787,13 +1787,15 @@
       "kind": "tech",
       "cost": 5,
       "text": "After MOVE INTO, you may convert 1 of your Ships in the active system into a Settlement. This is a direct conversion, not a SETTLE action.",
-      "image": "/art/tech/rapid-advance.webp",
-      "width": 240,
-      "height": 388,
-      "bytes": 10606,
+      "image": "/art/tech/rapid-advance-4495860eec.webp",
+      "width": 733,
+      "height": 1182,
+      "bytes": 65380,
       "source": {
-        "filename": "SpaceForce Cards v1.80.pdf",
-        "page": 4
+        "archive": "Updated card graphics.zip",
+        "filename": "SpaceForce Cards v1.81_1_4.png",
+        "sha256": "4495860eecb9edbc64fb8eb135c584bbc88d529a7e479c27c8625f0c16c0f3cc",
+        "received": "2026-12-07"
       },
       "rulesOverride": "Use the almanac/direct-conversion wording; the printed card uses SETTLE."
     },
@@ -2134,13 +2136,15 @@
       "kind": "tech",
       "cost": 3,
       "text": "During the ACTIONS phase, while you still have action tokens on the board, each time your turn is skipped because none of your action tokens are on top of a stack, gain 1 Credit or 1 Ship. Place a gained Ship anywhere you have a Settlement, or in your home system.",
-      "image": "/art/tech/insurance.webp",
-      "width": 240,
-      "height": 388,
-      "bytes": 13764,
+      "image": "/art/tech/insurance-c065757151.webp",
+      "width": 733,
+      "height": 1182,
+      "bytes": 80338,
       "source": {
-        "filename": "SpaceForce Cards v1.80.pdf",
-        "page": 27
+        "archive": "Updated card graphics.zip",
+        "filename": "SpaceForce Cards v1.81_1_27.png",
+        "sha256": "c065757151be71bb8fa0eb6ce407401122c7c406bc01260fc4352824bd61fcee",
+        "received": "2026-12-07"
       },
       "rulesOverride": "Designer correction, 17 November 2026."
     },
@@ -2391,13 +2395,15 @@
       "kind": "event",
       "cost": null,
       "text": "Immediately, the selecting player may add 1 Settlement from Reserve onto the home planet of the player to their left, if there is capacity.",
-      "image": "/art/events/multicultural-tension.webp",
-      "width": 240,
-      "height": 388,
-      "bytes": 15852,
+      "image": "/art/events/multicultural-tension-dc3ea6a050.webp",
+      "width": 733,
+      "height": 1182,
+      "bytes": 73988,
       "source": {
-        "filename": "SpaceForce Cards v1.80.pdf",
-        "page": 46
+        "archive": "Updated card graphics.zip",
+        "filename": "SpaceForce Cards v1.81_1_46.png",
+        "sha256": "dc3ea6a05034383bfdf4c2715b9eff9aab08e427b0e8b46fb81d19e79c5dda8f",
+        "received": "2026-12-07"
       }
     },
     "event.consolidation": {
@@ -2421,13 +2427,15 @@
       "kind": "event",
       "cost": null,
       "text": "This round, all systems are adjacent for the selecting player’s MOVE INTO actions.",
-      "image": "/art/events/spacetime-rip.webp",
-      "width": 240,
-      "height": 388,
-      "bytes": 14386,
+      "image": "/art/events/spacetime-rip-8881793471.webp",
+      "width": 733,
+      "height": 1182,
+      "bytes": 68010,
       "source": {
-        "filename": "SpaceForce Cards v1.80.pdf",
-        "page": 48
+        "archive": "Updated card graphics.zip",
+        "filename": "SpaceForce Cards v1.81_1_48.png",
+        "sha256": "88817934719e4e604939b4e45950382ffda92e3793a3f61a72a18ce80f423a5d",
+        "received": "2026-12-07"
       }
     },
     "event.politics": {
@@ -2451,13 +2459,15 @@
       "kind": "event",
       "cost": null,
       "text": "Immediately, the selecting player may claim an available Tech of printed value up to 6 for free, using a Reserve rocket. Cannot claim Sabotage.",
-      "image": "/art/events/vorsprung.webp",
-      "width": 240,
-      "height": 388,
-      "bytes": 15400,
+      "image": "/art/events/vorsprung-bba30e115a.webp",
+      "width": 733,
+      "height": 1182,
+      "bytes": 72492,
       "source": {
-        "filename": "SpaceForce Cards v1.80.pdf",
-        "page": 50
+        "archive": "Updated card graphics.zip",
+        "filename": "SpaceForce Cards v1.81_1_50.png",
+        "sha256": "bba30e115abd3fdf6fee85acd46dea957fb63e34d2ca2eb80d4abc13082574dc",
+        "received": "2026-12-07"
       }
     },
     "event.turtling": {
@@ -2495,14 +2505,16 @@
       "name": "Migration",
       "kind": "event",
       "cost": null,
-      "text": "Immediately, the selecting player may redistribute all Settlements within one chosen system.",
-      "image": "/art/events/migration.webp",
-      "width": 240,
-      "height": 388,
-      "bytes": 13940,
+      "text": "Immediately, the player who selected this Event may select any 2 face-up systems and redistribute all Settlements within those systems however they want.",
+      "image": "/art/events/migration-c2239f85f6.webp",
+      "width": 733,
+      "height": 1182,
+      "bytes": 69426,
       "source": {
-        "filename": "SpaceForce Cards v1.80.pdf",
-        "page": 53
+        "archive": "Updated card graphics.zip",
+        "filename": "SpaceForce Cards v1.81_1_53.png",
+        "sha256": "c2239f85f6d90b61a662cc3758e7d89ad937e855e6086b02433045b5d1c57077",
+        "received": "2026-12-07"
       }
     },
     "event.recession": {
@@ -2526,13 +2538,15 @@
       "kind": "event",
       "cost": null,
       "text": "Immediately, the selecting player may produce 1 Ship from every planet across the board where they and another player both have Settlements.",
-      "image": "/art/events/hive-mind.webp",
-      "width": 240,
-      "height": 388,
-      "bytes": 16228,
+      "image": "/art/events/hive-mind-be8e06bb3c.webp",
+      "width": 733,
+      "height": 1182,
+      "bytes": 71154,
       "source": {
-        "filename": "SpaceForce Cards v1.80.pdf",
-        "page": 55
+        "archive": "Updated card graphics.zip",
+        "filename": "SpaceForce Cards v1.81_1_55.png",
+        "sha256": "be8e06bb3c84308f4785b4e5e5b70f712e4c2c8d730b9fce0a521db01c0be0cc",
+        "received": "2026-12-07"
       }
     },
     "event.ammo-shortage": {
@@ -2571,13 +2585,15 @@
       "kind": "event",
       "cost": null,
       "text": "This round, the selecting player produces double from shared planets: 2 Ships/Credits, or 4 if full.",
-      "image": "/art/events/el-mayarah.webp",
-      "width": 240,
-      "height": 388,
-      "bytes": 16754,
+      "image": "/art/events/el-mayarah-94236fb5b2.webp",
+      "width": 733,
+      "height": 1182,
+      "bytes": 75018,
       "source": {
-        "filename": "SpaceForce Cards v1.80.pdf",
-        "page": 58
+        "archive": "Updated card graphics.zip",
+        "filename": "SpaceForce Cards v1.81_1_58.png",
+        "sha256": "94236fb5b25e33bf4c12eec68519df90e48063b6e030809b40ee1f6253991ca4",
+        "received": "2026-12-07"
       }
     },
     "event.capital-injection": {
@@ -2661,13 +2677,15 @@
       "kind": "event",
       "cost": null,
       "text": "Immediately, the selecting player chooses another player who cannot ATTACK them while this Event is active.",
-      "image": "/art/events/alliance.webp",
-      "width": 240,
-      "height": 388,
-      "bytes": 13062,
+      "image": "/art/events/alliance-a7c2ce84b3.webp",
+      "width": 733,
+      "height": 1182,
+      "bytes": 61376,
       "source": {
-        "filename": "SpaceForce Cards v1.80.pdf",
-        "page": 64
+        "archive": "Updated card graphics.zip",
+        "filename": "SpaceForce Cards v1.81_1_64.png",
+        "sha256": "a7c2ce84b379cb3bf1cf12653cc251b893e13435ef50f9798402331942589140",
+        "received": "2026-12-07"
       }
     }
   },

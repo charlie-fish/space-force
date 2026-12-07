@@ -1,6 +1,6 @@
 # Source files and artwork
 
-Inventory updated on 15 November 2026. Page references below are **one-based PDF page numbers**.
+Inventory updated on 7 December 2026. Page references below are **one-based PDF page numbers**.
 
 ## Supplied references
 
@@ -10,6 +10,7 @@ Inventory updated on 15 November 2026. Page references below are **one-based PDF
 | Space Force A4 Cardboard 1.40.pdf | 7 | Twelve system fronts, repeated action board, first-player marker, feature tokens, and Explore-token art. |
 | 13th hex.pdf | 1 | Adams (left): seven-player central home system only. Asimov (right): six-player centre only. |
 | SpaceForce Cards v1.80.pdf | 65 | Thirty Tech and thirty Event faces, their backs, and an additional first-player marker. |
+| Updated card graphics.zip | 9 PNGs | Designer-supplied v1.81 replacements: Rapid Advance, Insurance, Multicultural Tension, Spacetime Rip, Vorsprung, Migration, Hive Mind, El Mayarah and Alliance. |
 | SpaceForce Player aid v1.50.pdf | 4 | Action reference, play sequence, scoring, quick-start layouts, and presets. Includes repeated print copies and more developed branding. |
 | SPACE FORCE.png | — | Front-cover graphic supplied in chat; visual reference for branding, colours, and illustrated style. The original binary has not been archived in this checkout. |
 | [Rules video](https://www.youtube.com/watch?v=b5LjEQc_m4Y) | — | Supplementary explanation. Automated access was throttled during discovery; its contents have not been verified. The rulebook itself warns the video may predate refinements. |
@@ -98,3 +99,9 @@ The ZIP has been received and inspected. It supplies `TS_Save_1560.json` and `TS
 TTS saves contain setup information and references rather than embedding all image/model files. Exporting the accompanying assets avoids broken or inaccessible links. Running the mod in the Steam application is separate from inspecting and converting its files. See the official [importing guidance](https://kb.tabletopsimulator.com/custom-content/importing-mods/) and [save-file format](https://kb.tabletopsimulator.com/custom-content/save-file-format/).
 
 The handoff reminder records the closed rocket STL action, completed hex-version check and supplied centre tiles: see [REMINDERS.md](REMINDERS.md).
+
+## v1.81 card replacements
+
+`Updated card graphics.zip` supplies nine 733×1182 PNG faces. Each is converted to lossless WebP at its original size and verified against the decoded source pixels. The nine outputs total 637,182 bytes. Image hashes in the filenames invalidate earlier cached faces; `src/art-data.json` maps stable card IDs to the current files and records the source member and SHA-256. The import excludes macOS metadata and does not run archive contents.
+
+Reproduce the import with `python scripts/import-card-update.py '/path/to/Updated card graphics.zip'` (Pillow required). After rebuilding the original PDF artwork with `prepare-assets.py`, rerun this import to restore the supplied replacements. The archive checksum is in [sources.csv](../catalog/sources.csv). Card effects remain separate from image metadata; only Migration has the designer-requested effect change.

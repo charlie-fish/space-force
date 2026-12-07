@@ -82,5 +82,5 @@ The outstanding file handoffs do not block rules-engine development using the ap
 
 ## 7 December card artwork update
 
-- [ ] Obtain the nine original card image files (a ZIP is suitable): Rapid Advance, Insurance, Multicultural Tension, Spacetime Rip, Vorsprung, Migration, Hive Mind, El Mayarah and Alliance. The inline images are readable in chat but their binary files are not exposed to the workspace.
-- [ ] Import and publish the supplied artwork together with the prepared two-system Migration effect; preserve the other eight effects.
+- [x] Receive `Updated card graphics.zip` containing the nine original v1.81 PNGs: Rapid Advance, Insurance, Multicultural Tension, Spacetime Rip, Vorsprung, Migration, Hive Mind, El Mayarah and Alliance.
+- [x] Import the supplied artwork without pixel changes, prepare the v1.3 release with the two-system Migration effect, and preserve the other eight effects. See [the release guide](PLAYTEST_CHANGES_1.3.md).
