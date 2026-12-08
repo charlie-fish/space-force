@@ -121,14 +121,14 @@ export function mountGameClient(
       .join("")}</div>`;
   }
   function introduction() {
-    return `<section class="game-introduction" aria-label="About Space Force"><p class="lead">Use fiendish cunning and powerful technologies to grab as many planets as you can in this wild 2-7 player strategy game.</p><p><a href="https://www.youtube.com/watch?v=b5LjEQc_m4Y" target="_blank" rel="noopener noreferrer">Watch the rules video</a></p><p>For millennia, humankind’s expansion to the stars has been slow. But now, a breakthrough in hyperspace engine technology triggers a race to expand across the galaxy. Who will dominate?</p></section>`;
+    return `<section class="game-introduction" aria-label="About Space Force"><p class="lead">Use fiendish cunning and powerful tech to grab as many planets as you can in this wild 2-7 player strategy game.</p><p><a href="https://www.youtube.com/watch?v=b5LjEQc_m4Y" target="_blank" rel="noopener noreferrer">Watch the rules video</a></p><p>For millennia, humankind’s expansion to the stars has been slow. But now, a breakthrough in hyperspace engine technology triggers a race to expand across the galaxy. Who will dominate?</p></section>`;
   }
   function home() {
     if (stopped) return;
     disclosures.capture(root);
     screen = "home";
     const online = mode === "live" || mode === "async";
-    root.innerHTML = `<main class="online-lobby"><header class="lobby-heading"><img src="${ART.cover.image}" width="155" height="212" alt="Space Force cover"/><div><span class="eyebrow">Space Force</span><h1>Choose how to play.</h1><p>Three ways to explore the same galaxy.</p></div></header>${introduction()}${modeChoices()}${online ? `<div class="public-games-shortcut">${control("Public games waiting for players", "to-public-games", 'aria-controls="public-games"')}</div>` : ""}${error ? `<p class="error" role="alert">${escape(error)}</p>` : ""}${
+    root.innerHTML = `<main class="online-lobby"><header class="lobby-heading"><img src="${ART.cover.image}" width="155" height="212" alt="Space Force cover"/><div><span class="eyebrow">Space Force</span><h1>Choose how to play.</h1><p>Three ways to explore the same galaxy.</p></div></header>${introduction()}${modeChoices()}${online ? `<div class="public-games-shortcut">${control("Click for public games waiting for players", "to-public-games", 'aria-controls="public-games"')}</div>` : ""}${error ? `<p class="error" role="alert">${escape(error)}</p>` : ""}${
       online
         ? `
       ${available === false ? "<p class='scope-note'>The online service is unavailable at this address. You can still choose Pass-and-play.</p>" : ""}

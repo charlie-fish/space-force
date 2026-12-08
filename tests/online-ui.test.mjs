@@ -875,7 +875,7 @@ test("the online lobby shortcut focuses and scrolls to public games for either p
     const intro = b.root.querySelector(".game-introduction");
     assert.match(
       intro.textContent,
-      /Use fiendish cunning and powerful technologies to grab as many planets as you can in this wild 2-7 player strategy game\./,
+      /Use fiendish cunning and powerful tech to grab as many planets as you can in this wild 2-7 player strategy game\./,
     );
     assert.match(
       intro.textContent,

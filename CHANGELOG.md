@@ -1,5 +1,10 @@
 # Change log
 
+## 2026-12-08 — Lobby presentation update
+
+- Give selected game modes white text on a solid dark background with a contrasting border and outline; retain readable hover and keyboard-focus states.
+- Use “powerful tech” in the introduction and “Click for public games waiting for players” on the shortcut button.
+
 ## 1.4.0 — 2026-12-08
 
 - Add the designer's game introduction, story and rules-video link above the three play modes. Online modes include a shortcut that scrolls and focuses the public waiting-games list. Rename the waiting-room readiness button “I'm ready to play”.

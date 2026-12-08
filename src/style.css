@@ -2995,7 +2995,19 @@ svg.poker-chip {
 }
 .play-mode strong { font-size: max(10pt, 1.15rem); }
 .play-mode span { font-size: max(10pt, 1rem); font-weight: 400; }
-.play-mode.selected { border-color: #95531e; background: #fff5e5; box-shadow: 0 0 0 2px #95531e22; }
+.play-mode:hover:not(:disabled) {
+  background: #f2edf4;
+  border-color: #6c6178;
+}
+.play-mode.selected {
+  color: #fff;
+  background: #272332 !important;
+  border-color: #f1a55f !important;
+  box-shadow: 0 0 0 2px #272332;
+}
+.play-mode.selected:hover:not(:disabled) {
+  background: #393246 !important;
+}
 .local-mode-heading { padding-bottom: 0; }
 .game-shell > .online-status { margin: 1rem 0; border-radius: 14px; padding: 1rem 1.25rem; }
 .view-tabs .status-shortcut { border-right: 1px solid #bfb6c9; }
