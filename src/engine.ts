@@ -68,6 +68,7 @@ import {
   simultaneousMode,
   simultaneousOwners,
   startSimultaneousWave,
+  upgradeSimultaneous,
 } from "./simultaneous.js";
 
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value));
@@ -688,6 +689,9 @@ function beginEconomy(g: Game) {
   skipEmptyAllocation(g);
 }
 const simultaneousHooks = { hasTech, log, economy: beginEconomy };
+export function applyCurrentSimultaneousRules(g: Game) {
+  upgradeSimultaneous(g, simultaneousHooks);
+}
 function advanceActions(g: Game, after: number, remaining = g.players.length) {
   g.pending = null;
   g.context = null;
@@ -2995,6 +2999,10 @@ export function applyCommand(
     const reserved =
       simultaneous?.stage === "resolve" ? simultaneous.choices[actor] : null;
     requireRule(
+      !simultaneous?.frames[actor]?.chooseAction,
+      "Choose the performed action for Flexibility first.",
+    );
+    requireRule(
       reserved
         ? reserved.system === s.id && !simultaneous!.frames[actor].started
         : !simultaneous && eligibleTokens(g, actor).some((o) => o.id === s.id),
@@ -3386,6 +3394,7 @@ export function applyCommand(
   advanceSimultaneous(g, simultaneousHooks);
   g.commands.push({ actor, command: clone(command) });
   g.revision++;
+  applyCurrentSimultaneousRules(g);
   applyConfirmedTechRules(g);
   applyActiveReserveRules(g);
   if (g.phase !== "finished")
@@ -3420,6 +3429,7 @@ export function replayGame(
     | "activeReserveChecksFrom"
     | "simultaneousAttackOrderFrom"
     | "migrationRulesFrom"
+    | "simultaneousFlowFrom"
   > &
     Partial<Pick<Game, "initialEventCards">>,
 ): Game {
@@ -3456,6 +3466,11 @@ export function replayGame(
   if (record.migrationRulesFrom !== undefined)
     game.migrationRulesFrom = integer(
       record.migrationRulesFrom,
+      record.commands.length,
+    );
+  if (record.simultaneousFlowFrom !== undefined)
+    game.simultaneousFlowFrom = integer(
+      record.simultaneousFlowFrom,
       record.commands.length,
     );
   for (const { actor, command } of record.commands)
@@ -3677,6 +3692,8 @@ export function assertInvariants(g: Game) {
   integer(g.reserveRecoveryFrom, Number.MAX_SAFE_INTEGER);
   integer(g.confirmedTechRulesFrom, Number.MAX_SAFE_INTEGER);
   integer(g.activeReserveChecksFrom, Number.MAX_SAFE_INTEGER);
+  if (g.simultaneousFlowFrom !== undefined)
+    integer(g.simultaneousFlowFrom, Number.MAX_SAFE_INTEGER);
   if (g.migrationRulesFrom !== undefined)
     integer(g.migrationRulesFrom, Number.MAX_SAFE_INTEGER);
   if (g.simultaneousAttackOrderFrom !== undefined)

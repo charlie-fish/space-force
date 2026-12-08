@@ -295,9 +295,9 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
       },
       secretChoices[1],
     );
-    for (const owner of [0, 1])
-      await commit(owner, { type: "simReady", dependency: owner === 0 });
-    assert.equal((await snapshot(0)).canAct, false);
+    assert.equal((await snapshot(0)).simultaneous.stage, "resolve");
+    assert.equal((await snapshot(0)).canAct, true);
+    assert.equal((await snapshot(1)).canAct, true);
     for (const owner of [1, 0]) {
       const state = await snapshot(owner);
       assert.equal(state.canAct, true);
@@ -319,8 +319,6 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
         state,
       );
     }
-    for (const owner of [0, 1])
-      await commit(owner, { type: "simReady", dependency: false });
     const waiting = await snapshot(0);
     assert.equal(waiting.canAct, false);
     assert.deepEqual(waiting.simultaneous.attackWaitingFor, [1]);

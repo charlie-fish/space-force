@@ -93,8 +93,6 @@ test("the server blocks early ATTACK commands and starts all attackers' async cl
       [4, "attack"],
     ])
       await lock(r, owner, slot);
-    for (let owner = 0; owner < 5; owner++)
-      await send(r, owner, { type: "simReady", dependency: false });
     // An ongoing v1.2 room could already have running clocks for its attackers.
     const legacy = await r.db.store.get(r.id);
     legacy.game.engine = "1.2.0";
@@ -187,8 +185,6 @@ test("removing the last unresolved non-attacker releases all waiting ATTACK acti
       [2, "attack"],
     ])
       await lock(r, owner, slot);
-    for (let owner = 0; owner < 3; owner++)
-      await send(r, owner, { type: "simReady", dependency: false });
     assert.equal((await r.api.get(r.id, r.seats[0])).canAct, false);
     await r.api.playAction(r.id, r.seats[1], "resign", {});
     for (const owner of [0, 2]) {
@@ -215,7 +211,7 @@ test("live and asynchronous rooms default to simultaneous; saved rooms without t
       await r.db.store.save(record, record.version, crypto.randomUUID());
       const recovered = await r.api.get(r.id, r.seats[0]);
       assert.equal(recovered.game.config.actionMode, undefined);
-      assert.equal(recovered.game.engine, "1.3.0");
+      assert.equal(recovered.game.engine, "1.4.0");
     } finally {
       r.db.close();
     }
@@ -244,16 +240,8 @@ test("seven stale simultaneous submissions are atomically accepted, secret until
       snapshots.slice(0, 6).map((s, i) => lock(r, i, "produce", s)),
     );
     const revealed = await r.api.get(r.id, r.seats[0]);
-    assert.equal(revealed.simultaneous.stage, "review");
+    assert.equal(revealed.simultaneous.stage, "resolve");
     assert.equal(Object.keys(revealed.simultaneous.choices).length, 7);
-    const reviews = await Promise.all(
-      r.seats.map((seat) => r.api.get(r.id, seat)),
-    );
-    await Promise.all(
-      reviews.map((s, i) =>
-        send(r, i, { type: "simReady", dependency: false }, s),
-      ),
-    );
     const resolving = await Promise.all(
       r.seats.map((seat) => r.api.get(r.id, seat)),
     );
@@ -276,41 +264,48 @@ test("seven stale simultaneous submissions are atomically accepted, secret until
   }
 });
 
-test("a dependency can be declared after reviewing; every action follows priority and late declarations fail", async () => {
+test("reveal immediately starts parallel resolution and removed dependency controls reject API requests", async () => {
   const r = await room(3);
   try {
     await toActions(r);
     await lock(r, 0, "attack");
     await lock(r, 1, "move");
     await lock(r, 2, "settle");
-    await send(r, 0, { type: "simReady", dependency: false });
-    await r.api.playAction(r.id, r.seats[0], "dependency", { wave: 1 });
-    await send(r, 1, { type: "simReady", dependency: false });
-    await send(r, 2, { type: "simReady", dependency: false });
-    for (const owner of [1, 2, 0]) {
-      const all = await Promise.all(
-        r.seats.map((seat) => r.api.get(r.id, seat)),
-      );
-      assert.deepEqual(
-        all.map((s) => s.canAct),
-        all.map((_, i) => i === owner),
-      );
+    const all = await Promise.all(r.seats.map((seat) => r.api.get(r.id, seat)));
+    assert.deepEqual(
+      all.map((s) => s.canAct),
+      [false, true, true],
+    );
+    assert.ok(
+      all.every(
+        (s) =>
+          s.simultaneous.stage === "resolve" &&
+          !s.simultaneous.canDeclareDependency,
+      ),
+    );
+    await assert.rejects(
+      () => r.api.playAction(r.id, r.seats[1], "dependency", { wave: 1 }),
+      (e) => e.status === 404,
+    );
+    await assert.rejects(
+      () => send(r, 1, { type: "simReady", dependency: false }),
+      /review step is no longer/,
+    );
+    await assert.rejects(
+      () => send(r, 1, { type: "simDependency", wave: 1 }),
+      /no longer available/,
+    );
+    for (const owner of [2, 1, 0]) {
+      const s = await r.api.get(r.id, r.seats[owner]);
+      assert.equal(s.canAct, true);
       await send(
         r,
         owner,
-        {
-          type: "resolve",
-          ...all[owner].simultaneous.choices[owner],
-          invest: true,
-        },
-        all[owner],
+        { type: "resolve", ...s.simultaneous.choices[owner], invest: true },
+        s,
       );
-      if (owner === 1)
-        await assert.rejects(
-          () => r.api.playAction(r.id, r.seats[2], "dependency", { wave: 1 }),
-          /before/,
-        );
     }
+    assert.equal((await r.db.store.get(r.id)).game.simultaneous.wave, 2);
   } finally {
     r.db.close();
   }
@@ -324,8 +319,6 @@ test("parallel private pending chains and response clocks survive another actor'
     tech(record.game, 0, "population-explosion");
     await r.db.store.save(record, record.version, crypto.randomUUID());
     for (let owner = 0; owner < 3; owner++) await lock(r, owner);
-    for (let owner = 0; owner < 3; owner++)
-      await send(r, owner, { type: "simReady", dependency: false });
     let s = await r.api.get(r.id, r.seats[0]);
     await send(r, 0, { type: "resolve", ...s.simultaneous.choices[0] }, s);
     s = await r.api.get(r.id, r.seats[0]);
@@ -366,8 +359,6 @@ test("forfeiting an unstarted simultaneous choice removes the wait; started mand
     await lock(r, 0);
     await r.api.playAction(r.id, r.seats[0], "resign", {});
     for (const owner of [1, 2, 3]) await lock(r, owner);
-    for (const owner of [1, 2, 3])
-      await send(r, owner, { type: "simReady", dependency: false });
     const record = await r.db.store.get(r.id);
     tech(record.game, 1, "population-explosion");
     await r.db.store.save(record, record.version, crypto.randomUUID());
@@ -486,6 +477,51 @@ test("online Migration validates both systems, persists cross-system placements 
     );
     assert.deepEqual(full.commands.at(-1).command.systems, ids);
     assert.deepEqual(replayGame(full), full);
+  } finally {
+    r.db.close();
+  }
+});
+
+test("Flexibility's public choice has its own clock and choosing ATTACK waits without timing out", async () => {
+  const r = await room(3, "async");
+  try {
+    await toActions(r);
+    const record = await r.db.store.get(r.id);
+    record.game.activeEvent = {
+      id: "event.flexibility",
+      owner: 1,
+      round: record.game.round,
+    };
+    await r.db.store.save(record, record.version, crypto.randomUUID());
+    for (const [owner, slot] of [
+      [0, "attack"],
+      [1, "move"],
+      [2, "produce"],
+    ])
+      await lock(r, owner, slot);
+    const chooser = await r.api.get(r.id, r.seats[1]);
+    assert.equal(chooser.canAct, true);
+    assert.equal(chooser.simultaneous.chooseAction, true);
+    assert.ok(chooser.clocks.some((c) => c.playerId === 1));
+    await send(r, 1, { type: "simAction", action: "attack" }, chooser);
+    const waiting = await r.api.get(r.id, r.seats[1]);
+    assert.equal(waiting.canAct, false);
+    assert.deepEqual(waiting.simultaneous.attackWaitingFor, [2]);
+    assert.ok(!waiting.clocks.some((c) => c.playerId === 1));
+    r.time.now += 49 * 3_600_000;
+    const other = await r.api.get(r.id, r.seats[2]);
+    await send(
+      r,
+      2,
+      { type: "resolve", ...other.simultaneous.choices[2], invest: true },
+      other,
+    );
+    const unlocked = await r.api.get(r.id, r.seats[1]);
+    assert.equal(unlocked.canAct, true);
+    assert.equal(
+      unlocked.clocks.find((c) => c.playerId === 1).dueAt,
+      r.time.now + 48 * 3_600_000,
+    );
   } finally {
     r.db.close();
   }

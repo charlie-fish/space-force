@@ -1,5 +1,7 @@
 # v1.2 — Simultaneous online actions
 
+**Superseded flow:** v1.4 removes dependency declarations and the shared review step. See [the current guide](PLAYTEST_CHANGES_1.4.md). The v1.2 behaviour below is retained as release history.
+
 30 November 2026 · updated 6 December 2026 for v1.2.1
 
 New Live Online and Asynchronous Online rooms default to **Simultaneous actions**. Choose **Normal turns** before creating/readying a room to use the original flow. Existing rooms retain their selected action mode. The v1.2.1 timing update applies to unstarted ATTACK actions while preserving previously committed history. Local pass-and-play remains normal turns.

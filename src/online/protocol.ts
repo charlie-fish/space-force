@@ -121,6 +121,7 @@ export interface OnlineSnapshot {
     choices: Record<number, import("../types.js").SimultaneousChoice>;
     started: boolean;
     canDeclareDependency: boolean;
+    chooseAction: boolean;
     attackWaitingFor: number[];
   };
 }

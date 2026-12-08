@@ -1,6 +1,8 @@
-# Space Force v1.3.0 — implemented scope
+# Space Force v1.4.0 — implemented scope
 
-7 December 2026. The [project brief](PROJECT_BRIEF.md) retains the complete intended product; this page describes what is playable now.
+Current simultaneous choices reveal directly into resolution, without dependency declarations or group review. MOVE INTO/SETTLE/PRODUCE complete before ATTACK. See [v1.4 checks](PLAYTEST_CHANGES_1.4.md).
+
+8 December 2026. The [project brief](PROJECT_BRIEF.md) retains the complete intended product; this page describes what is playable now.
 
 ## Playable scope
 

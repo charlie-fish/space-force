@@ -11,7 +11,7 @@ test("the genuine v1.2.1 single-system Migration retains its committed board and
   const restored = restoreGame(structuredClone(checkpoint));
   assert.deepEqual(restored, {
     ...checkpoint,
-    engine: "1.3.0",
+    engine: "1.4.0",
     migrationRulesFrom: checkpoint.revision,
   });
   assert.deepEqual(replayGame(restored), restored);

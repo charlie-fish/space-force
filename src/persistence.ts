@@ -8,6 +8,7 @@ import {
   applyConfirmedTechRules,
   applyActiveReserveRules,
   replayGame,
+  applyCurrentSimultaneousRules,
 } from "./engine.js";
 import type { Command, Game, GameConfig } from "./types.js";
 import { RELEASE_VERSION, GAME_SCHEMA, GAME_CONTENT } from "./version.js";
@@ -15,12 +16,19 @@ import { RELEASE_VERSION, GAME_SCHEMA, GAME_CONTENT } from "./version.js";
 /** Replay compatible older records, accepting only the newly added pauses. */
 export function restoreGame(value: unknown): Game {
   const original = value as Game;
+  const [major, minor] = original.engine.split(".").map(Number);
   if (
-    original.engine !== RELEASE_VERSION &&
+    (major === 0 || (major === 1 && minor < 3)) &&
     original.config?.events === "full" &&
     original.migrationRulesFrom === undefined
   )
     value = { ...original, migrationRulesFrom: original.revision };
+  if (
+    original.engine !== RELEASE_VERSION &&
+    original.config?.actionMode === "simultaneous" &&
+    original.simultaneousFlowFrom === undefined
+  )
+    value = { ...(value as Game), simultaneousFlowFrom: original.revision };
   const stored = value as {
     engine: string;
     schema: number;
@@ -34,7 +42,11 @@ export function restoreGame(value: unknown): Game {
     reserveRecoveryFrom?: number;
     confirmedTechRulesFrom?: number;
   };
-  if (["0.22.0", "1.0.0", "1.1.0", "1.2.0", "1.2.1"].includes(stored.engine)) {
+  if (
+    ["0.22.0", "1.0.0", "1.1.0", "1.2.0", "1.2.1", "1.3.0"].includes(
+      stored.engine,
+    )
+  ) {
     // Additive online-mode fields preserve normal-turn saves and their committed history.
     const compatible: Game = { ...(value as Game), engine: RELEASE_VERSION };
     if (
@@ -42,6 +54,11 @@ export function restoreGame(value: unknown): Game {
       compatible.simultaneousAttackOrderFrom === undefined
     )
       compatible.simultaneousAttackOrderFrom = compatible.revision;
+    if (compatible.simultaneous)
+      compatible.simultaneous = JSON.parse(
+        JSON.stringify(compatible.simultaneous),
+      );
+    applyCurrentSimultaneousRules(compatible);
     assertInvariants(compatible);
     return compatible;
   }

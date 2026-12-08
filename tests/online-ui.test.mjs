@@ -82,6 +82,10 @@ async function startTwo(a, b, format = "live", actionMode = "normal") {
   b.input('[data-lobby-field="room"]', room);
   b.submit("#join-room");
   await eventually(() => b.app.getSession());
+  assert.equal(
+    a.root.querySelector('[data-lobby-action="ready"]').textContent,
+    "I'm ready to play",
+  );
   a.click('[data-lobby-action="ready"]');
   await eventually(
     () =>
@@ -90,6 +94,10 @@ async function startTwo(a, b, format = "live", actionMode = "normal") {
         .snapshot.room.members.find(
           (m) => m.id === a.app.getSession().snapshot.you,
         ).ready,
+  );
+  assert.equal(
+    b.root.querySelector('[data-lobby-action="ready"]').textContent,
+    "I'm ready to play",
   );
   b.click('[data-lobby-action="ready"]');
   await eventually(() =>
@@ -101,6 +109,26 @@ async function startTwo(a, b, format = "live", actionMode = "normal") {
   await b.app.getSession().refresh();
   await eventually(() => b.app.getGameApp()?.getGame());
   return room;
+}
+
+async function startSimultaneous(a, b, s) {
+  const room = await startTwo(a, b, "async", "simultaneous");
+  for (const c of [a, b]) c.app.getSession().stop();
+  let game = (await s.service.store.get(room)).game;
+  while (["homes", "plan"].includes(game.phase)) {
+    const session = [a, b][game.turn].app.getSession();
+    await session.refresh();
+    await session.submit(
+      game.phase === "homes"
+        ? botCommand(game)
+        : { type: "plan", system: game.players[game.turn].home },
+      game.revision,
+      { intent: true, reserve: true },
+    );
+    game = (await s.service.store.get(room)).game;
+  }
+  await Promise.all([a, b].map((c) => c.app.getSession().refresh()));
+  return { room, game };
 }
 
 test("the portable local flow has only random/rulebook Techs, Random/No Events and a blank map code", async () => {
@@ -156,28 +184,9 @@ test("ATTACK players see the waiting message and receive their turn only after M
     a = browser(s.base),
     b = browser(s.base);
   try {
-    const room = await startTwo(a, b, "async", "simultaneous");
-    for (const c of [a, b]) c.app.getSession().stop();
-    let record = await s.service.store.get(room);
-    while (["homes", "plan"].includes(record.game.phase)) {
-      const g = record.game,
-        c = [a, b][g.turn],
-        session = c.app.getSession();
-      await session.refresh();
-      await session.submit(
-        g.phase === "homes"
-          ? botCommand(g)
-          : { type: "plan", system: g.players[g.turn].home },
-        g.revision,
-        { intent: true, reserve: true },
-      );
-      record = await s.service.store.get(room);
-    }
-    await Promise.all([a, b].map((c) => c.app.getSession().refresh()));
+    const { game } = await startSimultaneous(a, b, s);
     for (const [owner, c] of [a, b].entries()) {
-      c.click(
-        `#galaxy .system[data-system="${record.game.players[owner].home}"]`,
-      );
+      c.click(`#galaxy .system[data-system="${game.players[owner].home}"]`);
       c.click(
         `[data-action="select-action"][data-kind="${owner === 0 ? "attack" : "produce"}"]`,
       );
@@ -187,15 +196,19 @@ test("ATTACK players see the waiting message and receive their turn only after M
       );
     }
     await a.app.getSession().refresh();
-    a.click('[data-action="sim-ready"]');
-    await eventually(() =>
-      a.app.getSession().snapshot.simultaneous.reviewed.includes(0),
-    );
-    b.click('[data-action="sim-ready"]');
-    await eventually(
-      () => b.app.getSession().snapshot.simultaneous.stage === "resolve",
-    );
-    await a.app.getSession().refresh();
+    assert.equal(a.app.getSession().snapshot.simultaneous.stage, "resolve");
+    for (const c of [a, b]) {
+      assert.equal(c.root.querySelector('[data-action="sim-ready"]'), null);
+      assert.equal(c.root.querySelector('[data-action="sim-ordered"]'), null);
+      assert.equal(
+        c.root.querySelector('[data-action="online-dependency"]'),
+        null,
+      );
+      assert.doesNotMatch(
+        c.root.textContent,
+        /check dependencies|Declare dependency/,
+      );
+    }
     assert.equal(a.app.getSession().snapshot.canAct, false);
     assert.match(
       a.root.querySelector(".turn-instruction").textContent,
@@ -230,33 +243,14 @@ test("ATTACK players see the waiting message and receive their turn only after M
   }
 });
 
-test("two interfaces lock private choices, review the reveal and keep an independent Produce draft during peer updates", async () => {
+test("two interfaces lock private choices, resolve immediately and keep an independent Produce draft during peer updates", async () => {
   const s = await server(),
     a = browser(s.base),
     b = browser(s.base);
   try {
-    const room = await startTwo(a, b, "async", "simultaneous");
-    for (const c of [a, b]) c.app.getSession().stop();
-    let record = await s.service.store.get(room);
-    while (record.game.phase === "homes" || record.game.phase === "plan") {
-      const g = record.game,
-        c = [a, b][g.turn],
-        session = c.app.getSession();
-      await session.refresh();
-      await session.submit(
-        g.phase === "homes"
-          ? botCommand(g)
-          : { type: "plan", system: g.players[g.turn].home },
-        g.revision,
-        { intent: true, reserve: true },
-      );
-      record = await s.service.store.get(room);
-    }
-    await Promise.all([a, b].map((c) => c.app.getSession().refresh()));
+    const { room, game } = await startSimultaneous(a, b, s);
     for (const [owner, c] of [a, b].entries()) {
-      c.click(
-        `#galaxy .system[data-system="${record.game.players[owner].home}"]`,
-      );
+      c.click(`#galaxy .system[data-system="${game.players[owner].home}"]`);
       c.click('[data-action="select-action"][data-kind="produce"]');
       assert.equal(c.root.querySelector('[data-number="produce-ships"]'), null);
       c.click('[data-action="sim-lock"]');
@@ -272,15 +266,19 @@ test("two interfaces lock private choices, review the reveal and keep an indepen
       }
     }
     await a.app.getSession().refresh();
-    a.click('[data-action="sim-ready"]');
-    await eventually(() =>
-      a.app.getSession().snapshot.simultaneous.reviewed.includes(0),
-    );
-    b.click('[data-action="sim-ready"]');
-    await eventually(
-      () => b.app.getSession().snapshot.simultaneous.stage === "resolve",
-    );
-    await a.app.getSession().refresh();
+    assert.equal(a.app.getSession().snapshot.simultaneous.stage, "resolve");
+    for (const c of [a, b]) {
+      assert.equal(c.root.querySelector('[data-action="sim-ready"]'), null);
+      assert.equal(c.root.querySelector('[data-action="sim-ordered"]'), null);
+      assert.equal(
+        c.root.querySelector('[data-action="online-dependency"]'),
+        null,
+      );
+      assert.doesNotMatch(
+        c.root.textContent,
+        /check dependencies|Declare dependency/,
+      );
+    }
     assert.equal(a.root.querySelector('[data-action="select-action"]'), null);
     if (a.root.querySelector('[data-action="online-turn-ok"]'))
       a.click('[data-action="online-turn-ok"]');
@@ -862,6 +860,125 @@ test("a colliding short recovery code is replaced without duplicating a seat or 
     assert.equal(guest.recoveryKey.split("-").length, 3);
     const resumed = await a.client.recover(host.recoveryKey);
     assert.equal(resumed.snapshot.you, host.snapshot.you);
+  } finally {
+    a.close();
+    b.close();
+    await s.close();
+  }
+});
+
+test("the online lobby shortcut focuses and scrolls to public games for either pacing mode", async () => {
+  const s = await server(),
+    b = browser(s.base);
+  try {
+    await b.app.ready;
+    const intro = b.root.querySelector(".game-introduction");
+    assert.match(
+      intro.textContent,
+      /Use fiendish cunning and powerful technologies to grab as many planets as you can in this wild 2-7 player strategy game\./,
+    );
+    assert.match(
+      intro.textContent,
+      /For millennia, humankind’s expansion to the stars has been slow\. But now, a breakthrough in hyperspace engine technology triggers a race to expand across the galaxy\. Who will dominate\?/,
+    );
+    assert.equal(
+      intro.querySelector("a").href,
+      "https://www.youtube.com/watch?v=b5LjEQc_m4Y",
+    );
+    assert.ok(
+      intro.compareDocumentPosition(b.root.querySelector(".play-mode")) &
+        b.dom.window.Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    assert.equal(
+      b.root.querySelector('[data-lobby-action="to-public-games"]'),
+      null,
+    );
+    for (const mode of ["live", "async"]) {
+      b.click(`[data-lobby-action="mode"][data-mode="${mode}"]`);
+      const target = b.root.querySelector("#public-games");
+      const shortcut = b.root.querySelector(
+        '[data-lobby-action="to-public-games"]',
+      );
+      const create = b.root.querySelector("#create-room");
+      assert.ok(
+        shortcut.compareDocumentPosition(create) &
+          b.dom.window.Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+      target.getBoundingClientRect = () => ({ top: 725 });
+      let scroll;
+      b.dom.window.scrollTo = (value) => {
+        scroll = value;
+      };
+      b.click('[data-lobby-action="to-public-games"]');
+      assert.equal(b.dom.window.document.activeElement, target);
+      assert.equal(scroll.top, 725);
+      assert.equal(
+        target.querySelector("h2").textContent,
+        "Public games waiting for players",
+      );
+    }
+    b.click('[data-lobby-action="mode"][data-mode="local"]');
+    assert.equal(
+      b.root.querySelector('[data-lobby-action="to-public-games"]'),
+      null,
+    );
+  } finally {
+    b.close();
+    await s.close();
+  }
+});
+
+test("Flexibility keeps its public action choice without a shared review or dependency step", async () => {
+  const s = await server(),
+    a = browser(s.base),
+    b = browser(s.base);
+  try {
+    const { room, game } = await startSimultaneous(a, b, s);
+    const record = await s.service.store.get(room);
+    record.game.activeEvent = {
+      id: "event.flexibility",
+      owner: 0,
+      round: game.round,
+    };
+    await s.service.store.save(record, record.version, crypto.randomUUID());
+    for (const [owner, c] of [a, b].entries()) {
+      const session = c.app.getSession();
+      await session.refresh();
+      await session.submit(
+        {
+          type: "simSelect",
+          system: game.players[owner].home,
+          slot: "produce",
+        },
+        session.snapshot.game.revision,
+      );
+    }
+    await Promise.all([a, b].map((c) => c.app.getSession().refresh()));
+    assert.equal(a.app.getSession().snapshot.simultaneous.chooseAction, true);
+    assert.ok(a.root.querySelector('[data-action="sim-confirm-action"]'));
+    assert.ok(b.root.querySelector('[data-action="commit-action"]'));
+    assert.equal(
+      b.root.querySelector('[data-action="sim-confirm-action"]'),
+      null,
+    );
+    a.click('[data-action="sim-action"][data-kind="settle"]');
+    a.click('[data-action="sim-confirm-action"]');
+    await eventually(
+      () => !a.app.getSession().snapshot.simultaneous.chooseAction,
+    );
+    assert.equal(
+      a.app.getSession().snapshot.simultaneous.choices[0].slot,
+      "produce",
+    );
+    assert.equal(
+      a.app.getSession().snapshot.simultaneous.choices[0].action,
+      "settle",
+    );
+    assert.ok(a.root.querySelector('[data-action="commit-action"]'));
+    assert.doesNotMatch(
+      a.root.textContent,
+      /check dependencies|Declare dependency|Ready to act/,
+    );
   } finally {
     a.close();
     b.close();

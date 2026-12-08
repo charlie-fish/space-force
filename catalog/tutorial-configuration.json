@@ -23,7 +23,7 @@
     "economy_and_secret_bids",
     "tech_events_and_scoring",
     "idle_presence_and_removal",
-    "simultaneous_lock_reveal_dependencies_when_delivered"
+    "simultaneous_lock_reveal_direct_resolution_and_attack_barrier"
   ],
   "progress_storage": "optional_local_with_session_fallback",
   "requires_account_or_email": false,

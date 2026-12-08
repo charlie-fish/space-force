@@ -14,7 +14,6 @@ import type { Command, Game } from "../types.js";
 import {
   actionView,
   attackWaitingFor,
-  canDeclareDependency,
   simultaneousKey,
   simultaneousOwners,
 } from "../simultaneous.js";
@@ -536,8 +535,9 @@ export class OnlineService {
                 ),
                 started:
                   owner !== undefined && Boolean(s.frames[owner]?.started),
-                canDeclareDependency:
-                  self !== null && canDeclareDependency(game, self),
+                canDeclareDependency: false,
+                chooseAction:
+                  owner !== undefined && Boolean(s.frames[owner]?.chooseAction),
                 attackWaitingFor:
                   self === null ? [] : attackWaitingFor(game, self),
               };
@@ -1046,27 +1046,7 @@ export class OnlineService {
       if (action === "ack-presence") {
         return this.state(await this.touch(room, who, true), who);
       }
-      if (action === "dependency") {
-        requireApi(room.pause.since === null, "The game is paused.", 409);
-        requireApi(
-          body.wave === room.game.simultaneous?.wave &&
-            canDeclareDependency(room.game, member.playerId),
-          "Declare a dependency before this group's actions start.",
-          409,
-        );
-        if (room.game.simultaneous!.dependencies.includes(member.playerId))
-          return this.state(room, who);
-        room.game = applyCommand(room.game, member.playerId, {
-          type: "simDependency",
-          wave: Number(body.wave),
-        });
-        syncClocks(room, now);
-        room.audit.push({
-          at: now,
-          member: who,
-          action: "Declared a simultaneous action dependency",
-        });
-      } else if (action === "pause") {
+      if (action === "pause") {
         if (body.resume === true) {
           if (room.pause.since !== null)
             room.pause.total += now - room.pause.since;

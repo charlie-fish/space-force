@@ -1,6 +1,6 @@
 # Designer review and next steps
 
-30 November 2026 · v1.2.0 simultaneous online playtest
+8 December 2026 · v1.4.0 direct simultaneous online playtest
 
 Phone playtesting was completed by the designer on 30 November 2026, following desktop testing. The specific device/browser and test coverage have not been recorded.
 
@@ -28,7 +28,7 @@ Code and current guide: [repository branch](https://github.com/charlie-fish/spac
 
 ## Following implementation
 
-1. Playtest [simultaneous actions](PLAYTEST_CHANGES_1.2.md), now default online: secret token/slot choices, reveal/review, independent action details, declared dependency order, nested Tech chains and removal during each step. Normal turns remain selectable. Complete the multi-device group/recovery checks.
+1. Playtest [simultaneous actions](PLAYTEST_CHANGES_1.4.md), now default online: secret token/slot choices, direct reveal-to-resolution, independent action details, the non-ATTACK/ATTACK barrier, nested Tech chains and removal during each step. Normal turns remain selectable. Complete the multi-device group/recovery checks.
 2. Build owner administration for the already-persisted game/audit/results records, feedback and separate consented news export.
 3. Finish personal teaching/accessibility and production operations, then deliver Apple/Android apps using the shared service.
 

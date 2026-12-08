@@ -23,6 +23,8 @@ const top = (g: Game, player: number) =>
   g.systems.some((s) => s.tokens.at(-1) === player);
 export const simultaneousMode = (g: Game) =>
   g.config.actionMode === "simultaneous";
+export const directSimultaneous = (g: Game) =>
+  g.revision >= (g.simultaneousFlowFrom ?? 0);
 
 function otherActionsBeforeAttacks(g: Game): number[] {
   const s = g.simultaneous;
@@ -34,7 +36,9 @@ function otherActionsBeforeAttacks(g: Game): number[] {
   )
     return [];
   return s.participants.filter(
-    (id) => !s.frames[id].done && s.choices[id].action !== "attack",
+    (id) =>
+      !s.frames[id].done &&
+      (s.choices[id].action !== "attack" || s.frames[id].chooseAction),
   );
 }
 
@@ -44,7 +48,8 @@ export function attackWaitingFor(g: Game, owner: number): number[] {
   return s?.choices[owner]?.action === "attack" &&
     frame &&
     !frame.started &&
-    !frame.done
+    !frame.done &&
+    !frame.chooseAction
     ? otherActionsBeforeAttacks(g)
     : [];
 }
@@ -64,7 +69,10 @@ export function simultaneousOwners(g: Game): number[] {
     if (!otherActionsBeforeAttacks(g).length) return owners;
     // Finish already-committed historical ATTACK effects, but do not start new ones.
     return owners.filter(
-      (id) => s.choices[id].action !== "attack" || s.frames[id].started,
+      (id) =>
+        s.choices[id].action !== "attack" ||
+        s.frames[id].chooseAction ||
+        s.frames[id].started,
     );
   }
   const position = (id: number) =>
@@ -95,6 +103,7 @@ export function actionView(g: Game, owner: number): Game {
   };
 }
 export function canDeclareDependency(g: Game, owner: number): boolean {
+  if (directSimultaneous(g)) return false;
   const s = g.simultaneous;
   return Boolean(
     s &&
@@ -194,7 +203,11 @@ export function handleSimultaneousCommand(
   command: Command,
   hooks: SimultaneousHooks,
 ): boolean {
-  if (!["simSelect", "simReady", "simDependency"].includes(command.type))
+  if (
+    !["simSelect", "simReady", "simDependency", "simAction"].includes(
+      command.type,
+    )
+  )
     return false;
   const s = g.simultaneous;
   check(g.phase === "actions" && s, "No simultaneous turn is waiting.");
@@ -222,6 +235,7 @@ export function handleSimultaneousCommand(
     };
     hooks.log(g, "Locked a secret token/slot choice.", owner);
   } else if (command.type === "simReady") {
+    check(!directSimultaneous(g), "The review step is no longer used.");
     check(
       s.stage === "review" &&
         s.participants.includes(owner) &&
@@ -251,6 +265,10 @@ export function handleSimultaneousCommand(
     );
   } else if (command.type === "simDependency") {
     check(
+      !directSimultaneous(g),
+      "Dependency declarations are no longer available.",
+    );
+    check(
       command.wave === s.wave && canDeclareDependency(g, owner),
       "Declare a dependency before any action in this reveal starts.",
     );
@@ -259,6 +277,26 @@ export function handleSimultaneousCommand(
     hooks.log(
       g,
       "Declared a dependency: the whole group will resolve in action order.",
+      owner,
+    );
+  } else if (command.type === "simAction") {
+    const frame = s.frames[owner];
+    check(
+      directSimultaneous(g) &&
+        s.stage === "resolve" &&
+        frame?.chooseAction &&
+        !frame.started &&
+        !frame.done &&
+        g.activeEvent?.id === "event.flexibility" &&
+        g.activeEvent.owner === owner &&
+        ACTION_ORDER.includes(command.action),
+      "Only the Flexibility selector may choose a performed action here.",
+    );
+    s.choices[owner].action = command.action;
+    delete frame.chooseAction;
+    hooks.log(
+      g,
+      `Flexibility: chose ${command.action.toUpperCase()} using the reserved ${s.choices[owner].slot.toUpperCase()} slot.`,
       owner,
     );
   }
@@ -288,9 +326,14 @@ export function advanceSimultaneous(g: Game, hooks: SimultaneousHooks) {
         started: false,
         done: false,
         version: 0,
+        ...(directSimultaneous(g) &&
+        g.activeEvent?.id === "event.flexibility" &&
+        g.activeEvent.owner === id
+          ? { chooseAction: true }
+          : {}),
       };
     }
-    s.stage = "review";
+    s.stage = directSimultaneous(g) ? "resolve" : "review";
     hooks.log(
       g,
       `Revealed all token/slot choices for simultaneous turn ${s.wave}.`,
@@ -315,6 +358,31 @@ export function advanceSimultaneous(g: Game, hooks: SimultaneousHooks) {
   g.pending = s.stage === "resolve" ? s.frames[owner].pending : null;
   g.context = s.stage === "resolve" ? s.frames[owner].context : null;
 }
+/** Upgrade only unresolved flow; committed actions and historical logs stay intact. */
+export function upgradeSimultaneous(g: Game, hooks: SimultaneousHooks) {
+  const s = g.simultaneous;
+  if (!s || !directSimultaneous(g)) return;
+  let changed = false;
+  if (s.stage === "review") {
+    const flex =
+      g.activeEvent?.id === "event.flexibility" ? g.activeEvent.owner : -1;
+    if (
+      s.participants.includes(flex) &&
+      !s.reviewed.includes(flex) &&
+      !s.frames[flex].started
+    )
+      s.frames[flex].chooseAction = true;
+    s.stage = "resolve";
+    changed = true;
+  }
+  if (s.ordered || s.dependencies.length) {
+    s.ordered = false;
+    s.dependencies = [];
+    changed = true;
+  }
+  if (changed) advanceSimultaneous(g, hooks);
+}
+
 export function assertSimultaneous(g: Game) {
   const s = g.simultaneous;
   if (!s) return;

@@ -79,15 +79,22 @@
       ],
       "action_parameters_secretly_committed_before_reveal": false,
       "action_parameters_chosen": "during_action_resolution_after_reveal",
-      "any_participating_player_can_declare_dependency": true,
-      "dependency_switches_all_participants_to_ordered_resolution": true,
-      "action_order": [
-        "move_into",
-        "settle",
-        "produce",
-        "attack"
+      "any_participating_player_can_declare_dependency": false,
+      "dependency_switches_all_participants_to_ordered_resolution": false,
+      "updated_by_designer": "2026-12-08",
+      "review_step": false,
+      "after_reveal": "direct_parallel_resolution",
+      "parallel_groups": [
+        [
+          "move_into",
+          "settle",
+          "produce"
+        ],
+        [
+          "attack"
+        ]
       ],
-      "remaining_disambiguation": "player_order"
+      "complete_follow_up_effects_before_attack": true
     },
     "R07": {
       "status": "resolved",

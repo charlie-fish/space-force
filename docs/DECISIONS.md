@@ -125,3 +125,7 @@ Confirmed Event rulings: **E01** Ammo Shortage + Death Sun allows two Ships OR t
 E04 is confirmed: with Earth First active, Disruptor targeting an opponent home system has no blocking effect during the affected PLAN phase. Its Tech/placement warnings explain this; the former provisional first-token-only exception is superseded.
 
 The designer requested completed one-off/ongoing-selector summaries, selection and explicit commitment for descending-cost Vorsprung options (including Tech-card double-click), an affordable highest-cost Sabotage default, Turtling's home-Ship default, El Mayarah/Economic Boom/Alliance/Black Cloud/Cyber Attack reminders and five text revisions. These are implemented in [0.21](PLAYTEST_CHANGES_0.21.md).
+
+## 8 December 2026 — direct simultaneous resolution
+
+The designer removed dependency declarations and the shared check-dependencies step. Reveal now starts resolution immediately, with MOVE INTO/SETTLE/PRODUCE chains completing before ATTACK. Flexibility keeps its public performed-action choice. Add the supplied introduction/story/video above the three play modes, the online public-games shortcut and the “I'm ready to play” label. See [v1.4](PLAYTEST_CHANGES_1.4.md).

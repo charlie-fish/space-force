@@ -29,6 +29,7 @@ export function choose(g, actions = ["move", "settle", "produce", "attack"]) {
   return g;
 }
 export function ready(g, dependency = false) {
+  if (g.simultaneous?.stage !== "review") return g;
   for (const owner of [...simultaneousOwners(g)])
     g = applyCommand(g, owner, { type: "simReady", dependency });
   return g;
@@ -52,6 +53,11 @@ export function simBot(g) {
     return {
       owner,
       command: { type: "simReady", dependency: g.round % 2 === 0 },
+    };
+  if (s?.stage === "resolve" && s.frames[owner].chooseAction)
+    return {
+      owner,
+      command: { type: "simAction", action: s.choices[owner].slot },
     };
   if (s?.stage === "resolve" && !view.pending)
     return {

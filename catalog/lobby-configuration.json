@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "status": "online_simultaneous_and_normal_implemented_v1.2.0",
+  "status": "online_direct_simultaneous_and_normal_implemented_v1.4.0",
   "user_requirements_date": "2026-11-15",
   "game_configuration_reference": "game-configuration.json",
   "minimum_players": 2,
@@ -42,7 +42,8 @@
     "reset_on_material_settings_or_roster_change": true,
     "start_against_reviewed_roster_settings_revision": true,
     "host_may_start_below_capacity_after_review": true,
-    "all_starting_players_connected_and_ready_scope": "live_online_play"
+    "all_starting_players_connected_and_ready_scope": "live_online_play",
+    "positive_button_label": "I'm ready to play"
   },
   "seat_assignment": {
     "atomic": true,
@@ -115,7 +116,9 @@
       "online_asynchronous"
     ],
     "options_hidden_until_selection": true,
-    "only_relevant_options_expanded": true
+    "only_relevant_options_expanded": true,
+    "introduction_and_rules_video_above_choices": true,
+    "online_public_games_scroll_shortcut_below_choices": true
   },
   "word_codes": {
     "vocabulary": "../src/online/rulebook-words.json",

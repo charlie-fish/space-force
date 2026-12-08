@@ -261,6 +261,8 @@ export interface Game {
   simultaneousAttackOrderFrom?: number;
   /** First revision using the two-system Migration effect; missing means current rules. */
   migrationRulesFrom?: number;
+  /** Historical boundary for the removed simultaneous review/dependency flow. */
+  simultaneousFlowFrom?: number;
   endReason?: "last_player_remaining";
   forfeitCycle?: { round: number; phase: Phase; first: number };
   simultaneous?: Simultaneous;
@@ -276,6 +278,7 @@ export interface SimultaneousFrame {
   started: boolean;
   done: boolean;
   version: number;
+  chooseAction?: boolean;
 }
 export interface Simultaneous {
   wave: number;
@@ -338,6 +341,7 @@ export interface ActionChoices {
 export type Command =
   | { type: "simSelect"; system: string; slot: Action }
   | { type: "simReady"; dependency: boolean; action?: Action }
+  | { type: "simAction"; action: Action }
   | { type: "simDependency"; wave: number }
   | { type: "forfeit"; player: number }
   | { type: "bid"; amount: number }

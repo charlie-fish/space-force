@@ -45,7 +45,7 @@ Review priorities and next steps: [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md).
 - [x] Implement [asynchronous normal turns](ASYNCHRONOUS_PLAY.md) with protected resume, catch-up history and the confirmed 48-hour response plus 24-hour grace default; live five-minute inactivity does not apply.
 - [x] Build the public/private normal-turn lobby with reviewed readiness/settings, protected seats and fair reconnect handling.
 - [x] Implement selectable simultaneous actions, default for all new online rooms, with 4+ guidance and normal-turn choice.
-- [ ] Playtest simultaneous privacy/review/dependency/Tech-chain/dropout behaviour on separate devices.
+- [ ] Playtest simultaneous privacy/direct-resolution/attack-barrier/Tech-chain/dropout behaviour on separate devices.
 - [ ] Add directory filters, absent-host handover and stale-room expiry.
 - [ ] Prepare approved component images/models from the TTS references, verify their versions against the PDFs/rulings, and create optimised self-hosted web assets. The ZIP contains a preview, not the full linked art/model files.
 
@@ -84,3 +84,5 @@ The outstanding file handoffs do not block rules-engine development using the ap
 
 - [x] Receive `Updated card graphics.zip` containing the nine original v1.81 PNGs: Rapid Advance, Insurance, Multicultural Tension, Spacetime Rip, Vorsprung, Migration, Hive Mind, El Mayarah and Alliance.
 - [x] Import the supplied artwork without pixel changes, prepare the v1.3 release with the two-system Migration effect, and preserve the other eight effects. See [the release guide](PLAYTEST_CHANGES_1.3.md).
+
+- [x] Apply the v1.4 lobby introduction/video/shortcut/readiness changes and remove simultaneous dependency declarations and group review. See [the current guide](PLAYTEST_CHANGES_1.4.md).

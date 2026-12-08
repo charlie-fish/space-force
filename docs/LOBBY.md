@@ -1,12 +1,12 @@
 # Lobby, rooms, and mode recommendations
 
-Updated 30 November 2026 · Public/private simultaneous and normal-turn rooms in v1.2.0
+Updated 8 December 2026 · Lobby and direct simultaneous resolution in v1.4.0
 
 Current behaviour and credentials: [online guide](ONLINE_PLAY.md). Automatic absent-host handover, stale-room expiry, and directory filters remain future refinements. The current directory labels live/asynchronous games and removes full/private/started rooms.
 
 ## Current entry flow
 
-Start with three visible choices: Pass-and-play, Live Online and Asynchronous Online. Keep setup, joining, recovery and public lists hidden until a mode is chosen; show only that mode’s relevant controls/games. Invitations and private recovery use separate three-word rulebook phrases, with legacy links and seats supported.
+Place the designer's game introduction, rules-video link and setting story above three visible choices: Pass-and-play, Live Online and Asynchronous Online. Keep setup, joining, recovery and public lists hidden until a mode is chosen; show only that mode’s relevant controls/games. Either online selection adds a shortcut immediately below the choices to scroll and focus “Public games waiting for players”. Use “I'm ready to play” for the positive waiting-room readiness button. Invitations and private recovery use separate three-word rulebook phrases, with legacy links and seats supported.
 
 ## Confirmed scope
 
@@ -32,11 +32,11 @@ The directory lists public metadata only. It contains no email addresses, privat
 
 ## Recommendation at four players
 
-Use the **actual seated player count**, not the room's maximum capacity. At four through seven, show “Simultaneous actions recommended for 4+ players” alongside the mode selector and a brief explanation of reduced waiting. At two or three, retain the normal-turn starting choice while keeping either delivered mode selectable.
+Use the **actual seated player count**, not the room's maximum capacity. At four through seven, show “Simultaneous actions recommended for 4+ players” alongside the mode selector and a brief explanation of reduced waiting. At two or three, keep the online simultaneous default and both modes selectable.
 
 Re-evaluate the recommendation as players join or leave. Preserve an explicit mode choice. Changing the mode is a visible host action that resets readiness; it must never silently change a waiting or active game. Every seated player sees the final mode before confirming readiness.
 
-While only normal turns have been implemented, do not offer an unusable mode selector or claim simultaneous play is available. The recommendation becomes actionable when that variant ships. Its card exclusions and preset replacements still apply; the recommendation itself changes no game rules.
+Both action modes are implemented. The simultaneous card exclusions and preset replacements still apply; the recommendation itself changes no game rules.
 
 ## Ready checks and race handling
 
@@ -60,7 +60,7 @@ Provide plain-text display names/titles, bounded creation/join attempts, host ki
 
 ## Required first-play tutorial
 
-[TUTORIAL.md](TUTORIAL.md) specifies the required first-play teaching feature. Offer personal, contextual guidance during the player's first actual game, with skip/dismiss and replay from Help. It must use the same rules and permitted state as ordinary play and must not pause opponents or expose hidden information. The simultaneous interface explains secret token/slot lock, reveal/review and declaring dependencies; incorporate this into the remaining personal teaching work.
+[TUTORIAL.md](TUTORIAL.md) specifies the required first-play teaching feature. Offer personal, contextual guidance during the player's first actual game, with skip/dismiss and replay from Help. It must use the same rules and permitted state as ordinary play and must not pause opponents or expose hidden information. The simultaneous interface explains secret token/slot lock, reveal and direct resolution, with MOVE INTO/SETTLE/PRODUCE before ATTACK; incorporate this into the remaining personal teaching work.
 
 Deliver this with onboarding. The reminder issue is superseded by the specification and closed at the designer's request; implementation is not complete. See [REMINDERS.md](REMINDERS.md).
 

@@ -1,12 +1,12 @@
-# Online play and hosting — v1.2.1
+# Online play and hosting — v1.4.0
 
-30 November 2026. New live and asynchronous rooms default to simultaneous actions, with normal turns selectable. Existing rooms keep their recorded mode. Local pass-and-play keeps normal turns. See [simultaneous controls and checks](PLAYTEST_CHANGES_1.2.md).
+8 December 2026. New live and asynchronous rooms default to simultaneous actions, with normal turns selectable. Existing rooms keep their recorded mode. Local pass-and-play keeps normal turns. See [current controls and checks](PLAYTEST_CHANGES_1.4.md).
 
 ## Join, start and resume
 
-1. Choose Pass-and-play, Live Online or Asynchronous Online. Only the chosen mode expands. Online modes offer private invitations or public waiting games for 2–7 seats, Techs and Events; asynchronous timing controls appear only for that mode. Private is the default visibility.
+1. Choose Pass-and-play, Live Online or Asynchronous Online. Only the chosen mode expands. The introduction and rules-video link sit above the modes; choosing either online mode adds a shortcut below them to the public waiting-games list. Online modes offer private invitations or public waiting games for 2–7 seats, Techs and Events; asynchronous timing controls appear only for that mode. Private is the default visibility.
 2. Share the invitation or select a public waiting game. Enter a name; no account, email address or newsletter subscription is required. Player identities follow seat order using seven shapes/colours/rim motifs.
-3. Review the settings and mark Ready. Settings/roster changes clear readiness. The host starts with the displayed actual count and current room revision; live participants must be connected. Asynchronous participants may ready themselves on separate visits.
+3. Review the settings and press **I'm ready to play**. Settings/roster changes clear readiness. The host starts with the displayed actual count and current room revision; live participants must be connected. Asynchronous participants may ready themselves on separate visits.
 4. Open the same server address when returning. Your games shows saved seats and whose response is needed. Copy the private three-word recovery key from the room or online strip above the Status Box to resume the same seat in another browser. Never share that key as an invitation.
 
 Room/invitation codes and private recovery keys each use three independently random words from the supplied v1.80 rulebook. Hyphens and spaces are accepted, without case sensitivity. Invitation words join an empty seat; only the different private recovery words resume an occupied seat. Existing four-word codes, hexadecimal invitations and earlier recovery credentials still work. Older rooms receive a new three-word invitation while retaining the previous code as an alias; saved seats receive a three-word recovery key when resumed, without revoking their old key.
@@ -17,11 +17,11 @@ A public directory lists waiting games with free seats and a connected participa
 
 PLAN and ECONOMY are unchanged. Each ACTIONS turn, every player with a top token chooses its system and an unused slot, then presses **Lock secret choice**. Other players see readiness only. Once everyone locks, all token/slot choices are revealed and reserved; quantities and targets are chosen afterward.
 
-Review the revealed group and press **Ready to act**, or **Declare dependency**. Any participant may declare a dependency until the first action starts. A dependency orders the whole group MOVE INTO, SETTLE, PRODUCE, ATTACK; ties follow current player order. Otherwise MOVE INTO, SETTLE and PRODUCE resolve in parallel, including their full nested Tech/Explore/Reserve chains. Only when they finish do all ATTACK actions become available in parallel. Waiting attackers receive a clear message and no action-response clock until unlocked. All must finish before the next shared turn begins. Flexibility's beneficiary chooses the performed action publicly during review.
+Reveals go straight into resolution, with no dependency declaration or shared review step. MOVE INTO, SETTLE and PRODUCE resolve in parallel, including their full nested Tech/Explore/Reserve chains. Only when they finish do all ATTACK actions become available in parallel. Waiting attackers receive a clear message and no action-response clock until unlocked. All must finish before the next shared turn begins. Flexibility's beneficiary chooses the performed action publicly after reveal; other non-attackers may proceed while that player chooses. ATTACK waits for this choice and any resulting non-ATTACK effect chain.
 
 Gravity Drive and Cyber Attack are removed. Presets replace an excluded Tech with a random distinct legal value-2/3 Tech. Insurance rewards a blocked player once per shared turn while their tokens remain; resolve these rewards in player order before secret choices. Players exposed by removing a top token act on the next shared turn. Removed players' necessary pending decisions are delegated, and unstarted choices are skipped.
 
-Each newly available choice/review/effect has its own response deadline. Another player's command does not reset yours or erase your draft. Existing v1.2 games adopt the timing rule for unstarted attacks; committed history and already-started effects remain intact. Online pause, removal, seat recovery, hidden-information and commit rules continue to apply.
+Each newly available choice/effect has its own response deadline. Another player's command does not reset yours or erase your draft. Older review checkpoints resume directly, and existing v1.2 games adopt the timing rule for unstarted attacks; committed history and already-started effects remain intact. Online pause, removal, seat recovery, hidden-information and commit rules continue to apply.
 
 ## Timing and removal
 

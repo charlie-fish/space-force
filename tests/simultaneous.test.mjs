@@ -88,8 +88,9 @@ test("a genuine v1.2 early-ATTACK checkpoint keeps exact history while its remai
   const restored = restoreGame(structuredClone(oldAttack));
   assert.deepEqual(restored, {
     ...oldAttack,
-    engine: "1.3.0",
+    engine: "1.4.0",
     simultaneousAttackOrderFrom: oldAttack.revision,
+    simultaneousFlowFrom: oldAttack.revision,
   });
   assert.deepEqual(replayGame(restored), restored);
   assert.deepEqual(simultaneousOwners(restored), [1]);
@@ -168,7 +169,7 @@ test("choices reserve slots only on reveal, then independently resolve one share
     /lock a secret/,
   );
   g = choose(g);
-  assert.equal(g.simultaneous.stage, "review");
+  assert.equal(g.simultaneous.stage, "resolve");
   assert.ok(g.players.every((p) => p.used.length === 1));
   g = ready(g);
   for (const owner of [6, 2, 5, 0, 4, 1, 3]) {
@@ -180,8 +181,9 @@ test("choices reserve slots only on reveal, then independently resolve one share
   assert.deepEqual(replayGame(g), g);
 });
 
-test("one dependency orders the entire revealed group by action then player order", () => {
+test("historical dependency commands still replay with their original order", () => {
   let g = planned(4);
+  g.simultaneousFlowFrom = Number.MAX_SAFE_INTEGER;
   for (const [owner, slot] of [
     [0, "attack"],
     [1, "settle"],
@@ -283,8 +285,9 @@ test("simultaneous content excludes Gravity Drive/Cyber Attack and replaces pres
   }
 });
 
-test("Flexibility chooses its performed action publicly before dependency priority is set", () => {
+test("historical Flexibility review commands retain their original performed action", () => {
   let g = planned(3, { events: "full" });
+  g.simultaneousFlowFrom = Number.MAX_SAFE_INTEGER;
   g.activeEvent = { id: "event.flexibility", owner: 1, round: g.round };
   g = choose(g, ["attack"]);
   assert.throws(
@@ -337,7 +340,7 @@ test("Insurance rewards blocked owners once per simultaneous turn while own toke
   assert.equal(g.players[0].credits, before + 2);
 });
 
-test("all player counts finish and replay simultaneous games with ordered and concurrent turns", () => {
+test("all player counts finish and replay simultaneous games without review steps", () => {
   for (const count of [2, 3, 4, 5, 6, 7]) {
     let g = setup(count, count * 24, {
       techPreset: "random",
@@ -356,4 +359,93 @@ test("all player counts finish and replay simultaneous games with ordered and co
     );
     assert.deepEqual(replayGame(g), g);
   }
+});
+
+test("new games reveal straight into resolution and no longer accept review or dependency commands", () => {
+  const g = choose(planned(3), ["produce"]);
+  assert.equal(g.simultaneous.stage, "resolve");
+  assert.deepEqual(simultaneousOwners(g), [0, 1, 2]);
+  assert.deepEqual(g.simultaneous.reviewed, []);
+  assert.equal(g.simultaneous.ordered, false);
+  assert.throws(
+    () => applyCommand(g, 1, { type: "simReady", dependency: true }),
+    /review step is no longer/,
+  );
+  assert.throws(
+    () => applyCommand(g, 1, { type: "simDependency", wave: 1 }),
+    /no longer available/,
+  );
+});
+
+test("Flexibility chooses its performed action publicly without holding up other non-attackers", () => {
+  let g = planned(3, { events: "full" });
+  g.activeEvent = { id: "event.flexibility", owner: 1, round: g.round };
+  for (const [owner, slot] of [
+    [0, "attack"],
+    [1, "attack"],
+    [2, "produce"],
+  ])
+    g = applyCommand(g, owner, {
+      type: "simSelect",
+      system: g.players[owner].home,
+      slot,
+    });
+  assert.equal(g.simultaneous.stage, "resolve");
+  assert.equal(g.simultaneous.frames[1].chooseAction, true);
+  assert.deepEqual(simultaneousOwners(g), [1, 2]);
+  assert.deepEqual(attackWaitingFor(g, 0), [1, 2]);
+  assert.throws(
+    () =>
+      applyCommand(g, 1, {
+        type: "resolve",
+        ...g.simultaneous.choices[1],
+        invest: true,
+      }),
+    /Flexibility first/,
+  );
+  assert.throws(
+    () => applyCommand(g, 2, { type: "simAction", action: "move" }),
+    /Only the Flexibility/,
+  );
+  g = applyCommand(g, 2, {
+    type: "resolve",
+    ...g.simultaneous.choices[2],
+    invest: true,
+  });
+  g = applyCommand(g, 1, { type: "simAction", action: "move" });
+  assert.equal(g.simultaneous.choices[1].slot, "attack");
+  assert.equal(g.simultaneous.choices[1].action, "move");
+  assert.equal(g.simultaneous.frames[1].chooseAction, undefined);
+  assert.deepEqual(simultaneousOwners(g), [1]);
+  g = applyCommand(g, 1, {
+    type: "resolve",
+    ...g.simultaneous.choices[1],
+    invest: true,
+  });
+  assert.deepEqual(simultaneousOwners(g), [0]);
+});
+
+test("Flexibility choosing ATTACK joins the later parallel attack group", () => {
+  let g = planned(3, { events: "full" });
+  g.activeEvent = { id: "event.flexibility", owner: 1, round: g.round };
+  for (const [owner, slot] of [
+    [0, "attack"],
+    [1, "move"],
+    [2, "produce"],
+  ])
+    g = applyCommand(g, owner, {
+      type: "simSelect",
+      system: g.players[owner].home,
+      slot,
+    });
+  g = applyCommand(g, 1, { type: "simAction", action: "attack" });
+  assert.deepEqual(simultaneousOwners(g), [2]);
+  assert.deepEqual(attackWaitingFor(g, 1), [2]);
+  g = applyCommand(g, 2, {
+    type: "resolve",
+    ...g.simultaneous.choices[2],
+    invest: true,
+  });
+  assert.deepEqual(simultaneousOwners(g), [0, 1]);
+  assert.equal(g.simultaneous.choices[1].slot, "move");
 });

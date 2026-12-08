@@ -806,7 +806,7 @@ export function mountApp(
       (r) =>
         r.eligible && r.memberId !== state.you && r.voters.includes(state.you),
     );
-    return `<div class="online-status"><div class="online-status-line"><strong>${state.room.settings.format === "async" ? "Asynchronous" : "Live online"}</strong><span role="status">${remoteBusy ? "Saving…" : connectionMessage ? escape(connectionMessage) : "Connected · saved on the server"}</span>${button("Lobby", "go-lobby", "", false, "quiet")}</div>${state.actingFor !== null ? `<p class="warning">You are deciding on behalf of ${escape(state.game!.players[state.actingFor].name)}. Their resources and effects apply.</p>` : ""}${remote.pending ? `<p class="warning">The last action needs confirmation from the server. ${button("Retry last action", "online-retry", "", remoteBusy, "secondary")}</p>` : ""}${deadline}${state.simultaneous?.canDeclareDependency ? button("Declare dependency · resolve in order", "online-dependency", "", remoteBusy || state.paused, "secondary") : ""}${clock?.warning && state.room.settings.format === "live" ? button("I'm still here", "online-present", "", remoteBusy, "secondary") : ""}${state.game?.phase !== "finished" && !you.forfeited ? `<div class="online-tools">${state.paused ? button("Resume table", "online-resume", "", remoteBusy, "secondary") : button(state.pauseVotes.includes(state.you) ? "Pause requested" : "Request table pause", "online-pause", "", remoteBusy || state.pauseVotes.includes(state.you), "quiet")}${button("Resign", "online-ask-resign", "", remoteBusy, "quiet")}</div>` : ""}${state.paused ? "<p>The table is paused. Inactivity and response clocks are frozen.</p>" : state.pauseVotes.length ? `<p>Pause agreement: ${state.pauseVotes.length} / ${state.room.members.filter((m) => !m.forfeited).length}.</p>` : ""}${removals.map((r) => `<p class="removal-vote">${escape(state.room.members.find((m) => m.id === r.memberId)!.name)} qualifies for idle removal. Remove: ${r.yes.length} / ${r.needed} · Reset: ${r.reset.length} / ${r.needed}. ${button("Review vote", "online-ask-remove", `data-member="${r.memberId}"`, remoteBusy, "secondary")}</p>`).join("")}<details class="recovery-key"><summary>Private seat recovery</summary><p>Keep this key private. It lets you resume this seat on another device.</p><input readonly aria-label="Private recovery key" value="${attrs(remote.recoveryKey)}"/>${button("Copy recovery key", "online-copy-key", "", false, "quiet")}</details></div>`;
+    return `<div class="online-status"><div class="online-status-line"><strong>${state.room.settings.format === "async" ? "Asynchronous" : "Live online"}</strong><span role="status">${remoteBusy ? "Saving…" : connectionMessage ? escape(connectionMessage) : "Connected · saved on the server"}</span>${button("Lobby", "go-lobby", "", false, "quiet")}</div>${state.actingFor !== null ? `<p class="warning">You are deciding on behalf of ${escape(state.game!.players[state.actingFor].name)}. Their resources and effects apply.</p>` : ""}${remote.pending ? `<p class="warning">The last action needs confirmation from the server. ${button("Retry last action", "online-retry", "", remoteBusy, "secondary")}</p>` : ""}${deadline}${clock?.warning && state.room.settings.format === "live" ? button("I'm still here", "online-present", "", remoteBusy, "secondary") : ""}${state.game?.phase !== "finished" && !you.forfeited ? `<div class="online-tools">${state.paused ? button("Resume table", "online-resume", "", remoteBusy, "secondary") : button(state.pauseVotes.includes(state.you) ? "Pause requested" : "Request table pause", "online-pause", "", remoteBusy || state.pauseVotes.includes(state.you), "quiet")}${button("Resign", "online-ask-resign", "", remoteBusy, "quiet")}</div>` : ""}${state.paused ? "<p>The table is paused. Inactivity and response clocks are frozen.</p>" : state.pauseVotes.length ? `<p>Pause agreement: ${state.pauseVotes.length} / ${state.room.members.filter((m) => !m.forfeited).length}.</p>` : ""}${removals.map((r) => `<p class="removal-vote">${escape(state.room.members.find((m) => m.id === r.memberId)!.name)} qualifies for idle removal. Remove: ${r.yes.length} / ${r.needed} · Reset: ${r.reset.length} / ${r.needed}. ${button("Review vote", "online-ask-remove", `data-member="${r.memberId}"`, remoteBusy, "secondary")}</p>`).join("")}<details class="recovery-key"><summary>Private seat recovery</summary><p>Keep this key private. It lets you resume this seat on another device.</p><input readonly aria-label="Private recovery key" value="${attrs(remote.recoveryKey)}"/>${button("Copy recovery key", "online-copy-key", "", false, "quiet")}</details></div>`;
   }
   function start() {
     privatePeek = false;
@@ -913,16 +913,14 @@ export function mountApp(
           : sim.locked.includes(remote!.snapshot.playerId!)
             ? "Your token and slot are locked. Waiting for the remaining secret choices."
             : "Waiting for players with a token on top to choose their token and slot.";
-      if (sim.stage === "review")
-        return "Review the revealed choices. Declare a dependency if the actions need to happen in order.";
+      if (sim.chooseAction && remote!.snapshot.canAct)
+        return "Flexibility: choose which action to perform using your reserved slot.";
       if (!remote!.snapshot.canAct && sim.attackWaitingFor?.length)
         return ATTACK_WAIT_MESSAGE;
       if (!remote!.snapshot.canAct)
-        return sim.ordered
-          ? "Waiting for the next action in dependency order."
-          : sim.completed.includes(remote!.snapshot.playerId!)
-            ? "Your action is complete. Waiting for the remaining actions."
-            : "Waiting for this turn's actions to finish.";
+        return sim.completed.includes(remote!.snapshot.playerId!)
+          ? "Your action is complete. Waiting for the remaining actions."
+          : "Waiting for this turn's actions to finish.";
     }
     if (remote && !remote.snapshot.canAct && g.phase !== "finished") {
       if (remote.snapshot.paused) return "The table is paused.";
@@ -2235,16 +2233,14 @@ export function mountApp(
     const state = remote?.snapshot,
       sim = state?.simultaneous;
     if (!state || !sim || sim.stage === "insurance") return null;
-    const names = (ids: number[]) =>
-      ids.map((id) => escape(player(g, id).name)).join(", ");
     const revealed = sim.stage !== "choose";
     const choices = sim.participants
       .map((id) => {
         const choice = sim.choices[id];
-        return `<li>${badge(player(g, id).style, player(g, id).name)}: ${choice ? `${escape(nameOf(system(g, choice.system)))} · ${ACTION_LABELS[choice.slot]}${choice.action !== choice.slot ? ` → ${ACTION_LABELS[choice.action]}` : ""}` : sim.locked.includes(id) ? "choice locked" : "choosing"}${sim.completed.includes(id) ? " · complete" : sim.reviewed.includes(id) ? " · ready" : ""}</li>`;
+        return `<li>${badge(player(g, id).style, player(g, id).name)}: ${choice ? `${escape(nameOf(system(g, choice.system)))} · ${ACTION_LABELS[choice.slot]}${choice.action !== choice.slot ? ` → ${ACTION_LABELS[choice.action]}` : ""}` : sim.locked.includes(id) ? "choice locked" : "choosing"}${sim.completed.includes(id) ? " · complete" : ""}</li>`;
       })
       .join("");
-    const summary = `<section class="console simultaneous-turn"><span class="eyebrow">Simultaneous turn ${sim.wave}</span><h2>${sim.stage === "choose" ? "Secret token and slot choices" : sim.stage === "review" ? "Choices revealed · check dependencies" : sim.ordered ? "Resolve in dependency order" : "Resolve actions together"}</h2><ul class="simultaneous-choices">${choices}</ul>${sim.ordered ? `<p>MOVE INTO → SETTLE → PRODUCE → ATTACK; ties follow player order. Dependency declared by ${names(sim.dependencies)}.</p>` : revealed ? "<p>MOVE INTO, SETTLE and PRODUCE actions resolve in parallel first. ATTACK actions then resolve in parallel. Declare a dependency before any action starts if the group needs to resolve in order.</p>" : "<p>Other players see whether you have locked a choice, but cannot see your system or slot until everyone has chosen. Choose quantities after the reveal.</p>"}`;
+    const summary = `<section class="console simultaneous-turn"><span class="eyebrow">Simultaneous turn ${sim.wave}</span><h2>${sim.stage === "choose" ? "Secret token and slot choices" : "Resolve actions together"}</h2><ul class="simultaneous-choices">${choices}</ul>${revealed ? "<p>MOVE INTO, SETTLE and PRODUCE actions resolve in parallel first. ATTACK actions then resolve in parallel.</p>" : "<p>Other players see whether you have locked a choice, but cannot see your system or slot until everyone has chosen. Choose quantities after the reveal.</p>"}`;
     if (!state.canAct)
       return `${summary}<p>${state.paused ? "The table is paused." : sim.attackWaitingFor?.length ? escape(ATTACK_WAIT_MESSAGE) : "Waiting for the remaining players."}</p></section>${observerInspector(g)}`;
     if (sim.stage === "choose") {
@@ -2252,9 +2248,9 @@ export function mountApp(
         valid = s && eligibleTokens(g).some((t) => t.id === s.id);
       return `${summary}${s ? `<h3>${escape(nameOf(s))}</h3>${stackOrder(g, s)}` : ""}${valid ? `<div class="action-grid">${(Object.keys(ACTION_LABELS) as Action[]).map((action) => button(ACTION_LABELS[action], "select-action", `data-kind="${action}" aria-pressed="${draft.action === action}"`, player(g).used.includes(action), draft.action === action ? "selected" : "secondary")).join("")}</div>${button("Lock secret choice", "sim-lock", "", !draft.action || player(g).used.includes(draft.action), "primary")}` : "<p>Select a stack with your token on top.</p>"}</section>`;
     }
-    if (sim.stage === "review") {
+    if (sim.chooseAction) {
       const choice = sim.choices[g.turn];
-      return `${summary}${eventIs(g, "flexibility", g.turn) ? `<p>Flexibility: choose the action to perform using your reserved ${ACTION_LABELS[choice.slot]} slot.</p><div class="action-grid">${(Object.keys(ACTION_LABELS) as Action[]).map((action) => button(ACTION_LABELS[action], "sim-action", `data-kind="${action}" aria-pressed="${(draft.action ?? choice.action) === action}"`, false, (draft.action ?? choice.action) === action ? "selected" : "secondary")).join("")}</div>` : ""}${button("Ready to act", "sim-ready", "", false, "primary")}${button("Declare dependency · resolve in order", "sim-ordered", "", false, "secondary")}</section>`;
+      return `${summary}<p>Flexibility: choose the action to perform using your reserved ${ACTION_LABELS[choice.slot]} slot.</p><div class="action-grid">${(Object.keys(ACTION_LABELS) as Action[]).map((action) => button(ACTION_LABELS[action], "sim-action", `data-kind="${action}" aria-pressed="${(draft.action ?? choice.action) === action}"`, false, (draft.action ?? choice.action) === action ? "selected" : "secondary")).join("")}</div>${button("Choose action", "sim-confirm-action", "", false, "primary")}</section>`;
     }
     if (g.pending) return null;
     const choice = sim.choices[g.turn],
@@ -3755,16 +3751,8 @@ export function mountApp(
       else if (action === "sim-action") {
         draft.action = data.kind as Action;
         render();
-      } else if (action === "sim-ready" || action === "sim-ordered")
-        perform({
-          type: "simReady",
-          dependency: action === "sim-ordered",
-          ...(draft.action ? { action: draft.action } : {}),
-        });
-      else if (action === "online-dependency" && remote?.snapshot.simultaneous)
-        void onlineAction("dependency", {
-          wave: remote.snapshot.simultaneous.wave,
-        });
+      } else if (action === "sim-confirm-action" && draft.action)
+        perform({ type: "simAction", action: draft.action });
       else if (action === "select-action" && selected) {
         draft = freshDraft();
         draft.action = data.kind as Action;

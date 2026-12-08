@@ -3017,3 +3017,18 @@ svg.poker-chip {
   flex-wrap: wrap;
   gap: 0.4rem;
 }
+
+.game-introduction {
+  max-width: 70ch;
+  margin: 1rem 0 1.5rem;
+  line-height: 1.55;
+}
+.game-introduction .lead {
+  font-size: max(10pt, 1.15rem);
+}
+.public-games-shortcut {
+  margin: 0 0 1.5rem;
+}
+#public-games {
+  scroll-margin-top: 1rem;
+}

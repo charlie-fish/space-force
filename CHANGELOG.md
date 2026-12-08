@@ -1,5 +1,12 @@
 # Change log
 
+## 1.4.0 — 2026-12-08
+
+- Add the designer's game introduction, story and rules-video link above the three play modes. Online modes include a shortcut that scrolls and focuses the public waiting-games list. Rename the waiting-room readiness button “I'm ready to play”.
+- Reveal simultaneous token/slot choices directly into resolution; remove dependency declarations and the group review step. MOVE INTO, SETTLE and PRODUCE still finish their complete effect chains before ATTACK actions unlock together.
+- Keep Flexibility's public performed-action choice available to its beneficiary while other non-attackers proceed. Preserve per-decision clocks, privacy, draft isolation and removal/delegation.
+- Resume older review checkpoints directly, preserving committed choices, resources and historical command replay. Keep v1.3 two-system Migration histories on their correct rules.
+
 ## 1.3.0 — 2026-12-07
 
 - Implement Migration’s new effect: select two different face-up systems and redistribute Settlements across them, preserving each player’s combined total and legal capacities without action hooks or Explore rewards.
