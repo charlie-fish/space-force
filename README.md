@@ -18,7 +18,7 @@ Live games use the confirmed five-minute idle policy. Asynchronous rooms default
 
 **Keep your private seat recovery key private.** An invitation joins an empty waiting seat; the recovery key controls your existing seat. Save that key before clearing browser data or changing device.
 
-Custom domain: [spaceforce.digital setup and hosting](docs/DOMAIN_SETUP.md) explains the prepared connection and required IONOS DNS changes.
+Public playtest: **https://www.spaceforce.digital**. The bare domain’s certificate is still pending. See [domain status and DNS](docs/DOMAIN_SETUP.md) and [hosting limits and billing](docs/HOSTING_STATUS.md).
 
 ## Run online multiplayer
 

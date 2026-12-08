@@ -1,6 +1,6 @@
 # Connecting spaceforce.digital
 
-Updated 8 December 2026. The owner has applied the main-domain DNS settings. A public resolver now returns the correct two A records, no old AAAA record, and matching verification TXT records. Other resolvers still have the previous IONOS website addresses cached. The host has accepted the main hostname; its HTTPS certificate is still pending validation. The current playtest address continues to serve the game.
+Updated 8 December 2026. All main-domain and www DNS entries now match the required values, including the complete verification TXT records. Public access is enabled. **https://www.spaceforce.digital** has an active certificate and serves both the game page and API health check anonymously. The bare **spaceforce.digital** hostname is accepted by the host, but its certificate remains pending validation. A public resolver still has the old IONOS IPv6 address cached; another already returns no AAAA record. No further DNS edits are indicated by the current checks.
 
 ## Hosting arrangement
 
@@ -28,13 +28,13 @@ These TXT values are public DNS verification records. Leave unrelated DNS entrie
 
 ## Access and existing games
 
-The Site currently allows only its owner account. Choose tester or public access separately before inviting other people. A private room code controls joining that game; it does not grant access through the hosting platform's audience restriction.
+Public access was enabled on 8 December 2026. Visitors can open the game without a ChatGPT sign-in. Individual rooms and seats retain the game server’s authentication: public hosting does not grant control of an occupied seat or expose private room state. Anonymous requests to a protected room endpoint return 401. Owner administration still needs its own protected implementation when that milestone is built.
 
 The same hosted database retains existing online games. Browser seat credentials are stored separately for each web address, so copy a seat's **private recovery key** before switching from the playtest address to the new domain. Resume with that key at the new address. Keep recovery keys private; invitations are for empty seats.
 
 ## Completing www.spaceforce.digital
 
-The owner also added an A record for www. A separate www connection is now prepared on the same host. Replace that www A record with the CNAME below and add its two verification TXT records. Keep the existing main-domain A/TXT and email records. The TXT hostnames here end in .www; IONOS appends .spaceforce.digital.
+The www CNAME and its two TXT verification entries have been applied and validated. Its hosting connection and HTTPS certificate are active. The records below are retained for reference. The TXT hostnames end in .www; IONOS appends .spaceforce.digital.
 
 | Type | Host name | Value / Points to |
 | --- | --- | --- |
@@ -42,7 +42,13 @@ The owner also added an A record for www. A separate www connection is now prepa
 | TXT | `_openai-site-verification.www` | `openai-site-verification=0z1nCx6Fi8YvLo1Hjlw34sFf8unDKP3YRzBrbNNwzzs` |
 | TXT | `_cf-custom-hostname.www` | `544e4be6-6dd7-49a4-b495-d308502967ae` |
 
-The www connection and certificate remain pending until these DNS entries are applied and verified. The main-domain DNS needs no further correction based on the screenshot and fresh public DNS results. Allow cached old answers to expire before interpreting an old website or connection error as a configuration failure.
+## TTL and the remaining certificate check
+
+A TTL of one hour (3600 seconds) is a normal choice. It lets DNS services cache each answer for up to an hour before requesting a fresh copy. Existing cached answers keep their original expiry even if a record is changed or deleted.
+
+The bare domain's ERR_SSL_VERSION_OR_CIPHER_MISMATCH is consistent with its certificate still showing pending_validation at the host. Refreshing the host's validation has not yet produced an active certificate. There is no extra certificate-validation DNS record to add in the current host response. Use https://www.spaceforce.digital while cached answers expire and certificate issuance completes. Do not reset correct records or regenerate the domain verification codes as a workaround. If issuance remains pending after DNS caches have cleared, the hosting provider needs to investigate the certificate order.
+
+See [hosting limits and billing](HOSTING_STATUS.md) for the verified platform details and the limits of the available billing information.
 
 ## Official IONOS instructions
 

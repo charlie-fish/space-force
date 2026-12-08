@@ -1,5 +1,10 @@
 # Change log
 
+## 2026-12-08 — Public access and domain validation
+
+- Validate the new www DNS entries and certificate, enable public access, and verify anonymous game-page/API-health responses. Protected room requests continue to require a private seat key.
+- Record the one-hour TTL, the bare domain’s pending certificate and cached old IPv6 answer, and verified hosting technology. Document that Sites-specific billing and capacity guarantees are not available through the connected tools.
+
 ## 2026-12-08 — Asynchronous timing and custom domain
 
 - Offer 12-, 24-, 48- and 72-hour response windows, with 24 hours as the new-room default. Preserve existing room timings and the 24-hour grace default; retain nonstandard current windows in waiting-room settings until the host explicitly changes them.
