@@ -1,6 +1,6 @@
 # Connecting spaceforce.digital
 
-Prepared 8 December 2026. The domain is attached to the existing Space Force Site and awaits IONOS DNS changes. It is not yet active. The current playtest address continues to serve the game.
+Updated 8 December 2026. The owner has applied the main-domain DNS settings. A public resolver now returns the correct two A records, no old AAAA record, and matching verification TXT records. Other resolvers still have the previous IONOS website addresses cached. The host has accepted the main hostname; its HTTPS certificate is still pending validation. The current playtest address continues to serve the game.
 
 ## Hosting arrangement
 
@@ -32,7 +32,17 @@ The Site currently allows only its owner account. Choose tester or public access
 
 The same hosted database retains existing online games. Browser seat credentials are stored separately for each web address, so copy a seat's **private recovery key** before switching from the playtest address to the new domain. Resume with that key at the new address. Keep recovery keys private; invitations are for empty seats.
 
-This setup covers the bare domain spaceforce.digital. The www hostname is a separate optional connection.
+## Completing www.spaceforce.digital
+
+The owner also added an A record for www. A separate www connection is now prepared on the same host. Replace that www A record with the CNAME below and add its two verification TXT records. Keep the existing main-domain A/TXT and email records. The TXT hostnames here end in .www; IONOS appends .spaceforce.digital.
+
+| Type | Host name | Value / Points to |
+| --- | --- | --- |
+| CNAME | `www` | `custom-domains.chatgpt.site.` |
+| TXT | `_openai-site-verification.www` | `openai-site-verification=0z1nCx6Fi8YvLo1Hjlw34sFf8unDKP3YRzBrbNNwzzs` |
+| TXT | `_cf-custom-hostname.www` | `544e4be6-6dd7-49a4-b495-d308502967ae` |
+
+The www connection and certificate remain pending until these DNS entries are applied and verified. The main-domain DNS needs no further correction based on the screenshot and fresh public DNS results. Allow cached old answers to expire before interpreting an old website or connection error as a configuration failure.
 
 ## Official IONOS instructions
 

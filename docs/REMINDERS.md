@@ -88,4 +88,5 @@ The outstanding file handoffs do not block rules-engine development using the ap
 - [x] Apply the v1.4 lobby introduction/video/shortcut/readiness changes and remove simultaneous dependency declarations and group review. See [the current guide](PLAYTEST_CHANGES_1.4.md).
 
 - [x] Update new asynchronous room choices to 12/24/48/72 hours, default 24 hours (8 December 2026). Existing room agreements and the 24-hour grace default are preserved.
-- [ ] Complete the IONOS DNS entries in [DOMAIN_SETUP.md](DOMAIN_SETUP.md), verify spaceforce.digital and HTTPS, and choose site access for testers/public launch.
+- [x] Apply and check the main-domain IONOS A/TXT entries and remove the old AAAA website record (8 December 2026).
+- [ ] Complete the www connection using [DOMAIN_SETUP.md](DOMAIN_SETUP.md), verify both HTTPS certificates after DNS propagation, and choose site access for testers/public launch.
