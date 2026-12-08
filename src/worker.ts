@@ -1,5 +1,12 @@
 import assets from "virtual:space-force-assets";
-import { handleApi } from "./online/http.js";
+import { handleApi, isApiRoute } from "./online/http.js";
+import {
+  AssetBytes,
+  assetCacheControl,
+  matchesEtag,
+  crawlerHeader,
+  publicRequestGuard,
+} from "./static-http.js";
 import { OnlineService } from "./online/service.js";
 import { RoomStore } from "./online/store.js";
 import type { SqlDriver, SqlQuery, SqlResult } from "./online/store.js";
@@ -21,6 +28,7 @@ interface Environment {
   PUBLIC_ORIGIN?: string;
 }
 const services = new WeakMap<Database, OnlineService>();
+const decodedAssets = new AssetBytes();
 const normalize = (result: D1Result): SqlResult => ({
   results: result.results ?? [],
   changes: result.meta?.changes ?? 0,
@@ -55,11 +63,22 @@ const security = {
     "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
   "Referrer-Policy": "no-referrer",
   "X-Content-Type-Options": "nosniff",
+  "X-Robots-Tag": crawlerHeader,
 };
 export default {
   async fetch(request: Request, env: Environment): Promise<Response> {
     const url = new URL(request.url);
+    const guarded = publicRequestGuard(request);
+    if (guarded) return guarded;
     if (url.pathname.startsWith("/api/")) {
+      if (!isApiRoute(request.method, url.pathname))
+        return Response.json(
+          { error: "Not found." },
+          {
+            status: 404,
+            headers: { ...security, "Cache-Control": "no-store" },
+          },
+        );
       if (!env.DB)
         return Response.json(
           { error: "The online database is unavailable." },
@@ -88,20 +107,20 @@ export default {
       ...security,
       "Content-Type": asset.type,
       ETag: `"${asset.hash}"`,
-      "Cache-Control":
-        path === "/index.html"
-          ? "no-cache"
-          : path.startsWith("/assets/")
-            ? "public,max-age=31536000,immutable"
-            : "public,max-age=3600",
+      "Cache-Control": assetCacheControl(
+        path,
+        url.searchParams.get("v"),
+        asset.hash,
+      ),
     };
-    if (request.headers.get("if-none-match") === headers.ETag)
+    if (matchesEtag(request.headers.get("if-none-match"), headers.ETag))
       return new Response(null, { status: 304, headers });
-    return new Response(
-      request.method === "HEAD"
-        ? null
-        : Uint8Array.from(atob(asset.body), (c) => c.charCodeAt(0)),
-      { headers },
-    );
+    if (request.method === "HEAD") return new Response(null, { headers });
+    let bytes = decodedAssets.get(path);
+    if (!bytes) {
+      bytes = Uint8Array.from(atob(asset.body), (c) => c.charCodeAt(0));
+      decodedAssets.put(path, bytes);
+    }
+    return new Response(bytes, { headers });
   },
 };

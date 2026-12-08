@@ -288,6 +288,21 @@ function isForfeited(room: RoomRecord, member: Member) {
     Boolean(room.game?.players[member.playerId].forfeited)
   );
 }
+function decisionAccess(room: RoomRecord, member: Member) {
+  const game = room.game;
+  const owner = game
+    ? decisionOwners(game).find(
+        (o) => decisionActor(game, o) === member.playerId,
+      )
+    : undefined;
+  return {
+    owner,
+    canAct:
+      owner !== undefined &&
+      room.pause.since === null &&
+      !isForfeited(room, member),
+  };
+}
 function summary(
   room: RoomRecord,
   presences: Record<string, Presence>,
@@ -462,21 +477,18 @@ export class OnlineService {
     );
     return this.get(owner.roomId, owner.memberId);
   }
-  async state(room: RoomRecord, viewer: string): Promise<OnlineSnapshot> {
-    const now = this.now(),
-      presence = await this.store.presences(room.id),
+  async state(
+    room: RoomRecord,
+    viewer: string,
+    context?: { now: number; presence: Record<string, Presence> },
+  ): Promise<OnlineSnapshot> {
+    const now = context?.now ?? this.now(),
+      presence = context?.presence ?? (await this.store.presences(room.id)),
       member = memberOf(room, viewer),
       game = room.game;
     // Older saves may contain clocks for ATTACK choices that must now wait.
     syncClocks(room, now);
-    const owners = game ? decisionOwners(game) : [],
-      owner = game
-        ? owners.find((o) => decisionActor(game, o) === member.playerId)
-        : undefined;
-    const canAct =
-      owner !== undefined &&
-      room.pause.since === null &&
-      !isForfeited(room, member);
+    const { owner, canAct } = decisionAccess(room, member);
     const visible = game
       ? project(actionView(game, owner ?? member.playerId ?? game.turn))
       : null;
@@ -616,6 +628,47 @@ export class OnlineService {
     requireApi(room, "Room not found.", 404);
     memberOf(room, memberId);
     return this.state(await this.touch(room, memberId), memberId);
+  }
+  /** Keep the heartbeat and deadlines current, but project private state only when changed. */
+  async update(roomId: string, memberId: string, previousTag: string | null) {
+    const stored = await this.store.get(roomId);
+    requireApi(stored, "Room not found.", 404);
+    memberOf(stored, memberId);
+    const room = await this.touch(stored, memberId),
+      now = this.now();
+    const presence = await this.store.presences(room.id);
+    syncClocks(room, now);
+    const tag = `"${room.version}:${room.members.map((m) => Number(now - (presence[m.id]?.seenAt ?? 0) < CONNECTED)).join("")}:${clocks(
+      room,
+      presence,
+      now,
+    )
+      .map((c) => Number(c.warning))
+      .join("")}:${removalStates(room, presence, now)
+      .map((r) => Number(r.eligible))
+      .join("")}"`;
+    return {
+      tag,
+      time: now,
+      snapshot:
+        tag === previousTag
+          ? null
+          : await this.state(room, memberId, { now, presence }),
+    };
+  }
+  /** Lobby-only status: no board projection, presence query or presence heartbeat. */
+  async seatSummary(roomId: string, memberId: string) {
+    const room = await this.store.get(roomId);
+    requireApi(room, "Room not found.", 404);
+    const member = memberOf(room, memberId);
+    return {
+      room: room.id,
+      code: await this.store.roomCode(room.id),
+      status: room.status,
+      format: room.settings.format,
+      canAct: decisionAccess(room, member).canAct,
+      round: room.game?.round ?? 0,
+    };
   }
   async list() {
     const rooms = await Promise.all(

@@ -1,5 +1,13 @@
 # Change log
 
+## 2026-12-08 — Request and asset efficiency
+
+- Make no online API requests until an online mode is selected. Pause hidden/offline lobby refreshes, check only saved seats for the selected format, and stop polling finished games.
+- Keep foreground room updates responsive; pause hidden asynchronous polling and reduce hidden live polling to a 20-second presence heartbeat. Coalesce overlapping refreshes, back off failures, and resynchronise immediately on return or reconnection.
+- Skip private board projection for unchanged room updates while preserving authentication, heartbeat, deadline warnings, removal eligibility and conditional response headers. Use lightweight saved-seat summaries.
+- Stamp all artwork URLs with actual content hashes for immutable caching and automatic art updates. Reuse decoded public asset bytes within a 4 MiB budget; avoid decoding for HEAD/304 responses. Remove the unused module-preload helper and use an inline favicon.
+- Discourage indexing with robots directives and reject identified crawlers and unknown framework/scanner routes before database access. Retain the explicit Worker/Node routes and add no production framework or dependencies. See [performance behaviour and verification](docs/PERFORMANCE.md).
+
 ## 2026-12-08 — Public access and domain validation
 
 - Validate the new www DNS entries and certificate, enable public access, and verify anonymous game-page/API-health responses. Protected room requests continue to require a private seat key.

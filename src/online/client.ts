@@ -19,6 +19,8 @@ export interface SeatRecord {
   pending: CommandRequest | null;
   recovery?: string;
   code?: string;
+  status?: string;
+  yourTurn?: boolean;
 }
 export class ConnectionError extends Error {
   constructor(
@@ -158,9 +160,14 @@ export class OnlineClient {
     return ((await this.request("/rooms")).data as { rooms: RoomSummary[] })
       .rooms;
   }
-  async refreshSeats() {
+  async refreshSeats(format?: string) {
     await Promise.allSettled(
       Object.values(this.seats)
+        .filter(
+          (record) =>
+            record.status !== "finished" &&
+            (!format || record.format === format),
+        )
         .slice(-20)
         .map(async (record) => {
           const info = (
@@ -193,6 +200,7 @@ export class OnlineClient {
       pending: old?.pending ?? null,
       recovery: recovery ?? old?.recovery,
       code: snapshot.room.code,
+      status: snapshot.room.status,
     };
     this.save();
   }
@@ -346,6 +354,14 @@ export class RoomSession {
   private polling = false;
   private stopped = true;
   private etag: string | undefined;
+  private generation = 0;
+  private refreshing: {
+    generation: number;
+    promise: Promise<OnlineSnapshot>;
+  } | null = null;
+  private page?: Document;
+  private failures = 0;
+  private wake = false;
   onUpdate: ((state: OnlineSnapshot) => void) | null = null;
   onConnection: ((online: boolean, message: string) => void) | null = null;
   onClosed: ((message: string) => void) | null = null;
@@ -365,7 +381,25 @@ export class RoomSession {
   get recoveryKey() {
     return this.record.recovery ?? `${this.room}.${this.record.secret}`;
   }
-  async refresh(): Promise<OnlineSnapshot> {
+  refresh(): Promise<OnlineSnapshot> {
+    if (this.refreshing) {
+      if (this.refreshing.generation === this.generation)
+        return this.refreshing.promise;
+      return this.refreshing.promise
+        .catch(() => undefined)
+        .then(() => this.refresh());
+    }
+    const operation = {
+      generation: this.generation,
+      promise: Promise.resolve(this.snapshot),
+    };
+    operation.promise = this.readSnapshot().finally(() => {
+      if (this.refreshing === operation) this.refreshing = null;
+    });
+    this.refreshing = operation;
+    return operation.promise;
+  }
+  private async readSnapshot(): Promise<OnlineSnapshot> {
     const result = await this.client.request(
       `/rooms/${this.room}`,
       "GET",
@@ -391,21 +425,74 @@ export class RoomSession {
     this.onConnection?.(true, "");
     return this.snapshot;
   }
-  start() {
+  start(page = typeof document === "undefined" ? undefined : document) {
+    this.stop();
+    this.page = page;
+    page?.addEventListener("visibilitychange", this.activityChanged);
+    page?.defaultView?.addEventListener("online", this.activityChanged);
+    page?.defaultView?.addEventListener("offline", this.activityChanged);
     this.stopped = false;
+    this.failures = 0;
+    this.wake = false;
     void this.poll();
   }
   stop() {
     this.stopped = true;
     if (this.timer) clearTimeout(this.timer);
     this.timer = null;
+    this.page?.removeEventListener("visibilitychange", this.activityChanged);
+    this.page?.defaultView?.removeEventListener("online", this.activityChanged);
+    this.page?.defaultView?.removeEventListener(
+      "offline",
+      this.activityChanged,
+    );
+    this.page = undefined;
+  }
+  private canPoll() {
+    return (
+      !this.stopped &&
+      this.snapshot.room.status !== "finished" &&
+      this.page?.defaultView?.navigator.onLine !== false &&
+      !(
+        this.page?.visibilityState === "hidden" &&
+        this.snapshot.room.settings.format === "async"
+      )
+    );
+  }
+  private activityChanged = () => {
+    if (this.timer) clearTimeout(this.timer);
+    this.timer = null;
+    if (!this.canPoll()) return;
+    if (this.page?.visibilityState === "hidden") this.schedulePoll();
+    else if (this.polling) this.wake = true;
+    else void this.poll();
+  };
+  private schedulePoll() {
+    if (!this.canPoll()) return;
+    if (this.timer) clearTimeout(this.timer);
+    const delay =
+      this.snapshot.room.settings.format === "live"
+        ? this.page?.visibilityState === "hidden"
+          ? 20_000
+          : 2000
+        : 10_000;
+    this.timer = setTimeout(
+      () => {
+        this.timer = null;
+        void this.poll();
+      },
+      this.wake ? 0 : Math.min(60_000, delay * 2 ** Math.min(this.failures, 5)),
+    );
+    this.wake = false;
   }
   private async poll() {
-    if (this.stopped || this.polling) return;
+    if (!this.canPoll() || this.polling) return;
     this.polling = true;
     try {
       await this.refresh();
+      this.failures = 0;
     } catch (error) {
+      this.failures++;
       if (
         error instanceof ConnectionError &&
         error.status === 403 &&
@@ -424,11 +511,7 @@ export class RoomSession {
       );
     } finally {
       this.polling = false;
-      if (!this.stopped && this.snapshot.room.status !== "finished")
-        this.timer = setTimeout(
-          () => void this.poll(),
-          this.snapshot.room.settings.format === "live" ? 2000 : 10_000,
-        );
+      this.schedulePoll();
     }
   }
   async action(action: string, data: unknown = {}): Promise<OnlineSnapshot> {
@@ -441,6 +524,7 @@ export class RoomSession {
       )
     ).data as OnlineSnapshot;
     this.etag = undefined;
+    this.generation++;
     if (snapshot.room.version >= this.snapshot.room.version)
       this.snapshot = snapshot;
     this.client.remember(this.snapshot, this.record.secret);
@@ -500,6 +584,7 @@ export class RoomSession {
       this.record.pending = null;
       this.client.save();
       this.etag = undefined;
+      this.generation++;
       if (reply.snapshot.room.version >= this.snapshot.room.version)
         this.snapshot = reply.snapshot;
       else reply.snapshot = this.snapshot;

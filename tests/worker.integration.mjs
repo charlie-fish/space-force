@@ -341,3 +341,144 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
     database.close();
   }
 });
+
+test("scanner routes and identified crawlers never touch D1", async () => {
+  const env = {
+    get DB() {
+      throw Error("This request must not access D1");
+    },
+  };
+  for (const path of [
+    "/_next/image?url=/art/cover.webp",
+    "/wp-admin",
+    "/.env",
+    "/server/index.js",
+    "/api/_next/data",
+    "/api/rooms/.env",
+    "/api/rooms/00000000-0000-0000-0000-000000000000/unknown",
+  ])
+    assert.equal(
+      (await worker.fetch(new Request("https://spaceforce.test" + path), env))
+        .status,
+      404,
+      path,
+    );
+  const bot = await worker.fetch(
+    new Request("https://spaceforce.test/api/rooms", {
+      headers: { "user-agent": "Googlebot" },
+    }),
+    env,
+  );
+  assert.equal(bot.status, 403);
+  const robots = await worker.fetch(
+    new Request("https://spaceforce.test/robots.txt", {
+      headers: { "user-agent": "Googlebot" },
+    }),
+    env,
+  );
+  assert.equal(robots.status, 200);
+  assert.match(await robots.text(), /Disallow: \//);
+  assert.equal(
+    (
+      await worker.fetch(
+        new Request("https://spaceforce.test/favicon.ico"),
+        env,
+      )
+    ).status,
+    204,
+  );
+});
+
+test("content-stamped artwork is immutable, validators and HEAD avoid decoding, and bytes are reused", async () => {
+  const { createHash } = await import("node:crypto");
+  const path = artwork.features.blackHole.image,
+    bytes = readFileSync(new URL("../public" + path, import.meta.url));
+  const hash = createHash("sha256").update(bytes).digest("hex");
+  const read = (suffix = "", method = "GET", headers = {}) =>
+    worker.fetch(
+      new Request("https://spaceforce.test" + path + suffix, {
+        method,
+        headers,
+      }),
+      {},
+    );
+  const original = globalThis.atob;
+  let decodes = 0;
+  globalThis.atob = (value) => {
+    decodes++;
+    return original(value);
+  };
+  try {
+    assert.equal((await read("", "HEAD")).status, 200);
+    assert.equal(decodes, 0);
+    assert.equal(
+      (await read("", "GET", { "if-none-match": `"other", W/"${hash}"` }))
+        .status,
+      304,
+    );
+    assert.equal(decodes, 0);
+    const one = await read("?v=" + hash.slice(0, 12));
+    assert.match(one.headers.get("cache-control"), /immutable/);
+    assert.deepEqual(Buffer.from(await one.arrayBuffer()), bytes);
+    assert.equal(decodes, 1);
+    const again = await read("?v=" + hash.slice(0, 12));
+    assert.deepEqual(Buffer.from(await again.arrayBuffer()), bytes);
+    assert.equal(decodes, 1);
+    assert.doesNotMatch(
+      (await read("?v=wrong")).headers.get("cache-control"),
+      /immutable/,
+    );
+    assert.doesNotMatch(
+      (await read()).headers.get("cache-control"),
+      /immutable/,
+    );
+  } finally {
+    globalThis.atob = original;
+  }
+});
+
+test("the production browser bundle versions artwork and opens local play without fetching the API", async () => {
+  const { JSDOM } = await import("jsdom");
+  const { createHash } = await import("node:crypto");
+  const html = readFileSync(
+    new URL("../dist/index.html", import.meta.url),
+    "utf8",
+  );
+  assert.match(html, /rel="icon" href="data:image\/svg\+xml/);
+  const script = html.match(/src="([^" ]+\.js)"/)[1];
+  const code = readFileSync(
+    new URL("../dist/" + script, import.meta.url),
+    "utf8",
+  );
+  const dom = new JSDOM(html, {
+      url: "https://spaceforce.test/",
+      runScripts: "outside-only",
+    }),
+    calls = [];
+  dom.window.scrollTo = () => {};
+  dom.window.fetch = async (...args) => {
+    calls.push(args);
+    throw Error("Local play must not contact the API");
+  };
+  try {
+    dom.window.eval(code);
+    await Promise.resolve();
+    assert.equal(calls.length, 0);
+    const image = new URL(
+      dom.window.document.querySelector(".lobby-heading img").src,
+    );
+    const bytes = readFileSync(
+      new URL("../public" + image.pathname, import.meta.url),
+    );
+    assert.equal(
+      image.searchParams.get("v"),
+      createHash("sha256").update(bytes).digest("hex").slice(0, 12),
+    );
+    dom.window.document.querySelector('[data-mode="local"]').click();
+    await Promise.resolve();
+    assert.ok(dom.window.document.querySelector("#setup-form"));
+    assert.equal(calls.length, 0);
+  } finally {
+    dom.window.close();
+  }
+});

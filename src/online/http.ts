@@ -1,15 +1,53 @@
 import { RELEASE_VERSION } from "../version.js";
 import { ApiError, OnlineService, digest } from "./service.js";
 import type { CommandRequest } from "./protocol.js";
+import { crawlerHeader, publicRequestGuard } from "../static-http.js";
+import { isWordCode, normalizeCode } from "./codes.js";
 
 const headers = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
+  "X-Robots-Tag": crawlerHeader,
 };
 const json = (value: unknown, status = 200) =>
   new Response(JSON.stringify(value), { status, headers });
+/** Reject scanner/framework routes before credentials, rate-limit writes or room reads. */
+export function isApiRoute(method: string, path: string): boolean {
+  if (method === "GET" && ["/api/health", "/api/rooms"].includes(path))
+    return true;
+  if (method === "POST" && ["/api/rooms", "/api/recover"].includes(path))
+    return true;
+  const match = /^\/api\/rooms\/([^/]+)(?:\/([^/]+))?$/.exec(path);
+  if (!match) return false;
+  try {
+    const id = decodeURIComponent(match[1]);
+    if (!/^[a-f0-9-]{36}$/.test(id) && !isWordCode(normalizeCode(id)))
+      return false;
+  } catch {
+    return false;
+  }
+  if (method === "GET")
+    return !match[2] || ["identity", "summary"].includes(match[2]);
+  return (
+    method === "POST" &&
+    [
+      "join",
+      "recovery",
+      "command",
+      "ready",
+      "settings",
+      "leave",
+      "remove-waiting",
+      "start",
+      "ack-presence",
+      "pause",
+      "resign",
+      "vote-remove",
+    ].includes(match[2])
+  );
+}
 async function body(request: Request): Promise<Record<string, unknown>> {
   if (
     !request.headers
@@ -66,6 +104,10 @@ export async function handleApi(
 ): Promise<Response | null> {
   const url = new URL(request.url);
   if (!url.pathname.startsWith("/api/")) return null;
+  const guarded = publicRequestGuard(request);
+  if (guarded) return guarded;
+  if (!isApiRoute(request.method, url.pathname))
+    return json({ error: "Not found." }, 404);
   try {
     const origin = request.headers.get("origin");
     if (origin && origin !== url.origin && origin !== publicOrigin)
@@ -205,27 +247,19 @@ export async function handleApi(
     )
       throw new ApiError(429, "Please wait before refreshing again.");
     if (request.method === "GET" && parts[3] === "summary") {
-      const room = await service.store.get(roomId);
-      if (!room) throw new ApiError(404, "Room not found.");
-      const state = await service.state(room, member);
-      return json({
-        room: state.room.id,
-        code: state.room.code,
-        status: state.room.status,
-        format: state.room.settings.format,
-        canAct: state.canAct,
-        round: state.game?.round ?? 0,
-      });
+      return json(await service.seatSummary(roomId, member));
     }
     if (request.method === "GET" && parts.length === 3) {
-      const snapshot = await service.get(roomId, member);
-      const etag = `"${snapshot.room.version}:${snapshot.room.members.map((m) => Number(m.connected)).join("")}:${snapshot.clocks.map((c) => Number(c.warning)).join("")}:${snapshot.removals.map((r) => Number(r.eligible)).join("")}"`;
-      const response =
-        request.headers.get("if-none-match") === etag
-          ? new Response(null, { status: 304, headers })
-          : json(snapshot);
-      response.headers.set("ETag", etag);
-      response.headers.set("X-Server-Time", String(snapshot.serverTime));
+      const update = await service.update(
+        roomId,
+        member,
+        request.headers.get("if-none-match"),
+      );
+      const response = update.snapshot
+        ? json(update.snapshot)
+        : new Response(null, { status: 304, headers });
+      response.headers.set("ETag", update.tag);
+      response.headers.set("X-Server-Time", String(update.time));
       return response;
     }
     if (request.method !== "POST" || parts.length !== 4)

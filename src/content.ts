@@ -1,6 +1,10 @@
 import cardData from "./cards-data.json" with { type: "json" };
 import artData from "./art-data.json" with { type: "json" };
 import layoutData from "./layouts-data.json" with { type: "json" };
+declare const __ART_HASHES__: Readonly<Record<string, string>>;
+const artHashes = typeof __ART_HASHES__ === "undefined" ? {} : __ART_HASHES__;
+const artUrl = (path: string) =>
+  `.${path}${artHashes[path] ? `?v=${artHashes[path]}` : ""}`;
 
 export interface Card {
   id: string;
@@ -40,10 +44,10 @@ for (const section of [
   artData.backs,
   artData.features,
 ]) {
-  for (const item of Object.values(section)) item.image = `.${item.image}`;
+  for (const item of Object.values(section)) item.image = artUrl(item.image);
 }
-artData.cover.image = `.${artData.cover.image}`;
-artData.firstPlayer.image = `.${artData.firstPlayer.image}`;
+artData.cover.image = artUrl(artData.cover.image);
+artData.firstPlayer.image = artUrl(artData.firstPlayer.image);
 export const ART = artData as unknown as {
   systems: Record<string, TileArt>;
   cards: Record<string, { image: string }>;

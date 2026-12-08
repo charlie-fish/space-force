@@ -2,9 +2,18 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { resolve, extname } from "node:path";
 import { pathToFileURL } from "node:url";
+import { createHash } from "node:crypto";
 import { sqliteStore } from "./sqlite.mjs";
 import { OnlineService } from "../work/compiled/online/service.js";
 import { handleApi } from "../work/compiled/online/http.js";
+import {
+  AssetBytes,
+  assetCacheControl,
+  matchesEtag,
+  crawlerHeader,
+  isStaticPath,
+  publicRequestGuard,
+} from "../work/compiled/static-http.js";
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -13,6 +22,7 @@ const MIME = {
   ".webp": "image/webp",
   ".png": "image/png",
   ".svg": "image/svg+xml",
+  ".txt": "text/plain; charset=utf-8",
 };
 export const CSP =
   "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
@@ -24,6 +34,8 @@ export function createOnlineServer({
 } = {}) {
   const storage = sqliteStore(path),
     service = new OnlineService(storage.store, now);
+  const assetBytes = new AssetBytes(),
+    metadata = new Map();
   const server = createServer(async (req, res) => {
     try {
       let length = 0;
@@ -47,12 +59,14 @@ export function createOnlineServer({
           ...(length ? { body: Buffer.concat(parts), duplex: "half" } : {}),
         },
       );
-      let response = await handleApi(
-        request,
-        service,
-        req.socket.remoteAddress ?? "unknown",
-        publicOrigin,
-      );
+      let response =
+        publicRequestGuard(request) ??
+        (await handleApi(
+          request,
+          service,
+          req.socket.remoteAddress ?? "unknown",
+          publicOrigin,
+        ));
       if (!response) {
         const pathname = decodeURIComponent(new URL(request.url).pathname);
         const file = resolve(
@@ -60,6 +74,7 @@ export function createOnlineServer({
           pathname === "/" ? "index.html" : `.${pathname}`,
         );
         if (
+          !isStaticPath(pathname) ||
           !file.startsWith(`${staticRoot}/`) ||
           !["GET", "HEAD"].includes(req.method)
         )
@@ -68,18 +83,42 @@ export function createOnlineServer({
           try {
             const info = await stat(file);
             if (!info.isFile()) throw Error("not a file");
-            response = new Response(
-              req.method === "HEAD" ? null : await readFile(file),
-              {
-                headers: {
-                  "Content-Type":
-                    MIME[extname(file)] ?? "application/octet-stream",
-                  "Cache-Control": file.endsWith("index.html")
-                    ? "no-cache"
-                    : "public,max-age=86400",
-                },
-              },
-            );
+            let meta = metadata.get(file),
+              bytes = assetBytes.get(file);
+            if (
+              !meta ||
+              meta.modified !== info.mtimeMs ||
+              meta.size !== info.size
+            ) {
+              bytes = Uint8Array.from(await readFile(file));
+              meta = {
+                modified: info.mtimeMs,
+                size: info.size,
+                hash: createHash("sha256").update(bytes).digest("hex"),
+              };
+              metadata.set(file, meta);
+              assetBytes.put(file, bytes);
+            }
+            const headers = {
+              "Content-Type": MIME[extname(file)] ?? "application/octet-stream",
+              ETag: `"${meta.hash}"`,
+              "Cache-Control": assetCacheControl(
+                pathname === "/" ? "/index.html" : pathname,
+                new URL(request.url).searchParams.get("v"),
+                meta.hash,
+              ),
+            };
+            if (matchesEtag(req.headers["if-none-match"], headers.ETag))
+              response = new Response(null, { status: 304, headers });
+            else if (req.method === "HEAD")
+              response = new Response(null, { headers });
+            else {
+              if (!bytes) {
+                bytes = Uint8Array.from(await readFile(file));
+                assetBytes.put(file, bytes);
+              }
+              response = new Response(bytes, { headers });
+            }
           } catch {
             response = new Response("Not found", { status: 404 });
           }
@@ -88,6 +127,7 @@ export function createOnlineServer({
       response.headers.set("Content-Security-Policy", CSP);
       response.headers.set("X-Content-Type-Options", "nosniff");
       response.headers.set("Referrer-Policy", "no-referrer");
+      response.headers.set("X-Robots-Tag", crawlerHeader);
       res.writeHead(response.status, Object.fromEntries(response.headers));
       res.end(Buffer.from(await response.arrayBuffer()));
     } catch {

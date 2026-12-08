@@ -1188,3 +1188,48 @@ test("older waiting rooms keep their agreed response window until the host choos
     await s.close();
   }
 });
+
+test("landing and local play make no API requests; hidden lobbies defer directory refresh", async () => {
+  const s = await server(),
+    calls = [];
+  const b = browser(s.base, {
+    fetcher: async (url, init) => {
+      calls.push(String(url));
+      return fetch(url, init);
+    },
+  });
+  try {
+    await b.app.ready;
+    assert.equal(calls.length, 0);
+    b.click('[data-mode="local"]');
+    await new Promise((r) => setTimeout(r, 0));
+    assert.equal(calls.length, 0);
+    b.click('[data-mode="async"]');
+    await eventually(() => calls.some((url) => url.endsWith("/rooms")));
+    await eventually(
+      () => !b.root.querySelector("#create-room button").disabled,
+    );
+    Object.defineProperty(b.dom.window.document, "visibilityState", {
+      configurable: true,
+      value: "hidden",
+    });
+    b.dom.window.document.dispatchEvent(
+      new b.dom.window.Event("visibilitychange"),
+    );
+    const before = calls.length;
+    b.click('[data-lobby-action="refresh"]');
+    await new Promise((r) => setTimeout(r, 0));
+    assert.equal(calls.length, before);
+    Object.defineProperty(b.dom.window.document, "visibilityState", {
+      configurable: true,
+      value: "visible",
+    });
+    b.dom.window.document.dispatchEvent(
+      new b.dom.window.Event("visibilitychange"),
+    );
+    await eventually(() => calls.length > before);
+  } finally {
+    b.close();
+    await s.close();
+  }
+});

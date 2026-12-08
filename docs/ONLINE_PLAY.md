@@ -43,7 +43,9 @@ Clients receive public board state, current decisions and permitted private info
 
 An online turn pop-up appears when a new decision becomes yours; Ok scrolls to the Status Box. The separate online strip above Status Box holds connection, timing, pause, resignation and private recovery controls. Status Box (S) is the leftmost navigation shortcut. Expanded disclosures survive polling, view changes and reopening the same game; roster/history still start collapsed for a newly available turn.
 
-Updates use conditional HTTP polling: approximately two seconds live and ten seconds asynchronous, with empty 304 responses when nothing visible changes. Summary checks in Your games do not reset presence clocks. This keeps the service compatible with ordinary HTTPS proxies and mobile reconnects without requiring a WebSocket connection.
+Updates use conditional HTTP polling: approximately two seconds live and ten seconds asynchronous while visible. Hidden asynchronous tabs stop polling; hidden live tabs use a 20-second presence heartbeat. Offline tabs and finished games stop automatic polling. Returning to a visible tab or reconnecting fetches current state immediately; failures back off up to a minute. Browser background throttling can delay heartbeats, so connection and removal decisions remain server-owned.
+
+Empty 304 responses skip rebuilding the private board projection while still updating presence and deadline transitions. Summary checks in Your games fetch only the selected format, exclude finished games and do not reset presence clocks. Lobby refreshes stop while hidden or offline, and local play makes no online API requests. This keeps the service compatible with ordinary HTTPS proxies and mobile reconnects without requiring a WebSocket connection. See [request and asset behaviour](PERFORMANCE.md).
 
 ## Hosting and storage
 

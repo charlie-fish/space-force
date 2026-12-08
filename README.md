@@ -20,6 +20,8 @@ Live games use the confirmed five-minute idle policy. Asynchronous rooms default
 
 Public playtest: **https://www.spaceforce.digital**. The bare domain’s certificate is still pending. See [domain status and DNS](docs/DOMAIN_SETUP.md) and [hosting limits and billing](docs/HOSTING_STATUS.md).
 
+The app uses a small static browser bundle and explicit server routes. See [request, polling and artwork-cache behaviour](docs/PERFORMANCE.md) for the current efficiency controls and verification limits.
+
 ## Run online multiplayer
 
 Install [Node.js 24 LTS](https://nodejs.org/), then:

@@ -54,6 +54,8 @@ export function mountGameClient(
     "space-force.lobby.disclosures.v1",
   );
   let refreshTimer: ReturnType<typeof setTimeout> | null = null;
+  let refreshing: Promise<void> | null = null;
+  let checking: Promise<boolean> | null = null;
   const document = root.ownerDocument;
   const location = document.defaultView?.location;
   const invitation = new URLSearchParams(location?.hash.slice(1) ?? "");
@@ -149,10 +151,11 @@ export function mountGameClient(
     const focused = document.activeElement as HTMLInputElement | null;
     const joinFocus =
       focused?.id === "private-room"
-        ? { field: null, start: null, end: null }
-        : focused?.closest("#join-room") && focused.dataset.lobbyField
+        ? { field: null, form: "join-room", start: null, end: null }
+        : focused?.form && root.contains(focused) && focused.dataset.lobbyField
           ? {
               field: focused.dataset.lobbyField,
+              form: focused.form.id,
               start: focused.selectionStart,
               end: focused.selectionEnd,
             }
@@ -171,7 +174,7 @@ export function mountGameClient(
     if (joinFocus) {
       const target = joinFocus.field
         ? root.querySelector<HTMLInputElement>(
-            `#join-room [data-lobby-field="${joinFocus.field}"]`,
+            `#${joinFocus.form} [data-lobby-field="${joinFocus.field}"]`,
           )
         : root.querySelector<HTMLElement>("#private-room");
       target?.focus({ preventScroll: true });
@@ -184,6 +187,7 @@ export function mountGameClient(
   }
   function waiting() {
     if (!active || stopped) return;
+    clearRefresh();
     disclosures.capture(root);
     screen = "waiting";
     const state = active.snapshot,
@@ -218,6 +222,7 @@ export function mountGameClient(
     gameApp.receiveRemote(snapshot);
   }
   async function open(session: RoomSession) {
+    clearRefresh();
     active?.stop();
     gameApp?.destroy();
     gameApp = null;
@@ -244,9 +249,10 @@ export function mountGameClient(
     };
     if (session.snapshot.game) showGame(session.snapshot);
     else waiting();
-    session.start();
+    session.start(document);
   }
   function showLocal() {
+    clearRefresh();
     mode = "local";
     disclosures.capture(root);
     active?.stop();
@@ -272,24 +278,61 @@ export function mountGameClient(
     home();
     void refresh();
   }
-  async function refresh() {
-    if (stopped || !available || screen !== "home" || !mode) return;
-    try {
+  function clearRefresh() {
+    if (refreshTimer) clearTimeout(refreshTimer);
+    refreshTimer = null;
+  }
+  function canRefresh() {
+    return (
+      !stopped &&
+      screen === "home" &&
+      (mode === "live" || mode === "async") &&
+      document.visibilityState !== "hidden" &&
+      document.defaultView?.navigator.onLine !== false
+    );
+  }
+  function refresh(): Promise<void> {
+    clearRefresh();
+    if (!canRefresh()) return Promise.resolve();
+    if (refreshing) return refreshing;
+    const format = mode!;
+    refreshing = (async () => {
+      if (available === null) {
+        checking ??=
+          location?.protocol === "file:"
+            ? Promise.resolve(false)
+            : client.available();
+        available = await checking;
+        if (canRefresh()) home();
+      }
+      if (!available || !canRefresh() || mode !== format) return;
       publicRooms = await client.rooms();
-      await client.refreshSeats();
-      if (screen === "home") {
+      if (!canRefresh() || mode !== format) return;
+      await client.refreshSeats(format);
+      if (canRefresh() && mode === format) {
         const list = root.querySelector("#public-rooms");
         if (list) list.innerHTML = roomList();
         const saved = root.querySelector("#saved-seats");
         if (saved) saved.innerHTML = savedList();
       }
-    } catch (cause) {
-      error =
-        cause instanceof Error ? cause.message : "Unable to refresh games.";
-    }
-    if (refreshTimer) clearTimeout(refreshTimer);
-    refreshTimer = setTimeout(() => void refresh(), 15_000);
+    })()
+      .catch((cause) => {
+        error =
+          cause instanceof Error ? cause.message : "Unable to refresh games.";
+      })
+      .finally(() => {
+        refreshing = null;
+        if (canRefresh() && available) {
+          if (mode !== format) void refresh();
+          else refreshTimer = setTimeout(() => void refresh(), 15_000);
+        }
+      });
+    return refreshing;
   }
+  const activityChanged = () => {
+    clearRefresh();
+    if (canRefresh()) void refresh();
+  };
   async function run(task: () => Promise<unknown>) {
     if (busy || stopped) return;
     busy = true;
@@ -463,6 +506,9 @@ export function mountGameClient(
         .catch(() => {});
     }
   };
+  document.addEventListener("visibilitychange", activityChanged);
+  document.defaultView?.addEventListener("online", activityChanged);
+  document.defaultView?.addEventListener("offline", activityChanged);
   root.addEventListener("click", click);
   root.addEventListener("submit", submit);
   root.addEventListener("input", input);
@@ -470,15 +516,7 @@ export function mountGameClient(
   root.addEventListener("toggle", disclosures.toggle, true);
   home();
   if (invite) scrollToSection("private-room");
-  const ready = (async () => {
-    available =
-      location?.protocol === "file:" ? false : await client.available();
-    if (stopped || screen !== "home") return;
-    {
-      home();
-      await refresh();
-    }
-  })();
+  const ready = refresh();
   return {
     ready,
     client,
@@ -490,7 +528,10 @@ export function mountGameClient(
       stopped = true;
       active?.stop();
       gameApp?.destroy();
-      if (refreshTimer) clearTimeout(refreshTimer);
+      clearRefresh();
+      document.removeEventListener("visibilitychange", activityChanged);
+      document.defaultView?.removeEventListener("online", activityChanged);
+      document.defaultView?.removeEventListener("offline", activityChanged);
       root.removeEventListener("click", click);
       root.removeEventListener("submit", submit);
       root.removeEventListener("input", input);

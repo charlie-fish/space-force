@@ -62,7 +62,6 @@ await build({
       output: {
         format: "es",
         entryFileNames: "index.js",
-        inlineDynamicImports: true,
       },
     },
   },
