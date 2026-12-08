@@ -14,9 +14,11 @@ Choose Pass-and-play, Live Online or Asynchronous Online first; the lobby then r
 
 During simultaneous ACTIONS, eligible players lock only a token and slot privately, reveal together, then choose action details publicly and resolve immediately. MOVE INTO, SETTLE and PRODUCE resolve in parallel first, including their follow-up effects; ATTACK actions then resolve in parallel. Waiting attackers see an explanation and receive their response clock when unlocked. There is no dependency declaration or shared review step. Gravity Drive and Cyber Attack are excluded, with legal preset replacements. Existing rooms keep their chosen action mode. See [the current playtest guide](docs/PLAYTEST_CHANGES_1.4.md).
 
-Live games use the confirmed five-minute idle policy. Asynchronous rooms default to the designer-confirmed **48-hour response window plus 24-hour grace period**, configurable before starting. Eligible removal requires a strict majority of eligible other players; disconnection alone never forfeits a game. See [online play and recovery](docs/ONLINE_PLAY.md).
+Live games use the confirmed five-minute idle policy. Asynchronous rooms default to the designer-confirmed **24-hour response window plus 24-hour grace period**, configurable before starting. Eligible removal requires a strict majority of eligible other players; disconnection alone never forfeits a game. See [online play and recovery](docs/ONLINE_PLAY.md).
 
 **Keep your private seat recovery key private.** An invitation joins an empty waiting seat; the recovery key controls your existing seat. Save that key before clearing browser data or changing device.
+
+Custom domain: [spaceforce.digital setup and hosting](docs/DOMAIN_SETUP.md) explains the prepared connection and required IONOS DNS changes.
 
 ## Run online multiplayer
 

@@ -86,3 +86,6 @@ The outstanding file handoffs do not block rules-engine development using the ap
 - [x] Import the supplied artwork without pixel changes, prepare the v1.3 release with the two-system Migration effect, and preserve the other eight effects. See [the release guide](PLAYTEST_CHANGES_1.3.md).
 
 - [x] Apply the v1.4 lobby introduction/video/shortcut/readiness changes and remove simultaneous dependency declarations and group review. See [the current guide](PLAYTEST_CHANGES_1.4.md).
+
+- [x] Update new asynchronous room choices to 12/24/48/72 hours, default 24 hours (8 December 2026). Existing room agreements and the 24-hour grace default are preserved.
+- [ ] Complete the IONOS DNS entries in [DOMAIN_SETUP.md](DOMAIN_SETUP.md), verify spaceforce.digital and HTTPS, and choose site access for testers/public launch.

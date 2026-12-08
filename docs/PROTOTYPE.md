@@ -16,7 +16,7 @@ Seven rocket shapes and chip-rim motifs, both faces of the shared player aid, St
 
 Private invitations and public waiting games support 2–7 protected guest seats, reviewed settings/readiness, start revisions and host handover on leave. Game commands, state/history, receipts, settings, timestamps, completion/end reason and scores are durable. Compare-and-swap transactions and command IDs protect concurrent joins/bids, stale moves and retries. Per-seat projections withhold hidden system/Explore/deck/RNG/command information and private bids/Foresight.
 
-The live five-minute policy and asynchronous 48-hour response plus 24-hour grace default are implemented, including strict-majority voting, unanimous pauses, clock persistence, response/removal races, unresolved-token cleanup, mandatory delegated choices and last-player victory. See [online play](ONLINE_PLAY.md), [dropouts](DROPOUTS.md) and [asynchronous policy](ASYNCHRONOUS_PLAY.md).
+The live five-minute policy and asynchronous 24-hour response plus 24-hour grace default are implemented, including strict-majority voting, unanimous pauses, clock persistence, response/removal races, unresolved-token cleanup, mandatory delegated choices and last-player victory. See [online play](ONLINE_PLAY.md), [dropouts](DROPOUTS.md) and [asynchronous policy](ASYNCHRONOUS_PLAY.md).
 
 The service runs on Node 24 with persistent SQLite or as a Worker with migrated D1 storage. Conditional HTTPS polling supports ordinary proxies and phone reconnection. Browser storage holds protected resume credentials and unresolved request IDs, not the authoritative online game. A portable/static build runs local pass-and-play; it requires a server to offer online rooms.
 

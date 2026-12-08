@@ -1,5 +1,10 @@
 # Change log
 
+## 2026-12-08 — Asynchronous timing and custom domain
+
+- Offer 12-, 24-, 48- and 72-hour response windows, with 24 hours as the new-room default. Preserve existing room timings and the 24-hour grace default; retain nonstandard current windows in waiting-room settings until the host explicitly changes them.
+- Prepare the spaceforce.digital custom-domain binding and document the IONOS DNS, hosting and access steps. Domain activation remains pending the owner’s DNS changes.
+
 ## 2026-12-08 — Lobby presentation update
 
 - Open copied private invitations directly at the join box, with their live/asynchronous mode selected and code prefilled. Preserve legacy invitations, typed input and focus while connecting; sharing a link does not automatically claim a seat.

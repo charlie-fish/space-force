@@ -309,7 +309,7 @@ test("two interfaces lock private choices, resolve immediately and keep an indep
   }
 });
 
-test("the lobby creates an asynchronous invitation and both devices accept its 48+24 policy before starting", async () => {
+test("the lobby creates an asynchronous invitation and both devices accept its 24+24 policy before starting", async () => {
   const s = await server(),
     a = browser(s.base),
     b = browser(s.base);
@@ -317,7 +317,7 @@ test("the lobby creates an asynchronous invitation and both devices accept its 4
     await startTwo(a, b, "async");
     const state = a.app.getSession().snapshot;
     assert.equal(state.room.settings.format, "async");
-    assert.equal(state.room.settings.responseHours, 48);
+    assert.equal(state.room.settings.responseHours, 24);
     assert.equal(state.room.settings.graceHours, 24);
     assert.equal(state.game.config.techPreset, "random");
     assert.equal(state.game.config.events, "full");
@@ -326,7 +326,7 @@ test("the lobby creates an asynchronous invitation and both devices accept its 4
     assert.ok(a.root.querySelector(".online-status"));
     assert.match(
       a.root.querySelector(".online-deadline").textContent,
-      /48h|47h/,
+      /24h|23h/,
     );
     assert.match(
       b.root.querySelector(".turn-instruction").textContent,
@@ -604,7 +604,13 @@ test("three modes reveal only the matching setup, with asynchronous timing hidde
     b.click('[data-mode="async"]');
     assert.equal(
       b.root.querySelector('[data-room-setting="responseHours"]').value,
-      "48",
+      "24",
+    );
+    assert.deepEqual(
+      [
+        ...b.root.querySelector('[data-room-setting="responseHours"]').options,
+      ].map((option) => Number(option.value)),
+      [12, 24, 48, 72],
     );
     b.click('[data-mode="local"]');
     assert.ok(b.root.querySelector("#setup-form"));
@@ -1127,6 +1133,57 @@ test("opening an invitation preserves a typed name and caret while availability 
     assert.equal(b.scrolls.length, 1);
   } finally {
     release();
+    b.close();
+    await s.close();
+  }
+});
+
+test("older waiting rooms keep their agreed response window until the host chooses a replacement", async () => {
+  const s = await server(),
+    b = browser(s.base);
+  try {
+    await b.app.ready;
+    const session = await b.client.create("Host", {
+      capacity: 3,
+      format: "async",
+      visibility: "private",
+      actionMode: "simultaneous",
+      techPreset: "random",
+      events: "full",
+      responseHours: 168,
+      graceHours: 24,
+    });
+    await b.app.open(session);
+    const response = b.root.querySelector(
+      '[data-room-setting="responseHours"]',
+    );
+    assert.equal(response.value, "168");
+    assert.equal(response.selectedOptions[0].disabled, true);
+    assert.match(response.selectedOptions[0].textContent, /current/);
+    assert.deepEqual(
+      [...response.options]
+        .filter((o) => !o.disabled)
+        .map((o) => Number(o.value)),
+      [12, 24, 48, 72],
+    );
+    b.input('[data-room-setting="techPreset"]', "family", "change");
+    b.submit("#change-room");
+    await eventually(
+      () => session.snapshot.room.settings.techPreset === "family",
+    );
+    assert.equal(session.snapshot.room.settings.responseHours, 168);
+    await eventually(
+      () => !b.root.querySelector("#change-room button").disabled,
+    );
+    b.input('[data-room-setting="responseHours"]', "12", "change");
+    b.submit("#change-room");
+    await eventually(() => session.snapshot.room.settings.responseHours === 12);
+    assert.equal(
+      (await s.service.store.get(session.room)).settings.responseHours,
+      12,
+    );
+    assert.equal(session.snapshot.room.settings.graceHours, 24);
+  } finally {
     b.close();
     await s.close();
   }

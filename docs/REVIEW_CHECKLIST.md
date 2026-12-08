@@ -12,7 +12,7 @@ Phone playtesting was completed by the designer on 30 November 2026, following d
 - [x] Designer has tested the game on a phone (30 November 2026).
 - [ ] Complete the wider browser/device and accessibility matrix, including phone sleep, refresh during a decision and reconnect. See [phone instructions](PHONE_TESTING.md).
 - [ ] Resume one protected seat in another browser using its private recovery key. Never include that key in feedback. Verify private bids and Foresight from each player's perspective.
-- [ ] Exercise live warning/removal, resignation, delegated mandatory choices, unresolved stack-token removal and last-player victory. Async defaults are confirmed at 48 hours plus 24 hours grace; closing/reopening must not extend the deadline.
+- [ ] Exercise live warning/removal, resignation, delegated mandatory choices, unresolved stack-token removal and last-player victory. Async defaults are confirmed at 24 hours plus 24 hours grace; closing/reopening must not extend the deadline.
 - [ ] Check catch-up history and inspect all five views while another player acts. Report the room format, player count, round/decision and observed behaviour.
 
 Code and current guide: [repository branch](https://github.com/charlie-fish/space-force/tree/prototype/normal-turns), [pull request #2](https://github.com/charlie-fish/space-force/pull/2), [change log](../CHANGELOG.md), [implemented scope](PROTOTYPE.md).

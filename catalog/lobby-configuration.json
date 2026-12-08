@@ -97,13 +97,21 @@
     "offline_between_decisions_is_expected": true,
     "use_live_five_minute_removal_policy": false,
     "removal_policy_values_status": "designer_confirmed_2026-11-23",
-    "response_window_seconds": 172800,
+    "response_window_seconds": 86400,
     "grace_seconds": 86400,
     "removal_vote_window_seconds": null,
     "record_policy_at_start": true,
     "notifications_opt_in_separate_from_newsletter": true,
     "vote_expiry": "valid_response_or_eligibility_change",
-    "approval": "strict_majority_of_other_nonremoved_nonoverdue_players"
+    "approval": "strict_majority_of_other_nonremoved_nonoverdue_players",
+    "response_window_options_seconds": [
+      43200,
+      86400,
+      172800,
+      259200
+    ],
+    "response_window_default_confirmed": "2026-12-08",
+    "existing_room_timing_preserved": true
   },
   "implemented_action_resolution_modes": [
     "normal_turns",
