@@ -23,7 +23,8 @@ function browser(base, options = {}) {
     '<!doctype html><html><body><div id="app"></div></body></html>',
     { url: options.url ?? "https://space-force.test/" },
   );
-  dom.window.scrollTo = () => {};
+  const scrolls = [];
+  dom.window.scrollTo = (value) => scrolls.push(value);
   const root = dom.window.document.querySelector("#app");
   let storage;
   try {
@@ -58,6 +59,7 @@ function browser(base, options = {}) {
   return {
     dom,
     root,
+    scrolls,
     app,
     client,
     click,
@@ -811,6 +813,7 @@ test("choosing Pass-and-play while online availability loads keeps the chosen se
   let release;
   const gate = new Promise((resolve) => (release = resolve));
   const b = browser(s.base, {
+    url: "https://space-force.test/#join=space-force-planet&mode=async",
     fetcher: async (url, init) => {
       if (String(url).endsWith("/health")) await gate;
       return fetch(url, init);
@@ -981,6 +984,149 @@ test("Flexibility keeps its public action choice without a shared review or depe
     );
   } finally {
     a.close();
+    b.close();
+    await s.close();
+  }
+});
+
+test("copied private invitations open the matching mode at the join box and join only after a name is submitted", async () => {
+  const s = await server();
+  try {
+    for (const format of ["live", "async"]) {
+      const host = browser(s.base);
+      let guest;
+      try {
+        await host.app.ready;
+        host.click(`[data-lobby-action="mode"][data-mode="${format}"]`);
+        host.input('#create-room [data-lobby-field="name"]', "Host");
+        host.submit("#create-room");
+        await eventually(() => host.app.getSession());
+        const session = host.app.getSession();
+        let copied;
+        Object.defineProperty(host.dom.window.navigator, "clipboard", {
+          value: {
+            writeText: async (value) => {
+              copied = value;
+            },
+          },
+        });
+        host.click('[data-lobby-action="copy-invite"]');
+        const link = host.root.querySelector(".invitation").value;
+        assert.equal(copied, link);
+        const hash = new URLSearchParams(new URL(link).hash.slice(1));
+        assert.equal(hash.get("join"), session.snapshot.room.code);
+        assert.equal(hash.get("mode"), format);
+        assert.ok(!link.includes(session.recoveryKey));
+        guest = browser(s.base, { url: link });
+        const initial = guest.root.querySelector("#private-room");
+        assert.ok(initial);
+        assert.equal(guest.dom.window.document.activeElement, initial);
+        assert.equal(guest.scrolls.length, 1);
+        await guest.app.ready;
+        const target = guest.root.querySelector("#private-room");
+        assert.equal(guest.dom.window.document.activeElement, target);
+        assert.equal(
+          guest.scrolls.length,
+          1,
+          "Availability must not cause another jump",
+        );
+        assert.equal(
+          guest.root
+            .querySelector(`.play-mode[data-mode="${format}"]`)
+            .getAttribute("aria-pressed"),
+          "true",
+        );
+        assert.equal(
+          guest.root.querySelector('#join-room [data-lobby-field="room"]')
+            .value,
+          session.snapshot.room.code,
+        );
+        assert.equal(guest.app.getSession(), null);
+        assert.equal(
+          (await s.service.store.get(session.room)).members.length,
+          1,
+        );
+        guest.input('#join-room [data-lobby-field="name"]', "Guest");
+        guest.submit("#join-room");
+        await eventually(() => guest.app.getSession());
+        assert.equal(guest.app.getSession().room, session.room);
+        assert.equal(
+          guest.app.getSession().snapshot.room.settings.format,
+          format,
+        );
+      } finally {
+        host.close();
+        guest?.close();
+      }
+    }
+  } finally {
+    await s.close();
+  }
+});
+
+test("older invitation links still open the join box and malformed URL encoding cannot crash the lobby", async () => {
+  const s = await server();
+  try {
+    for (const code of [
+      "space-force-planet",
+      "space-force-planet-ship",
+      "12345678-1234-1234-1234-123456789abc",
+      "%E0%A4%A",
+    ]) {
+      const b = browser(s.base, {
+        url: `https://space-force.test/#join=${code}`,
+      });
+      try {
+        await b.app.ready;
+        assert.ok(b.root.querySelector("#join-room"));
+        assert.equal(b.dom.window.document.activeElement.id, "private-room");
+        assert.equal(
+          b.root
+            .querySelector('.play-mode[data-mode="live"]')
+            .getAttribute("aria-pressed"),
+          "true",
+        );
+        assert.ok(
+          b.root.querySelector('#join-room [data-lobby-field="room"]').value,
+        );
+        assert.equal(b.app.getSession(), null);
+      } finally {
+        b.close();
+      }
+    }
+  } finally {
+    await s.close();
+  }
+});
+
+test("opening an invitation preserves a typed name and caret while availability finishes", async () => {
+  const s = await server();
+  let release;
+  const gate = new Promise((resolve) => {
+    release = resolve;
+  });
+  const b = browser(s.base, {
+    url: "https://space-force.test/#join=space-force-planet&mode=async",
+    fetcher: async (url, init) => {
+      if (String(url).endsWith("/health")) await gate;
+      return fetch(url, init);
+    },
+  });
+  try {
+    b.input('#join-room [data-lobby-field="name"]', "Charlie");
+    const input = b.root.querySelector('#join-room [data-lobby-field="name"]');
+    input.focus();
+    input.setSelectionRange(2, 5);
+    release();
+    await b.app.ready;
+    const after = b.root.querySelector('#join-room [data-lobby-field="name"]');
+    assert.equal(after.value, "Charlie");
+    assert.equal(b.dom.window.document.activeElement, after);
+    assert.equal(after.selectionStart, 2);
+    assert.equal(after.selectionEnd, 5);
+    assert.equal(b.scrolls.length, 1);
+  } finally {
+    release();
     b.close();
     await s.close();
   }

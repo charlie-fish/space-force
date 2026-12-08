@@ -5,7 +5,7 @@
 ## Join, start and resume
 
 1. Choose Pass-and-play, Live Online or Asynchronous Online. Only the chosen mode expands. The introduction and rules-video link sit above the modes; choosing either online mode adds a shortcut below them to the public waiting-games list. Online modes offer private invitations or public waiting games for 2–7 seats, Techs and Events; asynchronous timing controls appear only for that mode. Private is the default visibility.
-2. Share the invitation or select a public waiting game. Enter a name; no account, email address or newsletter subscription is required. Player identities follow seat order using seven shapes/colours/rim motifs.
+2. Share the invitation or select a public waiting game. New invitations open the matching live/asynchronous mode at Join a private room, with the code filled in; the visitor still enters a name and confirms joining. Enter a name; no account, email address or newsletter subscription is required. Player identities follow seat order using seven shapes/colours/rim motifs.
 3. Review the settings and press **I'm ready to play**. Settings/roster changes clear readiness. The host starts with the displayed actual count and current room revision; live participants must be connected. Asynchronous participants may ready themselves on separate visits.
 4. Open the same server address when returning. Your games shows saved seats and whose response is needed. Copy the private three-word recovery key from the room or online strip above the Status Box to resume the same seat in another browser. Never share that key as an invitation.
 

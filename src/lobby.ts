@@ -56,10 +56,26 @@ export function mountGameClient(
   let refreshTimer: ReturnType<typeof setTimeout> | null = null;
   const document = root.ownerDocument;
   const location = document.defaultView?.location;
-  const invite = location?.hash.startsWith("#join=")
-    ? decodeURIComponent(location.hash.slice(6))
-    : undefined;
-  if (invite) roomCode = invite;
+  const invitation = new URLSearchParams(location?.hash.slice(1) ?? "");
+  const invite = invitation.get("join");
+  if (invite) {
+    roomCode = invite;
+    mode = invitation.get("mode") === "async" ? "async" : "live";
+    settings.format = mode;
+  }
+  function invitationLink(room: RoomSummary) {
+    return `${location?.origin ?? ""}${location?.pathname ?? "/"}#join=${encodeURIComponent(room.code)}&mode=${room.settings.format}`;
+  }
+  function scrollToSection(id: string) {
+    const target = root.querySelector<HTMLElement>(`#${id}`),
+      win = document.defaultView;
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    win?.scrollTo({
+      top: target.getBoundingClientRect().top + (win.scrollY ?? 0),
+      behavior: "auto",
+    });
+  }
   function settingsControls(value: RoomSettings) {
     return `<div class="lobby-settings"><label>Seats <select data-room-setting="capacity">${Array.from({ length: 6 }, (_, i) => `<option value="${i + 2}" ${value.capacity === i + 2 ? "selected" : ""}>${i + 2}</option>`).join("")}</select></label><label>Room <select data-room-setting="visibility"><option value="private" ${value.visibility === "private" ? "selected" : ""}>Private invitation</option><option value="public" ${value.visibility === "public" ? "selected" : ""}>Public waiting game</option></select></label>${screen === "waiting" ? `<label>Play <select data-room-setting="format"><option value="live" ${value.format === "live" ? "selected" : ""}>Live online</option><option value="async" ${value.format === "async" ? "selected" : ""}>Asynchronous Online</option></select></label>` : ""}<label>Action turns <select data-room-setting="actionMode"><option value="simultaneous" ${(value.actionMode ?? "normal") === "simultaneous" ? "selected" : ""}>Simultaneous actions</option><option value="normal" ${value.actionMode === "normal" || !value.actionMode ? "selected" : ""}>Normal turns</option></select></label><label>Tech display <select data-room-setting="techPreset">${PUBLIC_PRESETS.map((id) => `<option value="${id}" ${value.techPreset === id ? "selected" : ""}>${TECH_PRESETS[id].label}</option>`).join("")}</select></label><label>Events <select data-room-setting="events"><option value="full" ${value.events === "full" ? "selected" : ""}>Random Events</option><option value="simpler" ${value.events === "simpler" ? "selected" : ""}>No Events (simple version)</option></select></label>${value.format === "async" ? `<label>Response window <select data-room-setting="responseHours">${[24, 48, 72, 168].map((n) => `<option value="${n}" ${value.responseHours === n ? "selected" : ""}>${n} hours</option>`).join("")}</select></label><label>Grace period <select data-room-setting="graceHours">${[12, 24, 48].map((n) => `<option value="${n}" ${value.graceHours === n ? "selected" : ""}>${n} hours</option>`).join("")}</select></label>` : ""}</div>`;
   }
@@ -125,6 +141,17 @@ export function mountGameClient(
   }
   function home() {
     if (stopped) return;
+    const focused = document.activeElement as HTMLInputElement | null;
+    const joinFocus =
+      focused?.id === "private-room"
+        ? { field: null, start: null, end: null }
+        : focused?.closest("#join-room") && focused.dataset.lobbyField
+          ? {
+              field: focused.dataset.lobbyField,
+              start: focused.selectionStart,
+              end: focused.selectionEnd,
+            }
+          : null;
     disclosures.capture(root);
     screen = "home";
     const online = mode === "live" || mode === "async";
@@ -132,10 +159,23 @@ export function mountGameClient(
       online
         ? `
       ${available === false ? "<p class='scope-note'>The online service is unavailable at this address. You can still choose Pass-and-play.</p>" : ""}
-      <div class="lobby-grid"><section class="console"><h2>Create a ${mode === "live" ? "Live Online" : "Asynchronous Online"} game</h2><form id="create-room"><label>Your name <input data-lobby-field="name" name="player-name" maxlength="24" autocomplete="nickname" required value="${escape(name)}"/></label>${settingsControls(settings)}<p class="timing-policy">${timing(settings)} Removal or a timer reset needs a strict majority of eligible other players. ${actionRules(settings)}</p><button class="primary" ${busy || !available ? "disabled" : ""}>${busy ? "Connecting…" : "Create room"}</button></form></section><section class="console"><h2>Join a private room</h2><form id="join-room"><label>Your name <input data-lobby-field="name" maxlength="24" required value="${escape(name)}" autocomplete="nickname"/></label><label>Three-word room code or invitation <input data-lobby-field="room" value="${escape(roomCode)}" required autocomplete="off" autocapitalize="none"/></label><button class="secondary" ${busy || !available ? "disabled" : ""}>Join room</button></form><details data-keep="recover"><summary>Resume with a private key</summary><form id="recover-seat"><label>Three-word private recovery key <input type="password" data-lobby-field="recovery" value="${escape(recovery)}" autocomplete="off" required/></label><button class="secondary" ${busy || !available ? "disabled" : ""}>Resume seat</button></form></details></section></div><section id="public-games" class="console" tabindex="-1" aria-labelledby="public-games-heading"><div class="section-heading"><h2 id="public-games-heading">Public games waiting for players</h2>${control("Refresh", "refresh", "", busy || !available, "quiet")}</div><div id="public-rooms">${roomList()}</div></section><section class="console"><h2>Your ${mode === "live" ? "live" : "asynchronous"} games</h2><ul class="saved-seats" id="saved-seats">${savedList()}</ul><p>Seats are saved in this browser. Your private three-word recovery key also works on another device.</p></section>`
+      <div class="lobby-grid"><section class="console"><h2>Create a ${mode === "live" ? "Live Online" : "Asynchronous Online"} game</h2><form id="create-room"><label>Your name <input data-lobby-field="name" name="player-name" maxlength="24" autocomplete="nickname" required value="${escape(name)}"/></label>${settingsControls(settings)}<p class="timing-policy">${timing(settings)} Removal or a timer reset needs a strict majority of eligible other players. ${actionRules(settings)}</p><button class="primary" ${busy || !available ? "disabled" : ""}>${busy ? "Connecting…" : "Create room"}</button></form></section><section id="private-room" class="console" tabindex="-1" aria-labelledby="private-room-heading"><h2 id="private-room-heading">Join a private room</h2><form id="join-room"><label>Your name <input data-lobby-field="name" maxlength="24" required value="${escape(name)}" autocomplete="nickname"/></label><label>Three-word room code or invitation <input data-lobby-field="room" value="${escape(roomCode)}" required autocomplete="off" autocapitalize="none"/></label><button class="secondary" ${busy || !available ? "disabled" : ""}>Join room</button></form><details data-keep="recover"><summary>Resume with a private key</summary><form id="recover-seat"><label>Three-word private recovery key <input type="password" data-lobby-field="recovery" value="${escape(recovery)}" autocomplete="off" required/></label><button class="secondary" ${busy || !available ? "disabled" : ""}>Resume seat</button></form></details></section></div><section id="public-games" class="console" tabindex="-1" aria-labelledby="public-games-heading"><div class="section-heading"><h2 id="public-games-heading">Public games waiting for players</h2>${control("Refresh", "refresh", "", busy || !available, "quiet")}</div><div id="public-rooms">${roomList()}</div></section><section class="console"><h2>Your ${mode === "live" ? "live" : "asynchronous"} games</h2><ul class="saved-seats" id="saved-seats">${savedList()}</ul><p>Seats are saved in this browser. Your private three-word recovery key also works on another device.</p></section>`
         : ""
     }</main>`;
     disclosures.restore(root);
+    if (joinFocus) {
+      const target = joinFocus.field
+        ? root.querySelector<HTMLInputElement>(
+            `#join-room [data-lobby-field="${joinFocus.field}"]`,
+          )
+        : root.querySelector<HTMLElement>("#private-room");
+      target?.focus({ preventScroll: true });
+      if (joinFocus.field && joinFocus.start !== null && target)
+        (target as HTMLInputElement).setSelectionRange(
+          joinFocus.start,
+          joinFocus.end,
+        );
+    }
   }
   function waiting() {
     if (!active || stopped) return;
@@ -150,7 +190,7 @@ export function mountGameClient(
     ]
       .filter((d) => d.open)
       .map((d) => d.dataset.keep);
-    root.innerHTML = `<main class="online-lobby waiting-room"><header class="lobby-heading"><div><span class="eyebrow">${room.settings.format === "async" ? "Asynchronous" : "Live online"} · ${room.settings.visibility === "private" ? "Private room" : "Public game"}</span><h1>Gather your fleet.</h1><p>${room.members.length} / ${room.settings.capacity} players</p></div>${control("Leave room", "leave", "", busy, "quiet")}</header>${error ? `<p class="error" role="alert">${escape(error)}</p>` : ""}<div class="lobby-grid"><section class="console"><h2>Players</h2><ol class="waiting-players">${room.members.map((member) => `<li>${rocket(member.style, 30)}<div><strong>${escape(member.name)}${member.id === state.you ? " (you)" : ""}${member.id === room.host ? " · host" : ""}</strong><span>${member.ready ? "Ready" : "Reviewing settings"} · ${member.connected ? "Connected" : "Away"}</span></div>${host && member.id !== state.you ? control("Remove", "remove-waiting", `data-member="${member.id}"`, busy, "quiet") : ""}</li>`).join("")}</ol>${control(you.ready ? "Not ready" : "I'm ready to play", "ready", "", busy, you.ready ? "secondary" : "primary")}${host ? control(`Start with ${room.members.length} players`, "start", "", busy || room.members.length < 2 || !room.members.every((m) => m.ready), "primary") : "<p>The host can start when everyone is ready.</p>"}</section><section class="console"><h2>Game settings</h2><p>${TECH_PRESETS[room.settings.techPreset].label} Techs · ${room.settings.events === "full" ? "Random Events" : "No Events (simple version)"} · ${room.settings.actionMode === "simultaneous" ? "simultaneous actions" : "normal turns"}.</p><p>${actionRules(room.settings)}</p>${room.members.length >= 4 ? "<p>Simultaneous actions are recommended for four or more players. The host can still choose normal turns.</p>" : ""}<p class="timing-policy">${timing(room.settings)} A strict majority of eligible other players must approve removal. A sole remaining player wins.</p><p>The starting player count determines the board and game length: 2–3 players use six rounds; 4–7 use five. Ragnarök can shorten play.</p>${host ? `<details data-keep="settings"><summary>Change settings</summary><form id="change-room">${settingsControls(editSettings ?? room.settings)}<p>Changing settings clears everyone's Ready status.</p><button class="secondary" ${busy ? "disabled" : ""}>Apply settings</button></form></details>` : ""}</section></div><section class="console"><h2>Invite players</h2><p>Share this invitation to join an empty seat before the game starts.</p><input readonly class="invitation" value="${escape(`${location?.origin ?? ""}${location?.pathname ?? "/"}#join=${room.code}`)}" aria-label="Room invitation"/>${control("Copy invitation", "copy-invite", "", false, "secondary")}<p>Room code: <code>${room.code}</code></p><details data-keep="recovery"><summary>Private seat recovery</summary><p>Keep this key private. It can resume your seat on another device.</p><input readonly class="seat-key" value="${escape(active.recoveryKey)}" aria-label="Private recovery key"/>${control("Copy private key", "copy-key", "", false, "quiet")}</details></section></main>`;
+    root.innerHTML = `<main class="online-lobby waiting-room"><header class="lobby-heading"><div><span class="eyebrow">${room.settings.format === "async" ? "Asynchronous" : "Live online"} · ${room.settings.visibility === "private" ? "Private room" : "Public game"}</span><h1>Gather your fleet.</h1><p>${room.members.length} / ${room.settings.capacity} players</p></div>${control("Leave room", "leave", "", busy, "quiet")}</header>${error ? `<p class="error" role="alert">${escape(error)}</p>` : ""}<div class="lobby-grid"><section class="console"><h2>Players</h2><ol class="waiting-players">${room.members.map((member) => `<li>${rocket(member.style, 30)}<div><strong>${escape(member.name)}${member.id === state.you ? " (you)" : ""}${member.id === room.host ? " · host" : ""}</strong><span>${member.ready ? "Ready" : "Reviewing settings"} · ${member.connected ? "Connected" : "Away"}</span></div>${host && member.id !== state.you ? control("Remove", "remove-waiting", `data-member="${member.id}"`, busy, "quiet") : ""}</li>`).join("")}</ol>${control(you.ready ? "Not ready" : "I'm ready to play", "ready", "", busy, you.ready ? "secondary" : "primary")}${host ? control(`Start with ${room.members.length} players`, "start", "", busy || room.members.length < 2 || !room.members.every((m) => m.ready), "primary") : "<p>The host can start when everyone is ready.</p>"}</section><section class="console"><h2>Game settings</h2><p>${TECH_PRESETS[room.settings.techPreset].label} Techs · ${room.settings.events === "full" ? "Random Events" : "No Events (simple version)"} · ${room.settings.actionMode === "simultaneous" ? "simultaneous actions" : "normal turns"}.</p><p>${actionRules(room.settings)}</p>${room.members.length >= 4 ? "<p>Simultaneous actions are recommended for four or more players. The host can still choose normal turns.</p>" : ""}<p class="timing-policy">${timing(room.settings)} A strict majority of eligible other players must approve removal. A sole remaining player wins.</p><p>The starting player count determines the board and game length: 2–3 players use six rounds; 4–7 use five. Ragnarök can shorten play.</p>${host ? `<details data-keep="settings"><summary>Change settings</summary><form id="change-room">${settingsControls(editSettings ?? room.settings)}<p>Changing settings clears everyone's Ready status.</p><button class="secondary" ${busy ? "disabled" : ""}>Apply settings</button></form></details>` : ""}</section></div><section class="console"><h2>Invite players</h2><p>Share this invitation to join an empty seat before the game starts.</p><input readonly class="invitation" value="${escape(invitationLink(room))}" aria-label="Room invitation"/>${control("Copy invitation", "copy-invite", "", false, "secondary")}<p>Room code: <code>${room.code}</code></p><details data-keep="recovery"><summary>Private seat recovery</summary><p>Keep this key private. It can resume your seat on another device.</p><input readonly class="seat-key" value="${escape(active.recoveryKey)}" aria-label="Private recovery key"/>${control("Copy private key", "copy-key", "", false, "quiet")}</details></section></main>`;
     disclosures.restore(root);
     for (const key of open) {
       const d = root.querySelector<HTMLDetailsElement>(
@@ -334,15 +374,7 @@ export function mountGameClient(
     if (!button || button.disabled) return;
     const action = button.dataset.lobbyAction;
     if (action === "to-public-games") {
-      const target = root.querySelector<HTMLElement>("#public-games"),
-        win = document.defaultView;
-      if (target) {
-        target.focus({ preventScroll: true });
-        win?.scrollTo({
-          top: target.getBoundingClientRect().top + (win.scrollY ?? 0),
-          behavior: "auto",
-        });
-      }
+      scrollToSection("public-games");
       return;
     }
     if (action === "mode") {
@@ -415,7 +447,7 @@ export function mountGameClient(
       const value =
         action === "copy-key"
           ? active.recoveryKey
-          : `${location?.origin ?? ""}${location?.pathname ?? "/"}#join=${active.snapshot.room.code}`;
+          : invitationLink(active.snapshot.room);
       root
         .querySelector<HTMLInputElement>(
           action === "copy-key" ? ".seat-key" : ".invitation",
@@ -432,6 +464,7 @@ export function mountGameClient(
   root.addEventListener("change", change);
   root.addEventListener("toggle", disclosures.toggle, true);
   home();
+  if (invite) scrollToSection("private-room");
   const ready = (async () => {
     available =
       location?.protocol === "file:" ? false : await client.available();

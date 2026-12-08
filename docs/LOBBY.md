@@ -6,7 +6,7 @@ Current behaviour and credentials: [online guide](ONLINE_PLAY.md). Automatic abs
 
 ## Current entry flow
 
-Place the designer's game introduction, rules-video link and setting story above three visible choices: Pass-and-play, Live Online and Asynchronous Online. Keep setup, joining, recovery and public lists hidden until a mode is chosen; show only that mode’s relevant controls/games. Either online selection adds a shortcut immediately below the choices to scroll and focus “Public games waiting for players”. Use “I'm ready to play” for the positive waiting-room readiness button. Invitations and private recovery use separate three-word rulebook phrases, with legacy links and seats supported.
+Place the designer's game introduction, rules-video link and setting story above three visible choices: Pass-and-play, Live Online and Asynchronous Online. Keep setup, joining, recovery and public lists hidden until a mode is chosen; show only that mode’s relevant controls/games. Either online selection adds a shortcut immediately below the choices to scroll and focus “Public games waiting for players”. Use “I'm ready to play” for the positive waiting-room readiness button. Invitations and private recovery use separate three-word rulebook phrases, with legacy links and seats supported. New invitation links include the room’s live/asynchronous mode, open that mode directly, prefill the room code and scroll/focus the Join a private room box. They do not claim a seat until a name is submitted. The displayed link and clipboard copy use the same URL. Older links without a mode open the join box in Live Online; joining still loads the actual room settings. Connection checks preserve a visitor’s typed name, caret and deliberate mode changes.
 
 ## Confirmed scope
 

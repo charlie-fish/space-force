@@ -2,6 +2,8 @@
 
 ## 2026-12-08 — Lobby presentation update
 
+- Open copied private invitations directly at the join box, with their live/asynchronous mode selected and code prefilled. Preserve legacy invitations, typed input and focus while connecting; sharing a link does not automatically claim a seat.
+
 - Give selected game modes white text on a solid dark background with a contrasting border and outline; retain readable hover and keyboard-focus states.
 - Use “powerful tech” in the introduction and “Click for public games waiting for players” on the shortcut button.
 
