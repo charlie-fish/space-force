@@ -1,0 +1,48 @@
+{
+  "version": "2026-12-09",
+  "approval": "designer_confirmed",
+  "milestone": "2.0.0",
+  "canonical_domain": {
+    "primary": "www.spaceforce.digital",
+    "apex": "spaceforce.digital",
+    "document_redirect_implemented": true,
+    "existing_apex_api_clients_preserved": true
+  },
+  "hosting": {
+    "current": "managed_OpenAI_Sites_Cloudflare_Workers_D1",
+    "monthly_budget": null,
+    "managed_price_and_allowance_verified": false
+  },
+  "capacity": {
+    "accepted_concurrent_game_test_target": 10,
+    "maximum_players_per_game": 7,
+    "concurrent_player_test_target": 70,
+    "production_capacity_verified": false
+  },
+  "waiting_rooms": {
+    "live_absent_host_handover_seconds": 120,
+    "unattended_live_expiry_minutes": 30,
+    "asynchronous_offline_joinability_required": true,
+    "asynchronous_inactivity_expiry_days": 7,
+    "automation_implemented": false,
+    "active_game_policy_reference": "dropout-policy.json"
+  },
+  "completed_game_retention": {
+    "identifiable_record_months": 12,
+    "afterwards": "anonymised_records_for_analysis",
+    "automation_implemented": false
+  },
+  "recovery": {
+    "maximum_progress_loss_target_seconds": 3600,
+    "restore_time_target_seconds": 14400,
+    "daily_encrypted_backup_retention_days": 30,
+    "automation_implemented": false,
+    "host_capability_and_restore_rehearsal_verified": false
+  },
+  "monitoring": {
+    "outage_alert_after_seconds": 300,
+    "backup_failure_alert": true,
+    "alert_email": null,
+    "automation_implemented": false
+  }
+}

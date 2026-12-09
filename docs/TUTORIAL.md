@@ -1,8 +1,10 @@
 # First-play tutorial
 
-Version 0.6 · 15 November 2026 · Required feature; implementation not built
+Version 0.8 · 15 November 2026 · Required feature; initial local guidance implemented
 
 The tutorial is part of the main specification. The designer requested that its reminder issue be closed after incorporation; [issue #1](https://github.com/charlie-fish/space-force/issues/1) is retained as the historical reminder, not as evidence that the feature has been implemented.
+
+The local prototype includes skippable phase/pending-choice guidance and replay from Help, with a saved device preference and session fallback. This is the first teaching layer. Per-player teaching progress and the full personal tutorial still need implementation and verification. The simultaneous interface now explains token/slot secrecy, direct reveal-to-resolution and the ATTACK barrier.
 
 ## Experience
 
@@ -19,7 +21,7 @@ Show one short, relevant instruction at a time. Highlight legal choices and expl
 5. Explain that Undo works only for an uncommitted move with no hidden-information reveal. An Explore flip or other irreversible reveal locks that resolution; committed moves cannot be undone.
 6. Teach Economy, Investments, secret bids, Event selection/duration, Tech purchases, reinforcement, and the normal end/scoring/tie rules.
 7. Explain presence warnings, the confirmed five-minute majority-removal rule, and how to acknowledge being present while reading or learning.
-8. When the simultaneous variant is delivered, teach secret token/slot selection, lock/reveal, and declaring dependencies. Explain Tech/Event exceptions when encountered rather than presenting the entire almanac at the start.
+8. Teach secret token/slot selection, lock/reveal, direct resolution, and waiting for MOVE INTO/SETTLE/PRODUCE before ATTACK in the delivered simultaneous variant; retain the current contextual prompts. Explain Tech/Event exceptions when encountered rather than presenting the entire almanac at the start.
 
 ## Accessibility, privacy, and progress
 
