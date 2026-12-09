@@ -3,6 +3,9 @@ import { readFile, stat } from "node:fs/promises";
 import { resolve, extname } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { handleCommunityApi } from "../work/compiled/administration.js";
 import { sqliteStore } from "./sqlite.mjs";
 import { OnlineService } from "../work/compiled/online/service.js";
 import { handleApi } from "../work/compiled/online/http.js";
@@ -13,6 +16,7 @@ import {
   crawlerHeader,
   isStaticPath,
   publicRequestGuard,
+  staticPage,
 } from "../work/compiled/static-http.js";
 
 const MIME = {
@@ -31,9 +35,39 @@ export function createOnlineServer({
   staticRoot = resolve("dist"),
   now = Date.now,
   publicOrigin = process.env.PUBLIC_ORIGIN,
+  administration = {},
 } = {}) {
+  let commit = process.env.SPACE_FORCE_COMMIT ?? "";
+  try {
+    commit ||= execFileSync("git", ["rev-parse", "HEAD"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+  } catch {}
+  const release = {
+    version: JSON.parse(
+      readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+    ).version,
+    commit,
+    changelog: readFileSync(
+      new URL("../CHANGELOG.md", import.meta.url),
+      "utf8",
+    ),
+  };
+  const adminConfig = {
+    release,
+    now,
+    publicOrigin,
+    localAdminToken: process.env.ADMIN_TOKEN,
+    communitySecret: process.env.COMMUNITY_SECRET,
+    ...administration,
+    trustedSitesIdentity: false,
+  };
   const storage = sqliteStore(path),
-    service = new OnlineService(storage.store, now);
+    service = new OnlineService(storage.store, now, {
+      version: release.version,
+      commit,
+    });
   const assetBytes = new AssetBytes(),
     metadata = new Map();
   const server = createServer(async (req, res) => {
@@ -61,6 +95,12 @@ export function createOnlineServer({
       );
       let response =
         publicRequestGuard(request) ??
+        (await handleCommunityApi(
+          request,
+          () => storage.store,
+          adminConfig,
+          req.socket.remoteAddress ?? "unknown",
+        )) ??
         (await handleApi(
           request,
           service,
@@ -68,7 +108,9 @@ export function createOnlineServer({
           publicOrigin,
         ));
       if (!response) {
-        const pathname = decodeURIComponent(new URL(request.url).pathname);
+        const pathname = staticPage(
+          decodeURIComponent(new URL(request.url).pathname),
+        );
         const file = resolve(
           staticRoot,
           pathname === "/" ? "index.html" : `.${pathname}`,

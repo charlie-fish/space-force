@@ -104,7 +104,7 @@ Newsletter addresses and optional feedback contact details are separate from gam
 
 Consent and operational behaviour matter as well as the wording. The proposed newsletter flow uses a separate, initially unticked consent choice, names the sender/controller and purpose, links to a privacy notice, records the consent evidence, and supports withdrawal. Playing and giving feedback do not depend on subscribing.
 
-Use a confirmation email as a proposed address-verification measure, subject to selecting an email provider. Export only active, confirmed subscribers by default and retain suppression status so withdrawn addresses are not accidentally reimported. Sending campaigns is separate from the initial requirement to collect and export addresses.
+On 8–9 December 2026 the designer chose explicit consent and CSV export now, without confirmation emails. Export only active consented subscribers and label addresses unverified; retain suppression status so withdrawn addresses cannot be accidentally reimported/reactivated. Sending campaigns and future email verification remain separate from collecting/exporting addresses. Current controls and owner access: [ADMINISTRATION.md](ADMINISTRATION.md).
 
 The privacy notice needs the controller's identity/contact, purposes and lawful bases, processors and data locations, retention periods, rights/contact route, and relevant transfer information. Finalise these with the actual deployment rather than publishing placeholders. Hosting, controller jurisdiction, and intended audience still need confirmation; UK ICO guidance was consulted as a planning reference, not as a determination of which laws apply.
 

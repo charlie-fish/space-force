@@ -1,12 +1,23 @@
 /** Public request policy shared by the Worker and the standalone server. */
 export const crawlerPolicy = "User-agent: *\nDisallow: /\n";
 export const crawlerHeader = "noindex, nofollow, noarchive";
+export function staticPage(path: string): string {
+  const page = /^\/(admin|privacy|unsubscribe)\/?$/.exec(path);
+  return path === "/" ? "/index.html" : page ? `/${page[1]}/index.html` : path;
+}
 export function isStaticPath(path: string): boolean {
   if (path.split("/").some((segment) => segment === "." || segment === ".."))
     return false;
   return (
     path === "/" ||
     path === "/index.html" ||
+    [
+      "/admin/index.html",
+      "/privacy/index.html",
+      "/unsubscribe/index.html",
+      "/unsubscribe/main.js",
+    ].includes(path) ||
+    (path.startsWith("/admin/assets/") && /\.(?:js|css)$/.test(path)) ||
     ((path.startsWith("/art/") || path.startsWith("/assets/")) &&
       /\.(?:webp|png|svg|js|css)$/i.test(path))
   );
@@ -50,6 +61,21 @@ export function publicRequestGuard(request: Request): Response | null {
         "X-Robots-Tag": crawlerHeader,
       },
     });
+  if (
+    /^\/(?:admin|privacy|unsubscribe)$/.test(path) &&
+    ["GET", "HEAD"].includes(request.method)
+  ) {
+    const url = new URL(request.url);
+    url.pathname += "/";
+    return new Response(null, {
+      status: 308,
+      headers: {
+        Location: url.href,
+        "Cache-Control": "public,max-age=3600",
+        "X-Robots-Tag": crawlerHeader,
+      },
+    });
+  }
   return null;
 }
 
@@ -58,9 +84,11 @@ export function assetCacheControl(
   version: string | null,
   hash: string,
 ): string {
-  return path === "/index.html"
+  return path.endsWith(".html")
     ? "no-cache"
-    : path.startsWith("/assets/") || version === hash.slice(0, 12)
+    : path.startsWith("/assets/") ||
+        path.startsWith("/admin/assets/") ||
+        version === hash.slice(0, 12)
       ? "public,max-age=31536000,immutable"
       : "public,max-age=3600";
 }

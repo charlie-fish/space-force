@@ -1,3 +1,4 @@
+import { CommunityControls } from "./community-controls.js";
 import {
   EVENT_BATCHES,
   ONE_OFF_EVENTS,
@@ -224,6 +225,7 @@ export function mountApp(
   storage?: Pick<Storage, "getItem" | "setItem" | "removeItem">,
   appOptions: { remote?: RoomSession; onLobby?: () => void } = {},
 ) {
+  const community = new CommunityControls(root);
   let previewCache = new WeakMap<System, string>();
   let featureCache = new WeakMap<
     Game,
@@ -1725,7 +1727,7 @@ export function mountApp(
                   `<figure><img src="${ART.cards[id].image}" width="180" height="291" alt="${attrs(CARD_MAP[id].title)}"/><figcaption>${i + 1}. ${escape(CARD_MAP[id].title)}</figcaption></figure>`,
               )
               .join("") || "<p>No face-down Events remain.</p>"
-          }</div><p class="muted">Private peek for ${escape(player(g).name)}. Hide it before passing the device.</p>`
+          }</div><p class="muted">${remote ? "Private peek. Only you can see these Events." : `Private peek for ${escape(player(g).name)}. Hide it before passing the device.`}</p>`
         : ""
     }</div>`;
   }
@@ -2815,7 +2817,7 @@ export function mountApp(
       return `<div class="modal-scrim"><section class="modal card-modal" role="dialog" aria-modal="true" aria-label="${attrs(card.title)}">${button("Close ×", "close-overlay", "", false, "quiet close")}<img src="${ART.cards[activeCard].image}" width="240" height="388" alt="${attrs(card.title)}"/><div><span class="eyebrow">${card.type === "tech" ? `${card.cost} Credits` : "Event reference"}</span><h2>${escape(card.title)}</h2><p>${escape(card.text)}</p>${activeCard === "tech.disruptor" && game && isFinalRound(game) ? '<p class="token-used">Disruptor has no effect in the last round. It still scores 1 point.</p>' : ""}${card.type === "event" && game?.config.events !== "full" ? '<p class="scope-note">Event effects are disabled in this variant.</p>' : ""}</div></section></div>`;
     }
     if (!showHelp) return "";
-    return `<div class="modal-scrim"><section class="modal" role="dialog" aria-modal="true" aria-label="Rules and prototype scope">${button("Close ×", "close-overlay", "", false, "quiet close")}<span class="eyebrow">Space Force · Charlie Fish</span><h2>One galaxy. Plenty of possibilities.</h2><p>Play with two to seven people in a live or asynchronous online room, or use local pass-and-play on one device. It implements normal turns, all thirty Techs, and all thirty Events with sealed bidding. Choose Random Events or No Events. Choose Random or a rulebook Tech preset at setup. Online rooms default to simultaneous actions: MOVE INTO, SETTLE and PRODUCE resolve in parallel, then ATTACK actions resolve in parallel. Normal turns remain selectable. Newsletter and owner administration are future additions.</p><p>Use Board, Techs, Event, Actions and Supply, and Player Aid. The aid shows both faces together. Select chips in PLAN; later resolve top chips into each of four action slots, or Invest. Complete Economy between rounds.</p><h3>Undo and secrets</h3><p>Reset drafts before Commit. A committed move or hidden reveal cannot be undone. Online games keep hidden information and committed moves on the server. Local pass-and-play stores the full game on the shared device.</p><h3>Keyboard</h3><p>S Status Box (scroll to top) · B Board · T Techs · E Event · A Actions and Supply · P Player aid. View shortcuts scroll to the chosen view. With the map focused: R resets the view, +/− zoom, arrows pan. Escape closes details; ? opens Help. Shortcuts ignore editable fields and browser modifiers.</p><label class="check-row"><input type="checkbox" data-check="shortcuts" ${shortcuts ? "checked" : ""}/>Enable character shortcuts while the game has focus</label><div class="commit-row">${button(guide ? "Restart contextual guide" : "Show contextual guide", "guide-on", "", false, "secondary")}${game ? button("Export local game", "export", "", false, "quiet") : ""}</div><p class="muted">Private invitations and public waiting rooms support live and asynchronous play. Live inactivity uses the five-minute policy; asynchronous rooms default to 24 hours plus 24 hours of grace. The designer has approved the current rocket art; it remains replaceable.</p></section></div>`;
+    return `<div class="modal-scrim"><section class="modal help-modal" role="dialog" aria-modal="true" aria-label="Help">${button("Close ×", "close-overlay", "", false, "quiet close")}<h2>One galaxy. Plenty of possibilities.</h2><ul class="keyboard-shortcuts"><li><kbd>S</kbd> Status Box</li><li><kbd>B</kbd> Board</li><li><kbd>T</kbd> Techs</li><li><kbd>E</kbd> Event</li><li><kbd>A</kbd> Actions and Supply</li><li><kbd>P</kbd> Player aid</li><li><kbd>R</kbd> Reset board view</li><li><kbd>+</kbd> / <kbd>−</kbd> Zoom board</li><li><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> Pan board</li><li><kbd>Escape</kbd> Close details</li><li><kbd>?</kbd> Help</li></ul><label class="check-row"><input type="checkbox" data-check="shortcuts" ${shortcuts ? "checked" : ""}/>Enable keyboard shortcuts</label><div class="commit-row">${button("Show contextual guide", "guide-on", "", false, "secondary")}${button("Export local game", "export", "", !game, "quiet")}</div>${community.markup("help", remote?.room ?? null)}</section></div>`;
   }
   function economyTracker(g: Game) {
     if (
@@ -4163,10 +4165,18 @@ export function mountApp(
     }
     if (event.key === "Tab" && modal) {
       const items = [
-        ...root.querySelectorAll<HTMLElement>(
-          ".modal button:not(:disabled), .modal input, .modal a[href]",
+        ...modal.querySelectorAll<HTMLElement>(
+          "button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary, a[href]",
         ),
-      ];
+      ].filter((element) => {
+        if (
+          element.tabIndex < 0 ||
+          element.closest('[hidden],[aria-hidden="true"]')
+        )
+          return false;
+        const closed = element.closest("details:not([open])");
+        return !closed || closed.querySelector(":scope > summary") === element;
+      });
       const index = items.indexOf(
         root.ownerDocument.activeElement as HTMLElement,
       );
@@ -4611,6 +4621,7 @@ export function mountApp(
       render();
     },
     destroy: () => {
+      community.destroy();
       destroyed = true;
       cancelPlacement();
       root.ownerDocument.defaultView?.removeEventListener(

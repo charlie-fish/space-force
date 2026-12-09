@@ -459,6 +459,8 @@ test("Foresight is private to its current owner and disappears from their UI whe
     await b.app.getSession().refresh();
     a.click('[data-action="show-peek"]');
     assert.equal(a.root.querySelectorAll(".foresight-cards figure").length, 2);
+    assert.doesNotMatch(a.root.querySelector(".foresight-inline").textContent, /passing the device|Private peek for Player 1/);
+    assert.match(a.root.querySelector(".foresight-inline").textContent, /Only you can see these Events/);
     assert.equal(b.root.querySelector(".foresight-inline"), null);
     assert.deepEqual(b.app.getSession().snapshot.peek, []);
     await a.app.getSession().submit(

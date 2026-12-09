@@ -1,3 +1,4 @@
+import { COMMUNITY_SCHEMA } from "../community-schema.js";
 export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS sf_rooms (id TEXT PRIMARY KEY, visibility TEXT NOT NULL, status TEXT NOT NULL, revision INTEGER NOT NULL, updated_at INTEGER NOT NULL, mutation_id TEXT NOT NULL, data TEXT NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS sf_public_rooms ON sf_rooms(visibility,status,updated_at)`,
@@ -9,4 +10,5 @@ export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS sf_room_codes (room_id TEXT PRIMARY KEY, code TEXT NOT NULL UNIQUE)`,
   `CREATE TABLE IF NOT EXISTS sf_recovery (recovery_hash TEXT PRIMARY KEY, room_id TEXT NOT NULL, member_id TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS sf_room_code_aliases (code TEXT PRIMARY KEY, room_id TEXT NOT NULL)`,
+  ...COMMUNITY_SCHEMA,
 ];

@@ -1,3 +1,4 @@
+import { CommunityControls } from "./community-controls.js";
 import { ART, TECH_PRESETS } from "./content.js";
 import { escape } from "./html.js";
 import { DisclosureState } from "./disclosure.js";
@@ -57,6 +58,14 @@ export function mountGameClient(
   let refreshing: Promise<void> | null = null;
   let checking: Promise<boolean> | null = null;
   const document = root.ownerDocument;
+  const community = new CommunityControls(
+    root,
+    async (path, data) =>
+      (await client.request(`/${path}`, "POST", data)).data as Record<
+        string,
+        unknown
+      >,
+  );
   const location = document.defaultView?.location;
   const invitation = new URLSearchParams(location?.hash.slice(1) ?? "");
   const invite = invitation.get("join");
@@ -144,7 +153,7 @@ export function mountGameClient(
       .join("")}</div>`;
   }
   function introduction() {
-    return `<section class="game-introduction" aria-label="About Space Force"><p class="lead">Use fiendish cunning and powerful tech to grab as many planets as you can in this wild 2-7 player strategy game.</p><p><a href="https://www.youtube.com/watch?v=b5LjEQc_m4Y" target="_blank" rel="noopener noreferrer">Watch the rules video</a></p><p>For millennia, humankind’s expansion to the stars has been slow. But now, a breakthrough in hyperspace engine technology triggers a race to expand across the galaxy. Who will dominate?</p></section>`;
+    return `<section class="game-introduction" aria-label="About Space Force"><p class="lead">Use fiendish cunning and powerful tech to grab as many planets as you can in this wild 2-7 player strategy game.</p><p><a href="https://www.youtube.com/watch?v=b5LjEQc_m4Y" target="_blank" rel="noopener noreferrer">Watch the rules video</a></p><p>For millennia, humankind’s expansion to the stars has been slow. But now, a breakthrough in hyperspace engine technology triggers a race to expand across the galaxy. Who will dominate?</p></section>${community.markup()}`;
   }
   function home() {
     if (stopped) return;
@@ -169,7 +178,7 @@ export function mountGameClient(
       ${available === false ? "<p class='scope-note'>The online service is unavailable at this address. You can still choose Pass-and-play.</p>" : ""}
       <div class="lobby-grid"><section class="console"><h2>Create a ${mode === "live" ? "Live Online" : "Asynchronous Online"} game</h2><form id="create-room"><label>Your name <input data-lobby-field="name" name="player-name" maxlength="24" autocomplete="nickname" required value="${escape(name)}"/></label>${settingsControls(settings)}<p class="timing-policy">${timing(settings)} Removal or a timer reset needs a strict majority of eligible other players. ${actionRules(settings)}</p><button class="primary" ${busy || !available ? "disabled" : ""}>${busy ? "Connecting…" : "Create room"}</button></form></section><section id="private-room" class="console" tabindex="-1" aria-labelledby="private-room-heading"><h2 id="private-room-heading">Join a private room</h2><form id="join-room"><label>Your name <input data-lobby-field="name" maxlength="24" required value="${escape(name)}" autocomplete="nickname"/></label><label>Three-word room code or invitation <input data-lobby-field="room" value="${escape(roomCode)}" required autocomplete="off" autocapitalize="none"/></label><button class="secondary" ${busy || !available ? "disabled" : ""}>Join room</button></form><details data-keep="recover"><summary>Resume with a private key</summary><form id="recover-seat"><label>Three-word private recovery key <input type="password" data-lobby-field="recovery" value="${escape(recovery)}" autocomplete="off" required/></label><button class="secondary" ${busy || !available ? "disabled" : ""}>Resume seat</button></form></details></section></div><section id="public-games" class="console" tabindex="-1" aria-labelledby="public-games-heading"><div class="section-heading"><h2 id="public-games-heading">Public games waiting for players</h2>${control("Refresh", "refresh", "", busy || !available, "quiet")}</div><div id="public-rooms">${roomList()}</div></section><section class="console"><h2>Your ${mode === "live" ? "live" : "asynchronous"} games</h2><ul class="saved-seats" id="saved-seats">${savedList()}</ul><p>Seats are saved in this browser. Your private three-word recovery key also works on another device.</p></section>`
         : ""
-    }</main>`;
+    }<footer class="lobby-links"><a href="/privacy/" target="_blank" rel="noopener noreferrer">Privacy</a><a href="/admin/">Administration</a></footer></main>`;
     disclosures.restore(root);
     if (joinFocus) {
       const target = joinFocus.field
@@ -525,6 +534,7 @@ export function mountGameClient(
     getSession: () => active,
     getGameApp: () => gameApp,
     destroy: () => {
+      community.destroy();
       stopped = true;
       active?.stop();
       gameApp?.destroy();

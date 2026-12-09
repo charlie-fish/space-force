@@ -8,6 +8,8 @@
     "rootDir": "src"
   },
   "include": [
+    "src/administration.ts",
+    "src/admin.ts",
     "src/types.ts",
     "src/online/**/*.ts",
     "src/content.ts",

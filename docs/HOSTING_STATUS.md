@@ -14,6 +14,8 @@ The production game is separate from the development Cloud computer. It does not
 
 Public access is enabled. https://www.spaceforce.digital serves the page and /api/health anonymously. Individual room operations still require the game’s private seat credential; an anonymous protected-room request returns 401. The bare domain's certificate remains pending validation; see [the domain status](DOMAIN_SETUP.md).
 
+The [owner area](ADMINISTRATION.md) uses Sites sign-in and a server-side owner allowlist. Its game inspection, newsletter/feedback tables, exports and audit use the same Worker/D1 deployment. Signup records explicit consent for CSV export; no email provider or campaigns are enabled. Administration is loaded only when visited and does not poll in the background.
+
 ## Limits that can be verified
 
 Cloudflare Workers have a 128 MB memory limit per running isolate, shared by requests in that isolate. Execution, request, database-read/write and storage limits also apply and vary by plan. The exact allowance allocated to this managed Sites project is not exposed in the available metadata; direct Cloudflare Free/Paid quotas must not be presented as this Site's quota.

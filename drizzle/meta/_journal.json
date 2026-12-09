@@ -22,6 +22,13 @@
       "when": 1796083200000,
       "tag": "0002_legacy_code_aliases",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796760000000,
+      "tag": "0003_administration",
+      "breakpoints": true
     }
   ]
 }

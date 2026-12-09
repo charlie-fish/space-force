@@ -9,9 +9,17 @@ import {
 } from "node:fs";
 import { resolve, relative, extname } from "node:path";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 
 const root = resolve("dist"),
   assets = {};
+const release = {
+  version: JSON.parse(readFileSync("package.json", "utf8")).version,
+  commit: execFileSync("git", ["rev-parse", "HEAD"], {
+    encoding: "utf8",
+  }).trim(),
+  changelog: readFileSync("CHANGELOG.md", "utf8"),
+};
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -43,10 +51,14 @@ await build({
       name: "space-force-assets",
       resolveId(id) {
         if (id === "virtual:space-force-assets") return "\0space-force-assets";
+        if (id === "virtual:space-force-release")
+          return "\0space-force-release";
       },
       load(id) {
         if (id === "\0space-force-assets")
           return `export default ${JSON.stringify(assets)};`;
+        if (id === "\0space-force-release")
+          return `export default ${JSON.stringify(release)};`;
       },
     },
   ],

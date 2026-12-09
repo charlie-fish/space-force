@@ -13,6 +13,7 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
     "0000_online",
     "0001_word_codes",
     "0002_legacy_code_aliases",
+    "0003_administration",
   ])
     database.exec(
       readFileSync(
@@ -337,6 +338,106 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
       attacking,
     );
     assert.equal((await snapshot(0)).simultaneous.wave, 3);
+
+    // Exercise the actual administration/community handlers and D1 migrations.
+    const adminEnv = {
+      ...env,
+      ADMIN_OWNER_EMAIL: "owner@example.test",
+      COMMUNITY_SECRET: "test-only-community-secret-at-least-32-characters",
+    };
+    const community = (path, data, owner = false) =>
+      worker.fetch(
+        new Request("https://space-force.test" + path, {
+          method: data ? "POST" : "GET",
+          headers: {
+            ...(data
+              ? {
+                  "Content-Type": "application/json",
+                  Origin: "https://space-force.test",
+                  "X-Space-Force-Admin": "1",
+                }
+              : {}),
+            ...(owner
+              ? {
+                  "oai-authenticated-user-id": "owner",
+                  "oai-authenticated-user-email": "owner@example.test",
+                }
+              : {}),
+          },
+          ...(data ? { body: JSON.stringify(data) } : {}),
+        }),
+        adminEnv,
+      );
+    assert.equal((await community("/admin/")).status, 200);
+    const canonicalAdmin = await community("/admin");
+    assert.equal(canonicalAdmin.status, 308);
+    assert.equal(
+      canonicalAdmin.headers.get("location"),
+      "https://space-force.test/admin/",
+    );
+    assert.equal((await community("/privacy/")).status, 200);
+    assert.equal((await community("/api/admin/games")).status, 401);
+    const games = await (
+      await community("/api/admin/games", null, true)
+    ).json();
+    assert.ok(games.items.some((item) => item.id === simRoom));
+    const privateRecord = await (
+      await community(`/api/admin/games/${simRoom}`, null, true)
+    ).json();
+    assert.equal(typeof privateRecord.record.game.seed, "number");
+    assert.equal(privateRecord.record.application.commit.length, 40);
+    assert.equal(
+      privateRecord.record.game.revision,
+      (await snapshot(0)).game.revision,
+    );
+    const consent = (await import("../src/community-content.ts"))
+      .CONSENT_VERSION;
+    const signup = await community("/api/subscriptions", {
+      email: "reader@example.test",
+      consent: true,
+      consentVersion: consent,
+    });
+    assert.equal(signup.status, 202);
+    const withdrawal = (await signup.json()).withdrawalKey;
+    const active = await community("/api/admin/subscribers.csv", null, true);
+    assert.match(await active.text(), /reader@example.test/);
+    assert.equal(
+      (await community("/api/subscriptions/withdraw", { key: withdrawal }))
+        .status,
+      200,
+    );
+    assert.doesNotMatch(
+      await (await community("/api/admin/subscribers.csv", null, true)).text(),
+      /reader@example.test/,
+    );
+    assert.equal(
+      (
+        await community("/api/feedback", {
+          message: "A useful feedback report",
+          category: "bug",
+          gameRef: simRoom,
+        })
+      ).status,
+      201,
+    );
+    const feedback = (
+      await (await community("/api/admin/feedback", null, true)).json()
+    ).items[0];
+    assert.equal(feedback.game_ref, simRoom);
+    assert.equal(
+      (
+        await community(
+          `/api/admin/feedback/${feedback.id}`,
+          { status: "resolved", notes: "Checked in Worker" },
+          true,
+        )
+      ).status,
+      200,
+    );
+    const audit = await (
+      await community("/api/admin/audit", null, true)
+    ).json();
+    assert.ok(audit.items.some((item) => item.action === "Update feedback"));
   } finally {
     database.close();
   }
@@ -370,6 +471,19 @@ test("scanner routes and identified crawlers never touch D1", async () => {
     env,
   );
   assert.equal(bot.status, 403);
+  for (const path of [
+    "/api/admin/session",
+    "/api/admin/subscribers.csv",
+    "/api/admin/games",
+    "/api/admin/changelog",
+  ]) {
+    assert.equal(
+      (await worker.fetch(new Request("https://spaceforce.test" + path), env))
+        .status,
+      401,
+      path,
+    );
+  }
   const robots = await worker.fetch(
     new Request("https://spaceforce.test/robots.txt", {
       headers: { "user-agent": "Googlebot" },

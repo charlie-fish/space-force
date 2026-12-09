@@ -1,5 +1,12 @@
 # Change log
 
+## 2026-12-09 — Private administration, subscriptions and feedback
+
+- Add owner-only administration through Sites sign-in: persisted online game/settings/history/board/result inspection, CSV/JSON export, committed release notes, subscriber management, feedback review/status/notes and an admin audit. Keep every API/export protected, private responses uncached, and the admin bundle separate from the game entry.
+- Add the lobby publication-news form with explicit consent, privacy notice, recorded wording/source/date, CSV export and withdrawal/suppression/deletion. The designer confirmed consent-and-export without email confirmation; exports label addresses unverified. Protect writes with origin/body/rate checks and keep credentials in production secrets.
+- Add the requested Feedback mailto/subject, plus an on-site form feeding the private admin inbox. The mailto route is not automatically imported. Preserve new game start/end/application-commit metadata without inventing missing historic values; retain existing rooms and seat credentials through an additive migration.
+- Use private-view Foresight wording online while retaining local device handover. Simplify Help to the keyboard-shortcut list, Enable keyboard shortcuts, Show contextual guide/Export local game, then feedback and subscribe options. See [owner access and review steps](docs/ADMINISTRATION.md).
+
 ## 2026-12-08 — Request and asset efficiency
 
 - Make no online API requests until an online mode is selected. Pause hidden/offline lobby refreshes, check only saved seats for the selected format, and stop polling finished games.

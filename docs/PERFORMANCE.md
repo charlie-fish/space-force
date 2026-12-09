@@ -1,5 +1,7 @@
 # Request and asset efficiency
 
+9 December update: [owner administration and community controls](ADMINISTRATION.md) add no automatic API requests to the game entry. The admin bundle is separate (about 5.4 KB compressed); the game build remains about 101 KB compressed JavaScript and 166 KB initial content before HTTP headers. Admin exports fetch bounded batches only after the owner requests a download. Authenticated admin/private data is never shared-cacheable.
+
 Implemented 8 December 2026. Game rules, save formats, command semantics and the v1.4.0 engine identity are unchanged.
 
 ## Browser requests

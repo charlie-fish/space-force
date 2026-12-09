@@ -56,7 +56,7 @@ These are launch inputs, not reasons to stop the rules engine or board prototype
 - Named guest seats and invitation links for the first playtests.
 - A readable in-game player aid generated from the approved rules text.
 - Structured configuration records, an action log, and durable snapshots for each game.
-- Active/confirmed newsletter subscribers exported by default, with suppression maintained separately.
+- Active, explicitly consented newsletter subscribers exported by default, with suppression maintained separately; the designer confirmed no confirmation-email requirement for this milestone (8–9 December 2026). Addresses are labelled unverified.
 - Current/previous major browsers as the initial compatibility target; older requirements to be named.
 
 The seven-player limit, separate rocket silhouettes, chip face/rim identity, snapping geometry, seven action boards, exclusive Asimov/Adams centre rules, and normal-turn-first delivery order are confirmed requirements. Player seven's implemented orange/twin-pod/triangular identity is accepted.

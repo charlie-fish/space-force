@@ -20,6 +20,8 @@ Live games use the confirmed five-minute idle policy. Asynchronous rooms default
 
 Public playtest: **https://www.spaceforce.digital**. The bare domain’s certificate is still pending. See [domain status and DNS](docs/DOMAIN_SETUP.md) and [hosting limits and billing](docs/HOSTING_STATUS.md).
 
+Private owner area: **https://www.spaceforce.digital/admin/**. Sign in with the ChatGPT account that owns the Site to review online game records/boards/results, release notes, subscribers and feedback. The lobby and Help include publication-news signup and feedback; see [administration, privacy and export behaviour](docs/ADMINISTRATION.md).
+
 The app uses a small static browser bundle and explicit server routes. See [request, polling and artwork-cache behaviour](docs/PERFORMANCE.md) for the current efficiency controls and verification limits.
 
 ## Run online multiplayer
@@ -69,6 +71,6 @@ DOM/HTTP tests exercise independent sessions and complete games; they do not rep
 
 [Project brief](docs/PROJECT_BRIEF.md) · [Rules and designer rulings](docs/RULES_REVIEW.md) · [Dropouts](docs/DROPOUTS.md) · [Asynchronous play](docs/ASYNCHRONOUS_PLAY.md) · [Review checklist](docs/REVIEW_CHECKLIST.md) · [Reminders](docs/REMINDERS.md) · [Change log](CHANGELOG.md)
 
-The owner admin area, feedback management, publication-news consent/export, full personal tutorial and native apps remain specified future work. Online game settings, accepted commands, timestamps, end reason and score records are already persisted for the later admin interface.
+Owner administration, feedback management and publication-news consent/export/withdrawal are implemented; see [the owner guide](docs/ADMINISTRATION.md). The full personal tutorial, production operations work and native apps remain later milestones.
 
 Core code: [rules](src/engine.ts), [interface](src/ui.ts), [lobby](src/lobby.ts), [online service](src/online/service.ts), [transport](src/online/client.ts), [Node server](server/node.mjs), [Worker](src/worker.ts). Artwork, card data, player identities and layout anchors remain separate from the service and rules to support future art and expansions.

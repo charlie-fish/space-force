@@ -1,4 +1,7 @@
 import assets from "virtual:space-force-assets";
+import release from "virtual:space-force-release";
+import { handleCommunityApi } from "./administration.js";
+import { ApiError } from "./online/service.js";
 import { handleApi, isApiRoute } from "./online/http.js";
 import {
   AssetBytes,
@@ -6,6 +9,7 @@ import {
   matchesEtag,
   crawlerHeader,
   publicRequestGuard,
+  staticPage,
 } from "./static-http.js";
 import { OnlineService } from "./online/service.js";
 import { RoomStore } from "./online/store.js";
@@ -26,6 +30,8 @@ interface Database {
 interface Environment {
   DB: Database;
   PUBLIC_ORIGIN?: string;
+  ADMIN_OWNER_EMAIL?: string;
+  COMMUNITY_SECRET?: string;
 }
 const services = new WeakMap<Database, OnlineService>();
 const decodedAssets = new AssetBytes();
@@ -53,7 +59,10 @@ function serviceFor(db: Database) {
         ).map(normalize);
       },
     };
-    service = new OnlineService(new RoomStore(driver));
+    service = new OnlineService(new RoomStore(driver), Date.now, {
+      version: release.version,
+      commit: release.commit,
+    });
     services.set(db, service);
   }
   return service;
@@ -70,6 +79,26 @@ export default {
     const url = new URL(request.url);
     const guarded = publicRequestGuard(request);
     if (guarded) return guarded;
+    const community = await handleCommunityApi(
+      request,
+      () => {
+        if (!env.DB)
+          throw new ApiError(503, "The database is temporarily unavailable.");
+        return serviceFor(env.DB).store;
+      },
+      {
+        trustedSitesIdentity: true,
+        ownerEmail: env.ADMIN_OWNER_EMAIL,
+        communitySecret: env.COMMUNITY_SECRET,
+        release,
+      },
+      request.headers.get("cf-connecting-ip") ?? "unknown",
+    );
+    if (community) {
+      for (const [key, value] of Object.entries(security))
+        community.headers.set(key, value);
+      return community;
+    }
     if (url.pathname.startsWith("/api/")) {
       if (!isApiRoute(request.method, url.pathname))
         return Response.json(
@@ -99,7 +128,7 @@ export default {
     }
     if (!["GET", "HEAD"].includes(request.method))
       return new Response("Not found", { status: 404, headers: security });
-    const path = url.pathname === "/" ? "/index.html" : url.pathname;
+    const path = staticPage(url.pathname);
     const asset = assets[path];
     if (!asset)
       return new Response("Not found", { status: 404, headers: security });

@@ -4,6 +4,10 @@ Updated 23 November 2026. Keep this checklist current as files and checks arrive
 
 Review priorities and next steps: [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md).
 
+- [x] Implement private owner administration, game/settings/board/result inspection, release notes and safe exports; add explicit-consent newsletter collection/export/withdrawal and a managed on-site feedback inbox (9 December 2026). See [ADMINISTRATION.md](ADMINISTRATION.md).
+- [x] Simplify Help to shortcuts, the enable checkbox, guide/export controls and feedback/subscribe options; use online-specific Foresight privacy wording.
+- [ ] Owner-playtest ChatGPT admin sign-in, subscriber export/withdrawal and feedback review on desktop and phone. Agree campaign-provider and wider-launch retention/backup policies before sending news.
+
 ## From the designer
 
 - [x] Apply [0.22](PLAYTEST_CHANGES_0.22.md): eight Events/five normal rounds for all new 4–7-player games, board target selection/double-confirm, face-up Explore reminders and original Migration settlement totals. Existing ten-card test saves retain their original schedule.

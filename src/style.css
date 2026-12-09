@@ -2984,7 +2984,7 @@ svg.poker-chip {
 .play-mode {
   display: flex;
   flex-direction: column;
-  gap: .55rem;
+  gap: 0.55rem;
   padding: 1.25rem;
   min-height: 7.5rem;
   text-align: left;
@@ -2993,8 +2993,13 @@ svg.poker-chip {
   border-radius: 14px;
   color: #272332;
 }
-.play-mode strong { font-size: max(10pt, 1.15rem); }
-.play-mode span { font-size: max(10pt, 1rem); font-weight: 400; }
+.play-mode strong {
+  font-size: max(10pt, 1.15rem);
+}
+.play-mode span {
+  font-size: max(10pt, 1rem);
+  font-weight: 400;
+}
 .play-mode:hover:not(:disabled) {
   background: #f2edf4;
   border-color: #6c6178;
@@ -3008,14 +3013,33 @@ svg.poker-chip {
 .play-mode.selected:hover:not(:disabled) {
   background: #393246 !important;
 }
-.local-mode-heading { padding-bottom: 0; }
-.game-shell > .online-status { margin: 1rem 0; border-radius: 14px; padding: 1rem 1.25rem; }
-.view-tabs .status-shortcut { border-right: 1px solid #bfb6c9; }
-.online-prompt { max-width: 34rem; }
+.local-mode-heading {
+  padding-bottom: 0;
+}
+.game-shell > .online-status {
+  margin: 1rem 0;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+}
+.view-tabs .status-shortcut {
+  border-right: 1px solid #bfb6c9;
+}
+.online-prompt {
+  max-width: 34rem;
+}
 @media (max-width: 680px) {
-  .play-modes { grid-template-columns: 1fr; gap: .65rem; }
-  .play-mode { min-height: 0; padding: 1rem; }
-  .game-shell > .online-status { margin: .65rem 0; padding: .85rem; }
+  .play-modes {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .play-mode {
+    min-height: 0;
+    padding: 1rem;
+  }
+  .game-shell > .online-status {
+    margin: 0.65rem 0;
+    padding: 0.85rem;
+  }
 }
 .simultaneous-choices {
   display: grid;
@@ -3043,4 +3067,88 @@ svg.poker-chip {
 }
 #public-games {
   scroll-margin-top: 1rem;
+}
+.community-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: start;
+  margin: 1rem 0 1.5rem;
+}
+.community-controls details {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+.community-controls summary {
+  padding: 0.75rem;
+  border: 1px solid #655777;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  color: #211b2e;
+  background: #fff;
+  font-weight: 700;
+}
+.community-controls [data-community-panel] {
+  padding: 0.9rem;
+  background: #fff;
+  color: #211b2e;
+  border-radius: 0.6rem;
+}
+.community-controls form {
+  display: grid;
+  gap: 0.8rem;
+}
+.community-controls form label {
+  display: grid;
+  gap: 0.35rem;
+}
+.community-controls form .check-row {
+  display: flex;
+  align-items: start;
+}
+.community-controls textarea {
+  width: 100%;
+  font: inherit;
+  padding: 0.65rem;
+  border: 1px solid #665970;
+  border-radius: 0.45rem;
+  resize: vertical;
+}
+.community-small {
+  font-size: max(10pt, 0.875rem);
+  line-height: 1.5;
+}
+.community-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.feedback-mail {
+  display: inline-block;
+  text-decoration: none;
+  padding: 0.75rem 1rem;
+}
+.community-result {
+  margin-top: 0.7rem;
+  overflow-wrap: anywhere;
+}
+.lobby-links {
+  display: flex;
+  gap: 1.5rem;
+  margin: 2rem 0 1rem;
+}
+.keyboard-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1rem;
+  padding-left: 1.3rem;
+}
+.keyboard-shortcuts kbd {
+  font: inherit;
+  font-weight: 800;
+}
+.help-modal .community-controls {
+  margin-bottom: 0;
 }

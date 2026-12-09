@@ -13,6 +13,9 @@ export interface Member {
   historyFrom?: number;
 }
 export interface RoomRecord {
+  application?: { version: string; commit: string };
+  startedAt?: number;
+  endedAt?: number;
   id: string;
   host: string;
   status: "waiting" | "playing" | "finished";
@@ -197,6 +200,10 @@ export class RoomStore {
     credential?: { hash: string; member: string },
     presence?: { member: string; value: Presence },
   ): Promise<boolean> {
+    if (room.game && room.startedAt === undefined)
+      room.startedAt = room.updatedAt;
+    if (room.game?.phase === "finished" && room.endedAt === undefined)
+      room.endedAt = room.updatedAt;
     const next = previous + 1;
     room.version = next;
     const queries: SqlQuery[] = [

@@ -29,7 +29,7 @@ Code and current guide: [repository branch](https://github.com/charlie-fish/spac
 ## Following implementation
 
 1. Playtest [simultaneous actions](PLAYTEST_CHANGES_1.4.md), now default online: secret token/slot choices, direct reveal-to-resolution, independent action details, the non-ATTACK/ATTACK barrier, nested Tech chains and removal during each step. Normal turns remain selectable. Complete the multi-device group/recovery checks.
-2. Build owner administration for the already-persisted game/audit/results records, feedback and separate consented news export.
+2. Review [the delivered owner administration](ADMINISTRATION.md): stored game/audit/results records, feedback review and separate consented news export/withdrawal. Verify owner sign-in and exports on desktop and phone.
 3. Finish personal teaching/accessibility and production operations, then deliver Apple/Android apps using the shared service.
 
 The detailed ongoing list is [REMINDERS.md](REMINDERS.md); the delivery plan is [NEXT_PHASE.md](NEXT_PHASE.md). No additional rule interpretation or STL handoff blocks the next phase.

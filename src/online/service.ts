@@ -425,6 +425,7 @@ export class OnlineService {
   constructor(
     readonly store: RoomStore,
     readonly now: () => number = Date.now,
+    readonly application?: { version: string; commit: string },
   ) {}
   async resolveRoom(value: string): Promise<string> {
     if (/^[a-f0-9-]{36}$/.test(value)) return value;
@@ -710,6 +711,7 @@ export class OnlineService {
         playerId: null,
       };
     const room: RoomRecord = {
+      ...(this.application ? { application: this.application } : {}),
       id: id(),
       host: member.id,
       status: "waiting",
@@ -896,6 +898,7 @@ export class OnlineService {
           room.members.map((m) => m.name),
           roomConfig(room.settings),
         );
+        if (this.application) room.application = this.application;
         room.status = "playing";
         syncClocks(room, now);
         room.audit.push({
