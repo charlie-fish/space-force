@@ -1,5 +1,11 @@
 # Change log
 
+## 2026-12-09 — Navigation and feedback layout
+
+- Keep Status Box and all five View buttons on one mobile row by assigning six columns.
+- Move the lobby Feedback email button between Privacy and Administration in the footer. Keep the subscription form under the introduction and remove the lobby's on-site feedback box.
+- Arrange Help shortcuts as two columns of five in the requested order. Remove its email Feedback button while retaining the on-site feedback form, subscription controls, guide/export buttons and keyboard checkbox.
+
 ## 2026-12-09 — Private administration, subscriptions and feedback
 
 - Add owner-only administration through Sites sign-in: persisted online game/settings/history/board/result inspection, CSV/JSON export, committed release notes, subscriber management, feedback review/status/notes and an admin audit. Keep every API/export protected, private responses uncached, and the admin bundle separate from the game entry.

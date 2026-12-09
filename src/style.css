@@ -1552,7 +1552,7 @@ thead th {
     border-top: 1px solid #af9a7777;
     border-bottom: 0;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 0;
     touch-action: pan-y;
   }
@@ -3136,12 +3136,16 @@ svg.poker-chip {
 }
 .lobby-links {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 1.5rem;
   margin: 2rem 0 1rem;
 }
 .keyboard-shortcuts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
   gap: 0.55rem 1rem;
   padding-left: 1.3rem;
 }

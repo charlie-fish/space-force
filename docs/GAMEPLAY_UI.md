@@ -4,6 +4,8 @@ Version 0.19 · 17 November 2026 · Local prototype implemented; remote requirem
 
 The designer requires easy access to Board, Techs, Event, Actions and Supply, and Player Aid. Actions and Supply contains the player's action board with Reserve and Credits; Player Aid contains one shared two-sided reference visible to all players. Phone gestures and desktop shortcuts complement visible controls. Bindings and the local interactions below are implemented; visual browser/device validation remains pending. Remote-only controls remain planned.
 
+Keep Status Box plus the five View buttons together on one row on narrow screens. Help's shortcut list has two columns: Status Box, Board, Reset board view, Pan board, Zoom board on the left; Techs, Event, Actions and Supply, Player aid, Help on the right.
+
 ## Five persistent destinations
 
 | Destination | Contents |

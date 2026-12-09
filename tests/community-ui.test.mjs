@@ -77,8 +77,19 @@ test("the lobby offers exact mailto feedback and an optional consent form withou
         4,
     );
     assert.equal(
-      community.querySelector(".feedback-mail").getAttribute("href"),
+      h.root.querySelector(".lobby-links .feedback-mail").getAttribute("href"),
       FEEDBACK_LINK,
+    );
+    assert.deepEqual(
+      [...h.root.querySelectorAll(".lobby-links > a")].map(
+        (link) => link.textContent,
+      ),
+      ["Privacy", "Feedback", "Administration"],
+    );
+    assert.equal(community.querySelector(".feedback-mail"), null);
+    assert.equal(
+      community.querySelector('[data-community-details="feedback"]'),
+      null,
     );
     const details = community.querySelector(
       '[data-community-details="newsletter"]',
@@ -156,7 +167,21 @@ test("Help contains only the requested shortcuts, checkbox, guide/export buttons
     assert.equal(title.textContent, "One galaxy. Plenty of possibilities.");
     const list = title.nextElementSibling;
     assert.equal(list.tagName, "UL");
-    assert.equal(list.querySelectorAll("li").length, 11);
+    assert.deepEqual(
+      [...list.querySelectorAll("li")].map((item) => item.textContent.trim()),
+      [
+        "S Status Box",
+        "B Board",
+        "R Reset board view",
+        "↑ ↓ ← → Pan board",
+        "+ / − Zoom board",
+        "T Techs",
+        "E Event",
+        "A Actions and Supply",
+        "P Player aid",
+        "? Help",
+      ],
+    );
     assert.equal(
       list.nextElementSibling.textContent.trim(),
       "Enable keyboard shortcuts",
@@ -173,10 +198,14 @@ test("Help contains only the requested shortcuts, checkbox, guide/export buttons
       modal.querySelectorAll(":scope > p,:scope > h3,:scope > .eyebrow").length,
       0,
     );
-    assert.equal(
-      modal.querySelector(".feedback-mail").getAttribute("href"),
-      FEEDBACK_LINK,
+    assert.equal(modal.querySelector(".feedback-mail"), null);
+    assert.ok(modal.querySelector('[data-community-details="feedback"]'));
+    assert.ok(
+      modal.querySelector(
+        '[data-community-form="feedback"] button[type="submit"]',
+      ),
     );
+    assert.ok(modal.querySelector('[data-community-field="consent"]'));
   } finally {
     h.close();
   }

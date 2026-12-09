@@ -36,9 +36,9 @@ The [privacy notice](https://www.spaceforce.digital/privacy/) describes purposes
 
 ## Feedback and Help
 
-The lobby's **Feedback** link opens `mailto:charlie@fictionontheweb.co.uk` with subject **Feedback: Space Force Digital**. That email is handled by the player's email app and Charlie's mailbox; it is not automatically imported. The separate on-site feedback form sends directly to the private administration inbox, with no marketing consent implied.
+The lobby footer's **Feedback** link sits between Privacy and Administration and opens `mailto:charlie@fictionontheweb.co.uk` with subject **Feedback: Space Force Digital**. That email is handled by the player's email app and Charlie's mailbox; it is not automatically imported. The lobby keeps only the subscription form under its introduction.
 
-The same options are available after the shortcuts and guide/export controls in Help. Opening or expanding them makes no requests. Foresight uses private-view wording online; only local pass-and-play shows the device-handover reminder.
+Help retains the on-site feedback form and subscription controls after the shortcuts and guide/export buttons, without a Feedback email button. The on-site form sends directly to the private administration inbox, with no marketing consent implied. Opening or expanding these controls makes no requests. Foresight uses private-view wording online; only local pass-and-play shows the device-handover reminder.
 
 ## Deployment and local operation
 
