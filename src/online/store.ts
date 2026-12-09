@@ -1,6 +1,6 @@
 import type { Game } from "../types.js";
 import { restoreGame } from "../persistence.js";
-import { RELEASE_VERSION } from "../version.js";
+import { ENGINE_VERSION } from "../version.js";
 import type { RoomSettings } from "./protocol.js";
 import { wordCode } from "./codes.js";
 
@@ -154,7 +154,7 @@ export class RoomStore {
       room.pause.requestId = `legacy:${room.id}:${room.version}`;
       room.pause.requester = room.pause.votes[0];
     }
-    if (room.game && room.game.engine !== RELEASE_VERSION)
+    if (room.game && room.game.engine !== ENGINE_VERSION)
       room.game = restoreGame(room.game);
     return room;
   }

@@ -53,11 +53,12 @@
   "proposed_lifecycle_defaults": {
     "waiting_host_transfer_grace_seconds": 120,
     "empty_waiting_room_expiry_minutes": 30,
-    "defaults_subject_to_playtesting": true,
+    "defaults_subject_to_playtesting": false,
     "active_game_has_no_enforced_turn_clock": false,
     "disconnect_does_not_auto_submit_secret_choices": true,
     "active_disconnected_seat_not_given_to_stranger": true,
-    "status": "future_operational_cleanup_and_absent_host_transfer"
+    "status": "designer_confirmed_2026-12-09_automation_pending",
+    "asynchronous_waiting_inactivity_expiry_days": 7
   },
   "public_abuse_controls": [
     "room_creation_join_rate_limits",
@@ -139,5 +140,6 @@
     ]
   },
   "online_default_action_resolution": "simultaneous_actions",
-  "legacy_missing_action_resolution": "normal_turns"
+  "legacy_missing_action_resolution": "normal_turns",
+  "confirmed_operations_policy_reference": "operations-policy.json"
 }

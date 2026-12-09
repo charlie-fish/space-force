@@ -74,6 +74,29 @@ jobs:
               checks.append(f"{sha256(archive.read_bytes()).hexdigest()}  {archive.name}")
           (output / "SHA256SUMS.txt").write_text("\n".join(checks) + "\n")
           PY
+      - run: npm run build:worker
+      - run: node --test tests/worker.integration.mjs
+      - name: Archive the online deployment build
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from hashlib import sha256
+          from zipfile import ZipFile, ZIP_DEFLATED
+          archive = Path("release") / f"space-force-{os.environ['RELEASE_TAG']}-worker.zip"
+          files = [Path(".openai/hosting.json"), Path("dist/server/index.js"), *sorted(Path("drizzle").rglob("*"))]
+          with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=9) as bundle:
+              for path in files:
+                  if path.is_file():
+                      bundle.write(path, path)
+          with ZipFile(archive) as bundle:
+              assert bundle.testzip() is None
+              assert "dist/server/index.js" in bundle.namelist()
+          with Path("release/SHA256SUMS.txt").open("a") as checks:
+              checks.write(f"{sha256(archive.read_bytes()).hexdigest()}  {archive.name}\n")
+          PY
       - name: Save the prototype release and downloads
         env:
           GH_TOKEN: ${{ github.token }}
@@ -83,6 +106,6 @@ jobs:
           if ! gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
             gh release create "$RELEASE_TAG" --verify-tag --prerelease \
               --title "$RELEASE_TAG — Space Force playtest" \
-              --notes "Versioned local/static playtest downloads and checksums. These ZIPs run local pass-and-play. For online play, run the service from this version: https://github.com/$GH_REPO/blob/$RELEASE_TAG/README.md . Changes and validation: https://github.com/$GH_REPO/blob/$RELEASE_TAG/CHANGELOG.md ."
+              --notes "Saved major/versioned milestone with local, static and Worker downloads plus checksums. Local/static ZIPs run pass-and-play; online multiplayer needs the server, database and runtime configuration described at https://github.com/$GH_REPO/blob/$RELEASE_TAG/README.md . The Worker archive contains deployment code/migrations, not live game or subscriber data. Changes and validation: https://github.com/$GH_REPO/blob/$RELEASE_TAG/CHANGELOG.md ."
           fi
           gh release upload "$RELEASE_TAG" release/*.zip release/SHA256SUMS.txt --clobber

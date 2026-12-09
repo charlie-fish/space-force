@@ -94,5 +94,7 @@ The outstanding file handoffs do not block rules-engine development using the ap
 - [x] Update new asynchronous room choices to 12/24/48/72 hours, default 24 hours (8 December 2026). Existing room agreements and the 24-hour grace default are preserved.
 - [x] Apply and check the main-domain IONOS A/TXT entries and remove the old AAAA website record (8 December 2026).
 - [x] Validate the www CNAME/TXT entries, activate HTTPS at https://www.spaceforce.digital, enable public access and verify anonymous page/API responses (8 December 2026).
-- [ ] Recheck the bare spaceforce.digital certificate after the old cached IPv6 record expires; its current host status is pending_validation.
+- [x] Confirm both domains and certificates active on 9 December 2026; use www as the primary address with v2 document redirects.
 - [ ] Confirm the current Sites hosting allowance, prices and operational limits before making capacity or cost promises; see [HOSTING_STATUS.md](HOSTING_STATUS.md).
+
+- [x] Save major checkpoint v2.0.0 and record accepted launch defaults in [OPERATIONS_POLICY.md](OPERATIONS_POLICY.md). Capacity/recovery verification and operations automation remain future work.

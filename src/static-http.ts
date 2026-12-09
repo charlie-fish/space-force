@@ -61,6 +61,28 @@ export function publicRequestGuard(request: Request): Response | null {
         "X-Robots-Tag": crawlerHeader,
       },
     });
+  // Canonicalise documents while keeping existing apex clients' API/assets usable.
+  if (
+    new URL(request.url).hostname === "spaceforce.digital" &&
+    ["GET", "HEAD"].includes(request.method) &&
+    (path === "/" ||
+      path === "/index.html" ||
+      /^\/(?:admin|privacy|unsubscribe)(?:\/(?:index\.html)?)?$/.test(path))
+  ) {
+    const url = new URL(request.url);
+    url.protocol = "https:";
+    url.hostname = "www.spaceforce.digital";
+    url.port = "";
+    if (/^\/(?:admin|privacy|unsubscribe)$/.test(path)) url.pathname += "/";
+    return new Response(null, {
+      status: 308,
+      headers: {
+        Location: url.href,
+        "Cache-Control": "public,max-age=3600",
+        "X-Robots-Tag": crawlerHeader,
+      },
+    });
+  }
   if (
     /^\/(?:admin|privacy|unsubscribe)$/.test(path) &&
     ["GET", "HEAD"].includes(request.method)

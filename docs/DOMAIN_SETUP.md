@@ -1,6 +1,6 @@
 # Connecting spaceforce.digital
 
-Updated 8 December 2026. All main-domain and www DNS entries now match the required values, including the complete verification TXT records. Public access is enabled. **https://www.spaceforce.digital** has an active certificate and serves both the game page and API health check anonymously. The bare **spaceforce.digital** hostname is accepted by the host, but its certificate remains pending validation. A public resolver still has the old IONOS IPv6 address cached; another already returns no AAAA record. No further DNS edits are indicated by the current checks.
+Updated 9 December 2026. Both spaceforce.digital and www.spaceforce.digital have active hosting connections and HTTPS certificates. Their public DNS entries match the required values. The main page and API health check returned 200 after the final validation refresh. V2 redirects bare-domain document visits to https://www.spaceforce.digital while preserving existing apex API/asset clients. No further IONOS DNS edits are indicated.
 
 ## Hosting arrangement
 
@@ -28,7 +28,7 @@ These TXT values are public DNS verification records. Leave unrelated DNS entrie
 
 ## Access and existing games
 
-Public access was enabled on 8 December 2026. Visitors can open the game without a ChatGPT sign-in. Individual rooms and seats retain the game server’s authentication: public hosting does not grant control of an occupied seat or expose private room state. Anonymous requests to a protected room endpoint return 401. Owner administration still needs its own protected implementation when that milestone is built.
+Public access was enabled on 8 December 2026. Visitors can open the game without a ChatGPT sign-in. Individual rooms and seats retain the game server’s authentication: public hosting does not grant control of an occupied seat or expose private room state. Anonymous requests to a protected room endpoint return 401. Owner administration is implemented with server-side owner checks; see [ADMINISTRATION.md](ADMINISTRATION.md).
 
 The same hosted database retains existing online games. Browser seat credentials are stored separately for each web address, so copy a seat's **private recovery key** before switching from the playtest address to the new domain. Resume with that key at the new address. Keep recovery keys private; invitations are for empty seats.
 
@@ -42,11 +42,9 @@ The www CNAME and its two TXT verification entries have been applied and validat
 | TXT | `_openai-site-verification.www` | `openai-site-verification=0z1nCx6Fi8YvLo1Hjlw34sFf8unDKP3YRzBrbNNwzzs` |
 | TXT | `_cf-custom-hostname.www` | `544e4be6-6dd7-49a4-b495-d308502967ae` |
 
-## TTL and the remaining certificate check
+## TTL and verified connection
 
-A TTL of one hour (3600 seconds) is a normal choice. It lets DNS services cache each answer for up to an hour before requesting a fresh copy. Existing cached answers keep their original expiry even if a record is changed or deleted.
-
-The bare domain's ERR_SSL_VERSION_OR_CIPHER_MISMATCH is consistent with its certificate still showing pending_validation at the host. Refreshing the host's validation has not yet produced an active certificate. There is no extra certificate-validation DNS record to add in the current host response. Use https://www.spaceforce.digital while cached answers expire and certificate issuance completes. Do not reset correct records or regenerate the domain verification codes as a workaround. If issuance remains pending after DNS caches have cleared, the hosting provider needs to investigate the certificate order.
+A TTL of one hour (3600 seconds) is a normal choice: resolvers cache answers for up to an hour. Both certificates and hostname connections are active as of 9 December 2026. The earlier SSL error and temporary hosting 404 were resolved after the hosting validation completed. Keep the working A/CNAME/TXT records and the existing email records.
 
 See [hosting limits and billing](HOSTING_STATUS.md) for the verified platform details and the limits of the available billing information.
 

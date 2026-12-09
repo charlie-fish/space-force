@@ -53,7 +53,7 @@ import {
   WARP_WIDTH,
   WARP_HEIGHT,
 } from "./geometry.js";
-import { RELEASE_VERSION, GAME_SCHEMA, GAME_CONTENT } from "./version.js";
+import { ENGINE_VERSION, GAME_SCHEMA, GAME_CONTENT } from "./version.js";
 import { historicalMigration, migrationPlan } from "./migration.js";
 import {
   ACTION_ORDER,
@@ -182,7 +182,7 @@ function initializeGame(
   );
   const g: Game = {
     schema: GAME_SCHEMA,
-    engine: RELEASE_VERSION,
+    engine: ENGINE_VERSION,
     content: GAME_CONTENT,
     config: { ...clone(config), events: config.events ?? "simpler" },
     seed: seed >>> 0,
@@ -3482,7 +3482,7 @@ export function assertInvariants(g: Game) {
   assertSimultaneous(g);
   requireRule(
     g.schema === GAME_SCHEMA &&
-      g.engine === RELEASE_VERSION &&
+      g.engine === ENGINE_VERSION &&
       g.content === GAME_CONTENT,
     "Unsupported saved-game version.",
   );

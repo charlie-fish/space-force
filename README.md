@@ -2,7 +2,7 @@
 
 A browser implementation of Charlie Fish's board game for **2–7 players**, on desktop or phone.
 
-**v1.4.0: clearer lobby and simultaneous actions without a dependency review.** Create private invitations or public waiting games, play live or asynchronously, and resume your protected seat on another device. Local pass-and-play remains available. All 30 Techs and 30 Events are implemented. Live and asynchronous rooms default to simultaneous actions; normal turns remain selectable. Apple/Android apps remain later milestones.
+**v2.0.0: saved major browser/online and owner-administration milestone.** Create private invitations or public waiting games, play live or asynchronously, and resume your protected seat on another device. Local pass-and-play remains available. All 30 Techs and 30 Events are implemented. Live and asynchronous rooms default to simultaneous actions; normal turns remain selectable. The unchanged rules engine remains 1.4.0 for save/client compatibility. See [the v2 guide and downloads](docs/PLAYTEST_CHANGES_2.0.md). Apple/Android apps remain later milestones.
 
 Nine supplied v1.81 card faces replace their earlier artwork at the original resolution. Migration now redistributes Settlements across two different face-up systems, preserving each player’s combined total and planet capacities. The other eight card effects are unchanged. See [the v1.3 artwork guide](docs/PLAYTEST_CHANGES_1.3.md) and [the v1.4 lobby and simultaneous guide](docs/PLAYTEST_CHANGES_1.4.md).
 
@@ -18,7 +18,7 @@ Live games use the confirmed five-minute idle policy. Asynchronous rooms default
 
 **Keep your private seat recovery key private.** An invitation joins an empty waiting seat; the recovery key controls your existing seat. Save that key before clearing browser data or changing device.
 
-Public playtest: **https://www.spaceforce.digital**. The bare domain’s certificate is still pending. See [domain status and DNS](docs/DOMAIN_SETUP.md) and [hosting limits and billing](docs/HOSTING_STATUS.md).
+Public playtest: **https://www.spaceforce.digital**. Both domains have active HTTPS; bare-domain documents redirect to www. See [domain status and DNS](docs/DOMAIN_SETUP.md) and [hosting limits and billing](docs/HOSTING_STATUS.md).
 
 Private owner area: **https://www.spaceforce.digital/admin/**. Sign in with the ChatGPT account that owns the Site to review online game records/boards/results, release notes, subscribers and feedback. The lobby and Help include publication-news signup and feedback; see [administration, privacy and export behaviour](docs/ADMINISTRATION.md).
 
@@ -31,7 +31,7 @@ Install [Node.js 24 LTS](https://nodejs.org/), then:
 ```sh
 git clone https://github.com/charlie-fish/space-force.git
 cd space-force
-git switch prototype/normal-turns
+git switch main
 npm ci
 npm run build
 npm start
@@ -71,6 +71,6 @@ DOM/HTTP tests exercise independent sessions and complete games; they do not rep
 
 [Project brief](docs/PROJECT_BRIEF.md) · [Rules and designer rulings](docs/RULES_REVIEW.md) · [Dropouts](docs/DROPOUTS.md) · [Asynchronous play](docs/ASYNCHRONOUS_PLAY.md) · [Review checklist](docs/REVIEW_CHECKLIST.md) · [Reminders](docs/REMINDERS.md) · [Change log](CHANGELOG.md)
 
-Owner administration, feedback management and publication-news consent/export/withdrawal are implemented; see [the owner guide](docs/ADMINISTRATION.md). The full personal tutorial, production operations work and native apps remain later milestones.
+Owner administration, feedback management and publication-news consent/export/withdrawal are implemented; see [the owner guide](docs/ADMINISTRATION.md). The [launch operations defaults](docs/OPERATIONS_POLICY.md) are confirmed, with automation/verification pending and budget/alert-email inputs unspecified. The full personal tutorial and native apps remain later milestones.
 
 Core code: [rules](src/engine.ts), [interface](src/ui.ts), [lobby](src/lobby.ts), [online service](src/online/service.ts), [transport](src/online/client.ts), [Node server](server/node.mjs), [Worker](src/worker.ts). Artwork, card data, player identities and layout anchors remain separate from the service and rules to support future art and expansions.

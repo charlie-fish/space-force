@@ -1,4 +1,4 @@
-import type { RELEASE_VERSION, GAME_SCHEMA, GAME_CONTENT } from "./version.js";
+import type { ENGINE_VERSION, GAME_SCHEMA, GAME_CONTENT } from "./version.js";
 
 export type Action = "move" | "settle" | "produce" | "attack";
 export type Phase =
@@ -194,7 +194,7 @@ export interface Score {
 }
 export interface Game {
   schema: typeof GAME_SCHEMA;
-  engine: typeof RELEASE_VERSION;
+  engine: typeof ENGINE_VERSION;
   content: typeof GAME_CONTENT;
   config: GameConfig;
   seed: number;

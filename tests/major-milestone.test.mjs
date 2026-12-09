@@ -12,6 +12,7 @@ import {
 } from "./performance-cases.mjs";
 import {
   RELEASE_VERSION,
+  ENGINE_VERSION,
   GAME_SCHEMA,
   GAME_CONTENT,
 } from "../work/compiled/version.js";
@@ -43,23 +44,24 @@ for (const record of baseline.games)
     assert.deepEqual(replayGame(g), g);
   });
 
-test("the release, package and saved-state identities agree while rules/content stay compatible", () => {
+test("the v2 application identity advances while the saved-game rules/content stay compatible", () => {
   const pkg = JSON.parse(
     readFileSync(new URL("../package.json", import.meta.url), "utf8"),
   );
   const g = createGame(7);
-  assert.equal(RELEASE_VERSION, "1.4.0");
+  assert.equal(RELEASE_VERSION, "2.0.0");
   assert.equal(pkg.version, RELEASE_VERSION);
-  assert.equal(g.engine, RELEASE_VERSION);
+  assert.equal(ENGINE_VERSION, "1.4.0");
+  assert.equal(g.engine, ENGINE_VERSION);
   assert.equal(g.schema, GAME_SCHEMA);
   assert.equal(g.content, GAME_CONTENT);
   assert.equal(g.schema, oldAuction.schema);
   assert.equal(g.content, oldAuction.content);
 });
 
-test("a genuine 0.22 sealed-auction checkpoint resumes in 1.0 with all pieces, private bids and pending decisions preserved", () => {
+test("a genuine 0.22 sealed-auction checkpoint resumes with all pieces, private bids and pending decisions preserved", () => {
   const g = restoreGame(freeze(structuredClone(oldAuction)));
-  assert.equal(g.engine, RELEASE_VERSION);
+  assert.equal(g.engine, ENGINE_VERSION);
   assert.deepEqual(unchangedState(g), unchangedState(oldAuction));
   assert.equal(g.pending.kind, "bid");
   assert.equal(g.auction.bids[0], 0);

@@ -1,6 +1,6 @@
 # Designer review and next steps
 
-8 December 2026 · v1.4.0 direct simultaneous online playtest
+9 December 2026 · v2.0.0 saved major milestone
 
 Phone playtesting was completed by the designer on 30 November 2026, following desktop testing. The specific device/browser and test coverage have not been recorded.
 
@@ -23,7 +23,7 @@ Code and current guide: [repository branch](https://github.com/charlie-fish/spac
 - The TTS ZIP was received and inspected. The Workshop URL is an optional extra reference; its linked remote art/models may still need archiving.
 - Archive the original cover PNG binary when available; its supplied appearance is already used as the cover reference.
 - Complete the personal first-play tutorial. Its specification is incorporated and reminder issue #1 remains closed.
-- Before collecting newsletter addresses, agree controller/contact, privacy notice, retention and unsubscribe/deletion handling. Before publishing mobile apps, arrange store/signing ownership and support/privacy details.
+- Newsletter consent, controller/contact, privacy notice, export and withdrawal/deletion are implemented. The launch defaults are accepted in [OPERATIONS_POLICY.md](OPERATIONS_POLICY.md); budget, alert email and operations automation/verification remain outstanding. Before mobile publication, arrange store/signing ownership and support/privacy details.
 - Rehearse backups/restores and decide server monitoring, retention and stale-room/absent-host cleanup before broad launch.
 
 ## Following implementation

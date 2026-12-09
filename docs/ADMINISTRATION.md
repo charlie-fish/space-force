@@ -1,6 +1,6 @@
 # Private administration and community controls
 
-9 December 2026 · Application/engine 1.4.0; deployment identity is the Git commit.
+9 December 2026 · Application 2.0.0; compatible game engine 1.4.0. Deployment identity is the Git commit.
 
 ## Owner access
 

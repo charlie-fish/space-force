@@ -1,5 +1,12 @@
 # Change log
 
+## 2.0.0 — 2026-12-09
+
+- Save the complete online/browser and private-administration implementation as a major application checkpoint, with tagged local/static/Worker archives and checksums. Preserve earlier releases.
+- Separate application release 2.0.0 from the unchanged 1.4.0 rules engine, schema 11 and content version so current games, private choices and historical replays continue without a release-only migration.
+- Record the designer-confirmed launch policy: ten-game/seventy-player load-test target, waiting-room handover/expiry, twelve-month identifiable game retention, recovery/backup targets and alerts. Automation/verification, budget and alert destination remain outstanding; see [the confirmed plan](docs/OPERATIONS_POLICY.md).
+- Confirm both domains' HTTPS and redirect bare-domain documents to www while preserving existing apex API/asset clients. See [the v2 guide](docs/PLAYTEST_CHANGES_2.0.md).
+
 ## 2026-12-09 — Navigation and feedback layout
 
 - Keep Status Box and all five View buttons on one mobile row by assigning six columns.

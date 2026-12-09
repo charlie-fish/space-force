@@ -11,7 +11,7 @@ import {
   applyCurrentSimultaneousRules,
 } from "./engine.js";
 import type { Command, Game, GameConfig } from "./types.js";
-import { RELEASE_VERSION, GAME_SCHEMA, GAME_CONTENT } from "./version.js";
+import { ENGINE_VERSION, GAME_SCHEMA, GAME_CONTENT } from "./version.js";
 
 /** Replay compatible older records, accepting only the newly added pauses. */
 export function restoreGame(value: unknown): Game {
@@ -24,7 +24,7 @@ export function restoreGame(value: unknown): Game {
   )
     value = { ...original, migrationRulesFrom: original.revision };
   if (
-    original.engine !== RELEASE_VERSION &&
+    original.engine !== ENGINE_VERSION &&
     original.config?.actionMode === "simultaneous" &&
     original.simultaneousFlowFrom === undefined
   )
@@ -48,7 +48,7 @@ export function restoreGame(value: unknown): Game {
     )
   ) {
     // Additive online-mode fields preserve normal-turn saves and their committed history.
-    const compatible: Game = { ...(value as Game), engine: RELEASE_VERSION };
+    const compatible: Game = { ...(value as Game), engine: ENGINE_VERSION };
     if (
       compatible.config.actionMode === "simultaneous" &&
       compatible.simultaneousAttackOrderFrom === undefined
@@ -68,7 +68,7 @@ export function restoreGame(value: unknown): Game {
     const compatible: Game = {
       ...(value as Game),
       schema: GAME_SCHEMA,
-      engine: RELEASE_VERSION,
+      engine: ENGINE_VERSION,
       content: GAME_CONTENT,
       initialEventCards:
         stored.players.length <= 3 ||
