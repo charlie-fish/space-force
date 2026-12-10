@@ -23,7 +23,7 @@ Code and current guide: [repository branch](https://github.com/charlie-fish/spac
 - The TTS ZIP was received and inspected. The Workshop URL is an optional extra reference; its linked remote art/models may still need archiving.
 - Archive the original cover PNG binary when available; its supplied appearance is already used as the cover reference.
 - Complete the personal first-play tutorial. Its specification is incorporated and reminder issue #1 remains closed.
-- Newsletter consent, controller/contact, privacy notice, export and withdrawal/deletion are implemented. The launch defaults are accepted in [OPERATIONS_POLICY.md](OPERATIONS_POLICY.md); budget, alert email and operations automation/verification remain outstanding. Before mobile publication, arrange store/signing ownership and support/privacy details.
+- Newsletter consent, controller/contact, privacy notice, export and withdrawal/deletion are implemented. The launch defaults are accepted in [OPERATIONS_POLICY.md](OPERATIONS_POLICY.md), and the alert recipient is confirmed. Budget, service access and operations automation/verification remain outstanding; see [automation setup](OPERATIONS_SETUP.md). Before mobile publication, arrange store/signing ownership and support/privacy details.
 - Rehearse backups/restores and decide server monitoring, retention and stale-room/absent-host cleanup before broad launch.
 
 ## Following implementation

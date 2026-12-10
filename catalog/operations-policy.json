@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-09",
+  "version": "2026-12-10",
   "approval": "designer_confirmed",
   "milestone": "2.0.0",
   "canonical_domain": {
@@ -42,7 +42,7 @@
   "monitoring": {
     "outage_alert_after_seconds": 300,
     "backup_failure_alert": true,
-    "alert_email": null,
+    "alert_email": "charlie@fictionontheweb.co.uk",
     "automation_implemented": false
   }
 }

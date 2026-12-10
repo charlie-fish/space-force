@@ -1,6 +1,6 @@
 # Confirmed launch operations policy
 
-9 December 2026 · Accepted by the designer and saved with v2.0.0.
+9 December 2026 · Accepted by the designer and saved with v2.0.0. Alert recipient supplied on 10 December 2026.
 
 The values below are confirmed plans and service targets. Cleanup jobs, recovery guarantees, backups, monitoring and email delivery are not activated by recording the policy. Machine-readable record: [operations-policy.json](../catalog/operations-policy.json).
 
@@ -12,9 +12,9 @@ The values below are confirmed plans and service targets. Cleanup jobs, recovery
 | Asynchronous waiting rooms | Remain available while players are offline; expire after 7 days without activity. | Offline directory/expiry refinement remains to implement. |
 | Completed game records | Retain identifiable records for 12 months, then retain anonymised records for analysis. | Anonymisation/retention automation remains to implement. |
 | Recovery | Target at most 1 hour of lost progress and restore service within 4 hours. Daily encrypted backups retained for 30 days. | Requires verified host capabilities, configuration and a restore rehearsal. These are not current guarantees. |
-| Alerts | Email the owner after 5 minutes of sustained unavailability or a backup failure. | Monitoring/delivery setup and destination remain outstanding. |
+| Alerts | Email charlie@fictionontheweb.co.uk after 5 minutes of sustained unavailability or a backup failure. | Recipient confirmed. Monitoring/delivery setup remains outstanding; test email has not been sent. |
 
-Two owner inputs remain unspecified: **the maximum monthly hosting budget** and **the operational-alert email address**. Neither is invented or treated as approved by default. The managed Sites price/allowance and any enforceable spending limit still need provider confirmation. No paid provider or campaign service is added by this milestone.
+The owner input still unspecified is **the maximum monthly hosting and operations budget**. The managed Sites price/allowance and any enforceable spending limit still need provider confirmation. No paid provider or campaign service is added by recording the alert recipient. See [automation setup and remaining access](OPERATIONS_SETUP.md) for the email test and implementation requirements.
 
 The waiting-room rules apply before a game starts. Live five-minute voting, agreed asynchronous response/grace windows, pause, resignation, delegation and last-player victory continue under their confirmed game policies. The cleanup plan does not automatically close or change active matches.
 

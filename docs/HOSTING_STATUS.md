@@ -24,7 +24,7 @@ The game supports two to seven players per room. The number of simultaneous room
 
 Content-stamped artwork can stay cached for a year, with a new URL generated automatically when the file changes. Known crawler user agents are rejected, robots directives discourage indexing, and unknown scanner/framework routes return early without D1 access. These measures reduce avoidable work; they cannot prevent a request reaching the hosting edge or stop bots that conceal their identity. See [performance behaviour](PERFORMANCE.md).
 
-The runtime handles requests on demand; arbitrary long-running server processes and local-file persistence are not part of this deployment. Persistent state is in D1. The designer accepted [the operational targets](OPERATIONS_POLICY.md). Backup/restore rehearsal, capacity measurements, monitoring and retention/cleanup automation remain release work; budget and alert email remain unspecified.
+The runtime handles requests on demand; arbitrary long-running server processes and local-file persistence are not part of this deployment. Persistent state is in D1. The designer accepted [the operational targets](OPERATIONS_POLICY.md). Backup/restore rehearsal, capacity measurements, monitoring and retention/cleanup automation remain release work. The alert recipient is charlie@fictionontheweb.co.uk; the budget and service access described in [automation setup](OPERATIONS_SETUP.md) remain outstanding.
 
 ## What can be said about costs
 

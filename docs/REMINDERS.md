@@ -98,3 +98,5 @@ The outstanding file handoffs do not block rules-engine development using the ap
 - [ ] Confirm the current Sites hosting allowance, prices and operational limits before making capacity or cost promises; see [HOSTING_STATUS.md](HOSTING_STATUS.md).
 
 - [x] Save major checkpoint v2.0.0 and record accepted launch defaults in [OPERATIONS_POLICY.md](OPERATIONS_POLICY.md). Capacity/recovery verification and operations automation remain future work.
+- [x] Record charlie@fictionontheweb.co.uk as the operational-alert recipient (10 December 2026).
+- [ ] Configure an outgoing email service and send the requested test email. No email provider/account is connected; the message is pending. Remaining budget/access requirements and the prepared test are in [OPERATIONS_SETUP.md](OPERATIONS_SETUP.md).

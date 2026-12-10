@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-10 — Operations setup
+
+- Record charlie@fictionontheweb.co.uk as the confirmed operational-alert recipient. Document the budget, sending service, backup storage and unattended access needed for automation. The requested test email is pending outgoing-mail setup; no email or alert schedule has been sent or activated.
+
 ## 2.0.0 — 2026-12-09
 
 - Save the complete online/browser and private-administration implementation as a major application checkpoint, with tagged local/static/Worker archives and checksums. Preserve earlier releases.

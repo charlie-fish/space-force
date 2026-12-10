@@ -71,6 +71,6 @@ DOM/HTTP tests exercise independent sessions and complete games; they do not rep
 
 [Project brief](docs/PROJECT_BRIEF.md) · [Rules and designer rulings](docs/RULES_REVIEW.md) · [Dropouts](docs/DROPOUTS.md) · [Asynchronous play](docs/ASYNCHRONOUS_PLAY.md) · [Review checklist](docs/REVIEW_CHECKLIST.md) · [Reminders](docs/REMINDERS.md) · [Change log](CHANGELOG.md)
 
-Owner administration, feedback management and publication-news consent/export/withdrawal are implemented; see [the owner guide](docs/ADMINISTRATION.md). The [launch operations defaults](docs/OPERATIONS_POLICY.md) are confirmed, with automation/verification pending and budget/alert-email inputs unspecified. The full personal tutorial and native apps remain later milestones.
+Owner administration, feedback management and publication-news consent/export/withdrawal are implemented; see [the owner guide](docs/ADMINISTRATION.md). The [launch operations defaults](docs/OPERATIONS_POLICY.md) and alert recipient are confirmed, with automation/verification pending. Budget and service access are covered in [automation setup](docs/OPERATIONS_SETUP.md). The full personal tutorial and native apps remain later milestones.
 
 Core code: [rules](src/engine.ts), [interface](src/ui.ts), [lobby](src/lobby.ts), [online service](src/online/service.ts), [transport](src/online/client.ts), [Node server](server/node.mjs), [Worker](src/worker.ts). Artwork, card data, player identities and layout anchors remain separate from the service and rules to support future art and expansions.
