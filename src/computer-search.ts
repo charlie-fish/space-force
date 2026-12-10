@@ -13,12 +13,24 @@ import {
 import type { Action, ActionChoices, Game, System } from "./types.js";
 
 export interface StrategyTools {
-  choices: (g: Game, system: System, action: Action) => ActionChoices;
+  choices: (
+    g: Game,
+    system: System,
+    action: Action,
+    variant?: number,
+  ) => ActionChoices;
+  variants?: (g: Game, system: System, action: Action) => number[];
+  rootChoices?: StrategyTools["choices"];
+  economy?: (g: Game) => number;
 }
 export interface ForecastAction {
   system: string;
   action: Action;
   invest: boolean;
+  variant?: number;
+  /** Interrupted action bodies have already run their before hooks. */
+  bodyOnly?: boolean;
+  source?: string;
 }
 const total = (values: Record<string, number> = {}) =>
   Object.values(values).reduce((a, b) => a + b, 0);
@@ -78,8 +90,16 @@ export function positionValue(
         Math.max(0, s.ships[own] - 1),
         space + routes + 1,
       );
-      fleet +=
-        useful * (0.15 + horizon * 0.065) + Math.log1p(s.ships[own]) * 0.025;
+      const futureUse =
+        horizon > 0 ||
+        !p.used.includes("move") ||
+        !p.used.includes("settle") ||
+        (hasTech(g, own, "population-explosion") &&
+          !p.used.includes("produce")) ||
+        (s.id === p.home && hasTech(g, own, "eminent-domain") && space > 0);
+      if (futureUse)
+        fleet +=
+          useful * (0.15 + horizon * 0.065) + Math.log1p(s.ships[own]) * 0.025;
       const enemy = Math.max(0, ...s.ships.filter((_, id) => id !== own));
       if (
         enemy >= s.ships[own] * 2 &&
@@ -173,19 +193,36 @@ export function forecastAction(
       planet.owners[own]++;
     }
   };
-  const run = (kind: Action, source = "", depth = 0) => {
+  const run = (kind: Action, source = "", depth = 0, skipBefore = false) => {
     if (depth > 4) return;
     if (forcedInvestment(next, kind)) {
       invest();
       return;
     }
-    if (kind === "settle") {
+    const before = !skipBefore && !(depth === 0 && action.bodyOnly);
+    if (before && kind === "settle") {
       if (hasTech(next, own, "frontier-pioneer")) addShip();
       if (hasTech(next, own, "government-incentives"))
         run("move", "government-incentives", depth + 1);
     }
-    if (kind === "attack" && hasTech(next, own, "cloaking")) addShip();
-    const choices = tools.choices(next, s, kind);
+    if (before && kind === "attack" && hasTech(next, own, "cloaking"))
+      addShip();
+    const unchanged =
+      depth === 0 &&
+      (!before ||
+        ((kind !== "settle" ||
+          (!hasTech(next, own, "frontier-pioneer") &&
+            !hasTech(next, own, "government-incentives"))) &&
+          (kind !== "attack" || !hasTech(next, own, "cloaking"))));
+    const choices =
+      unchanged && tools.rootChoices
+        ? tools.rootChoices(
+            g,
+            g.systems.find((target) => target.id === s.id)!,
+            kind,
+            action.variant,
+          )
+        : tools.choices(next, s, kind, depth === 0 ? action.variant : 0);
     if (kind === "move") {
       const incoming = total(choices.sources);
       for (const [id, n] of Object.entries(choices.sources ?? {}))
@@ -195,7 +232,7 @@ export function forecastAction(
       p.credits += lost;
       if (!s.revealed && incoming && !s.planets.length) {
         // Unknown tiles use a fixed conservative expectation, independent of their real face.
-        s.planets = [0, 1].map((n) => ({
+        s.planets = [0, 1, 2, 3].map((n) => ({
           id: `forecast:${s.id}:${n}`,
           capacity: 2,
           home: false,
@@ -269,7 +306,24 @@ export function forecastAction(
     }
   };
   if (action.invest) invest();
-  else run(action.action);
+  else run(action.action, action.source);
+  if (action.bodyOnly) {
+    // A free action can return to an unfinished parent. Forecast only its remaining
+    // work, so Government Incentives does not lose sight of its pending SETTLE,
+    // and Population Explosion finishes before Spice's single bonus PRODUCE.
+    let parent = g.context?.parent;
+    for (let depth = 1; parent && depth <= 4; depth++, parent = parent.parent) {
+      if (parent.system !== s.id) break;
+      if (parent.stage === "before")
+        run(parent.kind, parent.source?.slice(5), depth, true);
+      else if (parent.stage === "after")
+        for (const hook of parent.afterHooks ?? []) {
+          if (hook === "spice") run("produce", "spice", depth);
+          if (hook === "population-explosion") run("settle", hook, depth);
+          if (hook === "rapid-advance") convert();
+        }
+    }
+  }
   return next;
 }
 
@@ -288,11 +342,12 @@ export function searchRound(
   tools: StrategyTools,
   planning: boolean,
   legalFirst?: string[],
+  fixed?: Omit<ForecastAction, "invest" | "variant">,
 ): { first: ForecastAction; placement: string; value: number } | null {
   const actions = ACTION_ORDER.filter(
     (action) => !g.players[g.turn].used.includes(action),
   );
-  if (!actions.length) return null;
+  if (!actions.length && !fixed) return null;
   const counts = g.systems.map(
     (s) => s.tokens.filter((id) => id === g.turn).length,
   );
@@ -302,9 +357,13 @@ export function searchRound(
       canMove(g, g.turn, from, to) ? [index] : [],
     ),
   );
-  const depth = planning
-    ? Math.min(actions.length, sum(counts) + g.players[g.turn].unplaced)
-    : Math.min(actions.length, Math.max(1, sum(counts)));
+  const value = (position: Game) =>
+    positionValue(position, topology) + (tools.economy?.(position) ?? 0);
+  const depth = fixed
+    ? Math.min(4, 1 + Math.min(actions.length, sum(counts)))
+    : planning
+      ? Math.min(actions.length, sum(counts) + g.players[g.turn].unplaced)
+      : Math.min(actions.length, Math.max(1, sum(counts)));
   let beam: Node[] = [
     {
       game: g,
@@ -313,7 +372,7 @@ export function searchRound(
       free: planning ? g.players[g.turn].unplaced : 0,
       placements: [],
       first: null,
-      value: positionValue(g, topology),
+      value: value(g),
     },
   ];
   for (let step = 0; step < depth; step++) {
@@ -323,35 +382,62 @@ export function searchRound(
         (other) => candidate.value > other.value,
       );
       if (index < 0) {
-        if (candidates.length < 5) candidates.push(candidate);
+        if (candidates.length < 7) candidates.push(candidate);
       } else {
         candidates.splice(index, 0, candidate);
-        if (candidates.length > 5) candidates.pop();
+        if (candidates.length > 7) candidates.pop();
       }
     };
     for (const node of beam) {
       for (let i = 0; i < g.systems.length; i++) {
         const s = node.game.systems[i];
-        const placed = node.counts[i] > 0;
-        if (!planning && step === 0 && !legalFirst?.includes(s.id)) continue;
+        const root = step === 0 ? fixed : undefined;
+        if (root && root.system !== s.id) continue;
+        const placed = node.counts[i] > 0 && !root;
+        if (!root && !planning && step === 0 && !legalFirst?.includes(s.id))
+          continue;
         if (
           !placed &&
           !(node.free && canPlan(node.game, s)) &&
-          !(step === 0 && legalFirst?.includes(s.id))
+          !(step === 0 && legalFirst?.includes(s.id)) &&
+          !root
         )
           continue;
-        for (const action of node.actions)
-          for (const invest of [false, true]) {
+        for (const action of root ? [root.action] : node.actions)
+          for (const variant of [
+            ...(tools.variants?.(node.game, s, action) ?? [0]),
+            -1,
+          ]) {
+            const invest = variant === -1;
+            if (
+              invest &&
+              root?.bodyOnly &&
+              !forcedInvestment(node.game, action)
+            )
+              continue;
             if (!invest && forcedInvestment(node.game, action)) continue;
-            const choice = { system: s.id, action, invest };
+            const choice = {
+              ...root,
+              system: s.id,
+              action,
+              invest,
+              variant: Math.max(0, variant),
+            };
             const next = forecastAction(node.game, choice, tools);
+            if (!root)
+              next.players[g.turn].used = [
+                ...next.players[g.turn].used,
+                action,
+              ];
             if (!placed && planning)
               next.systems[i].tokens = [...next.systems[i].tokens, g.turn];
             const nextCounts = node.counts.slice();
             if (placed) nextCounts[i]--;
             retain({
               game: next,
-              actions: node.actions.filter((a) => a !== action),
+              actions: root
+                ? node.actions
+                : node.actions.filter((a) => a !== action),
               counts: nextCounts,
               free: node.free - Number(!placed && planning),
               placements:
@@ -360,7 +446,7 @@ export function searchRound(
                   : node.placements,
               first: node.first ?? choice,
               value:
-                positionValue(next, topology) -
+                value(next) -
                 (planning && !placed ? s.tokens.length * 0.012 : 0),
             });
           }
