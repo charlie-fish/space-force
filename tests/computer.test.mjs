@@ -62,6 +62,8 @@ for (const count of [2, 3, 4, 5, 6, 7])
 
 test("the strategy boundary masks unrevealed systems, Explore results, deck order and other sealed bids", () => {
   const g = setup(3, 55, config(3));
+  g.systems.find((s) => s.revealed && s.planets.length).planets[0].explore =
+    "otherShips";
   const mutated = structuredClone(g);
   mutated.seed = 123456;
   mutated.rng = 999;

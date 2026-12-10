@@ -1,5 +1,11 @@
 # Change log
 
+## 2.1.1 — 2026-12-10
+
+- Upgrade the computer to strategy 2: search combinations of remaining action slots and planned systems, forecast productive action/Tech chains, save for useful Techs, bid according to Event value and public rival budgets, use Strategic Stall, and avoid unfavourable fleet sacrifices.
+- Value final-round Credits and patrol coverage separately from future expansion. Keep forecasts isolated from the authoritative game and preserve hidden-information masking, human controls, existing commands and saved-game rules.
+- Bound the search to four actions and five retained alternatives, reuse movement topology and limit retained forecast memory. Add a frozen strategy-1 benchmark, rotated-seat strength regression and tactical checks; see [computer opponents](docs/COMPUTER_PLAYERS.md).
+
 ## 2.1.0 — 2026-12-10
 
 - Add optional computer opponents to local pass-and-play and live/asynchronous online rooms, with Human/Computer seat selection locally and a host-controlled computer count online. Keep human-only defaults and existing saved-game rules unchanged.
