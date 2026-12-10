@@ -438,6 +438,71 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
       await community("/api/admin/audit", null, true)
     ).json();
     assert.ok(audit.items.some((item) => item.action === "Update feedback"));
+
+    // Computer seats execute inside the deployed Worker/D1 transaction path.
+    const aiToken = Buffer.from(
+      crypto.getRandomValues(new Uint8Array(32)),
+    ).toString("base64url");
+    const aiCreated = await (
+      await request("/api/rooms", {
+        name: "Human",
+        secret: aiToken,
+        settings: { ...settings, computers: 1 },
+      })
+    ).json();
+    const aiRoom = aiCreated.room.id;
+    assert.equal(aiCreated.room.members[1].computer, true);
+    await request(
+      `/api/rooms/${aiRoom}/ready`,
+      { ready: true, settings: aiCreated.room.settings },
+      aiToken,
+    );
+    const aiReady = await (
+      await request(`/api/rooms/${aiRoom}`, null, aiToken)
+    ).json();
+    const aiStarted = await (
+      await request(
+        `/api/rooms/${aiRoom}/start`,
+        { version: aiReady.room.version },
+        aiToken,
+      )
+    ).json();
+    const aiHome = aiStarted.game.systems.find((s) =>
+      s.planets.some((p) => p.home),
+    );
+    const aiCommand = {
+      id: crypto.randomUUID(),
+      revision: aiStarted.game.revision,
+      decisionId: aiStarted.decisionId,
+      command: { type: "home", system: aiHome.id },
+    };
+    const aiCommitted = await (
+      await request(`/api/rooms/${aiRoom}/command`, aiCommand, aiToken)
+    ).json();
+    assert.equal(aiCommitted.snapshot.game.phase, "plan");
+    assert.equal(aiCommitted.snapshot.game.revision, 2);
+    assert.equal(aiCommitted.snapshot.game.turn, 0);
+    assert.ok(
+      aiCommitted.snapshot.clocks.every((clock) => clock.playerId === 0),
+    );
+    const persistedAI = JSON.parse(
+      database.prepare("SELECT data FROM sf_rooms WHERE id=?").get(aiRoom).data,
+    );
+    assert.deepEqual(persistedAI.game.config.computerPlayers, [1]);
+    assert.equal(
+      persistedAI.game.commands.filter(
+        (c) => c.actor === 1 && c.command.type === "home",
+      ).length,
+      1,
+    );
+    assert.equal(
+      database
+        .prepare(
+          "SELECT count(*) AS n FROM sf_credentials WHERE room_id=? AND member_id=?",
+        )
+        .get(aiRoom, aiCreated.room.members[1].id).n,
+      0,
+    );
   } finally {
     database.close();
   }

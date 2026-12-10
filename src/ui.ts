@@ -67,6 +67,7 @@ import { restoreGame } from "./persistence.js";
 import { RELEASE_VERSION } from "./version.js";
 import { escape } from "./html.js";
 import { DisclosureState } from "./disclosure.js";
+import { computerActor, computerMove, isComputer } from "./computer.js";
 import { PUBLIC_PRESETS } from "./online/protocol.js";
 import type { OnlineSnapshot, CommandReply } from "./online/protocol.js";
 import { renderGame } from "./online/client.js";
@@ -248,6 +249,9 @@ export function mountApp(
     return options;
   }
   let game: Game | null = null;
+  let computerTimer: ReturnType<typeof setTimeout> | null = null;
+  let computerFailedRevision = -1;
+  const computerSeats = new Set<number>();
   const remote = appOptions.remote;
   let remoteDecision = remote?.snapshot.decisionId ?? null;
   let remoteBusy = false,
@@ -462,6 +466,8 @@ export function mountApp(
     actor = game?.turn,
   ) {
     if (!game) return;
+    if (!remote && isComputer(game, computerActor(game, actor ?? game.turn)))
+      return;
     if (remote) {
       void performOnline(command, revision ?? game.revision, accepted);
       return;
@@ -808,9 +814,19 @@ export function mountApp(
       (r) =>
         r.eligible && r.memberId !== state.you && r.voters.includes(state.you),
     );
-    return `<div class="online-status"><div class="online-status-line"><strong>${state.room.settings.format === "async" ? "Asynchronous" : "Live online"}</strong><span role="status">${remoteBusy ? "Saving…" : connectionMessage ? escape(connectionMessage) : "Connected · saved on the server"}</span>${button("Lobby", "go-lobby", "", false, "quiet")}</div>${state.actingFor !== null ? `<p class="warning">You are deciding on behalf of ${escape(state.game!.players[state.actingFor].name)}. Their resources and effects apply.</p>` : ""}${remote.pending ? `<p class="warning">The last action needs confirmation from the server. ${button("Retry last action", "online-retry", "", remoteBusy, "secondary")}</p>` : ""}${deadline}${clock?.warning && state.room.settings.format === "live" ? button("I'm still here", "online-present", "", remoteBusy, "secondary") : ""}${state.game?.phase !== "finished" && !you.forfeited ? `<div class="online-tools">${state.paused ? button("Resume table", "online-resume", "", remoteBusy, "secondary") : button(state.pauseVotes.includes(state.you) ? "Pause requested" : "Request table pause", "online-pause", "", remoteBusy || state.pauseVotes.includes(state.you), "quiet")}${button("Resign", "online-ask-resign", "", remoteBusy, "quiet")}</div>` : ""}${state.paused ? "<p>The table is paused. Inactivity and response clocks are frozen.</p>" : state.pauseVotes.length ? `<p>Pause agreement: ${state.pauseVotes.length} / ${state.room.members.filter((m) => !m.forfeited).length}.</p>` : ""}${removals.map((r) => `<p class="removal-vote">${escape(state.room.members.find((m) => m.id === r.memberId)!.name)} qualifies for idle removal. Remove: ${r.yes.length} / ${r.needed} · Reset: ${r.reset.length} / ${r.needed}. ${button("Review vote", "online-ask-remove", `data-member="${r.memberId}"`, remoteBusy, "secondary")}</p>`).join("")}<details class="recovery-key"><summary>Private seat recovery</summary><p>Keep this key private. It lets you resume this seat on another device.</p><input readonly aria-label="Private recovery key" value="${attrs(remote.recoveryKey)}"/>${button("Copy recovery key", "online-copy-key", "", false, "quiet")}</details></div>`;
+    return `<div class="online-status"><div class="online-status-line"><strong>${state.room.settings.format === "async" ? "Asynchronous" : "Live online"}</strong><span role="status">${remoteBusy ? "Saving…" : connectionMessage ? escape(connectionMessage) : "Connected · saved on the server"}</span>${button("Lobby", "go-lobby", "", false, "quiet")}</div>${state.actingFor !== null ? `<p class="warning">You are deciding on behalf of ${escape(state.game!.players[state.actingFor].name)}. Their resources and effects apply.</p>` : ""}${remote.pending ? `<p class="warning">The last action needs confirmation from the server. ${button("Retry last action", "online-retry", "", remoteBusy, "secondary")}</p>` : ""}${deadline}${clock?.warning && state.room.settings.format === "live" ? button("I'm still here", "online-present", "", remoteBusy, "secondary") : ""}${state.game?.phase !== "finished" && !you.forfeited ? `<div class="online-tools">${state.paused ? button("Resume table", "online-resume", "", remoteBusy, "secondary") : button(state.pauseVotes.includes(state.you) ? "Pause requested" : "Request table pause", "online-pause", "", remoteBusy || state.pauseVotes.includes(state.you), "quiet")}${button("Resign", "online-ask-resign", "", remoteBusy, "quiet")}</div>` : ""}${state.paused ? "<p>The table is paused. Inactivity and response clocks are frozen.</p>" : state.pauseVotes.length ? `<p>Pause agreement: ${state.pauseVotes.length} / ${state.room.members.filter((m) => !m.computer && !m.forfeited).length}.</p>` : ""}${removals.map((r) => `<p class="removal-vote">${escape(state.room.members.find((m) => m.id === r.memberId)!.name)} qualifies for idle removal. Remove: ${r.yes.length} / ${r.needed} · Reset: ${r.reset.length} / ${r.needed}. ${button("Review vote", "online-ask-remove", `data-member="${r.memberId}"`, remoteBusy, "secondary")}</p>`).join("")}<details class="recovery-key"><summary>Private seat recovery</summary><p>Keep this key private. It lets you resume this seat on another device.</p><input readonly aria-label="Private recovery key" value="${attrs(remote.recoveryKey)}"/>${button("Copy recovery key", "online-copy-key", "", false, "quiet")}</details></div>`;
   }
   function start() {
+    computerFailedRevision = -1;
+    if (
+      Array.from({ length: count }, (_, id) => id).every((id) =>
+        computerSeats.has(id),
+      )
+    ) {
+      error = "Keep at least one Human player in the expedition.";
+      render();
+      return;
+    }
     privatePeek = false;
     privateBidder = null;
     bidAmount = 0;
@@ -821,6 +837,9 @@ export function mountApp(
       scenario: "standard",
       events: eventMode,
       eventBatch: "standard",
+      ...([...computerSeats].some((id) => id < count)
+        ? { computerPlayers: [...computerSeats].filter((id) => id < count) }
+        : {}),
     });
     selected = null;
     draft = freshDraft();
@@ -832,6 +851,7 @@ export function mountApp(
     render();
   }
   function resume() {
+    computerFailedRevision = -1;
     try {
       const raw = read(STORAGE_KEY);
       if (!raw) throw Error("No saved game is available.");
@@ -902,6 +922,8 @@ export function mountApp(
     }[g.phase];
   }
   function instruction(g: Game) {
+    if (localComputerTurn(g))
+      return `${player(g).name} is choosing their move.`;
     const sim = remote?.snapshot.simultaneous;
     if (
       sim &&
@@ -1025,7 +1047,7 @@ export function mountApp(
       .slice(0, count)
       .map(
         (name, i) =>
-          `<label>${rocket(i, 23)}<span class="sr-only">Player ${i + 1} name</span><input maxlength="24" name="name-${i}" data-name="${i}" value="${attrs(name)}" aria-label="Player ${i + 1} name"/></label>`,
+          `<div class="player-setup-seat"><label>${rocket(i, 23)}<span class="sr-only">Player ${i + 1} name</span><input maxlength="24" name="name-${i}" data-name="${i}" value="${attrs(name)}" aria-label="Player ${i + 1} name"/></label><label><span class="sr-only">Player ${i + 1} type</span><select data-controller="${i}" aria-label="Player ${i + 1} type"><option value="human" ${!computerSeats.has(i) ? "selected" : ""}>Human</option><option value="computer" ${computerSeats.has(i) ? "selected" : ""}>Computer</option></select></label></div>`,
       )
       .join(
         "",
@@ -1712,6 +1734,7 @@ export function mountApp(
     return `<aside class="tech-effect-preview" aria-label="Tech effects for this action"><strong>Tech effects</strong>${before.length ? `<p><strong>Before this action:</strong> ${names(before)}.</p>` : ""}${after.length ? `<p><strong>After this action:</strong> ${names(after)}.</p>` : ""}${nested.size ? `<p><strong>Through free actions:</strong> ${names(nested)}.</p>` : ""}<p>These effects still trigger if the main action is empty. Free actions use no additional token or action slot.</p></aside>`;
   }
   function foresightControl(g: Game) {
+    if (localComputerTurn(g)) return "";
     if (
       remote &&
       (!remote.snapshot.canAct || remote.snapshot.actingFor !== null)
@@ -1732,6 +1755,7 @@ export function mountApp(
     }</div>`;
   }
   function flexibleControl(g: Game, owner = g.turn) {
+    if (localComputerTurn(g)) return "";
     if (remote && !remote.snapshot.canAct) return "";
     if (g.phase === "finished" || !hasTech(g, owner, "flexible-economy"))
       return "";
@@ -2804,11 +2828,14 @@ export function mountApp(
     if (
       game?.pending?.kind === "reserve" &&
       reserveWarningOpen &&
+      !localComputerTurn(game) &&
       (!remote || remote.snapshot.canAct)
     )
       return reserveRecoveryModal(game, game.pending);
     const reserve =
-      game && (!remote || remote.snapshot.canAct) ? reserveNotice(game) : null;
+      game && !localComputerTurn(game) && (!remote || remote.snapshot.canAct)
+        ? reserveNotice(game)
+        : null;
     if (reserve)
       return `<div class="modal-scrim"><section class="modal reserve-notice" role="dialog" aria-modal="true" aria-label="${escape(reserve.title)}"><h2>${escape(reserve.title)}</h2>${reserve.messages.map((m) => `<p>${escape(m)}</p>`).join("")}<p>Confirm this committed outcome to continue. Committed moves and hidden reveals cannot be undone.</p>${button("Confirm outcome", "acknowledge", "", false, "primary")}</section></div>`;
 
@@ -2838,9 +2865,45 @@ export function mountApp(
         ...g.players.slice(g.first),
         ...g.players.slice(0, g.first),
       ];
-    return `<section id="status-box" class="status-box" tabindex="-1" aria-label="Status Box"><div class="status-overview"><h2 class="status-title"><button data-action="to-status">Status Box<span class="shortcut-hint"> (S)</span></button></h2><div class="eyebrow status-phase">${phaseLabel(g)}</div><div class="turn-bar" tabindex="-1" aria-live="polite">${badge(p.style, p.name)}<span class="turn-instruction">${escape(instruction(g))}</span></div>${foresightControl(g)}<div class="status-supply resource-pills"><span><small>Reserve</small><strong>${p.reserve}</strong></span><span><small>Credits</small><strong>${p.credits}</strong></span></div>${flexibleControl(g)}<details class="player-roster" ${rosterOpen ? "open" : ""}><summary>Players & supply</summary><ul>${orderedPlayers.map((other) => `<li data-player="${other.id}">${badge(other.style, other.name)}${other.forfeited ? "<span class=forfeited-label>Forfeited</span>" : ""}<span>${other.reserve} Reserve</span><span>${other.credits} Credits</span><span>${other.techs.length} Techs</span><strong>${scores.find((s) => s.player === other.id)!.total} points${g.phase === "finished" ? "" : " currently"}</strong><span>${other.used.length}/4 slots used · ${other.investedActions.length} Invested${other.freeInvestments.length ? ` (+${other.freeInvestments.length} from free actions)` : ""}</span></li>`).join("")}</ul></details>${activeEventSummary(g)}${g.players.length >= 4 && g.initialEventCards === 10 ? '<p class="legacy-event-setup">Saved ten-card test game: its original deck and six-round schedule are preserved. Start a new game for the eight-card setup.</p>' : ""}${economyTracker(g)}</div><div class="status-decision">${error ? `<div class="error" role="alert">${escape(error)}</div>` : ""}<details class="since-last-turn"><summary>Since your last turn</summary>${history.length ? `<ol>${history.map((l) => `<li data-log-revision="${l.revision}"><span>Round ${l.round}</span> ${l.player === null ? "" : `<strong>${escape(player(g, l.player).name)}:</strong> `}${escape(l.text)}</li>`).join("")}</ol>` : "<p>No actions have happened since your previous decision.</p>"}</details>${inspector(g)}${g.phase === "plan" && hasTech(g, g.turn, "strategic-stall") ? `<div class="stall-choice">${button("Pass once · Strategic Stall", "plan-pass", "", player(g).stalledRound === g.round, "secondary")}</div>` : ""}</div></section>`;
+    return `<section id="status-box" class="status-box" tabindex="-1" aria-label="Status Box"><div class="status-overview"><h2 class="status-title"><button data-action="to-status">Status Box<span class="shortcut-hint"> (S)</span></button></h2><div class="eyebrow status-phase">${phaseLabel(g)}</div><div class="turn-bar" tabindex="-1" aria-live="polite">${badge(p.style, p.name)}<span class="turn-instruction">${escape(instruction(g))}</span></div>${foresightControl(g)}<div class="status-supply resource-pills"><span><small>Reserve</small><strong>${p.reserve}</strong></span><span><small>Credits</small><strong>${p.credits}</strong></span></div>${flexibleControl(g)}<details class="player-roster" ${rosterOpen ? "open" : ""}><summary>Players & supply</summary><ul>${orderedPlayers.map((other) => `<li data-player="${other.id}">${badge(other.style, other.name)}${isComputer(g, other.id) ? "<span>Computer</span>" : ""}${other.forfeited ? "<span class=forfeited-label>Forfeited</span>" : ""}<span>${other.reserve} Reserve</span><span>${other.credits} Credits</span><span>${other.techs.length} Techs</span><strong>${scores.find((s) => s.player === other.id)!.total} points${g.phase === "finished" ? "" : " currently"}</strong><span>${other.used.length}/4 slots used · ${other.investedActions.length} Invested${other.freeInvestments.length ? ` (+${other.freeInvestments.length} from free actions)` : ""}</span></li>`).join("")}</ul></details>${activeEventSummary(g)}${g.players.length >= 4 && g.initialEventCards === 10 ? '<p class="legacy-event-setup">Saved ten-card test game: its original deck and six-round schedule are preserved. Start a new game for the eight-card setup.</p>' : ""}${economyTracker(g)}</div><div class="status-decision">${error ? `<div class="error" role="alert">${escape(error)}</div>` : ""}<details class="since-last-turn"><summary>Since your last turn</summary>${history.length ? `<ol>${history.map((l) => `<li data-log-revision="${l.revision}"><span>Round ${l.round}</span> ${l.player === null ? "" : `<strong>${escape(player(g, l.player).name)}:</strong> `}${escape(l.text)}</li>`).join("")}</ol>` : "<p>No actions have happened since your previous decision.</p>"}</details>${localComputerTurn(g) ? '<p role="status" class="computer-thinking">Computer is deciding…</p>' : inspector(g)}${g.phase === "plan" && hasTech(g, g.turn, "strategic-stall") ? `<div class="stall-choice">${button("Pass once · Strategic Stall", "plan-pass", "", player(g).stalledRound === g.round, "secondary")}</div>` : ""}</div></section>`;
   }
 
+  function localComputerTurn(g: Game | null = game): boolean {
+    return Boolean(
+      !remote &&
+      g &&
+      g.phase !== "finished" &&
+      isComputer(g, computerActor(g, g.turn)),
+    );
+  }
+  function scheduleComputer() {
+    if (
+      !game ||
+      !localComputerTurn() ||
+      computerTimer ||
+      computerFailedRevision === game.revision
+    )
+      return;
+    const base = game;
+    computerTimer = setTimeout(() => {
+      computerTimer = null;
+      if (destroyed) return;
+      if (game !== base) {
+        scheduleComputer();
+        return;
+      }
+      try {
+        const move = computerMove(base, base.turn);
+        if (!move) return;
+        const next = applyCommand(base, move.owner, move.command);
+        acceptGame(next, move.command, base, localComputerTurn(next));
+      } catch (cause) {
+        computerFailedRevision = base.revision;
+        error = `Computer decision could not complete: ${cause instanceof Error ? cause.message : "unknown error"}. Export the game record to report this.`;
+        render();
+      }
+    }, 180);
+  }
   function render() {
     if (destroyed) return;
     disclosures?.capture(root);
@@ -2964,6 +3027,7 @@ export function mountApp(
         results.focus({ preventScroll: true });
       }
     } else if (game?.phase !== "finished") displayedFinishedGame = null;
+    scheduleComputer();
     const modal = root.querySelector<HTMLElement>(".modal");
     if (modal && !modal.contains(root.ownerDocument.activeElement))
       modal
@@ -3930,6 +3994,16 @@ export function mountApp(
       names[Number(el.dataset.name)] = el.value;
       return;
     }
+    if (el.dataset.controller !== undefined) {
+      const id = Number(el.dataset.controller);
+      if (el.value === "computer") computerSeats.add(id);
+      else computerSeats.delete(id);
+      if (/^(Player|Computer) \d+$/.test(names[id]))
+        names[id] =
+          `${el.value === "computer" ? "Computer" : "Player"} ${id + 1}`;
+      render();
+      return;
+    }
     if (el.id === "map-code") {
       mapCode = el.value;
       return;
@@ -4591,6 +4665,7 @@ export function mountApp(
     getView: () => view,
     setGame: (value: Game) => {
       assertInvariants(value);
+      computerFailedRevision = -1;
       previewCache = new WeakMap();
       featureCache = new WeakMap();
       game = value;
@@ -4623,6 +4698,7 @@ export function mountApp(
     destroy: () => {
       community.destroy();
       destroyed = true;
+      if (computerTimer) clearTimeout(computerTimer);
       cancelPlacement();
       root.ownerDocument.defaultView?.removeEventListener(
         "resize",

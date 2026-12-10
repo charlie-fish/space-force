@@ -292,6 +292,8 @@ export interface Simultaneous {
   insurance: number[];
 }
 export interface GameConfig {
+  /** Optional seat controllers; absent on existing, entirely human games. */
+  computerPlayers?: number[];
   actionMode?: "normal" | "simultaneous";
   techPreset:
     | "family"

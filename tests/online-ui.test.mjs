@@ -71,6 +71,56 @@ function browser(base, options = {}) {
     },
   };
 }
+for (const format of ["live", "async"])
+  test(`${format} lobby creates, labels and starts computer seats from its setup controls`, async () => {
+    const s = await server(),
+      a = browser(s.base);
+    try {
+      await a.app.ready;
+      a.click(`[data-lobby-action="mode"][data-mode="${format}"]`);
+      await eventually(
+        () => !a.root.querySelector("#create-room button.primary").disabled,
+      );
+      assert.equal(
+        a.root.querySelector('[data-room-setting="computers"]').value,
+        "0",
+      );
+      a.input('#create-room [data-lobby-field="name"]', "Charlie");
+      a.input('[data-room-setting="capacity"]', "2", "change");
+      assert.equal(
+        a.root.querySelector('[data-room-setting="computers"]').options.length,
+        2,
+      );
+      a.input('[data-room-setting="computers"]', "1", "change");
+      a.submit("#create-room");
+      await eventually(() => a.app.getSession());
+      assert.match(
+        a.root.querySelector(".waiting-players").textContent,
+        /Computer.*Server controlled/,
+      );
+      a.click('[data-lobby-action="ready"]');
+      await eventually(() =>
+        a.app.getSession().snapshot.room.members.every((m) => m.ready),
+      );
+      a.click('[data-lobby-action="start"]');
+      await eventually(() => a.app.getGameApp()?.getGame());
+      const session = a.app.getSession();
+      session.stop();
+      const game = a.app.getGameApp().getGame();
+      assert.deepEqual(game.config.computerPlayers, [1]);
+      const home = game.systems.find((s) => s.planets.some((p) => p.home));
+      await session.submit({ type: "home", system: home.id }, game.revision, {
+        intent: true,
+        reserve: true,
+      });
+      assert.equal(session.snapshot.game.phase, "plan");
+      assert.equal(session.snapshot.game.turn, 0);
+    } finally {
+      a.close();
+      await s.close();
+    }
+  });
+
 async function startTwo(a, b, format = "live", actionMode = "normal") {
   await Promise.all([a.app.ready, b.app.ready]);
   a.click(`[data-lobby-action="mode"][data-mode="${format}"]`);
@@ -459,8 +509,14 @@ test("Foresight is private to its current owner and disappears from their UI whe
     await b.app.getSession().refresh();
     a.click('[data-action="show-peek"]');
     assert.equal(a.root.querySelectorAll(".foresight-cards figure").length, 2);
-    assert.doesNotMatch(a.root.querySelector(".foresight-inline").textContent, /passing the device|Private peek for Player 1/);
-    assert.match(a.root.querySelector(".foresight-inline").textContent, /Only you can see these Events/);
+    assert.doesNotMatch(
+      a.root.querySelector(".foresight-inline").textContent,
+      /passing the device|Private peek for Player 1/,
+    );
+    assert.match(
+      a.root.querySelector(".foresight-inline").textContent,
+      /Only you can see these Events/,
+    );
     assert.equal(b.root.querySelector(".foresight-inline"), null);
     assert.deepEqual(b.app.getSession().snapshot.peek, []);
     await a.app.getSession().submit(

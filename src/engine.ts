@@ -3525,6 +3525,16 @@ export function assertInvariants(g: Game) {
           ))),
     "Invalid game setup variables.",
   );
+  if (g.config.computerPlayers !== undefined)
+    requireRule(
+      Array.isArray(g.config.computerPlayers) &&
+        new Set(g.config.computerPlayers).size ===
+          g.config.computerPlayers.length &&
+        g.config.computerPlayers.every(
+          (id) => Number.isInteger(id) && id >= 0 && id < g.players.length,
+        ),
+      "Choose valid, distinct computer-controlled seats.",
+    );
   requireRule(
     g.market.length >= 10 &&
       g.market.length <= 30 &&

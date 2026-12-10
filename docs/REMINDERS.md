@@ -21,6 +21,9 @@ Review priorities and next steps: [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md).
 
 ## Project work to retain
 
+- [x] Add optional computer opponents for local pass-and-play and live/asynchronous online play, with both online action modes and preserved human-only defaults. See [computer players](COMPUTER_PLAYERS.md).
+- [ ] Designer-playtest computer strength, tactical choices and readability on desktop and phone; this first strategy has no calibrated difficulty levels.
+
 - [x] Save major local milestone v1.0.0: safe rules-query/layout efficiency improvements, unchanged functionality, older-save compatibility and a versioned release archive. See [the milestone guide](PLAYTEST_CHANGES_1.0.md).
 - [x] Add [Apple iOS/iPadOS and Android apps](MOBILE_APPS.md) to the specification with shared-service cross-play and a separate delivery milestone.
 - [x] Implement v1.1 live and asynchronous normal-turn multiplayer: public/private rooms, protected seats, durable/private state, recovery and confirmed dropout handling. See [online play](ONLINE_PLAY.md).

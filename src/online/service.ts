@@ -11,6 +11,7 @@ import {
   revealsHiddenInformation,
 } from "../intent.js";
 import type { Command, Game } from "../types.js";
+import { COMPUTER_VERSION, computerActor, computerMove } from "../computer.js";
 import {
   actionView,
   attackWaitingFor,
@@ -84,6 +85,13 @@ function settings(value: unknown): RoomSettings {
     "Choose 2–7 seats.",
   );
   requireApi(
+    v.computers === undefined ||
+      (Number.isInteger(v.computers) &&
+        v.computers >= 0 &&
+        v.computers < v.capacity!),
+    "Choose computer seats within capacity and keep at least one human seat.",
+  );
+  requireApi(
     v.visibility === "public" || v.visibility === "private",
     "Choose public or private.",
   );
@@ -116,6 +124,7 @@ function settings(value: unknown): RoomSettings {
     "Grace periods must be 1–72 hours.",
   );
   return {
+    ...(v.computers ? { computers: v.computers } : {}),
     capacity: v.capacity!,
     visibility: v.visibility,
     format: v.format,
@@ -170,6 +179,7 @@ function syncClocks(room: RoomRecord, now: number) {
     for (const owner of decisionOwners(room.game)) {
       const actor = decisionActor(room.game, owner),
         member = room.members.find((m) => m.playerId === actor)!;
+      if (member.computer) continue;
       // A delegate may also own an independent action. Time the decision shown first.
       if (next[member.id]) continue;
       const key = decisionKey(room.game, owner);
@@ -299,6 +309,7 @@ function decisionAccess(room: RoomRecord, member: Member) {
     owner,
     canAct:
       owner !== undefined &&
+      !member.computer &&
       room.pause.since === null &&
       !isForfeited(room, member),
   };
@@ -316,13 +327,15 @@ function summary(
     status: room.status,
     settings: { ...room.settings },
     members: room.members.map((m) => ({
+      ...(m.computer ? { computer: true } : {}),
       id: m.id,
       name: m.name,
       style: m.style,
       ready: m.ready,
       playerId: m.playerId,
       forfeited: isForfeited(room, m),
-      connected: now - (presences[m.id]?.seenAt ?? 0) < CONNECTED,
+      connected:
+        Boolean(m.computer) || now - (presences[m.id]?.seenAt ?? 0) < CONNECTED,
     })),
     createdAt: room.createdAt,
     updatedAt: room.updatedAt,
@@ -369,7 +382,9 @@ function removalStates(
 ): RemovalState[] {
   const turnClocks = clocks(room, presences, now),
     total = pauseTotal(room, now);
-  const active = room.members.filter((m) => !isForfeited(room, m));
+  const active = room.members.filter(
+    (m) => !m.computer && !isForfeited(room, m),
+  );
   const qualifies = (m: Member) => {
     if (room.status !== "playing" || room.pause.since !== null) return false;
     const clock = turnClocks.find((c) => c.memberId === m.id);
@@ -427,6 +442,76 @@ export class OnlineService {
     readonly now: () => number = Date.now,
     readonly application?: { version: string; commit: string },
   ) {}
+  private setComputers(room: RoomRecord) {
+    const humans = room.members.filter((m) => !m.computer),
+      existing = room.members.filter((m) => m.computer);
+    room.members = [
+      ...humans,
+      ...Array.from(
+        { length: room.settings.computers ?? 0 },
+        (_, i): Member =>
+          existing[i] ?? {
+            id: id(),
+            name: `Computer ${i + 1}`,
+            style: humans.length + i,
+            ready: true,
+            playerId: null,
+            computer: true,
+          },
+      ),
+    ];
+    room.members.forEach((m, i) => {
+      m.style = i;
+      if (m.computer) {
+        m.ready = true;
+        m.name = `Computer ${i - humans.length + 1}`;
+      }
+    });
+  }
+  /** Bounded, atomic server turns; concurrent requests never apply a computer move twice. */
+  async advanceComputers(initial: RoomRecord): Promise<RoomRecord> {
+    let room = initial;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      if (
+        room.status !== "playing" ||
+        room.pause.since !== null ||
+        !room.game?.config.computerPlayers?.length
+      )
+        return room;
+      const previous = room.version,
+        now = this.now();
+      let changed = false;
+      for (let step = 0; step < 16; step++) {
+        const move = computerMove(room.game);
+        if (!move) break;
+        room.game = stabilize(
+          applyCommand(room.game, move.owner, move.command),
+        );
+        room.audit.push({
+          at: now,
+          member:
+            room.members.find(
+              (m) => m.playerId === computerActor(room.game!, move.owner),
+            )?.id ?? null,
+          action: `Computer accepted ${move.command.type}`,
+          details: { strategy: COMPUTER_VERSION, owner: move.owner },
+        });
+        changed = true;
+      }
+      if (!changed) return room;
+      room.updatedAt = now;
+      room.status = room.game.phase === "finished" ? "finished" : "playing";
+      syncClocks(room, now);
+      if (await this.store.save(room, previous, id())) return room;
+      const latest = await this.store.get(room.id);
+      requireApi(latest, "Room not found.", 404);
+      room = latest;
+    }
+    throw new ApiError(
+      409,
+      "The table changed while the computer was deciding. Please refresh.",
+    );
+  }
   async resolveRoom(value: string): Promise<string> {
     if (/^[a-f0-9-]{36}$/.test(value)) return value;
     const code = normalizeCode(value);
@@ -628,14 +713,19 @@ export class OnlineService {
     const room = await this.store.get(roomId);
     requireApi(room, "Room not found.", 404);
     memberOf(room, memberId);
-    return this.state(await this.touch(room, memberId), memberId);
+    return this.state(
+      await this.advanceComputers(await this.touch(room, memberId)),
+      memberId,
+    );
   }
   /** Keep the heartbeat and deadlines current, but project private state only when changed. */
   async update(roomId: string, memberId: string, previousTag: string | null) {
     const stored = await this.store.get(roomId);
     requireApi(stored, "Room not found.", 404);
     memberOf(stored, memberId);
-    const room = await this.touch(stored, memberId),
+    const room = await this.advanceComputers(
+        await this.touch(stored, memberId),
+      ),
       now = this.now();
     const presence = await this.store.presences(room.id);
     syncClocks(room, now);
@@ -659,8 +749,10 @@ export class OnlineService {
   }
   /** Lobby-only status: no board projection, presence query or presence heartbeat. */
   async seatSummary(roomId: string, memberId: string) {
-    const room = await this.store.get(roomId);
-    requireApi(room, "Room not found.", 404);
+    const stored = await this.store.get(roomId);
+    requireApi(stored, "Room not found.", 404);
+    memberOf(stored, memberId);
+    const room = await this.advanceComputers(stored);
     const member = memberOf(room, memberId);
     return {
       room: room.id,
@@ -726,6 +818,7 @@ export class OnlineService {
       pause: { since: null, total: 0, votes: [] },
       audit: [{ at: now, member: member.id, action: "Room created" }],
     };
+    this.setComputers(room);
     try {
       await this.store.insert(room, hash, member.id);
     } catch (error) {
@@ -782,7 +875,9 @@ export class OnlineService {
         409,
       );
       const previous = room.version;
-      room.members.forEach((member) => (member.ready = false));
+      room.members.forEach(
+        (member) => (member.ready = Boolean(member.computer)),
+      );
       room.members.push({
         id: newMember,
         name: name(body.name),
@@ -817,6 +912,11 @@ export class OnlineService {
         previous = room.version,
         now = this.now();
       requireApi(
+        !member.computer,
+        "Computer seats are controlled by the server.",
+        403,
+      );
+      requireApi(
         room.status === "waiting",
         "Lobby changes are closed after the game starts.",
         409,
@@ -841,11 +941,14 @@ export class OnlineService {
             requested?.actionMode ?? room.settings.actionMode ?? "normal",
         });
         requireApi(
-          next.capacity >= room.members.length,
+          next.capacity >=
+            room.members.filter((m) => !m.computer).length +
+              (next.computers ?? 0),
           "There are more players than seats.",
         );
         room.settings = next;
-        room.members.forEach((m) => (m.ready = false));
+        this.setComputers(room);
+        room.members.forEach((m) => (m.ready = Boolean(m.computer)));
       } else if (action === "leave" || action === "remove-waiting") {
         const target = action === "leave" ? who : String(body.member);
         requireApi(
@@ -857,11 +960,15 @@ export class OnlineService {
         room.members = room.members.filter((m) => m.id !== target);
         room.members.forEach((m, i) => {
           m.style = i;
-          m.ready = false;
+          m.ready = Boolean(m.computer);
         });
-        if (room.host === target && room.members.length)
-          room.host = room.members[0].id;
-        if (!room.members.length) room.status = "finished";
+        const remainingHuman = room.members.find((m) => !m.computer);
+        if (room.host === target && remainingHuman)
+          room.host = remainingHuman.id;
+        if (!remainingHuman) room.status = "finished";
+        const computers = room.members.filter((m) => m.computer).length;
+        if (computers) room.settings.computers = computers;
+        else delete room.settings.computers;
         room.audit.push({
           at: now,
           member: who,
@@ -883,7 +990,8 @@ export class OnlineService {
           const presences = await this.store.presences(room.id);
           requireApi(
             room.members.every(
-              (m) => now - (presences[m.id]?.seenAt ?? 0) < CONNECTED,
+              (m) =>
+                m.computer || now - (presences[m.id]?.seenAt ?? 0) < CONNECTED,
             ),
             "Everyone must be connected to start a live game.",
             409,
@@ -896,7 +1004,16 @@ export class OnlineService {
           room.members.length,
           random[0],
           room.members.map((m) => m.name),
-          roomConfig(room.settings),
+          {
+            ...roomConfig(room.settings),
+            ...(room.members.some((m) => m.computer)
+              ? {
+                  computerPlayers: room.members
+                    .filter((m) => m.computer)
+                    .map((m) => m.playerId!),
+                }
+              : {}),
+          },
         );
         if (this.application) room.application = this.application;
         room.status = "playing";
@@ -909,7 +1026,9 @@ export class OnlineService {
       } else throw new ApiError(404, "Unknown lobby action.");
       room.updatedAt = now;
       if (await this.store.save(room, previous, id()))
-        return action === "leave" ? { left: true } : this.state(room, who);
+        return action === "leave"
+          ? { left: true }
+          : this.state(await this.advanceComputers(room), who);
     }
     throw new ApiError(409, "The room changed. Please try again.");
   }
@@ -934,6 +1053,11 @@ export class OnlineService {
         previous = room.version,
         g = room.game,
         now = this.now();
+      requireApi(
+        !member.computer,
+        "Computer seats are controlled by the server.",
+        403,
+      );
       syncClocks(room, now);
       requireApi(
         g && room.status !== "waiting",
@@ -1066,7 +1190,10 @@ export class OnlineService {
         })
       ) {
         return {
-          snapshot: await this.state(await this.touch(room, who, true), who),
+          snapshot: await this.state(
+            await this.advanceComputers(await this.touch(room, who, true)),
+            who,
+          ),
           accepted: request.id,
         };
       }
@@ -1088,6 +1215,11 @@ export class OnlineService {
       const member = memberOf(room, who),
         previous = room.version,
         now = this.now();
+      requireApi(
+        !member.computer,
+        "Computer seats are controlled by the server.",
+        403,
+      );
       requireApi(
         room.game && room.status === "playing",
         "This game is not active.",
@@ -1148,7 +1280,7 @@ export class OnlineService {
             room.pause.votes = [...new Set([...room.pause.votes, who])];
             if (
               room.members
-                .filter((m) => !isForfeited(room, m))
+                .filter((m) => !m.computer && !isForfeited(room, m))
                 .every((m) => room.pause.votes.includes(m.id))
             )
               room.pause.since = now;
@@ -1266,8 +1398,10 @@ export class OnlineService {
         );
         room.status = room.game.phase === "finished" ? "finished" : "playing";
         if (room.host === target.id) {
-          const nextHost = decisionActor(room.game, target.playerId);
-          room.host = room.members.find((m) => m.playerId === nextHost)!.id;
+          const nextHost = room.members.find(
+            (m) => !m.computer && !isForfeited(room, m),
+          );
+          if (nextHost) room.host = nextHost.id;
         }
         room.votes = {};
         room.resetVotes = {};
@@ -1284,7 +1418,7 @@ export class OnlineService {
       } else throw new ApiError(404, "Unknown game action.");
       room.updatedAt = now;
       if (await this.store.save(room, previous, id()))
-        return this.state(room, who);
+        return this.state(await this.advanceComputers(room), who);
     }
     throw new ApiError(409, "The room changed. Please try again.");
   }
