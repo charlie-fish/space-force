@@ -1,5 +1,6 @@
 import { performance } from "node:perf_hooks";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import {
   createGame,
   applyCommand,
@@ -10,12 +11,37 @@ import {
   computerDecisionOwner,
   COMPUTER_VERSION,
 } from "../work/compiled/computer.js";
-import { computerMove as baseline } from "../tests/fixtures/computer-v1.mjs";
+import { computerMove as baseline } from "../tests/fixtures/computer-v2.mjs";
+import { RELEASE_VERSION, ENGINE_VERSION } from "../work/compiled/version.js";
+
+const hashes = (paths) =>
+  Object.fromEntries(
+    paths.map((path) => [
+      path,
+      createHash("sha256")
+        .update(readFileSync(new URL(`../${path}`, import.meta.url)))
+        .digest("hex"),
+    ]),
+  );
+const provenance = {
+  application: RELEASE_VERSION,
+  engine: ENGINE_VERSION,
+  baselineCommit: "7d093be2e97f12666587ac34e82e978fd545561f",
+  sourceSHA256: hashes(["src/computer.ts", "src/computer-search.ts"]),
+  compiledSHA256: hashes([
+    "work/compiled/computer.js",
+    "work/compiled/computer-search.js",
+  ]),
+  baselineSHA256: hashes([
+    "tests/fixtures/computer-v2.mjs",
+    "tests/fixtures/computer-v2-search.mjs",
+  ]),
+};
 
 const heldout = process.argv.includes("--validation");
 const quick = process.argv.includes("--quick");
 // Validation maps are disjoint from the exploratory tuning maps, with every seat rotated.
-const seeds = heldout ? [5101, 6203, 7307, 8409] : [21, 37, 53];
+const seeds = heldout ? [13513, 14621, 15727, 16831] : [113, 227, 349];
 const counts = quick ? [2] : heldout ? [2, 3, 4, 7] : [2, 4];
 const cases = [];
 for (const count of counts)
@@ -30,7 +56,7 @@ for (const count of counts)
           techPreset: heldout
             ? ["random", "family", "cunning", "economic"][seeds.indexOf(seed)]
             : "random",
-          events: heldout && seed === 8409 ? "simpler" : "full",
+          events: heldout && seed === 16831 ? "simpler" : "full",
         });
 const results = [],
   times = [];
@@ -90,8 +116,9 @@ const groups = counts.map((count) => {
   };
 });
 const report = {
+  ...provenance,
   strategy: COMPUTER_VERSION,
-  baseline: "v2.1.0 strategy 1",
+  baseline: "v2.1.1 strategy 2",
   suite: heldout ? "validation" : "development",
   games: results.length,
   groups,

@@ -14,8 +14,11 @@ import {
   tech,
   credits,
   ships,
+  settlement,
   production,
+  scoreGame,
 } from "./helpers.mjs";
+import { computerMove as strategy2 } from "./fixtures/computer-v2.mjs";
 
 test("the stronger opponent wins a majority of seat-swapped fresh-map games against the frozen v2.1 strategy", () => {
   let wins = 0,
@@ -71,6 +74,36 @@ test("the auction strategy does not pay for a winning zero bid or exceed a publi
   assert.equal(computerMove(g).command.amount, 1);
   g.first = 1;
   assert.equal(computerMove(g).command.amount, 2);
+});
+
+test("strategy 3 beats the frozen strategy 2 across all seat-swapped development maps and both action modes", () => {
+  let wins = 0,
+    margin = 0,
+    games = 0;
+  for (const actionMode of ["normal", "simultaneous"])
+    for (const seed of [113, 227, 349])
+      for (const seat of [0, 1]) {
+        let g = createGame(2, seed, [], {
+          techPreset: "random",
+          events: "full",
+          scenario: "standard",
+          actionMode,
+          computerPlayers: [0, 1],
+        });
+        for (let n = 0; n < 2200 && g.phase !== "finished"; n++) {
+          const owner = computerDecisionOwner(g),
+            move = (owner === seat ? computerMove : strategy2)(g, owner);
+          g = applyCommand(g, owner, move.command);
+        }
+        assert.equal(g.phase, "finished");
+        assert.deepEqual(replayGame(g), g);
+        games++;
+        if (g.winners.includes(seat)) wins += 1 / g.winners.length;
+        margin += g.scores[seat].total - g.scores[1 - seat].total;
+      }
+  assert.equal(games, 12);
+  assert.ok(wins > games / 2, `${wins}/${games} win share against strategy 2`);
+  assert.ok(margin > 0, `Cumulative score margin ${margin}`);
 });
 
 test("the computer preserves an irreplaceable patrol rather than sacrifice it in an unfavourable exchange", () => {
@@ -137,4 +170,35 @@ test("final Investments become Credits once every legal system already has a pat
   assert.equal(move.command.credits, 3);
   assert.deepEqual(move.command.ships, {});
   applyCommand(g, move.owner, move.command);
+});
+
+test("an attack finishes a rival patrol and small settlement instead of spending sacrifices on an unfinished larger target", () => {
+  const g = fixture(),
+    s = g.systems[0];
+  g.config.computerPlayers = [0];
+  g.players[0].used = ["move", "settle", "produce"];
+  g.players[0].reserve += s.ships[0];
+  s.ships[0] = 0;
+  ships(g, s, 0, 3);
+  ships(g, s, 1, 2);
+  const counts = [3, 1, 2];
+  for (let i = 1; i < s.planets.length; i++)
+    settlement(
+      g,
+      s,
+      i,
+      1,
+      Math.min(s.planets[i].capacity, counts[(i - 1) % counts.length]),
+    );
+  const move = computerMove(g, 0),
+    old = strategy2(g, 0);
+  const next = applyCommand(g, 0, move.command),
+    baseline = applyCommand(g, 0, old.command);
+  const margin = (game) => {
+    const scores = scoreGame(game);
+    return scores[0].total - scores[1].total;
+  };
+  assert.ok(margin(next) > margin(baseline));
+  assert.ok(next.systems[0].ships[0] > 0, "Keep our own patrol");
+  assert.equal(next.systems[0].ships[1], 0);
 });

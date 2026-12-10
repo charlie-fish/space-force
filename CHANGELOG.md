@@ -1,5 +1,11 @@
 # Change log
 
+## 2.1.2 — 2026-12-10
+
+- Upgrade the computer to strategy 3: compare alternative movement, settlement and production plans across the remaining action slots, balance fleet growth against useful Tech purchases, and compare complete combat targets with incremental attacks.
+- Forecast the remaining work in interrupted Tech chains, allow for the public hidden-tile distribution using a fixed generic four-planet estimate, and reserve last-round Ships for Eminent Domain when useful. Hidden faces, deck order, other private choices and RNG remain masked; rules, resources, human controls and saved-game versions are unchanged.
+- Keep seven alternatives per search depth, deduplicate equivalent payloads, precompute the Tech-budget valuation and cache only immutable search nodes. Add hidden-information independence checks, strategy-2 save continuation and a frozen strategy-2 benchmark. See [computer opponents](docs/COMPUTER_PLAYERS.md).
+
 ## 2.1.1 — 2026-12-10
 
 - Upgrade the computer to strategy 2: search combinations of remaining action slots and planned systems, forecast productive action/Tech chains, save for useful Techs, bid according to Event value and public rival budgets, use Strategic Stall, and avoid unfavourable fleet sacrifices.
