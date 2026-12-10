@@ -1250,12 +1250,23 @@ test("older waiting rooms keep their agreed response window until the host choos
 test("landing and local play make no API requests; hidden lobbies defer directory refresh", async () => {
   const s = await server(),
     calls = [];
+  let firstDirectory = true;
   const b = browser(s.base, {
     fetcher: async (url, init) => {
       calls.push(String(url));
+      if (firstDirectory && String(url).endsWith("/rooms")) {
+        firstDirectory = false;
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
       return fetch(url, init);
     },
   });
+  let directoryComplete = false;
+  const refreshSeats = b.client.refreshSeats.bind(b.client);
+  b.client.refreshSeats = async (format) => {
+    await refreshSeats(format);
+    directoryComplete = true;
+  };
   try {
     await b.app.ready;
     assert.equal(calls.length, 0);
@@ -1267,6 +1278,10 @@ test("landing and local play make no API requests; hidden lobbies defer director
     await eventually(
       () => !b.root.querySelector("#create-room button").disabled,
     );
+    // Availability enables Create before the first directory cycle finishes.
+    // Finish that cycle before measuring a later visibility-triggered refresh.
+    await eventually(() => directoryComplete);
+    await new Promise((resolve) => setTimeout(resolve, 0));
     Object.defineProperty(b.dom.window.document, "visibilityState", {
       configurable: true,
       value: "hidden",

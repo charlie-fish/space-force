@@ -22,7 +22,8 @@ Review priorities and next steps: [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md).
 ## Project work to retain
 
 - [x] Add optional computer opponents for local pass-and-play and live/asynchronous online play, with both online action modes and preserved human-only defaults. See [computer players](COMPUTER_PLAYERS.md).
-- [ ] Designer-playtest computer strength, tactical choices and readability on desktop and phone; this first strategy has no calibrated difficulty levels.
+- [x] Upgrade to strategy 2 with joint round planning, useful Tech savings, improved bidding/combat/endgame decisions and a recorded 128-game comparison against the frozen first strategy.
+- [ ] Designer-playtest computer strength, tactical choices and readability on desktop and phone; difficulty against humans remains uncalibrated.
 
 - [x] Save major local milestone v1.0.0: safe rules-query/layout efficiency improvements, unchanged functionality, older-save compatibility and a versioned release archive. See [the milestone guide](PLAYTEST_CHANGES_1.0.md).
 - [x] Add [Apple iOS/iPadOS and Android apps](MOBILE_APPS.md) to the specification with shared-service cross-play and a separate delivery milestone.

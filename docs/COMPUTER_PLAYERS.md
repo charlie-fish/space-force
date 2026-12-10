@@ -1,6 +1,6 @@
 # Computer opponents
 
-Application v2.1.0 adds optional computer seats to the existing 2–7-player game. The game rules, engine version 1.4.0, schema 11 and existing human-only saves remain unchanged. Computers use ordinary recorded commands, so their moves appear in history, private administration, exports and replay.
+Application v2.1.1 upgrades the optional computer seats introduced in v2.1.0 to strategy 2. The game rules, engine version 1.4.0, schema 11 and existing human-only saves remain unchanged. Computers use ordinary recorded commands, so their moves appear in history, private administration, exports and replay. Existing computer games use the stronger strategy for future decisions; committed moves are preserved.
 
 ## Choose opponents
 
@@ -12,7 +12,9 @@ Human-only play is the default. This is a computer opponent playing the standard
 
 ## Strategy and privacy
 
-This first strategy uses deterministic scoring of expansion, planet coverage, production, fleets, attack casualties, investment, Tech value and Event benefits. It handles bids, revealed-system orientation, Explore decisions, all Tech acquisition decisions, nested action effects and Reserve recovery. It aims to provide a useful playtesting opponent; its difficulty is not calibrated against human players yet.
+Strategy 2 searches combinations of remaining action slots and systems, instead of scoring each token placement independently. It can plan production, movement and settlement together, account for Tech action chains, save Credits for useful Techs, bid within public rival budgets, use Strategic Stall, preserve valuable patrols and stop an attack before unnecessary sacrifices. Final-round production and Investment allocation value Credits and scoring opportunities rather than unusable future expansion.
+
+The deterministic search forecasts up to four actions and retains five alternatives at each depth. Forecasts are estimates, not executions of the real engine. Unknown systems use a fixed conservative expectation; their actual hidden designs and Explore outcomes never enter the forecast. Movement topology is reused within a search, only the best alternatives remain in memory, and the authoritative engine still handles reveals and validates the chosen command. Human playing strength is not yet calibrated.
 
 There are no external AI services, model downloads, new runtime dependencies or AI API charges. Strategy receives a separate observation: hidden system designs/planets/rotations, face-down Explore outcomes, other sealed bid amounts, opponents' secret simultaneous choices, the random seed/state and unrevealed Event order are masked. Foresight exposes only the next two Events to its actual owner. The authoritative engine still validates and records the resulting command.
 
@@ -27,3 +29,18 @@ A table pause stops automatic online moves. Computers do not request pauses, vot
 ## Validation
 
 Coverage includes complete 2–7-seat games in both action modes, save/restore and exact replay, full live/async service games without a second browser, all 30 Event resolutions, all Tech acquisition decisions, the five-Tech action chain, Reserve recovery, hidden-information masking, room settings/security, pause and concurrent-update behaviour, and local automatic turns. Historical game checkpoints and the existing human-player suite remain the regression baseline. Broader strength tuning and real-device playtesting remain useful follow-up work.
+
+## Comparison with strategy 1
+
+The [recorded validation run](../tests/fixtures/computer-v2-validation.json) contains 128 synthetic matches on maps separate from the exploratory tuning maps. Each table contains one strategy-2 seat against strategy-1 seats, rotating the stronger seat through every position. Both action modes, Random/Family/Cunning/Economic Techs and Random/No Events are included. Joint victories split the win share. Every final state was replayed exactly. These are comparisons with the previous computer, not promises of performance against human players.
+
+| Players | Games | Strategy-2 win share | Win rate | Mean score margin over strongest rival |
+| --- | --- | --- | --- | --- |
+| 2 | 16 | 14 | 87.5% | +4.13 |
+| 3 | 24 | 20 | 83.3% | +1.96 |
+| 4 | 32 | 20.5 | 64.1% | +1.94 |
+| 7 | 56 | 42 | 75.0% | +1.89 |
+
+Mean strategy decision time in that run was about 2.9 ms, with a 95th percentile of 16.2 ms on the development machine. These measurements include simple decisions as well as searches and do not establish production CPU limits or a phone performance guarantee. The search remains bounded and uses no external service.
+
+Reproduce the full comparison after compiling with `npm run server:build`, then run `node scripts/benchmark-computer.mjs --validation --quiet`. Results are written under ignored `work/`; no live game service or player data is used. A smaller paired-map strength regression and concrete bidding/combat/Stall/final-round checks run in the standard test suite. The frozen previous opponent is test-only and is not shipped to browsers.

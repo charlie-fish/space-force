@@ -1,0 +1,696 @@
+// Frozen v2.1.0 strategy from e3f80d877b7fb3a768aa0bd997442e1868e2168c; test-only benchmark opponent.
+import { CARD_MAP } from "../../work/compiled/content.js";
+import { activePlayerIds, attackCost, attackTargetAllowed, availableSystems, blackHoles, canMove, canPlan, canSoylent, eligibleTokens, eventTechOptions, featureOptions, forcedInvestment, hasTech, isFinalRound, patrolBlocks, player, production, prophecyOptions, purchaseCost, purchaseReason, reinforceCount, sabotageTargets, scoreGame, settlementSpace, system, } from "../../work/compiled/engine.js";
+import { ACTION_ORDER, actionView, simultaneousOwners, } from "../../work/compiled/simultaneous.js";
+/** Independent of the rules version: committed computer commands replay normally. */
+export const COMPUTER_VERSION = 1;
+export const isComputer = (g, id) => g.config.computerPlayers?.includes(id) ?? false;
+const sum = (xs) => xs.reduce((a, b) => a + b, 0);
+const total = (values = {}) => sum(Object.values(values));
+const ranked = (xs, value) => xs
+    .map((item, index) => ({ item, index, value: value(item) }))
+    .sort((a, b) => b.value - a.value || a.index - b.index)
+    .map((x) => x.item);
+export function computerActor(g, owner) {
+    for (let n = 0; n < g.players.length; n++) {
+        const id = (owner + n) % g.players.length;
+        if (!g.players[id].forfeited)
+            return id;
+    }
+    throw Error("No active player can make this decision.");
+}
+export function computerDecisionOwner(g) {
+    if (g.phase === "finished" || !g.config.computerPlayers?.length)
+        return null;
+    const owners = g.simultaneous
+        ? simultaneousOwners(g)
+        : g.pending?.kind === "bid"
+            ? activePlayerIds(g).filter((id) => g.auction.bids[id] === null)
+            : [g.turn];
+    return owners.find((owner) => isComputer(g, computerActor(g, owner))) ?? null;
+}
+/** Only public state and this seat's own information cross the strategy boundary. */
+export function computerObservation(game, owner) {
+    const g = actionView(game, owner), s = g.simultaneous;
+    return {
+        ...g,
+        turn: owner,
+        seed: 0,
+        rng: 0,
+        commands: [],
+        log: [],
+        events: g.events.map((card, index) => hasTech(g, owner, "foresight") && index < 2 ? card : "hidden"),
+        exploreBag: g.exploreBag.map(() => "credit1"),
+        players: g.players.map((p) => ({
+            ...p,
+            techs: p.techs.slice(),
+            used: p.used.slice(),
+        })),
+        systems: g.systems.map((s) => ({
+            ...s,
+            template: s.revealed ? s.template : "hidden",
+            rotation: s.revealed ? s.rotation : 0,
+            extraHoles: s.revealed ? s.extraHoles : 0,
+            extraWarp: s.revealed && s.extraWarp,
+            ships: s.ships.slice(),
+            tokens: s.tokens.slice(),
+            extraEdges: s.extraEdges.slice(),
+            planets: s.revealed
+                ? s.planets.map((p) => ({
+                    ...p,
+                    owners: p.owners.slice(),
+                    explore: p.exploreFaceUp ? p.explore : p.explore ? "credit1" : null,
+                }))
+                : [],
+        })),
+        auction: g.auction
+            ? {
+                ...g.auction,
+                bids: g.auction.bids.map((bid, id) => g.pending?.kind === "bid" && id !== owner
+                    ? bid === null
+                        ? null
+                        : 0
+                    : bid),
+            }
+            : null,
+        ...(s
+            ? {
+                simultaneous: {
+                    ...s,
+                    choices: s.stage === "choose" || s.stage === "insurance"
+                        ? s.choices[owner]
+                            ? { [owner]: { ...s.choices[owner] } }
+                            : {}
+                        : Object.fromEntries(Object.entries(s.choices).map(([id, c]) => [id, { ...c }])),
+                    frames: s.frames[owner] ? { [owner]: { ...s.frames[owner] } } : {},
+                },
+            }
+            : {}),
+    };
+}
+function expansion(g, s) {
+    if (!s.revealed)
+        return 3.4;
+    return sum(s.planets.map((p) => p.blocked
+        ? 0
+        : (p.owners[g.turn] ? 0.35 : 1.5) * Math.min(1, settlementSpace(g, p))));
+}
+function fleetValue(g, s) {
+    const n = s.ships[g.turn];
+    return (expansion(g, s) / (n + 1) +
+        g.systems
+            .filter((to) => canMove(g, g.turn, s, to))
+            .reduce((best, to) => Math.max(best, expansion(g, to) / (n + 2)), 0) +
+        (n ? 0 : 1.3));
+}
+function planetValue(g, p) {
+    return ((p.owners[g.turn] ? 0.4 : 3) +
+        (p.explore ? 0.35 : 0) +
+        (sum(p.owners) + 1 >= p.capacity ? 0.7 : 0) -
+        p.capacity * 0.015);
+}
+function moveChoices(g, to, allowed) {
+    const own = g.turn, sources = {};
+    let wanted = Math.max(1, Math.ceil(expansion(g, to)) +
+        (to.revealed ? blackHoles(to) : 0) +
+        1 -
+        to.ships[own]);
+    const origins = ranked(g.systems.filter((from) => from.ships[own] > 0 &&
+        (!allowed || allowed.includes(from.id)) &&
+        canMove(g, own, from, to)), (s) => s.ships[own] - fleetValue(g, s));
+    for (const from of origins) {
+        const keep = from.ships[own] > 1 ? 1 : 0;
+        const n = Math.min(wanted, from.ships[own] - keep);
+        if (n > 0) {
+            sources[from.id] = n;
+            wanted -= n;
+        }
+    }
+    return {
+        sources,
+        ...(!to.revealed && total(sources) ? { reveal: true } : {}),
+    };
+}
+function settleChoices(g, s) {
+    const placements = {}, replacements = {};
+    let left = s.ships[g.turn];
+    const planets = ranked(s.planets.filter((p) => settlementSpace(g, p) > 0), (p) => planetValue(g, p));
+    for (const p of planets)
+        if (left && !p.owners[g.turn]) {
+            placements[p.id] = 1;
+            left--;
+        }
+    for (const p of planets) {
+        const n = Math.min(Math.max(0, left - 1), settlementSpace(g, p) - (placements[p.id] ?? 0));
+        if (n) {
+            placements[p.id] = (placements[p.id] ?? 0) + n;
+            left -= n;
+        }
+    }
+    if (canSoylent(g, s, g.turn, placements))
+        for (const p of ranked(s.planets, (p) => (p.owners[g.turn] ? 0 : 2)))
+            for (const other of g.players.filter((p) => p.id !== g.turn)) {
+                const n = Math.min(left, p.owners[other.id]);
+                if (n) {
+                    (replacements[p.id] ??= {})[other.id] = n;
+                    left -= n;
+                }
+            }
+    return {
+        settlements: placements,
+        ...(Object.keys(replacements).length ? { replacements } : {}),
+    };
+}
+function attackChoices(g, s) {
+    const payload = { sacrifice: 0, ships: {}, settlements: {} };
+    const budget = s.ships[g.turn];
+    const scores = scoreGame(g), ownScore = scores[g.turn].total;
+    for (let n = 0; n < 280 && budget; n++) {
+        const candidates = [];
+        const ships = total(payload.ships), settlements = sum(Object.values(payload.settlements).map(total));
+        for (const p of g.players.filter((p) => p.id !== g.turn)) {
+            const pressure = 0.7 + Math.max(0, scores[p.id].total - ownScore) * 0.04;
+            if (attackTargetAllowed(g, g.turn, p.id, "ships") &&
+                (payload.ships[p.id] ?? 0) < s.ships[p.id]) {
+                const cost = attackCost(g, ships + 1, settlements);
+                candidates.push({
+                    owner: p.id,
+                    cost,
+                    score: pressure *
+                        (0.28 +
+                            ((payload.ships[p.id] ?? 0) + 1 === s.ships[p.id] ? 0.9 : 0)),
+                });
+            }
+            if (!attackTargetAllowed(g, g.turn, p.id, "settlements") ||
+                patrolBlocks(g, s, p.id, payload.ships[p.id] ?? 0))
+                continue;
+            for (const planet of s.planets)
+                if (!planet.owners[g.turn] &&
+                    (payload.settlements[planet.id]?.[p.id] ?? 0) < planet.owners[p.id]) {
+                    const cost = attackCost(g, ships, settlements + 1);
+                    candidates.push({
+                        owner: p.id,
+                        planet: planet.id,
+                        cost,
+                        score: pressure *
+                            (0.55 +
+                                ((payload.settlements[planet.id]?.[p.id] ?? 0) + 1 ===
+                                    planet.owners[p.id]
+                                    ? 1.25
+                                    : 0)),
+                    });
+                }
+        }
+        const best = ranked(candidates.filter((c) => c.cost <= budget), (c) => c.score -
+            (c.cost - payload.sacrifice) * 0.18 -
+            (c.cost === budget && c.cost > payload.sacrifice ? 0.8 : 0))[0];
+        if (!best)
+            break;
+        if (best.planet)
+            (payload.settlements[best.planet] ??= {})[best.owner] =
+                (payload.settlements[best.planet]?.[best.owner] ?? 0) + 1;
+        else
+            payload.ships[best.owner] = (payload.ships[best.owner] ?? 0) + 1;
+        payload.sacrifice = best.cost;
+    }
+    return payload;
+}
+function actionChoices(g, s, action) {
+    if (forcedInvestment(g, action))
+        return { invest: true };
+    if (action === "move")
+        return moveChoices(g, s);
+    if (action === "settle")
+        return settleChoices(g, s);
+    if (action === "attack")
+        return { attack: attackChoices(g, s) };
+    const p = player(g), output = Math.min(p.reserve, production(g, s));
+    const goal = isFinalRound(g) ? 3 : 6;
+    const neededShips = Math.ceil(expansion(g, s)) + 1;
+    const credits = Math.min(output, Math.max(0, goal - p.credits), Math.max(0, output - Math.max(0, neededShips - s.ships[p.id])));
+    return { credits };
+}
+function actionValue(g, s, action, choices = actionChoices(g, s, action)) {
+    if (choices.invest)
+        return 0;
+    const p = player(g);
+    if (action === "move") {
+        const incoming = total(choices.sources);
+        if (!incoming)
+            return hasTech(g, g.turn, "mercenaries") && p.credits ? 1 : -1;
+        const losses = s.revealed ? blackHoles(s) : 0;
+        return ((s.ships[p.id] ? 0 : 1.3) +
+            Math.min(Math.max(0, incoming - losses), expansion(g, s)) * 1.15 -
+            losses * 0.8 +
+            (hasTech(g, p.id, "rapid-advance") ? 1.5 : 0));
+    }
+    if (action === "settle")
+        return (sum(s.planets.map((p) => (choices.settlements?.[p.id] ?? 0)
+            ? planetValue(g, p) + (choices.settlements[p.id] - 1) * 0.3
+            : 0)) +
+            sum(Object.values(choices.replacements ?? {}).map(total)) * 1.6);
+    if (action === "produce")
+        return (Math.min(p.reserve, production(g, s)) * 0.9 +
+            (hasTech(g, p.id, "spice") ? 1.5 : 0) +
+            (hasTech(g, p.id, "population-explosion") ? 1.5 : 0));
+    const attack = choices.attack;
+    return (total(attack.ships) * 0.45 +
+        sum(Object.values(attack.settlements).map(total)) * 1.4 -
+        attack.sacrifice * 0.15 -
+        (attack.sacrifice && attack.sacrifice === s.ships[p.id] ? 0.8 : 0));
+}
+function bestAction(g, systems, actions = ACTION_ORDER.filter((a) => !player(g).used.includes(a))) {
+    return ranked(systems.flatMap((s) => actions.map((action) => ({
+        s,
+        action,
+        value: actionValue(g, s, action),
+    }))), (v) => v.value)[0];
+}
+function allocation(g, amount, allowCredits) {
+    const ships = {}, p = player(g);
+    let credits = 0;
+    for (let i = 0; i < amount; i++) {
+        const targets = availableSystems(g).map((s) => ({
+            ...s,
+            ships: s.ships.map((n, id) => n + (id === g.turn ? (ships[s.id] ?? 0) : 0)),
+        }));
+        const best = ranked(targets, (s) => fleetValue(g, s))[0];
+        if (allowCredits &&
+            p.credits + credits < 6 &&
+            (!best || fleetValue(g, best) < 1.5))
+            credits++;
+        else if (best)
+            ships[best.id] = (ships[best.id] ?? 0) + 1;
+        else if (allowCredits)
+            credits++;
+    }
+    return { credits, ships };
+}
+const TECH_VALUES = {
+    "research-lab": 4,
+    "population-explosion": 4.2,
+    "government-incentives": 3.5,
+    "frontier-pioneer": 3.3,
+    "rapid-advance": 3.8,
+    spice: 4,
+    "flexible-economy": 2.8,
+    mercenaries: 3,
+    arcologies: 2.5,
+    "soylent-green": 2.5,
+    "rocket-bank": 2.4,
+    insurance: 2.6,
+    "eminent-domain": 2.4,
+    "death-sun": 2.6,
+    patrol: 2.3,
+    agility: 2.6,
+    "strategic-stall": 1.9,
+    patents: 2,
+    foresight: 1.5,
+    "gravity-drive": 1.4,
+    filibuster: 2.8,
+    genesis: 3.2,
+    "planet-nine": 2.8,
+};
+function techValue(g, id) {
+    const left = Math.max(0, g.roundLimit - g.round), key = id.slice(5);
+    let value = 3 + (TECH_VALUES[key] ?? 1.8) * left * 0.38;
+    if (key === "genesis")
+        value += featureOptions(g, id).length ? 2 : 0;
+    if (key === "spice" && hasTech(g, g.turn, "population-explosion"))
+        value += left;
+    if (key === "government-incentives" && hasTech(g, g.turn, "frontier-pioneer"))
+        value += left * 0.7;
+    return value;
+}
+function eventValue(g, id) {
+    const p = player(g), key = id.slice(6), own = scoreGame(g)[p.id].total;
+    if (key === "vorsprung")
+        return 5;
+    if (key === "capital-injection")
+        return Math.min(10, p.reserve) * 0.5;
+    if (key === "consolidation")
+        return Math.max(0, ...g.systems.map((s) => actionValue(g, s, "settle")));
+    if (key === "all-your-base")
+        return Math.max(0, ...g.systems.map((s) => actionValue(g, s, "move")));
+    if (key === "communist-decree" || key === "turtling")
+        return 3 - p.credits * 0.4;
+    if (key === "ragnarok")
+        return own >=
+            Math.max(...scoreGame(g)
+                .filter((s) => s.player !== p.id)
+                .map((s) => s.total))
+            ? 3
+            : -3;
+    if (key === "spacetime-rip" || key === "stealth-invasion")
+        return 3;
+    if (key === "economic-boom")
+        return p.reserve >= 4 ? 2 : 0;
+    if (key === "hive-mind" || key === "el-mayarah")
+        return (g.systems.reduce((n, s) => n +
+            s.planets.filter((planet) => planet.owners[p.id] &&
+                planet.owners.some((v, id) => id !== p.id && v > 0)).length, 0) * 1.3);
+    if (key === "luddite-decree")
+        return -p.techs.length * 0.4;
+    if (key === "famine")
+        return (-sum(system(g, p.home).planets.map((planet) => planet.owners[p.id])) *
+            0.4);
+    return 1;
+}
+function featureCommand(g, tech) {
+    const options = featureOptions(g, tech);
+    const value = (option) => {
+        const s = system(g, option.system), p = s.planets.find((p) => p.id === option.planet);
+        if (tech === "tech.planet-killer")
+            return p
+                ? sum(p.owners.map((n, id) => (id === g.turn ? -n * 4 : n * 2)))
+                : 0;
+        if (tech === "tech.disruptor")
+            return (sum(s.ships.map((n, id) => (id === g.turn ? -n : n))) -
+                s.ships[g.turn] * 2);
+        if (p)
+            return planetValue(g, p);
+        return fleetValue(g, s) + (s.planets.some((p) => p.owners[g.turn]) ? 2 : 0);
+    };
+    const best = ranked(options, value)[0];
+    if (g.pending?.kind === "rapid")
+        return best
+            ? { type: "rapid", planet: best.planet }
+            : { type: "rapid", skip: true };
+    if (!best ||
+        (g.pending?.kind === "feature" && g.pending.optional && value(best) < 0))
+        return { type: "feature", skip: true };
+    return { type: "feature", ...best };
+}
+function eventCommand(g, id) {
+    const p = player(g), key = id.slice(6);
+    if (key === "politics") {
+        const worst = ranked(ACTION_ORDER, (action) => -Math.max(...g.systems.map((s) => actionValue(g, s, action))))[0];
+        return { type: "eventChoice", action: worst };
+    }
+    if (key === "famine") {
+        const home = system(g, p.home), ships = {};
+        let left = Math.ceil(sum(home.planets.map((planet) => planet.owners[p.id])) / 2);
+        for (const planet of ranked(home.planets, (planet) => planet.owners[p.id])) {
+            const n = Math.min(left, planet.owners[p.id]);
+            if (n) {
+                ships[planet.id] = n;
+                left -= n;
+            }
+        }
+        return { type: "eventChoice", ships };
+    }
+    if (key === "vorsprung") {
+        const tech = ranked(eventTechOptions(g), (id) => techValue(g, id))[0];
+        return { type: "eventChoice", ...(tech ? { tech } : { skip: true }) };
+    }
+    if (key === "prophecy") {
+        const seen = new Set();
+        const planets = ranked(prophecyOptions(g), (o) => fleetValue(g, system(g, o.system)))
+            .filter((o) => {
+            if (seen.has(o.system))
+                return false;
+            seen.add(o.system);
+            return true;
+        })
+            .slice(0, Math.min(3, g.exploreBag.length))
+            .map((o) => o.planet);
+        return { type: "eventChoice", planets };
+    }
+    if (key === "migration") {
+        const count = g.revision < (g.migrationRulesFrom ?? 0) ? 1 : 2;
+        const targets = ranked(g.systems.filter((s) => s.revealed), (s) => sum(s.planets.map((planet) => planet.owners[p.id])) + expansion(g, s)).slice(0, count);
+        if (targets.length < count)
+            return { type: "eventChoice", skip: true };
+        const planets = targets.flatMap((s) => s.planets), placements = Object.fromEntries(planets.map((p) => [p.id, p.owners.slice()]));
+        for (const destination of planets) {
+            if (destination.blocked ||
+                placements[destination.id][p.id] ||
+                sum(placements[destination.id]) >= destination.capacity)
+                continue;
+            const from = planets.find((planet) => placements[planet.id][p.id] > 1);
+            if (!from)
+                break;
+            placements[from.id][p.id]--;
+            placements[destination.id][p.id]++;
+        }
+        return {
+            type: "eventChoice",
+            ...(count === 1
+                ? { system: targets[0].id }
+                : { systems: targets.map((s) => s.id) }),
+            settlements: placements,
+        };
+    }
+    if (key === "alliance")
+        return {
+            type: "eventChoice",
+            player: ranked(g.players.filter((other) => other.id !== p.id), (other) => sum(g.systems.map((s) => s.ships[other.id] *
+                (s.ships[p.id] ||
+                    s.planets.some((planet) => planet.owners[p.id])
+                    ? 1
+                    : 0))))[0].id,
+        };
+    if (key === "galactic-summit") {
+        const target = ranked(g.systems.filter((s) => !s.planets.some((planet) => planet.home)), (s) => expansion(g, s))[0];
+        return {
+            type: "eventChoice",
+            ...(target ? { system: target.id } : { skip: true }),
+        };
+    }
+    if (key === "all-your-base" || key === "consolidation") {
+        const best = bestAction(g, g.systems, [
+            key === "consolidation" ? "settle" : "move",
+        ]);
+        return best && best.value > 0
+            ? { type: "eventChoice", system: best.s.id }
+            : { type: "eventChoice", skip: true };
+    }
+    if (key === "stealth-invasion" || key === "turtling") {
+        const target = key === "turtling"
+            ? system(g, p.home)
+            : ranked(g.systems.filter((s) => s.revealed), (s) => fleetValue(g, s))[0];
+        return {
+            type: "eventChoice",
+            ships: target ? { [target.id]: Math.min(3, p.reserve) } : {},
+        };
+    }
+    if (key === "capital-injection")
+        return { type: "eventChoice", amount: Math.min(10, p.reserve) };
+    // Hive Mind and Multicultural Tension have no target choice.
+    return { type: "eventChoice" };
+}
+/** Deterministic heuristic strategy. Does not execute commands or inspect engine secrets. */
+export function chooseComputerCommand(observation) {
+    const g = observation, p = player(g), pending = g.pending, sim = g.simultaneous;
+    if (sim?.stage === "choose") {
+        const best = bestAction(g, eligibleTokens(g));
+        return { type: "simSelect", system: best.s.id, slot: best.action };
+    }
+    if (sim?.stage === "review")
+        return { type: "simReady", dependency: false };
+    if (sim?.stage === "resolve" && sim.frames[p.id]?.chooseAction) {
+        const choice = sim.choices[p.id], best = bestAction(g, [system(g, choice.system)], [...ACTION_ORDER]);
+        return { type: "simAction", action: best.action };
+    }
+    if (pending?.kind === "bid") {
+        const value = Math.max(...g.revealedEvents.map((id) => eventValue(g, id)));
+        return {
+            type: "bid",
+            amount: Math.max(0, Math.min(p.credits, Math.floor(p.credits / 3), Math.ceil(value / 2), 3)),
+        };
+    }
+    if (pending?.kind === "eventSelect")
+        return {
+            type: "selectEvent",
+            event: ranked(g.revealedEvents, (id) => eventValue(g, id))[0],
+        };
+    if (pending?.kind === "eventChoice")
+        return eventCommand(g, pending.event);
+    if (pending?.kind === "ack")
+        return { type: "acknowledge" };
+    if (pending?.kind === "reserve") {
+        const deficit = pending.remaining - p.reserve;
+        if (deficit > 0 &&
+            p.credits &&
+            hasTech(g, p.id, "flexible-economy") &&
+            pending.effect.kind !== "credits")
+            return { type: "returnCredits", count: Math.min(p.credits, deficit) };
+        return {
+            type: "completeReserve",
+            ...(pending.effect.kind === "reinforce"
+                ? {
+                    ships: allocation(g, Math.min(p.reserve, pending.remaining), false)
+                        .ships,
+                }
+                : {}),
+        };
+    }
+    if (pending?.kind === "filibuster") {
+        const options = g.systems.flatMap((s) => s.tokens.flatMap((owner, index) => owner === p.id ? [{ s, index }] : []));
+        const best = ranked(options, ({ s, index }) => (s.tokens.length - index - 1) * 2 + bestAction(g, [s])?.value)[0];
+        return best && best.index < best.s.tokens.length - 1
+            ? { type: "filibuster", system: best.s.id, index: best.index }
+            : { type: "filibuster", skip: true };
+    }
+    if (pending?.kind === "scrambler") {
+        const best = ranked(g.systems.filter((s) => s.tokens.length && s.tokens[0] === p.id && s.tokens.at(-1) !== p.id), (s) => s.tokens.length)[0];
+        return best
+            ? { type: "scramble", system: best.id }
+            : { type: "scramble", skip: true };
+    }
+    if (pending?.kind === "insurance") {
+        const target = ranked(availableSystems(g), (s) => fleetValue(g, s))[0];
+        return {
+            type: "insurance",
+            ...(target && fleetValue(g, target) > 1.5 ? { system: target.id } : {}),
+        };
+    }
+    if (pending?.kind === "eminent")
+        return { type: "eminent", use: true };
+    if (pending?.kind === "afterOrder")
+        return { type: "orderAfter", tech: "mercenaries" };
+    if (pending?.kind === "mercenaries")
+        return {
+            type: "mercenaries",
+            count: Math.min(3, p.credits, Math.max(0, Math.ceil(expansion(g, system(g, pending.system))) +
+                1 -
+                system(g, pending.system).ships[p.id])),
+        };
+    if (pending?.kind === "rapid")
+        return featureCommand(g, "tech.rapid-advance");
+    if (pending?.kind === "feature" || pending?.kind === "genesis")
+        return featureCommand(g, pending.kind === "genesis" ? "tech.genesis" : pending.tech);
+    if (pending?.kind === "orient") {
+        const target = system(g, pending.system);
+        const rotation = ranked(pending.rotations, (rotation) => {
+            const oriented = { ...target, rotation };
+            return (sum(g.systems
+                .filter((s) => canMove(g, p.id, oriented, s))
+                .map((s) => expansion(g, s))) +
+                sum(g.systems
+                    .filter((s) => s.ships[p.id] && canMove(g, p.id, s, oriented))
+                    .map((s) => s.ships[p.id])));
+        })[0];
+        return { type: "orient", rotation };
+    }
+    if (pending?.kind === "move") {
+        const choices = moveChoices(g, system(g, pending.system), pending.entrySources);
+        return { type: "move", sources: choices.sources };
+    }
+    if (pending?.kind === "settle") {
+        const choices = settleChoices(g, system(g, pending.system));
+        return {
+            type: "settleBatch",
+            settlements: choices.settlements,
+            replacements: choices.replacements,
+        };
+    }
+    if (pending?.kind === "redistribute") {
+        const s = system(g, pending.system), queue = g.context?.settlementQueue ?? [], settlements = {};
+        let left = pending.amount;
+        for (const planet of ranked(s.planets, (p) => planetValue(g, p))) {
+            const reserved = sum(queue
+                .filter((q) => q.planet === planet.id && !q.replace)
+                .map((q) => q.count));
+            const n = Math.min(left, Math.max(0, settlementSpace(g, planet) - reserved));
+            if (n) {
+                settlements[planet.id] = n;
+                left -= n;
+            }
+        }
+        return { type: "redistribute", ships: left, settlements };
+    }
+    if (pending?.kind === "explore") {
+        const rivals = ranked(g.players.filter((other) => other.id !== p.id), (other) => -scoreGame(g)[other.id].total);
+        return { type: "explore", recipient: rivals[0].id };
+    }
+    if (pending?.kind === "action")
+        return {
+            type: "act",
+            bank: true,
+            ...actionChoices(g, system(g, pending.system), pending.action),
+        };
+    if (g.phase === "homes") {
+        const options = g.systems.filter((s) => s.planets.some((planet) => planet.home) &&
+            !g.players.some((p) => p.home === s.id));
+        const best = ranked(options, (s) => expansion(g, s) +
+            sum(g.systems
+                .filter((to) => canMove(g, p.id, s, to))
+                .map((to) => expansion(g, to))))[0];
+        return { type: "home", system: best.id };
+    }
+    if (g.phase === "plan") {
+        const options = g.systems.filter((s) => canPlan(g, s));
+        const best = ranked(options, (s) => {
+            const present = s.tokens.filter((id) => id === p.id).length;
+            const values = ranked(ACTION_ORDER, (action) => actionValue(g, s, action)).map((action) => actionValue(g, s, action));
+            // A future MOVE can make a later SETTLE in this system valuable.
+            if (values[0] > 1 &&
+                !s.ships[p.id] &&
+                (!s.revealed || expansion(g, s) > 1))
+                values[1] = Math.max(values[1], 2.8);
+            return (values[present] ?? -2) - present * 0.25 - s.tokens.length * 0.03;
+        })[0];
+        return { type: "plan", system: best.id };
+    }
+    if (g.phase === "actions") {
+        const reserved = sim?.stage === "resolve" ? sim.choices[p.id] : null;
+        const best = reserved
+            ? {
+                s: system(g, reserved.system),
+                action: reserved.action,
+                value: actionValue(g, system(g, reserved.system), reserved.action),
+            }
+            : bestAction(g, eligibleTokens(g));
+        const choices = actionChoices(g, best.s, best.action);
+        const invest = best.value < 0.65 || choices.invest;
+        return {
+            type: "resolve",
+            system: best.s.id,
+            action: best.action,
+            ...(reserved ? { slot: reserved.slot } : {}),
+            bank: true,
+            ...choices,
+            ...(invest ? { invest: true } : {}),
+        };
+    }
+    if (g.phase === "investments" || g.phase === "reinforce")
+        return {
+            type: "allocate",
+            ...allocation(g, g.phase === "investments" ? p.invested : reinforceCount(g), g.phase === "investments"),
+        };
+    if (g.phase === "tech") {
+        const options = [];
+        for (const id of g.market) {
+            if (id === "tech.sabotage") {
+                for (const target of sabotageTargets(g)) {
+                    const value = Number(CARD_MAP[target.tech].cost);
+                    if (!purchaseReason(g, id, p.id, false, value, target))
+                        options.push({
+                            command: { type: "buy", tech: id, value, target },
+                            value: 4 + techValue(g, target.tech) * 0.35 - value * 0.5,
+                        });
+                }
+            }
+            else if (!purchaseReason(g, id))
+                options.push({
+                    command: { type: "buy", tech: id },
+                    value: techValue(g, id) - purchaseCost(g, id) * 0.32,
+                });
+        }
+        return (ranked(options, (o) => o.value)[0]?.command ?? { type: "buy", tech: null });
+    }
+    if (g.phase === "event")
+        return { type: "continueEvent" };
+    if (g.phase === "pass")
+        return { type: "nextRound" };
+    throw Error(`No computer decision for ${g.phase}.`);
+}
+export function computerMove(g, owner = computerDecisionOwner(g)) {
+    if (owner === null)
+        return null;
+    return {
+        owner,
+        command: chooseComputerCommand(computerObservation(g, owner)),
+    };
+}
