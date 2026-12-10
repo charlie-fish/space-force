@@ -5,6 +5,7 @@ import type { RoomSettings } from "./protocol.js";
 import { wordCode } from "./codes.js";
 
 export interface Member {
+  computer?: boolean;
   id: string;
   name: string;
   style: number;

@@ -1,8 +1,10 @@
 # Space Force
 
+Optional [computer opponents](docs/COMPUTER_PLAYERS.md) are available in pass-and-play, Live Online and Asynchronous Online. Choose Human/Computer for local seats or set the online room's Computer players count. Human-only games remain the default.
+
 A browser implementation of Charlie Fish's board game for **2–7 players**, on desktop or phone.
 
-**v2.0.0: saved major browser/online and owner-administration milestone.** Create private invitations or public waiting games, play live or asynchronously, and resume your protected seat on another device. Local pass-and-play remains available. All 30 Techs and 30 Events are implemented. Live and asynchronous rooms default to simultaneous actions; normal turns remain selectable. The unchanged rules engine remains 1.4.0 for save/client compatibility. See [the v2 guide and downloads](docs/PLAYTEST_CHANGES_2.0.md). Apple/Android apps remain later milestones.
+**v2.1.0: optional computer opponents in every play mode.** Create private invitations or public waiting games, play live or asynchronously, and resume your protected seat on another device. Local pass-and-play remains available. All 30 Techs and 30 Events are implemented. Live and asynchronous rooms default to simultaneous actions; normal turns remain selectable. The unchanged rules engine remains 1.4.0 for save/client compatibility. See [computer setup and behaviour](docs/COMPUTER_PLAYERS.md) and [the v2 baseline](docs/PLAYTEST_CHANGES_2.0.md). Apple/Android apps remain later milestones.
 
 Nine supplied v1.81 card faces replace their earlier artwork at the original resolution. Migration now redistributes Settlements across two different face-up systems, preserving each player’s combined total and planet capacities. The other eight card effects are unchanged. See [the v1.3 artwork guide](docs/PLAYTEST_CHANGES_1.3.md) and [the v1.4 lobby and simultaneous guide](docs/PLAYTEST_CHANGES_1.4.md).
 

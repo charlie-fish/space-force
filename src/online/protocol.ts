@@ -18,6 +18,8 @@ export const PUBLIC_PRESETS = [
 export type PublicPreset = (typeof PUBLIC_PRESETS)[number];
 export type PlayFormat = "live" | "async";
 export interface RoomSettings {
+  /** Zero/absent preserves existing human-only rooms. */
+  computers?: number;
   capacity: number;
   visibility: "public" | "private";
   format: PlayFormat;
@@ -29,6 +31,7 @@ export interface RoomSettings {
   graceHours: number;
 }
 export interface PublicMember {
+  computer?: boolean;
   id: string;
   name: string;
   style: number;

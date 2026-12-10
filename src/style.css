@@ -400,6 +400,14 @@ small {
 .name-grid input {
   font-size: max(10pt, 0.88rem);
 }
+.player-setup-seat {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+.player-setup-seat select {
+  width: 100%;
+}
 .map-code {
   font-size: max(10pt, 0.82rem);
   margin: 1rem 0 1.4rem;

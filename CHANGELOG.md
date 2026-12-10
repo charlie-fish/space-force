@@ -1,5 +1,11 @@
 # Change log
 
+## 2.1.0 — 2026-12-10
+
+- Add optional computer opponents to local pass-and-play and live/asynchronous online rooms, with Human/Computer seat selection locally and a host-controlled computer count online. Keep human-only defaults and existing saved-game rules unchanged.
+- Use a small local strategy with no external AI calls or new dependencies. Mask hidden cards, map designs, Explore outcomes, opponents' bids/private simultaneous choices and RNG state before decision scoring; apply resulting commands through the existing rules engine.
+- Persist computer choices and move history, execute online decisions in bounded atomic batches, preserve the attack barrier, stop during pauses and exclude computer seats from human idle-removal voting/clocks. See [computer opponents](docs/COMPUTER_PLAYERS.md).
+
 ## 2026-12-10 — Operations setup
 
 - Record charlie@fictionontheweb.co.uk as the confirmed operational-alert recipient. Document the budget, sending service, backup storage and unattended access needed for automation. The requested test email is pending outgoing-mail setup; no email or alert schedule has been sent or activated.
