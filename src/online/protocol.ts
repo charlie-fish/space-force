@@ -164,7 +164,9 @@ export type CommandReply =
   | ConfirmationReply;
 export const roomConfig = (settings: RoomSettings): GameConfig => ({
   actionMode: settings.actionMode ?? "normal",
-  ...(settings.homeSystems ? { homeSystems: settings.homeSystems } : {}),
+  ...(settings.homeSystems === "symmetrical"
+    ? { homeSystems: settings.homeSystems }
+    : {}),
   techPreset: settings.techPreset,
   scenario: "standard",
   events: settings.events,

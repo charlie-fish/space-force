@@ -838,7 +838,7 @@ export function mountApp(
     reserveWarningOpen = true;
     game = createGame(count, seedFrom(mapCode || String(Date.now())), names, {
       techPreset,
-      homeSystems,
+      ...(homeSystems === "symmetrical" ? { homeSystems } : {}),
       scenario: "standard",
       events: eventMode,
       eventBatch: "standard",

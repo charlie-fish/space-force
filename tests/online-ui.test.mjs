@@ -128,7 +128,7 @@ for (const format of ["live", "async"])
       const game = a.app.getGameApp().getGame();
       assert.deepEqual(game.config.computerPlayers, [1, 2]);
       assert.deepEqual(game.config.harderComputerPlayers, [2]);
-      assert.equal(game.config.homeSystems, homeSystems);
+      assert.equal(game.config.homeSystems ?? "normal", homeSystems);
       if (homeSystems === "normal") {
         const home = game.systems.find((s) => s.planets.some((p) => p.home));
         await session.submit({ type: "home", system: home.id }, game.revision, {
