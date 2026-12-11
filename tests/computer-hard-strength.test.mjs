@@ -7,7 +7,7 @@ import {
 } from "../work/compiled/computer.js";
 import { computerMove as easier } from "./fixtures/computer-v3.mjs";
 
-test("Computer (harder) exceeds the easier opponent's equal-seat win share across all development maps and seat swaps", () => {
+test("Computer (Skynet) exceeds the easier opponent's equal-seat win share across all development maps and seat swaps", () => {
   for (const count of [2, 4]) {
     let wins = 0,
       games = 0,

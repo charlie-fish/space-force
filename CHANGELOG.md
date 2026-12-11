@@ -1,5 +1,14 @@
 # Change log
 
+## 2.3.0
+
+- Hide Your live games in Pass-and-play; keep it visible before mode selection and put it below Public games waiting for players in both online modes.
+- Rename the existing easier controller Computer (HAL), rename the harder controller Computer (Skynet), and preserve the stored difficulty values and HAL's previous decisions.
+- Add public-state opponent forecasts, spare-token blocking and delayed stack resolution to Skynet. Discount Insurance/reordering counterplay and disable blocking under Cyber Attack. Keep rules, resources, private-information masking and human controls unchanged.
+- Compare bounded public-response simulations for up to eight complete plans, retaining seven own-score and seven counterplan alternatives per depth. Cache movement routes and immutable forecast results.
+- Correct Skynet's final-round forecast to account for Investments and endgame powers without assuming free Reinforcements in the final Economy.
+- Compare alternative strategies with frozen v2.2.0 Skynet opponents; add tactical, compatibility, privacy and full-game validation. See [the v2.3.0 findings](docs/STRATEGY_FINDINGS_2.3.md).
+
 ## 2.2.0
 
 - Show Your live games before mode selection, including cached live/asynchronous seats and direct resume, while retaining zero background API requests on the initial/local landing screens.

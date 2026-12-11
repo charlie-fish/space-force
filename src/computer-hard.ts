@@ -9,6 +9,7 @@ import {
   isFinalRound,
   patrolBlocks,
   production,
+  purchaseCost,
   scoreGame,
   settlementSpace,
 } from "./engine.js";
@@ -190,9 +191,33 @@ export function hardTechValue(g: Game, id: string, fallback: number): number {
       open = s.planets.filter(
         (planet) => !planet.owners[p.id] && settlementSpace(g, planet) > 0,
       ).length;
-    const supply =
-      s.ships[p.id] + Math.min(3, p.reserve + Number(CARD_MAP[id].cost) - 1);
-    return 4 + Math.min(open, Math.max(0, supply - 1)) * (left ? 2.5 : 4);
+    let supply = s.ships[p.id];
+    if (left) supply += Math.min(3, p.reserve + purchaseCost(g, id) - 1);
+    else {
+      const afterPayment = p.reserve + purchaseCost(g, id) - 1;
+      if (hasTech(g, p.id, "frontier-pioneer") && afterPayment > 0) supply++;
+      if (hasTech(g, p.id, "government-incentives")) {
+        supply += Math.max(
+          0,
+          g.systems
+            .filter((from) => canMove(g, p.id, from, s))
+            .reduce((n, from) => n + Math.max(0, from.ships[p.id] - 1), 0) -
+            blackHoles(s),
+        );
+        if (hasTech(g, p.id, "mercenaries"))
+          supply += Math.min(
+            3,
+            Math.max(0, p.credits - purchaseCost(g, id)),
+            Math.max(0, open + 1 - supply),
+          );
+      }
+    }
+    return (
+      4 +
+      (Math.min(open, Math.max(0, supply - 1)) +
+        Number(!left && !s.ships[p.id] && supply > 0)) *
+        (left ? 2.5 : 4)
+    );
   }
   return fallback;
 }

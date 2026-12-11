@@ -170,7 +170,7 @@ const report = {
   results,
 };
 writeFileSync(
-  `work/computer-v4-benchmark-${suite}.json`,
+  `work/computer-v${COMPUTER_VERSION}-benchmark-${suite}.json`,
   JSON.stringify(report, null, 2) + "\n",
 );
 console.log(JSON.stringify({ ...report, results: undefined }, null, 2));
