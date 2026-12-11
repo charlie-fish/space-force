@@ -180,10 +180,15 @@ test("Your live games is visible before mode selection, shows both formats and r
       /Saved async/,
     );
     assert.equal(b.root.querySelector("#create-room"), null);
-    assert.equal(calls.length, 0);
+    assert.ok(calls.some((url) => url.endsWith(`/rooms/${live.room}/summary`)));
+    assert.ok(
+      calls.some((url) => url.endsWith(`/rooms/${asyncRoom.room}/summary`)),
+    );
+    assert.ok(!calls.some((url) => url.endsWith("/rooms")));
+    const initialCalls = calls.length;
     b.click('[data-mode="local"]');
     assert.equal(b.root.querySelector("#saved-seats"), null);
-    assert.equal(calls.length, 0);
+    assert.equal(calls.length, initialCalls);
     for (const mode of ["live", "async"]) {
       b.click(`[data-mode="${mode}"]`);
       const publicGames = b.root.querySelector("#public-games");
@@ -199,6 +204,106 @@ test("Your live games is visible before mode selection, shows both formats and r
   } finally {
     b.close();
     await s.close();
+  }
+});
+
+test("saved games show fresh named turns for both formats, cache them, escape names and clear completed turns", async () => {
+  const live = crypto.randomUUID(),
+    asyncRoom = crypto.randomUUID(),
+    finished = crypto.randomUUID();
+  const savedSeats = Object.fromEntries(
+    [
+      [live, "live", "playing"],
+      [asyncRoom, "async", "playing"],
+      [finished, "live", "finished"],
+    ].map(([room, format, status]) => [
+      room,
+      {
+        room,
+        format,
+        status,
+        name: room === live ? "Live seat" : "Other seat",
+        secret: "s".repeat(43),
+        member: crypto.randomUUID(),
+        updatedAt: 1,
+        pending: null,
+        yourTurn: true,
+        turnNames: ["Cached turn"],
+      },
+    ]),
+  );
+  let stage = 0;
+  const calls = [];
+  const b = browser("/api", {
+    savedSeats,
+    fetcher: async (url, init) => {
+      calls.push(String(url));
+      if (String(url).endsWith("/health")) return Response.json({ ok: true });
+      const match = /\/rooms\/([^/]+)\/summary$/.exec(String(url));
+      assert.ok(
+        match,
+        "The landing page only needs health and owned summaries",
+      );
+      assert.equal(init.headers.Authorization, `Bearer ${"s".repeat(43)}`);
+      assert.notEqual(match[1], finished);
+      const isLive = match[1] === live;
+      return Response.json({
+        status: stage === 2 ? "finished" : "playing",
+        format: isLive ? "live" : "async",
+        canAct: !isLive && stage === 0,
+        paused: !isLive && stage === 1,
+        turnNames:
+          stage === 2
+            ? []
+            : isLive
+              ? ["Delta"]
+              : stage === 1
+                ? ["<img src=x>"]
+                : ["Charlie", "Ada"],
+      });
+    },
+  });
+  const status = (room) =>
+    b.root
+      .querySelector(`[data-lobby-action="resume"][data-room="${room}"]`)
+      .closest("li")
+      .querySelector("span").textContent;
+  try {
+    assert.match(status(live), /Turn: Cached turn/);
+    await b.app.ready;
+    assert.match(status(live), /Turn: Delta/);
+    assert.match(
+      status(asyncRoom),
+      /To act: Charlie, Ada · Your decision is due/,
+    );
+    assert.match(status(finished), /Finished$/);
+    assert.doesNotMatch(status(finished), /Cached turn|decision is due/);
+    const cached = JSON.parse(
+      b.dom.window.localStorage.getItem("space-force.online.seats.v1"),
+    );
+    assert.deepEqual(cached[asyncRoom].turnNames, ["Charlie", "Ada"]);
+    stage = 1;
+    b.dom.window.dispatchEvent(new b.dom.window.Event("online"));
+    await eventually(() => status(asyncRoom).includes("Paused"));
+    assert.match(status(asyncRoom), /Paused · Turn: <img src=x>/);
+    assert.doesNotMatch(status(asyncRoom), /decision is due/);
+    assert.equal(b.root.querySelector("#saved-seats img"), null);
+    stage = 2;
+    b.dom.window.dispatchEvent(new b.dom.window.Event("online"));
+    await eventually(
+      () =>
+        status(live).endsWith("Finished") &&
+        status(asyncRoom).endsWith("Finished"),
+    );
+    const count = calls.length;
+    b.dom.window.dispatchEvent(new b.dom.window.Event("online"));
+    assert.equal(
+      calls.length,
+      count,
+      "Completed saved games stop automatic checks",
+    );
+  } finally {
+    b.close();
   }
 });
 
@@ -1331,7 +1436,8 @@ test("older waiting rooms keep their agreed response window until the host choos
 test("landing and local play make no API requests; hidden lobbies defer directory refresh", async () => {
   const s = await server(),
     calls = [];
-  let firstDirectory = true;
+  let firstDirectory = true,
+    directoryComplete = false;
   const b = browser(s.base, {
     fetcher: async (url, init) => {
       calls.push(String(url));
@@ -1339,15 +1445,14 @@ test("landing and local play make no API requests; hidden lobbies defer director
         firstDirectory = false;
         await new Promise((resolve) => setTimeout(resolve, 100));
       }
-      return fetch(url, init);
+      const response = await fetch(url, init);
+      if (String(url).endsWith("/rooms")) {
+        await response.clone().json();
+        directoryComplete = true;
+      }
+      return response;
     },
   });
-  let directoryComplete = false;
-  const refreshSeats = b.client.refreshSeats.bind(b.client);
-  b.client.refreshSeats = async (format) => {
-    await refreshSeats(format);
-    directoryComplete = true;
-  };
   try {
     await b.app.ready;
     assert.equal(calls.length, 0);

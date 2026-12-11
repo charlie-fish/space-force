@@ -111,6 +111,13 @@ test("the server blocks early ATTACK commands and starts all attackers' async cl
       before.map((s) => s.canAct),
       [false, true, true, true, false],
     );
+    for (const snapshot of before) {
+      assert.deepEqual(snapshot.turnNames, ["Pilot 2", "Pilot 3", "Pilot 4"]);
+      assert.deepEqual(
+        (await r.api.seatSummary(r.id, snapshot.you)).turnNames,
+        snapshot.turnNames,
+      );
+    }
     for (const owner of [0, 4]) {
       assert.deepEqual(before[owner].simultaneous.attackWaitingFor, [1, 2, 3]);
       assert.ok(!before[owner].clocks.some((c) => c.playerId === owner));
@@ -149,6 +156,7 @@ test("the server blocks early ATTACK commands and starts all attackers' async cl
     );
     for (const s of attacks) {
       assert.equal(s.canAct, true);
+      assert.deepEqual(s.turnNames, ["Pilot 1", "Pilot 5"]);
       assert.deepEqual(s.simultaneous.attackWaitingFor, []);
       assert.equal(
         s.clocks.find((c) => c.playerId === s.playerId).dueAt,

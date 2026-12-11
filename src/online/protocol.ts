@@ -55,6 +55,17 @@ export interface RoomSummary {
   updatedAt: number;
   version: number;
 }
+/** Authenticated lobby metadata; no board, private choices or presence heartbeat. */
+export interface SeatSummary {
+  room: string;
+  code: string;
+  status: RoomSummary["status"];
+  format: PlayFormat;
+  canAct: boolean;
+  round: number;
+  turnNames: string[];
+  paused: boolean;
+}
 export type VisiblePlanet = Omit<Planet, "explore"> & {
   explore: Planet["explore"] | "hidden";
 };
@@ -105,6 +116,8 @@ export interface OnlineSnapshot {
   you: string;
   playerId: number | null;
   canAct: boolean;
+  /** Optional for compatibility with snapshots from older servers. */
+  turnNames?: string[];
   actingFor: number | null;
   decisionId: string | null;
   historyFrom: number;

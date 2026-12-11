@@ -25,6 +25,7 @@ import type {
   RemovalState,
   RoomSettings,
   RoomSummary,
+  SeatSummary,
   TurnClock,
   VisibleGame,
 } from "./protocol.js";
@@ -177,6 +178,13 @@ export function decisionActor(g: Game, owner: number): number {
     if (!g.players[candidate].forfeited) return candidate;
   }
   throw Error("No delegate is available.");
+}
+function decisionNames(room: RoomRecord): string[] {
+  const g = room.game;
+  if (!g || room.status !== "playing") return [];
+  return [
+    ...new Set(decisionOwners(g).map((owner) => decisionActor(g, owner))),
+  ].map((actor) => g.players[actor].name);
 }
 function decisionKey(g: Game, owner: number) {
   const simultaneous = simultaneousKey(g, owner);
@@ -612,6 +620,7 @@ export class OnlineService {
       historyFrom: member.historyFrom ?? 0,
       playerId: member.playerId,
       canAct,
+      turnNames: decisionNames(room),
       actingFor:
         owner !== undefined && owner !== member.playerId ? owner : null,
       decisionId:
@@ -768,7 +777,7 @@ export class OnlineService {
     };
   }
   /** Lobby-only status: no board projection, presence query or presence heartbeat. */
-  async seatSummary(roomId: string, memberId: string) {
+  async seatSummary(roomId: string, memberId: string): Promise<SeatSummary> {
     const stored = await this.store.get(roomId);
     requireApi(stored, "Room not found.", 404);
     memberOf(stored, memberId);
@@ -781,6 +790,8 @@ export class OnlineService {
       format: room.settings.format,
       canAct: decisionAccess(room, member).canAct,
       round: room.game?.round ?? 0,
+      turnNames: decisionNames(room),
+      paused: room.pause.since !== null,
     };
   }
   async list() {

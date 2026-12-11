@@ -6,14 +6,14 @@ Implemented 8 December 2026. Game rules, save formats, command semantics and the
 
 ## Browser requests
 
-The initial mode selector and local pass-and-play make no online API requests. Online health is checked when an online mode is selected. The public directory refreshes approximately every 15 seconds while its lobby is visible and online; entering a room, switching to local play, hiding the tab or going offline stops that loop. Saved-seat checks include only the selected live/asynchronous format, at most 20 seats, and exclude finished games. Summary responses omit the board and never count as a presence heartbeat.
+The initial mode selector makes no online API requests when there are no unfinished saved games. With saved games, it checks server availability and refreshes their authenticated summaries, including the names of players with pending decisions. Both live and asynchronous seats are checked because both appear in Your live games. The public directory is fetched only after an online mode is selected. Visible online lobbies and active saved-game lists refresh approximately every 15 seconds; entering a room, switching to local play, hiding the tab or going offline stops that loop. Saved-seat checks use batches of at most 20 unfinished seats, cycling through larger lists. Summary responses omit the board and never count as a presence heartbeat. Named turns are cached for immediate display on reopening; local pass-and-play makes no online API requests.
 
-| Room state | Automatic update schedule |
-| --- | --- |
-| Visible live game or waiting room | Approximately 2 seconds |
-| Hidden live game or waiting room | Approximately 20 seconds to retain presence |
-| Visible asynchronous game or waiting room | Approximately 10 seconds |
-| Hidden asynchronous room, offline browser or finished game | Stopped |
+| Room state                                                 | Automatic update schedule                   |
+| ---------------------------------------------------------- | ------------------------------------------- |
+| Visible live game or waiting room                          | Approximately 2 seconds                     |
+| Hidden live game or waiting room                           | Approximately 20 seconds to retain presence |
+| Visible asynchronous game or waiting room                  | Approximately 10 seconds                    |
+| Hidden asynchronous room, offline browser or finished game | Stopped                                     |
 
 These are requested timer intervals, not timing guarantees: phones and browsers can suspend background work. The server continues to own response deadlines and removal eligibility. Returning to the foreground or regaining connectivity requests fresh state immediately. Failed polls back off up to 60 seconds, overlapping refreshes share one request, and successful mutations invalidate older refresh generations. Lost-response retries retain their original command IDs.
 
