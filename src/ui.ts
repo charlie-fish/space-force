@@ -9,6 +9,7 @@ import {
   ACTION_LABELS,
   ART,
   CARD_MAP,
+  HOME_SYSTEM_LABELS,
   STYLES,
   TECH_PRESETS,
 } from "./content.js";
@@ -326,6 +327,7 @@ export function mountApp(
   let count = 2;
   let techPreset: GameConfig["techPreset"] = "random";
   let eventMode: NonNullable<GameConfig["events"]> = "full";
+  let homeSystems: NonNullable<GameConfig["homeSystems"]> = "normal";
   let privateBidder: number | null = null;
   let bidAmount = 0;
   let privatePeek = false;
@@ -836,6 +838,7 @@ export function mountApp(
     reserveWarningOpen = true;
     game = createGame(count, seedFrom(mapCode || String(Date.now())), names, {
       techPreset,
+      ...(homeSystems === "symmetrical" ? { homeSystems } : {}),
       scenario: "standard",
       events: eventMode,
       eventBatch: "standard",
@@ -1054,7 +1057,7 @@ export function mountApp(
     return `<aside class="guide" aria-label="Learn as you play"><div><span class="eyebrow">Learn as you play</span><p>${escape(g.pending ? instruction(g) : tips[g.phase])}</p></div>${button("Hide guide", "guide-off", "", false, "quiet")}</aside>`;
   }
   function landing() {
-    return `<main class="landing"><div class="landing-art"><img src="${ART.cover.image}" width="562" height="768" alt="Space Force cover: rocket fleets above a ringed planet"/><span class="cover-credit">A game by Charlie Fish</span></div><section class="landing-copy"><div class="eyebrow">Local pass-and-play · ${RELEASE_VERSION}</div><h1>Claim your<br/><span>corner of space.</span></h1><p class="lead">Plan your moves. Explore new systems. Settle the galaxy.</p><form id="setup-form"><fieldset><legend>How many players?</legend><div class="player-counts">${Array.from({ length: 6 }, (_, i) => button(String(i + 2), "count", `data-count="${i + 2}" aria-pressed="${count === i + 2}"`, false, count === i + 2 ? "selected" : "")).join("")}</div></fieldset><fieldset class="setup-options"><legend>Game options</legend><label>Tech display <select data-setting="tech-preset">${PUBLIC_PRESETS.map((id) => `<option value="${id}" ${techPreset === id ? "selected" : ""}>${TECH_PRESETS[id].label}</option>`).join("")}</select></label><label>Events <select data-setting="event-mode"><option value="full" ${eventMode === "full" ? "selected" : ""}>Random Events</option><option value="simpler" ${eventMode === "simpler" ? "selected" : ""}>No Events (simple version)</option></select></label></fieldset><div class="name-grid">${names
+    return `<main class="landing"><div class="landing-art"><img src="${ART.cover.image}" width="562" height="768" alt="Space Force cover: rocket fleets above a ringed planet"/><span class="cover-credit">A game by Charlie Fish</span></div><section class="landing-copy"><div class="eyebrow">Local pass-and-play · ${RELEASE_VERSION}</div><h1>Claim your<br/><span>corner of space.</span></h1><p class="lead">Plan your moves. Explore new systems. Settle the galaxy.</p><form id="setup-form"><fieldset><legend>How many players?</legend><div class="player-counts">${Array.from({ length: 6 }, (_, i) => button(String(i + 2), "count", `data-count="${i + 2}" aria-pressed="${count === i + 2}"`, false, count === i + 2 ? "selected" : "")).join("")}</div></fieldset><fieldset class="setup-options"><legend>Game options</legend><label>Home systems <select data-setting="home-systems">${Object.entries(HOME_SYSTEM_LABELS).map(([id, label]) => `<option value="${id}" ${homeSystems === id ? "selected" : ""}>${label}</option>`).join("")}</select></label>${homeSystems === "symmetrical" ? "<p>Homes are assigned randomly when you start. Seven-player games keep Adams as one of the homes.</p>" : ""}<label>Tech display <select data-setting="tech-preset">${PUBLIC_PRESETS.map((id) => `<option value="${id}" ${techPreset === id ? "selected" : ""}>${TECH_PRESETS[id].label}</option>`).join("")}</select></label><label>Events <select data-setting="event-mode"><option value="full" ${eventMode === "full" ? "selected" : ""}>Random Events</option><option value="simpler" ${eventMode === "simpler" ? "selected" : ""}>No Events (simple version)</option></select></label></fieldset><div class="name-grid">${names
       .slice(0, count)
       .map(
         (name, i) =>
@@ -4024,6 +4027,12 @@ export function mountApp(
     }
     if (el.dataset.setting === "event-mode") {
       eventMode = el.value as NonNullable<GameConfig["events"]>;
+      render();
+      return;
+    }
+    if (el.dataset.setting === "home-systems") {
+      if (el.value === "normal" || el.value === "symmetrical")
+        homeSystems = el.value;
       render();
       return;
     }

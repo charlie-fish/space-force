@@ -77,7 +77,8 @@ function browser(base, options = {}) {
   };
 }
 for (const format of ["live", "async"])
-  test(`${format} lobby creates, labels and starts computer seats from its setup controls`, async () => {
+  for (const homeSystems of ["normal", "symmetrical"])
+  test(`${format} ${homeSystems} lobby creates, labels and starts computer seats from its setup controls`, async () => {
     const s = await server(),
       a = browser(s.base);
     try {
@@ -91,6 +92,8 @@ for (const format of ["live", "async"])
         "0",
       );
       a.input('#create-room [data-lobby-field="name"]', "Charlie");
+      assert.equal(a.root.querySelector('[data-room-setting="homeSystems"]').value, "normal");
+      a.input('[data-room-setting="homeSystems"]', homeSystems, "change");
       a.input('[data-room-setting="capacity"]', "3", "change");
       assert.equal(
         a.root.querySelector('[data-room-setting="computers"]').options.length,
@@ -113,6 +116,7 @@ for (const format of ["live", "async"])
         a.root.querySelector(".waiting-players").textContent,
         /Computer \(Skynet\)/,
       );
+      assert.match(a.root.textContent, homeSystems === "symmetrical" ? /Symmetrical \(mirrored home systems\)/ : /Normal \(random home systems\)/);
       a.click('[data-lobby-action="ready"]');
       await eventually(() =>
         a.app.getSession().snapshot.room.members.every((m) => m.ready),
@@ -124,11 +128,18 @@ for (const format of ["live", "async"])
       const game = a.app.getGameApp().getGame();
       assert.deepEqual(game.config.computerPlayers, [1, 2]);
       assert.deepEqual(game.config.harderComputerPlayers, [2]);
-      const home = game.systems.find((s) => s.planets.some((p) => p.home));
-      await session.submit({ type: "home", system: home.id }, game.revision, {
-        intent: true,
-        reserve: true,
-      });
+      assert.equal(game.config.homeSystems ?? "normal", homeSystems);
+      if (homeSystems === "normal") {
+        const home = game.systems.find((s) => s.planets.some((p) => p.home));
+        await session.submit({ type: "home", system: home.id }, game.revision, {
+          intent: true,
+          reserve: true,
+        });
+      } else {
+        assert.equal(game.phase,"plan");
+        assert.deepEqual(game.systems.filter((s)=>s.template==="system.mirror").map((s)=>s.name),["Mirror 1","Mirror 2","Mirror 3"]);
+        assert.equal(new Set(game.players.map((p)=>p.home)).size,3);
+      }
       assert.equal(session.snapshot.game.phase, "plan");
       assert.equal(session.snapshot.game.turn, 0);
     } finally {

@@ -120,7 +120,7 @@ const log = (g: Game, text: string, id: number | null = g.turn) => {
   g.log.push({ revision: g.revision + 1, round: g.round, player: id, text });
 };
 export const nameOf = (s: System) =>
-  s.revealed ? ART.systems[s.template].name : "Unexplored system";
+  s.revealed ? (s.name ?? ART.systems[s.template].name) : "Unexplored system";
 
 function random(g: Game) {
   g.rng = (g.rng + 0x6d2b79f5) >>> 0;
@@ -176,6 +176,8 @@ function initializeGame(
       ["standard", "five-tech-chain"].includes(config.scenario) &&
       (config.actionMode === undefined ||
         ["normal", "simultaneous"].includes(config.actionMode)) &&
+      (config.homeSystems === undefined ||
+        ["normal", "symmetrical"].includes(config.homeSystems)) &&
       (config.events === undefined ||
         ["simpler", "foresight-test", "full"].includes(config.events)),
     "Choose a supported test setup.",
@@ -251,7 +253,12 @@ function initializeGame(
   const homes = shuffle(
     g,
     Object.values(ART.systems)
-      .filter((t) => t.homePlanetIndex !== null && t.id !== "system.adams")
+      .filter(
+        (t) =>
+          t.homePlanetIndex !== null &&
+          t.id !== "system.adams" &&
+          t.id !== "system.mirror",
+      )
       .map((t) => t.id),
   );
   const hidden = shuffle(
@@ -262,7 +269,8 @@ function initializeGame(
   );
   const layout = LAYOUTS.find((l) => l.players === count)!;
   let h = 0,
-    u = 0;
+    u = 0,
+    mirror = 0;
   for (const cell of layout.cells) {
     const template =
       cell.role === "centre"
@@ -270,13 +278,16 @@ function initializeGame(
           ? "system.asimov"
           : "system.adams"
         : cell.role === "home"
-          ? homes[h++]
+          ? config.homeSystems === "symmetrical"
+            ? "system.mirror"
+            : homes[h++]
           : hidden[u++];
     const art = ART.systems[template];
     const id = `s${cell.q}_${cell.r}`;
     g.systems.push({
       id,
       template,
+      ...(template === "system.mirror" ? { name: `Mirror ${++mirror}` } : {}),
       q: cell.q,
       r: cell.r,
       role: cell.role,
@@ -384,8 +395,27 @@ function initializeGame(
     `Local ${TECH_PRESETS[config.techPreset].label} game created. ${g.config.events === "full" ? "Full Events and sealed bidding enabled." : g.config.events !== "simpler" ? "Nonstandard Foresight Tech test: Events count rounds and permit owner peeks; effects and auctions are disabled." : "Simpler Events count rounds; their effects and auction are disabled."}${config.scenario === "five-tech-chain" ? " Designer test scenario: each player starts with the five R01 Techs; their ownership markers come from Reserve." : ""}`,
     null,
   );
+  if (config.homeSystems === "symmetrical") {
+    const assignments = shuffle(
+      g,
+      g.systems.filter((s) => s.planets.some((p) => p.home)),
+    );
+    for (const p of g.players) {
+      const home = assignments[p.id];
+      placeStartingPieces(p, home);
+      log(g, `Assigned ${nameOf(home)} as home.`, p.id);
+    }
+    g.phase = "plan";
+  }
   assertInvariants(g);
   return g;
+}
+
+function placeStartingPieces(p: Player, s: System) {
+  p.home = s.id;
+  s.planets.find((planet) => planet.home)!.owners[p.id] = 3;
+  s.ships[p.id] = 3;
+  p.reserve -= 6;
 }
 
 export function edges(s: System): number[] {
@@ -2843,10 +2873,7 @@ export function applyCommand(
       s.revealed && home && !g.players.some((p) => p.home === s.id),
       "Choose an unclaimed home system.",
     );
-    p.home = s.id;
-    home.owners[p.id] = 3;
-    s.ships[p.id] = 3;
-    p.reserve -= 6;
+    placeStartingPieces(p, s);
     log(g, `Chose ${nameOf(s)} as home.`);
     if (g.players.every((p) => p.home)) {
       g.phase = "plan";
@@ -3515,6 +3542,8 @@ export function assertInvariants(g: Game) {
       ["standard", "five-tech-chain"].includes(g.config.scenario) &&
       (g.config.actionMode === undefined ||
         ["normal", "simultaneous"].includes(g.config.actionMode)) &&
+      (g.config.homeSystems === undefined ||
+        ["normal", "symmetrical"].includes(g.config.homeSystems)) &&
       ["simpler", "foresight-test", "full"].includes(g.config.events ?? "") &&
       (g.config.eventBatch === undefined ||
         g.config.eventBatch === "standard" ||
@@ -3761,6 +3790,23 @@ export function assertInvariants(g: Game) {
     g.systems.length === (g.players.length >= 6 ? 13 : g.players.length * 2),
     "Invalid board size.",
   );
+  if (g.config.homeSystems === "symmetrical") {
+    const homes = g.systems.filter((s) => s.role === "home");
+    requireRule(
+      g.phase !== "homes" &&
+        homes.length === Math.min(g.players.length, 6) &&
+        homes.every(
+          (s, i) => s.template === "system.mirror" && s.name === `Mirror ${i + 1}`,
+        ) &&
+        new Set(g.players.map((p) => p.home)).size === g.players.length &&
+        g.players.every((p) =>
+          g.systems.some(
+            (s) => s.id === p.home && s.planets.some((planet) => planet.home),
+          ),
+        ),
+      "Symmetrical homes must have distinct automatic assignments.",
+    );
+  }
   for (const [index, p] of g.players.entries()) {
     requireRule(
       p.id === index && p.style === index && typeof p.name === "string",

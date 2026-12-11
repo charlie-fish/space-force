@@ -193,7 +193,7 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
     assert.notEqual(a.you, b.you);
 
     // Exercise the default variant through the built Worker and persisted D1 JSON.
-    const simultaneousSettings = { ...settings };
+    const simultaneousSettings = { ...settings, homeSystems: "symmetrical" };
     delete simultaneousSettings.actionMode;
     const tokens = secrets.map(() =>
       Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString(
@@ -258,6 +258,12 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
       return result.snapshot;
     };
     let current = await snapshot(0);
+    assert.equal(current.game.phase, "plan");
+    assert.equal(current.game.config.homeSystems, "symmetrical");
+    assert.deepEqual(
+      current.game.systems.filter((s) => s.template === "system.mirror").map((s) => s.name),
+      ["Mirror 1", "Mirror 2"],
+    );
     while (["homes", "plan"].includes(current.game.phase)) {
       const g = current.game,
         owner = g.turn;
@@ -663,6 +669,18 @@ test("the production browser bundle versions artwork and opens local play withou
     dom.window.document.querySelector('[data-mode="local"]').click();
     await Promise.resolve();
     assert.ok(dom.window.document.querySelector("#setup-form"));
+    const homes = dom.window.document.querySelector('[data-setting="home-systems"]');
+    assert.equal(homes.value, "normal");
+    homes.value = "symmetrical";
+    homes.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+    dom.window.document.querySelector("#setup-form").dispatchEvent(
+      new dom.window.Event("submit", { bubbles: true, cancelable: true }),
+    );
+    const labels = [...dom.window.document.querySelectorAll(".system-name")].map((el) => el.textContent);
+    assert.ok(labels.includes("Mirror 1") && labels.includes("Mirror 2"));
+    const shared = [...dom.window.document.querySelectorAll('image[href*="systems/mirror.webp"]')].map((el) => el.getAttribute("href"));
+    assert.ok(shared.length >= 2);
+    assert.equal(new Set(shared).size, 1);
     assert.equal(calls.length, 0);
   } finally {
     dom.window.close();

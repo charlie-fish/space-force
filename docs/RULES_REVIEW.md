@@ -10,7 +10,7 @@ This is an implementation outline and question register, not a replacement ruleb
 
 ## Components and state
 
-The current supply is **40 rockets, four poker-chip action tokens, and one action board per player, up to seven players**: 280 rockets, 28 action chips, and seven boards, plus **one shared two-sided player aid** visible to all players. The shared supply remains 30 Tech cards, 30 Event cards, 16 Explore tokens, four additional feature tokens, and one first-player marker. The system catalogue contains fourteen designs: the original twelve, confirmed current by the designer, plus Asimov and Adams from `13th hex.pdf`. Use only the count-appropriate centre tile, so six/seven-player boards contain thirteen hexes. See [game-configuration.json](../catalog/game-configuration.json).
+The current supply is **40 rockets, four poker-chip action tokens, and one action board per player, up to seven players**: 280 rockets, 28 action chips, and seven boards, plus **one shared two-sided player aid** visible to all players. The shared supply remains 30 Tech cards, 30 Event cards, 16 Explore tokens, four additional feature tokens, and one first-player marker. The system catalogue contains fifteen designs: the original twelve, confirmed current by the designer, Asimov and Adams from `13th hex.pdf`, and Mirror for the optional Symmetrical setup. Use only the count-appropriate centre tile, so six/seven-player boards contain thirteen hexes. See [game-configuration.json](../catalog/game-configuration.json).
 
 A rocket has a role determined by its location: Reserve, Credit, Ship in space, Settlement on a planet, invested rocket, or Tech ownership marker. Model these explicitly and preserve the physical supply limit. Destroyed Ships/Settlements normally become Credits; do not put them back in Reserve. Specific effects such as Famine and Sabotage explicitly use Reserve instead.
 
@@ -43,6 +43,16 @@ Every new game uses the Event count in the setup table above, including designer
 Display ten Techs for the game, either selected randomly or using a named preset. Keep the remainder available server-side for Technological Singularity. Prepare the shuffled Event draw pile and Explore supply. Record setup choices and randomness privately for reproducibility.
 
 The physical rule for choosing the first player can be represented by a lobby choice, with random selection as a proposed convenience. Record the resulting seat order. The local prototype encodes source layouts, home orientations and measured tile/planet anchors; device appearance remains a playtest item. Le Guin has four planets of capacity 2/2/1/1 and no black hole by default.
+
+## Home-system options — v2.4.0
+
+All three play modes offer **Normal (random home systems)**, the default, or **Symmetrical (mirrored home systems)**. Normal uses the original setup and player-order home selection described above. Missing home-system settings in existing saves/rooms mean Normal.
+
+Symmetrical replaces every outer home with the same Mirror design: a capacity-six Earth-like home planet and planets of capacities 1, 2, 2 and 3, with no printed asteroid belts, warps or black holes. Number these instances Mirror 1, Mirror 2, and so on in board-layout order; their artwork is shared. The six original non-home designs still supply hidden systems. Mirror never enters either original random pool.
+
+At six players, the centre is still Asimov. At seven players, the six outer homes are Mirror 1–6 and the centre is still Adams, which remains the seventh home. Thus the seven-player setup retains the designer's explicit centre exception.
+
+When a Symmetrical game starts, shuffle all home locations with the recorded setup RNG and assign one to each player, including Adams at seven players. Give each player the usual three home Settlements, three home Ships and 34 Reserve rockets, then begin directly in PLAN. Players cannot choose or reroll a home. First-player order and all later rules remain unchanged. Stored assignments and command replay reproduce the same setup; reopening a game does not reshuffle it.
 
 ## Round flow: rulebook pp6–13
 

@@ -906,3 +906,61 @@ test("three-word room codes replace existing four-word invitations while preserv
     t.close();
   }
 });
+
+for (const format of ["live", "async"])
+  for (const count of [2, 7])
+    test(`${format} ${count}-player symmetrical rooms persist random assignments, project numbered homes and hide the draw pool`, async () => {
+      const t = await table(count, { settings: { format, homeSystems: "symmetrical", actionMode: "simultaneous" } });
+      try {
+        const stored = await t.db.store.get(t.roomId);
+        const expected = stored.game.players.map((p) => p.home);
+        assert.equal(stored.game.phase, "plan");
+        assert.equal(stored.game.revision, 0);
+        assert.equal(new Set(expected).size, count);
+        for (const member of t.players) {
+          const view = await t.api.get(t.roomId, member.id);
+          assert.equal(view.room.settings.homeSystems, "symmetrical");
+          assert.equal(view.game.config.homeSystems, "symmetrical");
+          assert.deepEqual(view.game.players.map((p) => p.home), expected);
+          assert.deepEqual(view.game.systems.filter((s)=>s.template==="system.mirror").map((s)=>s.name),Array.from({length:Math.min(count,6)},(_,i)=>`Mirror ${i+1}`));
+          for (const hidden of view.game.systems.filter((s)=>!s.revealed)) {
+            assert.equal(hidden.template,null);
+            assert.equal(hidden.name,undefined);
+            assert.deepEqual(hidden.planets,[]);
+          }
+        }
+        if(count===7) {
+          const adams=stored.game.systems.find((s)=>s.role==="centre");
+          assert.equal(adams.template,"system.adams");
+          assert.ok(expected.includes(adams.id));
+        }
+        assert.deepEqual(replayGame(stored.game), stored.game);
+        await assert.rejects(()=>send(t,0,{type:"home",system:expected[0]}), /during setup/);
+        await send(t,0,{type:"plan",system:expected[0]});
+        const after=(await t.db.store.get(t.roomId)).game;
+        assert.equal(after.revision,1);
+        assert.deepEqual(after.players.map((p)=>p.home),expected);
+        assert.deepEqual(replayGame(after),after);
+      } finally {t.close();}
+    });
+
+test("home-mode settings are validated, host controlled and clear readiness before the new setup starts", async () => {
+  const db=sqliteStore(),api=new OnlineService(db.store);
+  try {
+    await assert.rejects(()=>api.create({name:"Host",secret:key(),settings:settings({homeSystems:"unknown"})}),/home systems/);
+    let host=await api.create({name:"Host",secret:key(),settings:settings({homeSystems:"normal"})});
+    const room=host.room.id;
+    const guest=await api.join(room,{name:"Guest",secret:key()});
+    for(const who of [host.you,guest.you]) await api.lobbyAction(room,who,"ready",{ready:true,settings:host.room.settings});
+    const next={...host.room.settings,homeSystems:"symmetrical"};
+    await assert.rejects(()=>api.lobbyAction(room,guest.you,"settings",{settings:next}),/host/);
+    host=await api.lobbyAction(room,host.you,"settings",{settings:next});
+    assert.ok(host.room.members.every((m)=>!m.ready));
+    await assert.rejects(()=>api.lobbyAction(room,guest.you,"ready",{ready:true,settings:{...next,homeSystems:"normal"}}),/Settings changed/);
+    for(const who of [host.you,guest.you]) await api.lobbyAction(room,who,"ready",{ready:true,settings:host.room.settings});
+    const ready=await api.get(room,host.you);
+    const started=await api.lobbyAction(room,host.you,"start",{version:ready.room.version});
+    assert.equal(started.game.phase,"plan");
+    assert.equal(started.game.config.homeSystems,"symmetrical");
+  } finally {db.close();}
+});

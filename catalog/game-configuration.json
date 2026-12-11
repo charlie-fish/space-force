@@ -1,7 +1,7 @@
 {
-  "schema_version": 4,
-  "configuration_id": "seven-player-extension-003",
-  "status": "implemented_local_normal_turns",
+  "schema_version": 5,
+  "configuration_id": "mirror-home-setup-001",
+  "status": "implemented_all_play_modes",
   "authority": "Designer request increasing the maximum to seven and specifying Asimov/Adams centre restrictions",
   "printed_rulebook_maximum_players": 6,
   "minimum_players": 2,
@@ -22,7 +22,7 @@
     "explore_tokens": 16,
     "additional_space_feature_tokens": 4,
     "first_player_markers": 1,
-    "system_designs_in_catalogue": 14,
+    "system_designs_in_catalogue": 15,
     "maximum_systems_in_play": 13,
     "player_aids": 1
   },
@@ -36,7 +36,8 @@
     "random_hidden_pool": "six_original_non_home_designs",
     "unused_home_designs_allowed_in_hidden_pool": false,
     "special_centres_allowed_in_random_pools": false,
-    "special_centres_allowed_together": false
+    "special_centres_allowed_together": false,
+    "mirror_allowed_in_random_home_or_hidden_pool": false
   },
   "original_system_hex_versions_confirmed_latest": true,
   "setup_by_player_count": [
@@ -160,7 +161,7 @@
   },
   "undo_policy_reference": "undo-policy.json",
   "tutorial_configuration_reference": "tutorial-configuration.json",
-  "supersedes": "seven-player-extension-002",
+  "supersedes": "seven-player-extension-003",
   "event_deck_policy": {
     "source": "Designer correction 2026-11-22, E05",
     "applies_to_all_new_games_and_test_batches": true,
@@ -176,5 +177,38 @@
     "draw_without_replacement": true,
     "ragnarok_can_shorten_game": true,
     "legacy_ten_card_test_saves": "preserve_original_deck_and_schedule"
+  },
+  "home_system_options": {
+    "default": "normal",
+    "scope": [
+      "pass_and_play",
+      "live_online",
+      "asynchronous_online"
+    ],
+    "normal": {
+      "label": "Normal (random home systems)",
+      "home_assignment": "player_choice_in_order"
+    },
+    "symmetrical": {
+      "label": "Symmetrical (mirrored home systems)",
+      "outer_home_design": "system.mirror",
+      "instance_names": "Mirror 1 through Mirror 6 in layout order",
+      "planet_capacities": [
+        6,
+        1,
+        2,
+        2,
+        3
+      ],
+      "printed_asteroid_belts": 0,
+      "printed_black_holes": 0,
+      "printed_warps": 0,
+      "home_assignment": "seeded_random_without_replacement_at_start",
+      "starting_phase": "plan",
+      "six_player_centre": "system.asimov",
+      "seven_player_centre": "system.adams",
+      "seven_player_home_assignment": "six Mirror homes plus Adams",
+      "hidden_pool": "six_original_non_home_designs"
+    }
   }
 }

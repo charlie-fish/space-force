@@ -116,6 +116,12 @@ function settings(value: unknown): RoomSettings {
     "Choose simultaneous or normal actions.",
   );
   requireApi(
+    v.homeSystems === undefined ||
+      v.homeSystems === "normal" ||
+      v.homeSystems === "symmetrical",
+    "Choose normal or symmetrical home systems.",
+  );
+  requireApi(
     PUBLIC_PRESETS.includes(v.techPreset!),
     "Choose Random or a rulebook Tech preset.",
   );
@@ -142,6 +148,7 @@ function settings(value: unknown): RoomSettings {
     visibility: v.visibility,
     format: v.format,
     actionMode: v.actionMode ?? "simultaneous",
+    ...(v.homeSystems ? { homeSystems: v.homeSystems } : {}),
     techPreset: v.techPreset!,
     events: v.events,
     responseHours: v.responseHours!,
@@ -274,6 +281,7 @@ function project(g: Game): VisibleGame {
     systems: systems.map((s) => ({
       id: s.id,
       template: s.revealed ? s.template : null,
+      ...(s.revealed && s.name ? { name: s.name } : {}),
       q: s.q,
       r: s.r,
       role: s.role,
@@ -970,6 +978,7 @@ export class OnlineService {
           ...requested,
           actionMode:
             requested?.actionMode ?? room.settings.actionMode ?? "normal",
+          homeSystems: requested?.homeSystems ?? room.settings.homeSystems,
         });
         requireApi(
           next.capacity >=
