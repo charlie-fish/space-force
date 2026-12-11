@@ -1,6 +1,6 @@
 # Source files and artwork
 
-Inventory updated on 7 December 2026. Page references below are **one-based PDF page numbers**.
+Inventory updated on 11 December 2026. Page references below are **one-based PDF page numbers**.
 
 ## Supplied references
 
@@ -78,7 +78,7 @@ The extra copies reuse existing art. They are quantities in content data, not th
 
 ## Implemented prototype assets
 
-The [art manifest](../src/art-data.json) maps stable component IDs to 85 optimised self-hosted WebP assets, dimensions, source pages and normalised anchors. The [extraction script](../scripts/prepare-assets.py) regenerates these from the supplied PDFs. Both aid faces are included once. The manifest also contains all 142 printed settlement-circle centres, the first-player token with Economy-stage rectangles, the Planet Nine token with its single settlement anchor, the circular black-hole Explore image, and the additional asteroid-belt/warp tokens from cardboard page 7. The belt image is vertical (64×322); rotate it by the chosen edge angle. The warp is landscape (240×182), with a semantic open-space anchor calculated at render time. Printed elongated-hole image layers are excluded from Clarke/Lem/Adams exports so the interface can place this same circular art for every hole type. Only artwork changes; semantic hole counts stay authoritative. Le Guin has no default hole. The matching cover illustration is extracted from rulebook page 1; the separately supplied PNG original remains to be archived. Full card artwork/reference data is available, while only the ten Family Tech effects are playable in this build.
+The [art manifest](../src/art-data.json) maps stable component IDs to 86 optimised self-hosted WebP assets, dimensions, source pages and normalised anchors. The [extraction script](../scripts/prepare-assets.py) regenerates these from the supplied PDFs. Both aid faces are included once. The manifest also contains all 156 settlement-circle centres (142 from supplied tiles plus 14 on Mirror), the first-player token with Economy-stage rectangles, the Planet Nine token with its single settlement anchor, the circular black-hole Explore image, and the additional asteroid-belt/warp tokens from cardboard page 7. The belt image is vertical (64×322); rotate it by the chosen edge angle. The warp is landscape (240×182), with a semantic open-space anchor calculated at render time. Printed elongated-hole image layers are excluded from Clarke/Lem/Adams exports so the interface can place this same circular art for every hole type. Only artwork changes; semantic hole counts stay authoritative. Le Guin has no default hole. The matching cover illustration is extracted from rulebook page 1; the separately supplied PNG original remains to be archived. Full card artwork/reference data is available, while only the ten Family Tech effects are playable in this build.
 
 ## Artwork pipeline
 
@@ -105,3 +105,9 @@ The handoff reminder records the closed rocket STL action, completed hex-version
 `Updated card graphics.zip` supplies nine 733×1182 PNG faces. Each is converted to lossless WebP at its original size and verified against the decoded source pixels. The nine outputs total 637,182 bytes. Image hashes in the filenames invalidate earlier cached faces; `src/art-data.json` maps stable card IDs to the current files and records the source member and SHA-256. The import excludes macOS metadata and does not run archive contents.
 
 Reproduce the import with `python scripts/import-card-update.py '/path/to/Updated card graphics.zip'` (Pillow required). After rebuilding the original PDF artwork with `prepare-assets.py`, rerun this import to restore the supplied replacements. The archive checksum is in [sources.csv](../catalog/sources.csv). Card effects remain separate from image metadata; only Migration has the designer-requested effect change.
+
+## Mirror System — Symmetrical setup
+
+The designer-requested Mirror graphic uses the final spacing revision generated in this conversation on 11 December 2026. Its source checksum is recorded in [sources.csv](../catalog/sources.csv). [import-mirror-system.py](../scripts/import-mirror-system.py) prepares the 400×462 WebP and fourteen measured settlement anchors from the approved 1168×1347 PNG. The source is retained separately from the public web copy. Reapply this importer after regenerating the PDF artwork.
+
+All Mirror instances share `/art/systems/mirror.webp`; semantic instance names supply Mirror 1–6 without duplicating image files. The planets have capacities 6/1/2/2/3, with no printed belts, black holes or warps. The sun and all planet/socket coordinates come from this graphic. Mirror is excluded from the original random pools and used only for outer homes when Symmetrical is selected. Asimov/Adams retain their original centre roles.

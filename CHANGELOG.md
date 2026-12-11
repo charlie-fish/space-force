@@ -1,5 +1,12 @@
 # Change log
 
+## 2.4.0
+
+- Offer Normal (random home systems) or Symmetrical (mirrored home systems) in Pass-and-play, Live Online and Asynchronous Online, with Normal as the default.
+- Use the approved Mirror artwork for every outer home in Symmetrical games, with distinct Mirror 1–6 names and capacity 6/1/2/2/3 planets. Retain Asimov at six players and Adams as the seventh home at seven players.
+- Randomly assign all homes when a Symmetrical game starts and begin directly in PLAN, with the normal starting pieces. Record the option and deterministic assignments for save/restore and replay; preserve original home selection, draws and existing saves in Normal games.
+- Include numbered names in online projections, board labels and action/status choices. Share one optimised Mirror image and map all fourteen settlement anchors. Update the portable download to this release.
+
 ## 2.3.2
 
 - Show the names of players with pending decisions in Your live games, including simultaneous actions, sealed bidding, delegated choices and paused games. Cache named turns and refresh authenticated summaries for all listed active games while the lobby is visible.

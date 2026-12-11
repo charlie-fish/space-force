@@ -34,6 +34,8 @@ export interface Planet {
 export interface System {
   id: string;
   template: string;
+  /** Instance name for repeated designs such as Mirror 1, Mirror 2. */
+  name?: string;
   q: number;
   r: number;
   role: string;
@@ -298,6 +300,8 @@ export interface GameConfig {
   /** Absent keeps the original strategy-3 controller for existing computer games. */
   harderComputerPlayers?: number[];
   actionMode?: "normal" | "simultaneous";
+  /** Absent preserves the original random homes and player choice. */
+  homeSystems?: "normal" | "symmetrical";
   techPreset:
     | "family"
     | "chains"

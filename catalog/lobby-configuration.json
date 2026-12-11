@@ -1,5 +1,5 @@
 {
-  "schema_version": 5,
+  "schema_version": 6,
   "status": "online_direct_simultaneous_and_normal_implemented_v1.4.0",
   "user_requirements_date": "2026-11-15",
   "game_configuration_reference": "game-configuration.json",
@@ -141,5 +141,12 @@
   },
   "online_default_action_resolution": "simultaneous_actions",
   "legacy_missing_action_resolution": "normal_turns",
-  "confirmed_operations_policy_reference": "operations-policy.json"
+  "confirmed_operations_policy_reference": "operations-policy.json",
+  "home_system_options_reference": "game-configuration.json#home_system_options",
+  "home_system_default": "normal",
+  "home_system_choice_scope": [
+    "pass_and_play",
+    "live_online",
+    "asynchronous_online"
+  ]
 }

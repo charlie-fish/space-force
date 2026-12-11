@@ -74,6 +74,10 @@ export const ART = artData as unknown as {
 export const CARDS = [...cardData.techs, ...cardData.events] as Card[];
 export const CARD_MAP = Object.fromEntries(CARDS.map((c) => [c.id, c]));
 export const LAYOUTS = layoutData.layouts;
+export const HOME_SYSTEM_LABELS = {
+  normal: "Normal (random home systems)",
+  symmetrical: "Symmetrical (mirrored home systems)",
+} as const;
 export const DIRECTIONS = [
   [1, 0],
   [0, 1],

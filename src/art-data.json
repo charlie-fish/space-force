@@ -1763,6 +1763,148 @@
           418.32
         ]
       }
+    },
+    "system.mirror": {
+      "id": "system.mirror",
+      "name": "Mirror System",
+      "image": "/art/systems/mirror.webp",
+      "width": 400,
+      "height": 462,
+      "bytes": 71638,
+      "sun": {
+        "x": 0.455479,
+        "y": 0.449146,
+        "radiusX": 0.153253,
+        "radiusY": 0.132888
+      },
+      "planets": [
+        {
+          "capacity": 6,
+          "x": 0.710616,
+          "y": 0.682999,
+          "radiusX": 0.166952,
+          "radiusY": 0.144766,
+          "home": true,
+          "index": 0,
+          "id": "system.mirror.planet.0",
+          "settlementSlots": [
+            {
+              "x": 0.714897,
+              "y": 0.599852
+            },
+            {
+              "x": 0.80137,
+              "y": 0.645137
+            },
+            {
+              "x": 0.628425,
+              "y": 0.649592
+            },
+            {
+              "x": 0.717466,
+              "y": 0.694135
+            },
+            {
+              "x": 0.643836,
+              "y": 0.74833
+            },
+            {
+              "x": 0.784247,
+              "y": 0.74833
+            }
+          ]
+        },
+        {
+          "capacity": 1,
+          "x": 0.261986,
+          "y": 0.709725,
+          "radiusX": 0.067637,
+          "radiusY": 0.058649,
+          "home": false,
+          "index": 1,
+          "id": "system.mirror.planet.1",
+          "settlementSlots": [
+            {
+              "x": 0.261986,
+              "y": 0.706013
+            }
+          ]
+        },
+        {
+          "capacity": 2,
+          "x": 0.145548,
+          "y": 0.467706,
+          "radiusX": 0.106164,
+          "radiusY": 0.092056,
+          "home": false,
+          "index": 2,
+          "id": "system.mirror.planet.2",
+          "settlementSlots": [
+            {
+              "x": 0.105308,
+              "y": 0.446177
+            },
+            {
+              "x": 0.189212,
+              "y": 0.478842
+            }
+          ]
+        },
+        {
+          "capacity": 2,
+          "x": 0.33476,
+          "y": 0.219005,
+          "radiusX": 0.10274,
+          "radiusY": 0.089087,
+          "home": false,
+          "index": 3,
+          "id": "system.mirror.planet.3",
+          "settlementSlots": [
+            {
+              "x": 0.297089,
+              "y": 0.200445
+            },
+            {
+              "x": 0.375856,
+              "y": 0.232368
+            }
+          ]
+        },
+        {
+          "capacity": 3,
+          "x": 0.730308,
+          "y": 0.301411,
+          "radiusX": 0.115582,
+          "radiusY": 0.100223,
+          "home": false,
+          "index": 4,
+          "id": "system.mirror.planet.4",
+          "settlementSlots": [
+            {
+              "x": 0.693493,
+              "y": 0.272457
+            },
+            {
+              "x": 0.78339,
+              "y": 0.289532
+            },
+            {
+              "x": 0.72774,
+              "y": 0.348924
+            }
+          ]
+        }
+      ],
+      "homePlanetIndex": 0,
+      "fixedBlackHoles": [],
+      "fixedWarps": [],
+      "blockedEdges": [],
+      "source": {
+        "filename": "Mirror System.png",
+        "generated": "2026-12-11",
+        "sha256": "aff66e754ff110ae88cd241ec7a9d36a6becd57c212c4ffd6ace36dd85cc4ff2",
+        "description": "Designer-requested Mirror artwork, final spacing revision; shared by all Mirror instances."
+      }
     }
   },
   "cards": {

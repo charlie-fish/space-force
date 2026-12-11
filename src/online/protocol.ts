@@ -28,6 +28,8 @@ export interface RoomSettings {
   format: PlayFormat;
   /** Missing on pre-variant saved rooms, which retain normal turns. */
   actionMode?: "simultaneous" | "normal";
+  /** Missing on older rooms means the original home-selection setup. */
+  homeSystems?: "normal" | "symmetrical";
   techPreset: PublicPreset;
   events: "full" | "simpler";
   responseHours: number;
@@ -162,6 +164,7 @@ export type CommandReply =
   | ConfirmationReply;
 export const roomConfig = (settings: RoomSettings): GameConfig => ({
   actionMode: settings.actionMode ?? "normal",
+  ...(settings.homeSystems ? { homeSystems: settings.homeSystems } : {}),
   techPreset: settings.techPreset,
   scenario: "standard",
   events: settings.events,

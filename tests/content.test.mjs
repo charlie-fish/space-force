@@ -21,7 +21,7 @@ test("all self-hosted artwork references exist and system hit areas remain insid
     manifest.firstPlayer,
     manifest.cover,
   ];
-  assert.equal(items.length, 85);
+  assert.equal(items.length, 86);
   for (const item of items) {
     const file = new URL(`../public${item.image}`, import.meta.url);
     assert.equal(statSync(file).size, item.bytes, item.image);
@@ -35,7 +35,7 @@ test("all self-hosted artwork references exist and system hit areas remain insid
     }
 });
 
-test("settlement anchors cover all 142 printed capacity indicators and rotate with their hex", () => {
+test("settlement anchors cover all 156 capacity indicators and rotate with their hex", () => {
   let total = 0;
   for (const tile of Object.values(ART.systems))
     for (const p of tile.planets) {
@@ -54,7 +54,7 @@ test("settlement anchors cover all 142 printed capacity indicators and rotate wi
         total++;
       }
     }
-  assert.equal(total, 142);
+  assert.equal(total, 156);
   assert.equal(ART.firstPlayer.stages.length, 5);
 });
 

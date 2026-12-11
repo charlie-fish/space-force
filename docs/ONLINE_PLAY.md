@@ -13,6 +13,10 @@ Room/invitation codes and private recovery keys each use three independently ran
 
 A public directory lists waiting games with free seats and a connected participant. Full, private and started games are excluded. A host leaving a waiting room passes control to the next seated player. A removed waiting player returns to the lobby; active seats cannot be claimed by newcomers. Automatic absent-host handover and stale-room expiry remain operational follow-up work.
 
+## Home systems
+
+The creator chooses **Normal (random home systems)** or **Symmetrical (mirrored home systems)**. Normal is the default and retains home selection. Symmetrical gives every outer home the same Mirror design and assigns all players random homes when the host starts; there is no home-choice turn. Board and Status Box names distinguish Mirror 1, Mirror 2, and so on. At six players the centre remains Asimov; at seven players the six Mirror homes and Adams are all part of the random assignment. Both HAL and Skynet support the option. Settings changes clear readiness, and saved games retain their assignments. Refresh the site before joining games using the new Mirror artwork. See [the complete setup](RULES_REVIEW.md#home-system-options--v240).
+
 ## Simultaneous actions
 
 PLAN and ECONOMY are unchanged. Each ACTIONS turn, every player with a top token chooses its system and an unused slot, then presses **Lock secret choice**. Other players see readiness only. Once everyone locks, all token/slot choices are revealed and reserved; quantities and targets are chosen afterward.
