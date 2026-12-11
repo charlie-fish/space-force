@@ -84,7 +84,7 @@ test("the lobby offers exact mailto feedback and an optional consent form withou
       [...h.root.querySelectorAll(".lobby-links > a")].map(
         (link) => link.textContent,
       ),
-      ["Privacy", "Feedback", "Administration"],
+      ["Privacy", "Feedback", "Download offline ZIP", "Administration"],
     );
     assert.equal(community.querySelector(".feedback-mail"), null);
     assert.equal(
