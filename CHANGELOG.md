@@ -1,5 +1,9 @@
 # Change log
 
+## 2.3.1
+
+- Add a permanent download link for the portable v2.3.0 offline ZIP between Feedback and Administration in the lobby footer.
+
 ## 2.3.0
 
 - Hide Your live games in Pass-and-play; keep it visible before mode selection and put it below Public games waiting for players in both online modes.
