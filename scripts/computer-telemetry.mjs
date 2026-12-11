@@ -2,10 +2,14 @@
 import { scoreGame, attackCost } from "../work/compiled/engine.js";
 import { actionView } from "../work/compiled/simultaneous.js";
 
-export function telemetry(count, harderSeat) {
+export function telemetry(count, harderSeat, strategies) {
   const players = Array.from({ length: count }, (_, id) => ({
     id,
-    difficulty: id === harderSeat ? "harder" : "easier",
+    difficulty: strategies ? "harder" : id === harderSeat ? "harder" : "easier",
+    ...(strategies ? { strategy: strategies[id] } : {}),
+    blockingPlacements: 0,
+    remoteBlockingPlacements: 0,
+    heldBlocks: 0,
     purchases: [],
     production: [],
     sacrifices: 0,
@@ -22,6 +26,28 @@ export function telemetry(count, harderSeat) {
   return {
     accept(before, after, owner, command) {
       const view = actionView(before, owner);
+      if (command.type === "plan") {
+        const target = before.systems.find((s) => s.id === command.system);
+        const top = target?.tokens.at(-1);
+        if (top !== undefined && top !== owner) {
+          players[owner].blockingPlacements++;
+          if (
+            !target.ships[owner] &&
+            !target.planets.some((p) => p.owners[owner])
+          )
+            players[owner].remoteBlockingPlacements++;
+        }
+      }
+      if (
+        command.type === "resolve" &&
+        before.systems.some(
+          (s) =>
+            s.id !== command.system &&
+            s.tokens.at(-1) === owner &&
+            s.tokens.some((id) => id !== owner),
+        )
+      )
+        players[owner].heldBlocks++;
       const entries = after.log.slice(before.log.length);
       if (
         (command.type === "act" || command.type === "resolve") &&

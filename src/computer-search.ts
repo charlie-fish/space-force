@@ -22,6 +22,18 @@ export interface StrategyTools {
   variants?: (g: Game, system: System, action: Action) => number[];
   rootChoices?: StrategyTools["choices"];
   economy?: (g: Game) => number;
+  position?: (g: Game, topology?: readonly (readonly number[])[]) => number;
+  quickValue?: (g: Game, planning: boolean) => number;
+  evaluate?: (g: Game, planning: boolean) => number;
+  tempo?: (g: Game, planning: boolean) => number;
+  consumeTokens?: boolean;
+  consumeAnyToken?: boolean;
+  finish?: (
+    position: Game,
+    actions: readonly ForecastAction[],
+    placements: readonly string[],
+    planning: boolean,
+  ) => number;
 }
 export interface ForecastAction {
   system: string;
@@ -147,7 +159,7 @@ export function positionValue(
   );
 }
 
-function copyPosition(g: Game): Game {
+export function copyPosition(g: Game): Game {
   return {
     ...g,
     players: g.players.map((p) => ({ ...p })),
@@ -335,6 +347,9 @@ interface Node {
   placements: string[];
   first: ForecastAction | null;
   value: number;
+  core: number;
+  tempo: number;
+  plan: ForecastAction[];
 }
 /** Beam search assigns the remaining once-per-round slots together with their systems. */
 export function searchRound(
@@ -348,8 +363,10 @@ export function searchRound(
     (action) => !g.players[g.turn].used.includes(action),
   );
   if (!actions.length && !fixed) return null;
-  const counts = g.systems.map(
-    (s) => s.tokens.filter((id) => id === g.turn).length,
+  const counts = g.systems.map((s) =>
+    tools.consumeAnyToken && !planning
+      ? s.tokens.length
+      : s.tokens.filter((id) => id === g.turn).length,
   );
   // Forecasts change resources/ownership, never this observation's movement topology.
   const topology = g.systems.map((from) =>
@@ -357,8 +374,11 @@ export function searchRound(
       canMove(g, g.turn, from, to) ? [index] : [],
     ),
   );
+  const core = (position: Game) =>
+    (tools.position ?? positionValue)(position, topology) +
+    (tools.economy?.(position) ?? 0);
   const value = (position: Game) =>
-    positionValue(position, topology) + (tools.economy?.(position) ?? 0);
+    core(position) + (tools.quickValue?.(position, planning) ?? 0);
   const depth = fixed
     ? Math.min(4, 1 + Math.min(actions.length, sum(counts)))
     : planning
@@ -373,19 +393,33 @@ export function searchRound(
       placements: [],
       first: null,
       value: value(g),
+      core: core(g),
+      tempo: 0,
+      plan: [],
     },
   ];
   for (let step = 0; step < depth; step++) {
     const candidates: Node[] = [];
+    const anchors: Node[] = [];
+    const poolSize = tools.finish ? 28 : tools.evaluate ? 14 : 7;
     const retain = (candidate: Node) => {
       const index = candidates.findIndex(
         (other) => candidate.value > other.value,
       );
       if (index < 0) {
-        if (candidates.length < 7) candidates.push(candidate);
+        if (candidates.length < poolSize) candidates.push(candidate);
       } else {
         candidates.splice(index, 0, candidate);
-        if (candidates.length > 7) candidates.pop();
+        if (candidates.length > poolSize) candidates.pop();
+      }
+      if (tools.finish) {
+        const place = anchors.findIndex((other) => candidate.core > other.core);
+        if (place < 0) {
+          if (anchors.length < 7) anchors.push(candidate);
+        } else {
+          anchors.splice(place, 0, candidate);
+          if (anchors.length > 7) anchors.pop();
+        }
       }
     };
     for (const node of beam) {
@@ -424,6 +458,14 @@ export function searchRound(
               variant: Math.max(0, variant),
             };
             const next = forecastAction(node.game, choice, tools);
+            if (tools.consumeTokens && !planning && !root?.bodyOnly) {
+              const target = next.systems[i];
+              const token = tools.consumeAnyToken
+                ? target.tokens.length - 1
+                : target.tokens.lastIndexOf(g.turn);
+              if (token >= 0)
+                target.tokens = target.tokens.filter((_, n) => n !== token);
+            }
             if (!root)
               next.players[g.turn].used = [
                 ...next.players[g.turn].used,
@@ -433,6 +475,8 @@ export function searchRound(
               next.systems[i].tokens = [...next.systems[i].tokens, g.turn];
             const nextCounts = node.counts.slice();
             if (placed) nextCounts[i]--;
+            const tempo = node.tempo + (tools.tempo?.(next, planning) ?? 0);
+            const ownValue = core(next);
             retain({
               game: next,
               actions: root
@@ -445,17 +489,49 @@ export function searchRound(
                   ? [...node.placements, s.id]
                   : node.placements,
               first: node.first ?? choice,
+              tempo,
+              plan: tools.finish ? [...node.plan, choice] : [],
+              core: ownValue,
               value:
-                value(next) -
+                ownValue +
+                (tools.quickValue?.(next, planning) ?? 0) +
+                tempo -
                 (planning && !placed ? s.tokens.length * 0.012 : 0),
             });
           }
       }
     }
-    beam = candidates;
+    const pool = tools.finish
+      ? [...new Set([...candidates, ...anchors])]
+      : candidates;
+    if (tools.evaluate) {
+      for (const candidate of pool)
+        candidate.value += tools.evaluate(candidate.game, planning);
+      pool.sort((a, b) => b.value - a.value);
+    }
+    beam = tools.finish
+      ? [...new Set([...pool.slice(0, 7), ...anchors])]
+      : pool.slice(0, 7);
     if (!beam.length) return null;
   }
-  const best = beam.find((node) => !planning || node.placements.length > 0);
+  let complete = beam.filter((node) => !planning || node.placements.length > 0);
+  if (tools.finish) {
+    complete = [
+      ...new Set([
+        ...complete.slice(0, 4),
+        ...complete
+          .slice()
+          .sort((a, b) => b.core - a.core)
+          .slice(0, 4),
+      ]),
+    ];
+    for (const node of complete)
+      node.value =
+        node.core +
+        tools.finish(node.game, node.plan, node.placements, planning);
+    complete.sort((a, b) => b.value - a.value);
+  }
+  const best = complete[0];
   return best?.first
     ? { first: best.first, placement: best.placements[0], value: best.value }
     : null;

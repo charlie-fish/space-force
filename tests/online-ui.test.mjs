@@ -107,11 +107,11 @@ for (const format of ["live", "async"])
       );
       assert.match(
         a.root.querySelector(".waiting-players").textContent,
-        /Computer \(easier\)/,
+        /Computer \(HAL\)/,
       );
       assert.match(
         a.root.querySelector(".waiting-players").textContent,
-        /Computer \(harder\)/,
+        /Computer \(Skynet\)/,
       );
       a.click('[data-lobby-action="ready"]');
       await eventually(() =>
@@ -182,8 +182,16 @@ test("Your live games is visible before mode selection, shows both formats and r
     assert.equal(b.root.querySelector("#create-room"), null);
     assert.equal(calls.length, 0);
     b.click('[data-mode="local"]');
-    assert.ok(b.root.querySelector("#saved-seats"));
+    assert.equal(b.root.querySelector("#saved-seats"), null);
     assert.equal(calls.length, 0);
+    for (const mode of ["live", "async"]) {
+      b.click(`[data-mode="${mode}"]`);
+      const publicGames = b.root.querySelector("#public-games");
+      const savedGames = b.root
+        .querySelector("#saved-games-heading")
+        .closest("section");
+      assert.equal(publicGames.nextElementSibling, savedGames);
+    }
     b.click(`[data-lobby-action="resume"][data-room="${asyncRoom.room}"]`);
     await eventually(() => b.app.getSession());
     assert.equal(b.app.getSession().room, asyncRoom.room);

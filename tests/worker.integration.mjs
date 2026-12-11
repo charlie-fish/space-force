@@ -495,7 +495,7 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
     );
     assert.deepEqual(persistedAI.game.config.computerPlayers, [1]);
     assert.deepEqual(persistedAI.game.config.harderComputerPlayers, [1]);
-    assert.ok(persistedAI.audit.some((entry) => entry.details?.strategy === 4));
+    assert.ok(persistedAI.audit.some((entry) => entry.details?.strategy === 5));
     assert.equal(
       persistedAI.game.commands.filter(
         (c) => c.actor === 1 && c.command.type === "home",

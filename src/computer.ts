@@ -1,4 +1,7 @@
 import { CARD_MAP } from "./content.js";
+import { createOpponentModel } from "./computer-opponents.js";
+import { publicResponse } from "./computer-response.js";
+import { closingValue } from "./computer-closing.js";
 import {
   hardFeatureValue,
   hardMigration,
@@ -56,7 +59,7 @@ import type {
 } from "./types.js";
 
 /** Independent of the rules version: committed computer commands replay normally. */
-export const COMPUTER_VERSION = 4;
+export const COMPUTER_VERSION = 5;
 export const EASIER_COMPUTER_VERSION = 3;
 export const computerDifficulty = (g: Game, owner = g.turn) =>
   g.config.harderComputerPlayers?.includes(computerActor(g, owner))
@@ -723,6 +726,7 @@ function creditGoal(g: Game): number {
   );
 }
 function planningTools(g: Game) {
+  const opponents = hard(g) ? createOpponentModel(g) : null;
   const opportunities = purchasableTechs(g);
   const goal =
     ranked(opportunities, (tech) => tech.value - tech.cost * 0.38)[0]?.cost ??
@@ -770,7 +774,17 @@ function planningTools(g: Game) {
     }
     return result;
   };
-  return {
+  const tools = {
+    ...(opponents
+      ? {
+          position: isFinalRound(g) ? closingValue(g) : undefined,
+          evaluate: opponents.evaluate,
+          quickValue: opponents.quickValue,
+          tempo: opponents.tempo,
+          consumeTokens: true,
+          consumeAnyToken: opponents.consumeAnyToken,
+        }
+      : {}),
     choices: (forecast: Game, target: System, action: Action, variant = 0) =>
       actionChoices(forecast, target, action, goal, variant),
     rootChoices,
@@ -806,6 +820,25 @@ function planningTools(g: Game) {
       );
     },
   };
+  if (opponents)
+    return {
+      ...tools,
+      finish: publicResponse(
+        g,
+        tools,
+        (position, target, action) =>
+          actionChoices(
+            {
+              ...position,
+              config: { ...position.config, harderComputerPlayers: [] },
+            },
+            target,
+            action,
+          ),
+        opponents.predictions,
+      ),
+    };
+  return tools;
 }
 function eventValue(g: Game, id: string): number {
   const p = player(g),
