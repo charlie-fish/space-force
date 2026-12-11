@@ -1,5 +1,6 @@
 import type {
   Command,
+  ComputerDifficulty,
   Game,
   GameConfig,
   Planet,
@@ -20,6 +21,8 @@ export type PlayFormat = "live" | "async";
 export interface RoomSettings {
   /** Zero/absent preserves existing human-only rooms. */
   computers?: number;
+  /** In computer-seat order; absent retains easier computers in saved rooms. */
+  computerDifficulties?: ComputerDifficulty[];
   capacity: number;
   visibility: "public" | "private";
   format: PlayFormat;
@@ -32,6 +35,7 @@ export interface RoomSettings {
 }
 export interface PublicMember {
   computer?: boolean;
+  computerDifficulty?: ComputerDifficulty;
   id: string;
   name: string;
   style: number;

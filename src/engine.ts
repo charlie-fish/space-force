@@ -3535,6 +3535,16 @@ export function assertInvariants(g: Game) {
         ),
       "Choose valid, distinct computer-controlled seats.",
     );
+  if (g.config.harderComputerPlayers !== undefined)
+    requireRule(
+      Array.isArray(g.config.harderComputerPlayers) &&
+        new Set(g.config.harderComputerPlayers).size ===
+          g.config.harderComputerPlayers.length &&
+        g.config.harderComputerPlayers.every((id) =>
+          g.config.computerPlayers?.includes(id),
+        ),
+      "Harder computer seats must be distinct computer-controlled seats.",
+    );
   requireRule(
     g.market.length >= 10 &&
       g.market.length <= 30 &&

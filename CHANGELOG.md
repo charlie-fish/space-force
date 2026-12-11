@@ -1,5 +1,12 @@
 # Change log
 
+## 2.2.0
+
+- Show Your live games before mode selection, including cached live/asynchronous seats and direct resume, while retaining zero background API requests on the initial/local landing screens.
+- Preserve v2.1.2 strategy 3 as Computer (easier), add Computer (harder), and allow per-seat selection locally and in live/asynchronous waiting rooms. Persist mixed difficulty metadata, preserve old saves, validate host-only settings and audit the actual strategy.
+- Improve public-information decisions about opening production, complete combat targets, legal surplus sacrifices, immediate Tech effects, opponent-specific Sabotage, Migration redistribution and funding a purchase before Reinforcements. Keep rules, resource allowances, hidden-information masking and human controls unchanged.
+- Add exact easier-policy compatibility, harder/mixed full-game replay, privacy, controller-validation and lobby-resume checks. Record comparison evidence and strategy/balance findings in the v2.2.0 report.
+
 ## 2.1.2 — 2026-12-10
 
 - Upgrade the computer to strategy 3: compare alternative movement, settlement and production plans across the remaining action slots, balance fleet growth against useful Tech purchases, and compare complete combat targets with incremental attacks.

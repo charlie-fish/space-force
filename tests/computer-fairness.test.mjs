@@ -79,63 +79,75 @@ function changeSecrets(game, owner) {
 
 for (const count of [2, 4])
   for (const actionMode of ["normal", "simultaneous"])
-    test(`changing hidden information cannot influence ${count}-seat ${actionMode} decisions at multiple game checkpoints`, () => {
-      let g = createGame(count, 181 + count, [], {
-        techPreset: "random",
-        events: "full",
-        scenario: "standard",
-        actionMode,
-        computerPlayers: Array.from({ length: count }, (_, id) => id),
-      });
-      let checked = 0;
-      for (let n = 0; n < 245 && g.phase !== "finished"; n++) {
-        const owner = computerDecisionOwner(g);
-        if ([0, 12, 25, 49, 84, 120, 177, 244].includes(n)) {
-          const before = JSON.stringify(g);
-          const changed = freeze(changeSecrets(g, owner));
-          assert.deepEqual(
-            computerObservation(g, owner),
-            computerObservation(changed, owner),
-          );
-          const a = computerMove(freeze(g), owner);
-          assert.deepEqual(a, computerMove(changed, owner));
-          assert.equal(JSON.stringify(g), before);
-          // The proposed command still goes through the unmodified authoritative rules.
-          applyCommand(g, a.owner, a.command);
-          checked++;
+    for (const difficulty of ["easier", "harder"])
+      test(`changing hidden information cannot influence ${count}-seat ${actionMode} ${difficulty} decisions at multiple game checkpoints`, () => {
+        let g = createGame(count, 181 + count, [], {
+          techPreset: "random",
+          events: "full",
+          scenario: "standard",
+          actionMode,
+          computerPlayers: Array.from({ length: count }, (_, id) => id),
+          ...(difficulty === "harder"
+            ? {
+                harderComputerPlayers: Array.from(
+                  { length: count },
+                  (_, id) => id,
+                ),
+              }
+            : {}),
+        });
+        let checked = 0;
+        for (let n = 0; n < 245 && g.phase !== "finished"; n++) {
+          const owner = computerDecisionOwner(g);
+          if ([0, 12, 25, 49, 84, 120, 177, 244].includes(n)) {
+            const before = JSON.stringify(g);
+            const changed = freeze(changeSecrets(g, owner));
+            assert.deepEqual(
+              computerObservation(g, owner),
+              computerObservation(changed, owner),
+            );
+            const a = computerMove(freeze(g), owner);
+            assert.deepEqual(a, computerMove(changed, owner));
+            assert.equal(JSON.stringify(g), before);
+            // The proposed command still goes through the unmodified authoritative rules.
+            applyCommand(g, a.owner, a.command);
+            checked++;
+          }
+          const move = previous(g, owner);
+          g = applyCommand(g, owner, move.command);
         }
-        const move = previous(g, owner);
-        g = applyCommand(g, owner, move.command);
-      }
-      assert.ok(checked >= 6);
-    });
+        assert.ok(checked >= 6);
+      });
 
-test("Foresight exposes exactly its owner's next two cards; another owner's power and the remaining deck stay private", () => {
-  const g = fixture();
-  g.events = [
-    "event.famine",
-    "event.turtling",
-    "event.alliance",
-    "event.migration",
-  ];
-  tech(g, 1, "foresight");
-  assert.deepEqual(computerObservation(g, 0).events, Array(4).fill("hidden"));
-  tech(g, 0, "foresight");
-  assert.deepEqual(computerObservation(g, 0).events, [
-    g.events[0],
-    g.events[1],
-    "hidden",
-    "hidden",
-  ]);
-  assert.deepEqual(computerMove(g, 0), computerMove(changeSecrets(g, 0), 0));
-  const p = g.systems[0].planets[0];
-  p.explore = "credit3";
-  p.exploreFaceUp = true;
-  assert.equal(
-    computerObservation(g, 0).systems[0].planets[0].explore,
-    "credit3",
-  );
-});
+for (const difficulty of ["easier", "harder"])
+  test(`${difficulty} Foresight exposes exactly its owner's next two cards; another owner's power and the remaining deck stay private`, () => {
+    const g = fixture();
+    g.config.computerPlayers = [0, 1];
+    if (difficulty === "harder") g.config.harderComputerPlayers = [0, 1];
+    g.events = [
+      "event.famine",
+      "event.turtling",
+      "event.alliance",
+      "event.migration",
+    ];
+    tech(g, 1, "foresight");
+    assert.deepEqual(computerObservation(g, 0).events, Array(4).fill("hidden"));
+    tech(g, 0, "foresight");
+    assert.deepEqual(computerObservation(g, 0).events, [
+      g.events[0],
+      g.events[1],
+      "hidden",
+      "hidden",
+    ]);
+    assert.deepEqual(computerMove(g, 0), computerMove(changeSecrets(g, 0), 0));
+    const p = g.systems[0].planets[0];
+    p.explore = "credit3";
+    p.exploreFaceUp = true;
+    assert.equal(
+      computerObservation(g, 0).systems[0].planets[0].explore,
+      "credit3",
+    );
+  });
 
 test("a game started by strategy 2 resumes with strategy 3 without changing any committed move or rules version", () => {
   let g = createGame(2, 641, [], {

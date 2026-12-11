@@ -1,4 +1,4 @@
-import type { Game } from "../types.js";
+import type { Game, ComputerDifficulty } from "../types.js";
 import { restoreGame } from "../persistence.js";
 import { ENGINE_VERSION } from "../version.js";
 import type { RoomSettings } from "./protocol.js";
@@ -6,6 +6,7 @@ import { wordCode } from "./codes.js";
 
 export interface Member {
   computer?: boolean;
+  computerDifficulty?: ComputerDifficulty;
   id: string;
   name: string;
   style: number;

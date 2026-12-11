@@ -1,5 +1,14 @@
 import { CARD_MAP } from "./content.js";
 import {
+  hardFeatureValue,
+  hardMigration,
+  hardTechValue,
+  openingHomeValue,
+  sabotageValue,
+  scoringAttack,
+  fundedAttack,
+} from "./computer-hard.js";
+import {
   forecastAction,
   positionValue,
   searchRound,
@@ -47,7 +56,17 @@ import type {
 } from "./types.js";
 
 /** Independent of the rules version: committed computer commands replay normally. */
-export const COMPUTER_VERSION = 3;
+export const COMPUTER_VERSION = 4;
+export const EASIER_COMPUTER_VERSION = 3;
+export const computerDifficulty = (g: Game, owner = g.turn) =>
+  g.config.harderComputerPlayers?.includes(computerActor(g, owner))
+    ? "harder"
+    : "easier";
+export const computerStrategy = (g: Game, owner = g.turn) =>
+  computerDifficulty(g, owner) === "harder"
+    ? COMPUTER_VERSION
+    : EASIER_COMPUTER_VERSION;
+const hard = (g: Game) => computerDifficulty(g) === "harder";
 export const isComputer = (g: Game, id: number) =>
   g.config.computerPlayers?.includes(id) ?? false;
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
@@ -416,7 +435,7 @@ function attackChoices(g: Game, s: System): AttackPayload {
       }
     }
   }
-  return bestPayload;
+  return hard(g) ? scoringAttack(g, s, bestPayload) : bestPayload;
 }
 function actionChoices(
   g: Game,
@@ -428,7 +447,14 @@ function actionChoices(
   if (forcedInvestment(g, action)) return { invest: true };
   if (action === "move") return moveChoices(g, s, undefined, variant);
   if (action === "settle") return settleChoices(g, s, variant);
-  if (action === "attack") return { attack: attackChoices(g, s) };
+  if (action === "attack") {
+    const base = attackChoices(g, s);
+    return {
+      attack: hard(g)
+        ? fundedAttack(g, s, base, plannedCreditGoal ?? creditGoal(g), variant)
+        : base,
+    };
+  }
   const p = player(g),
     output = Math.min(p.reserve, production(g, s));
   const goal = plannedCreditGoal ?? creditGoal(g);
@@ -553,6 +579,23 @@ function allocation(
         (n, id) => n + (id === g.turn ? (ships[s.id] ?? 0) : 0),
       ),
     }));
+    // Match the round forecast's intended purchase. Reinforcements arrive after
+    // the Tech step and can restore these patrols without using the Investment.
+    if (
+      hard(g) &&
+      allowCredits &&
+      !final &&
+      p.credits + credits < goal &&
+      p.credits + credits + amount - i >= goal &&
+      targets.filter((s) => !s.ships[p.id]).length <=
+        Math.min(
+          hasTech(g, p.id, "assembly-line") ? 4 : 3,
+          Math.max(0, p.reserve + goal - 1),
+        )
+    ) {
+      credits++;
+      continue;
+    }
     const best = ranked(targets, (s) =>
       final
         ? Number(!s.ships[p.id]) * 4 + Number(endgameSettlement(s)) * 4.1
@@ -652,7 +695,7 @@ function techValue(g: Game, id: string): number {
     value += left;
   if (key === "government-incentives" && hasTech(g, g.turn, "frontier-pioneer"))
     value += left * 0.7;
-  return value;
+  return hard(g) ? hardTechValue(g, id, value) : value;
 }
 function purchasableTechs(g: Game) {
   const p = player(g);
@@ -702,13 +745,27 @@ function planningTools(g: Game) {
     target: System,
     action: Action,
     variant = 0,
-  ) => {
+  ): ActionChoices => {
     let entries = cache.get(forecast);
     if (!entries) cache.set(forecast, (entries = new Map()));
     const key = `${target.id}:${action}:${variant}`;
     let result = entries.get(key);
     if (!result) {
-      result = actionChoices(forecast, target, action, goal, variant);
+      result =
+        action === "attack" &&
+        hard(forecast) &&
+        variant > 0 &&
+        !forcedInvestment(forecast, action)
+          ? {
+              attack: fundedAttack(
+                forecast,
+                target,
+                rootChoices(forecast, target, action, 0).attack!,
+                goal,
+                variant,
+              ),
+            }
+          : actionChoices(forecast, target, action, goal, variant);
       entries.set(key, result);
     }
     return result;
@@ -725,16 +782,28 @@ function planningTools(g: Game) {
         )
       ],
     variants: (forecast: Game, target: System, action: Action) => {
-      if (action === "attack" || forcedInvestment(forecast, action)) return [0];
+      if (forcedInvestment(forecast, action)) return [0];
+      if (action === "attack") {
+        if (!hard(forecast)) return [0];
+        // Cloaking adds its Ship before the real payload is chosen. Retain a
+        // funding alternative even when the current stack has no surplus yet.
+        if (
+          hasTech(forecast, forecast.turn, "cloaking") &&
+          forecast.players[forecast.turn].reserve > 0
+        )
+          return [0, 1, 2, 3];
+      }
       const seen = new Set<string>();
-      return [0, 1, 2].filter((variant) => {
-        const key = JSON.stringify(
-          rootChoices(forecast, target, action, variant),
-        );
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return true;
-      });
+      return (action === "attack" ? [0, 1, 2, 3] : [0, 1, 2]).filter(
+        (variant) => {
+          const key = JSON.stringify(
+            rootChoices(forecast, target, action, variant),
+          );
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        },
+      );
     },
   };
 }
@@ -742,6 +811,7 @@ function eventValue(g: Game, id: string): number {
   const p = player(g),
     key = id.slice(6),
     own = scoreGame(g)[p.id].total;
+  if (hard(g) && key === "migration") return hardMigration(g)?.gain ?? 0;
   if (key === "vorsprung")
     return Math.max(0, ...eventTechOptions(g).map((id) => techValue(g, id)));
   if (key === "capital-injection") return Math.min(10, p.reserve) * 0.5;
@@ -787,6 +857,10 @@ function eventValue(g: Game, id: string): number {
 function featureCommand(g: Game, tech: string): Command {
   const options = featureOptions(g, tech);
   const value = (option: (typeof options)[number]) => {
+    if (hard(g)) {
+      const result = hardFeatureValue(g, tech, option);
+      if (result !== null) return result;
+    }
     const s = system(g, option.system),
       p = s.planets.find((p) => p.id === option.planet);
     if (tech === "tech.planet-killer")
@@ -861,6 +935,17 @@ function eventCommand(g: Game, id: string): Command {
   }
   if (key === "migration") {
     const count = g.revision < (g.migrationRulesFrom ?? 0) ? 1 : 2;
+    if (hard(g)) {
+      const result = hardMigration(g);
+      if (result)
+        return {
+          type: "eventChoice",
+          ...(count === 1
+            ? { system: result.systems[0] }
+            : { systems: result.systems }),
+          settlements: result.settlements,
+        };
+    }
     const targets = ranked(
       g.systems.filter((s) => s.revealed),
       (s) =>
@@ -1184,15 +1269,15 @@ export function chooseComputerCommand(observation: Game): Command {
         s.planets.some((planet) => planet.home) &&
         !g.players.some((p) => p.home === s.id),
     );
-    const best = ranked(
-      options,
-      (s) =>
-        expansion(g, s) +
-        sum(
-          g.systems
-            .filter((to) => canMove(g, p.id, s, to))
-            .map((to) => expansion(g, to)),
-        ),
+    const best = ranked(options, (s) =>
+      hard(g) && g.roundLimit > 5
+        ? openingHomeValue(g, s)
+        : expansion(g, s) +
+          sum(
+            g.systems
+              .filter((to) => canMove(g, p.id, s, to))
+              .map((to) => expansion(g, to)),
+          ),
     )[0];
     return { type: "home", system: best.id };
   }
@@ -1297,7 +1382,13 @@ export function chooseComputerCommand(observation: Game): Command {
           if (!purchaseReason(g, id, p.id, false, value, target))
             options.push({
               command: { type: "buy", tech: id, value, target },
-              value: 4 + techValue(g, target.tech) * 0.35 - value * 0.5,
+              value: hard(g)
+                ? sabotageValue(
+                    g,
+                    target,
+                    techValue({ ...g, turn: target.player }, target.tech),
+                  )
+                : 4 + techValue(g, target.tech) * 0.35 - value * 0.5,
             });
         }
       } else if (!purchaseReason(g, id))
@@ -1307,7 +1398,11 @@ export function chooseComputerCommand(observation: Game): Command {
         });
     }
     const best = ranked(options, (o) => o.value)[0];
-    if (!isFinalRound(g) && best) {
+    if (
+      !isFinalRound(g) &&
+      best &&
+      (!hard(g) || (g.roundLimit - g.round >= 2 && p.reserve > 0))
+    ) {
       const saving = g.market.filter(
         (id) =>
           id !== "tech.sabotage" &&
@@ -1315,7 +1410,12 @@ export function chooseComputerCommand(observation: Game): Command {
           purchaseCost(g, id) > p.credits &&
           purchaseCost(g, id) <=
             p.credits +
-              Math.max(3, sum(g.systems.map((s) => production(g, s)))) &&
+              (hard(g)
+                ? Math.min(
+                    p.reserve,
+                    Math.max(3, sum(g.systems.map((s) => production(g, s)))),
+                  )
+                : Math.max(3, sum(g.systems.map((s) => production(g, s))))) &&
           !g.players.some(
             (other) =>
               other.id !== p.id &&
@@ -1326,7 +1426,9 @@ export function chooseComputerCommand(observation: Game): Command {
       if (
         saving.some(
           (id) =>
-            techValue(g, id) - purchaseCost(g, id) * 0.32 > best.value + 3,
+            techValue(hard(g) ? { ...g, round: g.round + 1 } : g, id) -
+              purchaseCost(g, id) * 0.32 >
+            best.value + (hard(g) ? 4 : 3),
         )
       )
         return { type: "buy", tech: null };

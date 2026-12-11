@@ -1,20 +1,22 @@
 # Computer opponents
 
-Application v2.1.2 upgrades the optional computer seats introduced in v2.1.0 to strategy 3. The game rules, engine version 1.4.0, schema 11 and existing human-only saves remain unchanged. Computers use ordinary recorded commands, so their moves appear in history, private administration, exports and replay. Existing computer games use the stronger strategy for future decisions; committed moves are preserved.
+Application v2.2.0 adds two selectable difficulties. **Computer (easier)** preserves the complete v2.1.2 strategy 3; **Computer (harder)** uses strategy 4. The rules engine remains 1.4.0, schema 11 and content are unchanged, and both use ordinary recorded commands. Existing computer games retain the easier controller for future moves and preserve committed history.
 
 ## Choose opponents
 
-- **Pass-and-play:** select Human or Computer beneath each player's name before starting. At least one seat must remain Human. Computer choices are saved with the game and continue after resuming it.
-- **Live Online or Asynchronous Online:** the host chooses a Computer players count in the room settings. Computers fill that many of the total seats, are labelled in the roster, and are automatically ready. At least one seat remains available for a human. The host can change the count or remove a computer before starting; changing the roster clears human readiness for review.
-- Online computers work with both normal and simultaneous actions. They respect the MOVE INTO/SETTLE/PRODUCE-before-ATTACK barrier. Computer control cannot be added to an existing game midway through play.
+- **Pass-and-play:** select Human, Computer (easier) or Computer (harder) beneath each player's name before starting. At least one seat must remain Human. Computer choices are saved with the game and continue after resuming it.
+- **Live Online or Asynchronous Online:** the host chooses a Computer players count, then selects easier or harder for each computer seat in the room settings. Mixed difficulties are supported. Computers fill that many of the total seats, are labelled in the roster, and are automatically ready. At least one seat remains available for a human. The host can change the count or remove a computer before starting; changing the roster clears human readiness for review.
+- Online computers work with both normal and simultaneous actions. They respect the MOVE INTO/SETTLE/PRODUCE-before-ATTACK barrier. Controllers and difficulty are set before starting; they cannot be changed during play.
 
 Human-only play is the default. This is a computer opponent playing the standard multiplayer rules, separate from a future bespoke solo mode.
 
 ## Strategy and privacy
 
-Strategy 3 plans the remaining action slots and systems together, comparing different movement amounts, settlement patterns and Ships/Credits production splits. It balances expansion against Tech affordability, compares attacks that finish scoring targets with incremental attacks, and accounts for the unfinished parent action when a Tech interrupts another action. It preserves useful last-round Eminent Domain settlement opportunities, along with the existing bidding, Strategic Stall and patrol-preservation decisions.
+Both difficulties share strategy 3's planning foundation, which plans the remaining action slots and systems together, comparing different movement amounts, settlement patterns and Ships/Credits production splits. It balances expansion against Tech affordability, compares attacks that finish scoring targets with incremental attacks, and accounts for the unfinished parent action when a Tech interrupts another action. It preserves useful last-round Eminent Domain settlement opportunities, along with the existing bidding, Strategic Stall and patrol-preservation decisions.
 
 The deterministic search forecasts up to four actions and retains seven alternatives at each depth. Forecasts estimate outcomes without executing the authoritative engine. Every unknown system uses the same generic four-planet estimate with discounted scoring: the standard hidden designs have four to six planets. The forecast never looks up the actual tile or face-down Explore outcome. Movement topology, Tech-budget values and immutable-node payloads are reused within each search; equivalent payloads are discarded. Mutable free-effect forecasts deliberately bypass the payload cache. No search state is written back to the real game. Human playing strength is not yet calibrated.
+
+The harder controller also evaluates opening production in six-round games, compares complete combat-target combinations, values immediate Tech effects by public scoring impact, targets Sabotage according to the actual opponent, and redistributes Migration settlements to spread its own scoring presence and consolidate rivals where capacity allows. Investment allocation can fund an intended Tech purchase when later Reinforcements can cover patrols. It compares legal surplus ATTACK sacrifices as a source of Credits, retaining three Ships for future growth or one patrol Ship in the final round. A temporary disruption is not valued as a permanent growth engine, and saving for a later Tech accounts for the remaining rounds and Reserve. Combat considers at most six complete removals with eight retained alternatives; the common round search remains bounded at four actions and seven alternatives.
 
 There are no external AI services, model downloads, new runtime dependencies or AI API charges. Strategy receives a separate observation: hidden system designs/planets/rotations, face-down Explore outcomes, other sealed bid amounts, opponents' secret simultaneous choices, the random seed/state and unrevealed Event order are masked. Foresight exposes only the next two Events to its actual owner. The authoritative engine still validates and records the resulting command.
 
@@ -30,21 +32,14 @@ A table pause stops automatic online moves. Computers do not request pauses, vot
 
 Coverage includes complete 2–7-seat games in both action modes, save/restore and exact replay, full live/async service games without a second browser, all 30 Event resolutions, all Tech acquisition decisions, the five-Tech action chain, Reserve recovery, hidden-information independence across multiple frozen checkpoints, continuation of games started by strategy 2, room settings/security, pause and concurrent-update behaviour, and local automatic turns. Historical game checkpoints and the existing human-player suite remain the regression baseline. Broader strength tuning and real-device playtesting remain useful follow-up work.
 
-## Comparison with strategy 2
+## Comparison and strategy findings
 
-The [recorded validation run](../tests/fixtures/computer-v3-validation.json) contains 128 synthetic matches on four maps separate from the development maps. Each table contains one strategy-3 seat against frozen strategy-2 seats from v2.1.1, rotating the upgraded seat through every position. Both action modes, Random/Family/Cunning/Economic Techs and Random/No Events are included. Joint victories split the win share. Every match finished and its final state replayed exactly. The report records source, compiled and baseline hashes. These are comparisons with the previous computer, not predictions of results against humans.
+The current harder-versus-easier comparison and the strategy-guide/balance observations are recorded in [the v2.2.0 findings](STRATEGY_FINDINGS_2.2.md). Benchmarks are synthetic games, not calibrated promises against human players.
 
-| Players | Games | Strategy-3 win share | Win rate | Equal-seat share | Mean score margin over strongest rival |
-| --- | --- | --- | --- | --- | --- |
-| 2 | 16 | 16 | 100.0% | 50.0% | +2.44 |
-| 3 | 24 | 12 | 50.0% | 33.3% | +0.00 |
-| 4 | 32 | 12 | 37.5% | 25.0% | -0.62 |
-| 7 | 56 | 19 | 33.9% | 14.3% | -1.36 |
+Reproduce the current comparison with `npm run server:build`, then `node scripts/benchmark-computer.mjs --validation --quiet`. It covers 2–7 players, both action modes, all five rulebook presets plus Random, and Random/No Events. Fresh map seeds are distinct from development maps, and the harder seat is counterbalanced across the setup matrix. It is not an exhaustive rotation of every seat on every map. Every final state must finish and replay exactly. Detailed purchase, production and effect measurements are generated under ignored `work/`.
 
-The new computer won all 16 two-player validation games and exceeded the equal-seat win share at every tested table size. In larger games it still sometimes loses to the strongest rival; a negative mean margin there measures that strongest rival, not the average opponent. The sample is limited and does not establish human difficulty.
+The frozen previous opponents are test-only and are not shipped to browsers. Historical evidence remains available in the [strategy-3 versus strategy-2 report](../tests/fixtures/computer-v3-validation.json) and [strategy-2 versus strategy-1 report](../tests/fixtures/computer-v2-validation.json).
 
-Decision timings in the recorded run include concurrent development checks on a shared machine: about 8.7 ms mean, 47.0 ms at the 95th percentile and 370.0 ms maximum. They include simple decisions as well as searches and are not production CPU limits or a phone performance guarantee. Search is bounded, and there are no external AI requests.
+## Saved metadata
 
-Reproduce the comparison after compiling with `npm run server:build`, then run `node scripts/benchmark-computer.mjs --validation --quiet`. Results are written under ignored `work/`; no live service or player data is used. The standard suite also compares both seats on all development maps against strategy 2, retains the earlier strategy-1 regression, and checks specific combat, auction and final-round decisions. Frozen opponents are test-only and are not shipped to browsers.
-
-The [earlier strategy-2 versus strategy-1 report](../tests/fixtures/computer-v2-validation.json) remains available as historical evidence.
+Local games record `computerPlayers` and, when needed, `harderComputerPlayers` in the setup. Missing harder metadata means easier, preserving old saves. Online settings store the per-computer `computerDifficulties` list; the roster displays each level, the host must apply changes before human readiness, and private audit entries record the strategy that actually made a decision. Computer seats still receive no private recovery credentials. These additive controller fields do not change board rules or require a database migration.

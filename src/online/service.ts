@@ -11,7 +11,7 @@ import {
   revealsHiddenInformation,
 } from "../intent.js";
 import type { Command, Game } from "../types.js";
-import { COMPUTER_VERSION, computerActor, computerMove } from "../computer.js";
+import { computerStrategy, computerActor, computerMove } from "../computer.js";
 import {
   actionView,
   attackWaitingFor,
@@ -96,6 +96,15 @@ function settings(value: unknown): RoomSettings {
     "Choose public or private.",
   );
   requireApi(
+    v.computerDifficulties === undefined ||
+      (Array.isArray(v.computerDifficulties) &&
+        v.computerDifficulties.length === (v.computers ?? 0) &&
+        v.computerDifficulties.every(
+          (difficulty) => difficulty === "easier" || difficulty === "harder",
+        )),
+    "Choose easier or harder for each computer seat.",
+  );
+  requireApi(
     v.format === "live" || v.format === "async",
     "Choose live or asynchronous play.",
   );
@@ -125,6 +134,9 @@ function settings(value: unknown): RoomSettings {
   );
   return {
     ...(v.computers ? { computers: v.computers } : {}),
+    ...(v.computers && v.computerDifficulties
+      ? { computerDifficulties: v.computerDifficulties.slice() }
+      : {}),
     capacity: v.capacity!,
     visibility: v.visibility,
     format: v.format,
@@ -327,7 +339,12 @@ function summary(
     status: room.status,
     settings: { ...room.settings },
     members: room.members.map((m) => ({
-      ...(m.computer ? { computer: true } : {}),
+      ...(m.computer
+        ? {
+            computer: true,
+            computerDifficulty: m.computerDifficulty ?? "easier",
+          }
+        : {}),
       id: m.id,
       name: m.name,
       style: m.style,
@@ -465,6 +482,8 @@ export class OnlineService {
       if (m.computer) {
         m.ready = true;
         m.name = `Computer ${i - humans.length + 1}`;
+        m.computerDifficulty =
+          room.settings.computerDifficulties?.[i - humans.length] ?? "easier";
       }
     });
   }
@@ -484,6 +503,7 @@ export class OnlineService {
       for (let step = 0; step < 16; step++) {
         const move = computerMove(room.game);
         if (!move) break;
+        const strategy = computerStrategy(room.game, move.owner);
         room.game = stabilize(
           applyCommand(room.game, move.owner, move.command),
         );
@@ -494,7 +514,7 @@ export class OnlineService {
               (m) => m.playerId === computerActor(room.game!, move.owner),
             )?.id ?? null,
           action: `Computer accepted ${move.command.type}`,
-          details: { strategy: COMPUTER_VERSION, owner: move.owner },
+          details: { strategy, owner: move.owner },
         });
         changed = true;
       }
@@ -969,6 +989,10 @@ export class OnlineService {
         const computers = room.members.filter((m) => m.computer).length;
         if (computers) room.settings.computers = computers;
         else delete room.settings.computers;
+        if (room.settings.computerDifficulties)
+          room.settings.computerDifficulties = room.members
+            .filter((m) => m.computer)
+            .map((m) => m.computerDifficulty ?? "easier");
         room.audit.push({
           at: now,
           member: who,
@@ -1011,6 +1035,18 @@ export class OnlineService {
                   computerPlayers: room.members
                     .filter((m) => m.computer)
                     .map((m) => m.playerId!),
+                  ...(room.members.some(
+                    (m) => m.computer && m.computerDifficulty === "harder",
+                  )
+                    ? {
+                        harderComputerPlayers: room.members
+                          .filter(
+                            (m) =>
+                              m.computer && m.computerDifficulty === "harder",
+                          )
+                          .map((m) => m.playerId!),
+                      }
+                    : {}),
                 }
               : {}),
           },

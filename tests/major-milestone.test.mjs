@@ -49,7 +49,7 @@ test("the v2 application identity advances while the saved-game rules/content st
     readFileSync(new URL("../package.json", import.meta.url), "utf8"),
   );
   const g = createGame(7);
-  assert.equal(RELEASE_VERSION, "2.1.2");
+  assert.equal(RELEASE_VERSION, "2.2.0");
   assert.equal(pkg.version, RELEASE_VERSION);
   assert.equal(ENGINE_VERSION, "1.4.0");
   assert.equal(g.engine, ENGINE_VERSION);
