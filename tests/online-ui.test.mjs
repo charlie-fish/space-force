@@ -30,6 +30,11 @@ function browser(base, options = {}) {
   try {
     storage = dom.window.localStorage;
   } catch {}
+  if (storage && options.savedSeats)
+    storage.setItem(
+      "space-force.online.seats.v1",
+      JSON.stringify(options.savedSeats),
+    );
   const client = new OnlineClient(storage, options.fetcher ?? fetch, base);
   const app = mountGameClient(root, storage, client);
   const click = (selector) => {
@@ -86,17 +91,27 @@ for (const format of ["live", "async"])
         "0",
       );
       a.input('#create-room [data-lobby-field="name"]', "Charlie");
-      a.input('[data-room-setting="capacity"]', "2", "change");
+      a.input('[data-room-setting="capacity"]', "3", "change");
       assert.equal(
         a.root.querySelector('[data-room-setting="computers"]').options.length,
-        2,
+        3,
       );
-      a.input('[data-room-setting="computers"]', "1", "change");
+      a.input('[data-room-setting="computers"]', "2", "change");
+      a.input('[data-room-computer="0"]', "easier", "change");
+      a.input('[data-room-computer="1"]', "harder", "change");
       a.submit("#create-room");
       await eventually(() => a.app.getSession());
       assert.match(
         a.root.querySelector(".waiting-players").textContent,
         /Computer.*Server controlled/,
+      );
+      assert.match(
+        a.root.querySelector(".waiting-players").textContent,
+        /Computer \(easier\)/,
+      );
+      assert.match(
+        a.root.querySelector(".waiting-players").textContent,
+        /Computer \(harder\)/,
       );
       a.click('[data-lobby-action="ready"]');
       await eventually(() =>
@@ -107,7 +122,8 @@ for (const format of ["live", "async"])
       const session = a.app.getSession();
       session.stop();
       const game = a.app.getGameApp().getGame();
-      assert.deepEqual(game.config.computerPlayers, [1]);
+      assert.deepEqual(game.config.computerPlayers, [1, 2]);
+      assert.deepEqual(game.config.harderComputerPlayers, [2]);
       const home = game.systems.find((s) => s.planets.some((p) => p.home));
       await session.submit({ type: "home", system: home.id }, game.revision, {
         intent: true,
@@ -120,6 +136,63 @@ for (const format of ["live", "async"])
       await s.close();
     }
   });
+
+test("Your live games is visible before mode selection, shows both formats and resumes a saved seat directly", async () => {
+  const s = await server(),
+    saved = new OnlineClient(undefined, fetch, s.base),
+    calls = [];
+  const settings = {
+    capacity: 2,
+    visibility: "private",
+    format: "live",
+    actionMode: "normal",
+    techPreset: "family",
+    events: "full",
+    responseHours: 24,
+    graceHours: 24,
+  };
+  const live = await saved.create("Saved live", settings);
+  live.stop();
+  const asyncRoom = await saved.create("Saved async", {
+    ...settings,
+    format: "async",
+  });
+  asyncRoom.stop();
+  const b = browser(s.base, {
+    savedSeats: saved.seats,
+    fetcher: async (url, init) => {
+      calls.push(String(url));
+      return fetch(url, init);
+    },
+  });
+  try {
+    await b.app.ready;
+    assert.equal(
+      b.root.querySelector("#saved-games-heading").textContent,
+      "Your live games",
+    );
+    assert.match(
+      b.root.querySelector("#saved-seats").textContent,
+      /Saved live/,
+    );
+    assert.match(
+      b.root.querySelector("#saved-seats").textContent,
+      /Saved async/,
+    );
+    assert.equal(b.root.querySelector("#create-room"), null);
+    assert.equal(calls.length, 0);
+    b.click('[data-mode="local"]');
+    assert.ok(b.root.querySelector("#saved-seats"));
+    assert.equal(calls.length, 0);
+    b.click(`[data-lobby-action="resume"][data-room="${asyncRoom.room}"]`);
+    await eventually(() => b.app.getSession());
+    assert.equal(b.app.getSession().room, asyncRoom.room);
+    assert.equal(b.app.getSession().snapshot.room.settings.format, "async");
+  } finally {
+    b.close();
+    await s.close();
+  }
+});
 
 async function startTwo(a, b, format = "live", actionMode = "normal") {
   await Promise.all([a.app.ready, b.app.ready]);

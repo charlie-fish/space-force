@@ -252,6 +252,7 @@ export function mountApp(
   let computerTimer: ReturnType<typeof setTimeout> | null = null;
   let computerFailedRevision = -1;
   const computerSeats = new Set<number>();
+  const harderComputerSeats = new Set<number>();
   const remote = appOptions.remote;
   let remoteDecision = remote?.snapshot.decisionId ?? null;
   let remoteBusy = false,
@@ -840,6 +841,15 @@ export function mountApp(
       ...([...computerSeats].some((id) => id < count)
         ? { computerPlayers: [...computerSeats].filter((id) => id < count) }
         : {}),
+      ...([...harderComputerSeats].some(
+        (id) => id < count && computerSeats.has(id),
+      )
+        ? {
+            harderComputerPlayers: [...harderComputerSeats].filter(
+              (id) => id < count && computerSeats.has(id),
+            ),
+          }
+        : {}),
     });
     selected = null;
     draft = freshDraft();
@@ -1047,7 +1057,7 @@ export function mountApp(
       .slice(0, count)
       .map(
         (name, i) =>
-          `<div class="player-setup-seat"><label>${rocket(i, 23)}<span class="sr-only">Player ${i + 1} name</span><input maxlength="24" name="name-${i}" data-name="${i}" value="${attrs(name)}" aria-label="Player ${i + 1} name"/></label><label><span class="sr-only">Player ${i + 1} type</span><select data-controller="${i}" aria-label="Player ${i + 1} type"><option value="human" ${!computerSeats.has(i) ? "selected" : ""}>Human</option><option value="computer" ${computerSeats.has(i) ? "selected" : ""}>Computer</option></select></label></div>`,
+          `<div class="player-setup-seat"><label>${rocket(i, 23)}<span class="sr-only">Player ${i + 1} name</span><input maxlength="24" name="name-${i}" data-name="${i}" value="${attrs(name)}" aria-label="Player ${i + 1} name"/></label><label><span class="sr-only">Player ${i + 1} type</span><select data-controller="${i}" aria-label="Player ${i + 1} type"><option value="human" ${!computerSeats.has(i) ? "selected" : ""}>Human</option><option value="computer" ${computerSeats.has(i) && !harderComputerSeats.has(i) ? "selected" : ""}>Computer (easier)</option><option value="harder" ${computerSeats.has(i) && harderComputerSeats.has(i) ? "selected" : ""}>Computer (harder)</option></select></label></div>`,
       )
       .join(
         "",
@@ -2865,7 +2875,7 @@ export function mountApp(
         ...g.players.slice(g.first),
         ...g.players.slice(0, g.first),
       ];
-    return `<section id="status-box" class="status-box" tabindex="-1" aria-label="Status Box"><div class="status-overview"><h2 class="status-title"><button data-action="to-status">Status Box<span class="shortcut-hint"> (S)</span></button></h2><div class="eyebrow status-phase">${phaseLabel(g)}</div><div class="turn-bar" tabindex="-1" aria-live="polite">${badge(p.style, p.name)}<span class="turn-instruction">${escape(instruction(g))}</span></div>${foresightControl(g)}<div class="status-supply resource-pills"><span><small>Reserve</small><strong>${p.reserve}</strong></span><span><small>Credits</small><strong>${p.credits}</strong></span></div>${flexibleControl(g)}<details class="player-roster" ${rosterOpen ? "open" : ""}><summary>Players & supply</summary><ul>${orderedPlayers.map((other) => `<li data-player="${other.id}">${badge(other.style, other.name)}${isComputer(g, other.id) ? "<span>Computer</span>" : ""}${other.forfeited ? "<span class=forfeited-label>Forfeited</span>" : ""}<span>${other.reserve} Reserve</span><span>${other.credits} Credits</span><span>${other.techs.length} Techs</span><strong>${scores.find((s) => s.player === other.id)!.total} points${g.phase === "finished" ? "" : " currently"}</strong><span>${other.used.length}/4 slots used · ${other.investedActions.length} Invested${other.freeInvestments.length ? ` (+${other.freeInvestments.length} from free actions)` : ""}</span></li>`).join("")}</ul></details>${activeEventSummary(g)}${g.players.length >= 4 && g.initialEventCards === 10 ? '<p class="legacy-event-setup">Saved ten-card test game: its original deck and six-round schedule are preserved. Start a new game for the eight-card setup.</p>' : ""}${economyTracker(g)}</div><div class="status-decision">${error ? `<div class="error" role="alert">${escape(error)}</div>` : ""}<details class="since-last-turn"><summary>Since your last turn</summary>${history.length ? `<ol>${history.map((l) => `<li data-log-revision="${l.revision}"><span>Round ${l.round}</span> ${l.player === null ? "" : `<strong>${escape(player(g, l.player).name)}:</strong> `}${escape(l.text)}</li>`).join("")}</ol>` : "<p>No actions have happened since your previous decision.</p>"}</details>${localComputerTurn(g) ? '<p role="status" class="computer-thinking">Computer is deciding…</p>' : inspector(g)}${g.phase === "plan" && hasTech(g, g.turn, "strategic-stall") ? `<div class="stall-choice">${button("Pass once · Strategic Stall", "plan-pass", "", player(g).stalledRound === g.round, "secondary")}</div>` : ""}</div></section>`;
+    return `<section id="status-box" class="status-box" tabindex="-1" aria-label="Status Box"><div class="status-overview"><h2 class="status-title"><button data-action="to-status">Status Box<span class="shortcut-hint"> (S)</span></button></h2><div class="eyebrow status-phase">${phaseLabel(g)}</div><div class="turn-bar" tabindex="-1" aria-live="polite">${badge(p.style, p.name)}<span class="turn-instruction">${escape(instruction(g))}</span></div>${foresightControl(g)}<div class="status-supply resource-pills"><span><small>Reserve</small><strong>${p.reserve}</strong></span><span><small>Credits</small><strong>${p.credits}</strong></span></div>${flexibleControl(g)}<details class="player-roster" ${rosterOpen ? "open" : ""}><summary>Players & supply</summary><ul>${orderedPlayers.map((other) => `<li data-player="${other.id}">${badge(other.style, other.name)}${isComputer(g, other.id) ? `<span>Computer (${g.config.harderComputerPlayers?.includes(other.id) ? "harder" : "easier"})</span>` : ""}${other.forfeited ? "<span class=forfeited-label>Forfeited</span>" : ""}<span>${other.reserve} Reserve</span><span>${other.credits} Credits</span><span>${other.techs.length} Techs</span><strong>${scores.find((s) => s.player === other.id)!.total} points${g.phase === "finished" ? "" : " currently"}</strong><span>${other.used.length}/4 slots used · ${other.investedActions.length} Invested${other.freeInvestments.length ? ` (+${other.freeInvestments.length} from free actions)` : ""}</span></li>`).join("")}</ul></details>${activeEventSummary(g)}${g.players.length >= 4 && g.initialEventCards === 10 ? '<p class="legacy-event-setup">Saved ten-card test game: its original deck and six-round schedule are preserved. Start a new game for the eight-card setup.</p>' : ""}${economyTracker(g)}</div><div class="status-decision">${error ? `<div class="error" role="alert">${escape(error)}</div>` : ""}<details class="since-last-turn"><summary>Since your last turn</summary>${history.length ? `<ol>${history.map((l) => `<li data-log-revision="${l.revision}"><span>Round ${l.round}</span> ${l.player === null ? "" : `<strong>${escape(player(g, l.player).name)}:</strong> `}${escape(l.text)}</li>`).join("")}</ol>` : "<p>No actions have happened since your previous decision.</p>"}</details>${localComputerTurn(g) ? '<p role="status" class="computer-thinking">Computer is deciding…</p>' : inspector(g)}${g.phase === "plan" && hasTech(g, g.turn, "strategic-stall") ? `<div class="stall-choice">${button("Pass once · Strategic Stall", "plan-pass", "", player(g).stalledRound === g.round, "secondary")}</div>` : ""}</div></section>`;
   }
 
   function localComputerTurn(g: Game | null = game): boolean {
@@ -3996,11 +4006,14 @@ export function mountApp(
     }
     if (el.dataset.controller !== undefined) {
       const id = Number(el.dataset.controller);
-      if (el.value === "computer") computerSeats.add(id);
+      if (el.value === "computer" || el.value === "harder")
+        computerSeats.add(id);
       else computerSeats.delete(id);
+      if (el.value === "harder") harderComputerSeats.add(id);
+      else harderComputerSeats.delete(id);
       if (/^(Player|Computer) \d+$/.test(names[id]))
         names[id] =
-          `${el.value === "computer" ? "Computer" : "Player"} ${id + 1}`;
+          `${computerSeats.has(id) ? "Computer" : "Player"} ${id + 1}`;
       render();
       return;
     }

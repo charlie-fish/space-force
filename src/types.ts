@@ -1,6 +1,7 @@
 import type { ENGINE_VERSION, GAME_SCHEMA, GAME_CONTENT } from "./version.js";
 
 export type Action = "move" | "settle" | "produce" | "attack";
+export type ComputerDifficulty = "easier" | "harder";
 export type Phase =
   | "homes"
   | "plan"
@@ -294,6 +295,8 @@ export interface Simultaneous {
 export interface GameConfig {
   /** Optional seat controllers; absent on existing, entirely human games. */
   computerPlayers?: number[];
+  /** Absent keeps the original strategy-3 controller for existing computer games. */
+  harderComputerPlayers?: number[];
   actionMode?: "normal" | "simultaneous";
   techPreset:
     | "family"
