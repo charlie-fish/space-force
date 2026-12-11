@@ -6,6 +6,7 @@ import type {
   OnlineSnapshot,
   RoomSettings,
   RoomSummary,
+  SeatSummary,
 } from "./protocol.js";
 
 type StorageLike = Pick<Storage, "getItem" | "setItem">;
@@ -21,6 +22,8 @@ export interface SeatRecord {
   code?: string;
   status?: string;
   yourTurn?: boolean;
+  turnNames?: string[];
+  paused?: boolean;
 }
 export class ConnectionError extends Error {
   constructor(
@@ -48,6 +51,7 @@ const recoveryConflict = (error: unknown) =>
   error.message === "Private recovery code already in use.";
 export class OnlineClient {
   readonly seats: Record<string, SeatRecord> = {};
+  private seatRefreshCursor = 0;
   private pendingJoin: {
     room: string | null;
     secret: string;
@@ -161,29 +165,34 @@ export class OnlineClient {
       .rooms;
   }
   async refreshSeats(format?: string) {
+    const records = Object.values(this.seats).filter(
+      (record) =>
+        record.status !== "finished" && (!format || record.format === format),
+    );
+    const start =
+      this.seatRefreshCursor < records.length ? this.seatRefreshCursor : 0;
+    const batch = records.slice(start, start + 20);
+    this.seatRefreshCursor =
+      start + batch.length < records.length ? start + batch.length : 0;
     await Promise.allSettled(
-      Object.values(this.seats)
-        .filter(
-          (record) =>
-            record.status !== "finished" &&
-            (!format || record.format === format),
-        )
-        .slice(-20)
-        .map(async (record) => {
-          const info = (
-            await this.request(
-              `/rooms/${record.room}/summary`,
-              "GET",
-              undefined,
-              record.secret,
-            )
-          ).data as { canAct: boolean; status: string; code?: string };
-          Object.assign(record, {
-            yourTurn: info.canAct,
-            status: info.status,
-            code: info.code ?? record.code,
-          });
-        }),
+      batch.map(async (record) => {
+        const info = (
+          await this.request(
+            `/rooms/${record.room}/summary`,
+            "GET",
+            undefined,
+            record.secret,
+          )
+        ).data as SeatSummary;
+        Object.assign(record, {
+          yourTurn: info.canAct,
+          status: info.status,
+          code: info.code ?? record.code,
+          format: info.format ?? record.format,
+          turnNames: info.turnNames ?? record.turnNames,
+          paused: info.paused ?? record.paused,
+        });
+      }),
     );
     this.save();
   }
@@ -201,6 +210,9 @@ export class OnlineClient {
       recovery: recovery ?? old?.recovery,
       code: snapshot.room.code,
       status: snapshot.room.status,
+      yourTurn: snapshot.canAct,
+      turnNames: snapshot.turnNames?.slice(),
+      paused: snapshot.paused,
     };
     this.save();
   }

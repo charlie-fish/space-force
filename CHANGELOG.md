@@ -1,5 +1,9 @@
 # Change log
 
+## 2.3.2
+
+- Show the names of players with pending decisions in Your live games, including simultaneous actions, sealed bidding, delegated choices and paused games. Cache named turns and refresh authenticated summaries for all listed active games while the lobby is visible.
+
 ## 2.3.1
 
 - Add a permanent download link for the portable v2.3.0 offline ZIP between Feedback and Administration in the lobby footer.

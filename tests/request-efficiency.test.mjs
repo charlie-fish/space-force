@@ -250,6 +250,74 @@ test("saved-game polling fetches only the selected pacing and stops checking fin
   assert.equal(urls[1], "/api/rooms/async/summary");
 });
 
+test("saved turn checks cycle through longer lists with at most twenty requests per refresh", async () => {
+  const urls = [];
+  const client = new OnlineClient(
+    undefined,
+    async (url) => {
+      urls.push(String(url));
+      return Response.json({
+        canAct: false,
+        status: "playing",
+        turnNames: ["Ada"],
+        paused: false,
+      });
+    },
+    "/api",
+  );
+  for (let n = 0; n < 25; n++)
+    client.seats[String(n)] = {
+      room: String(n),
+      format: "async",
+      status: "playing",
+      secret: "s",
+    };
+  await client.refreshSeats();
+  assert.equal(urls.length, 20);
+  await client.refreshSeats();
+  assert.equal(urls.length, 25);
+  assert.equal(new Set(urls).size, 25);
+  for (const seat of Object.values(client.seats))
+    assert.deepEqual(seat.turnNames, ["Ada"]);
+});
+
+test("room snapshots preserve named turns and pause status in saved seats across reopening", () => {
+  const values = new Map(),
+    storage = {
+      getItem: (key) => values.get(key) ?? null,
+      setItem: (key, value) => values.set(key, value),
+    };
+  const room = crypto.randomUUID(),
+    secret = "s".repeat(43);
+  const client = new OnlineClient(storage);
+  const state = {
+    room: {
+      id: room,
+      status: "playing",
+      code: "space-force-planet",
+      settings: { format: "async" },
+      members: [{ id: "member", name: "Charlie" }],
+    },
+    you: "member",
+    serverTime: 1,
+    canAct: true,
+    paused: false,
+    turnNames: ["Charlie", "Ada"],
+  };
+  client.remember(state, secret);
+  const pending = { id: "keep-this-request" };
+  client.seats[room].pending = pending;
+  client.remember(
+    { ...state, canAct: false, paused: true, turnNames: ["Ada"] },
+    secret,
+  );
+  const reopened = new OnlineClient(storage);
+  assert.deepEqual(reopened.seats[room].turnNames, ["Ada"]);
+  assert.equal(reopened.seats[room].yourTurn, false);
+  assert.equal(reopened.seats[room].paused, true);
+  assert.deepEqual(reopened.seats[room].pending, pending);
+});
+
 test("invalid framework/scanner API paths perform no database operations", async () => {
   const service = new Proxy(
     {},
@@ -447,13 +515,21 @@ test("lightweight seat summaries preserve decision ownership without loading pre
         const summary = await api.seatSummary("r", member.id);
         assert.equal(summary.canAct, full.canAct);
         assert.equal(summary.round, g.round);
+        assert.deepEqual(
+          summary.turnNames,
+          g.players.map((p) => p.name),
+        );
+        assert.deepEqual(summary.turnNames, full.turnNames);
+        assert.equal(summary.paused, pause !== null);
         assert.deepEqual(Object.keys(summary).sort(), [
           "canAct",
           "code",
           "format",
+          "paused",
           "room",
           "round",
           "status",
+          "turnNames",
         ]);
       } finally {
         store.presences = original;

@@ -125,11 +125,23 @@ export function mountGameClient(
       Object.values(client.seats)
         .sort((a, b) => b.updatedAt - a.updatedAt)
         .map((record) => {
-          const status = record as typeof record & {
-            yourTurn?: boolean;
-            status?: string;
-          };
-          return `<li><div><strong>${escape(record.name)}</strong><span>${record.format === "async" ? "Asynchronous" : "Live"}${status.yourTurn ? " · Your decision is due" : status.status === "finished" ? " · Finished" : ""}</span></div>${control(status.status === "finished" ? "View results" : "Resume", "resume", `data-room="${record.room}"`, busy)}</li>`;
+          const names = Array.isArray(record.turnNames)
+            ? record.turnNames
+                .filter((name) => typeof name === "string")
+                .slice(0, 7)
+            : [];
+          const turn = names.length
+            ? `${names.length > 1 ? "To act" : "Turn"}: ${names.map(escape).join(", ")}`
+            : record.yourTurn && !record.paused
+              ? "Your decision is due"
+              : "Turn status unavailable";
+          const progress =
+            record.status === "finished"
+              ? "Finished"
+              : record.status === "waiting"
+                ? "Waiting for players"
+                : `${record.paused ? "Paused · " : ""}${turn}${record.yourTurn && names.length && !record.paused ? " · Your decision is due" : ""}`;
+          return `<li><div><strong>${escape(record.name)}</strong><span>${record.format === "async" ? "Asynchronous" : "Live"} · ${progress}</span></div>${control(record.status === "finished" ? "View results" : "Resume", "resume", `data-room="${record.room}"`, busy)}</li>`;
         })
         .join("") ||
       "<li>Your online seats will appear here so you can return later.</li>"
@@ -302,7 +314,12 @@ export function mountGameClient(
     return (
       !stopped &&
       screen === "home" &&
-      (mode === "live" || mode === "async") &&
+      mode !== "local" &&
+      (mode === "live" ||
+        mode === "async" ||
+        Object.values(client.seats).some(
+          (record) => record.status !== "finished",
+        )) &&
       document.visibilityState !== "hidden" &&
       document.defaultView?.navigator.onLine !== false
     );
@@ -322,10 +339,30 @@ export function mountGameClient(
         if (canRefresh()) home();
       }
       if (!available || !canRefresh() || mode !== format) return;
-      publicRooms = await client.rooms();
-      if (!canRefresh() || mode !== format) return;
-      await client.refreshSeats(format);
-      if (canRefresh() && mode === format) {
+      const [directory, seats] = await Promise.allSettled([
+        format === "live" || format === "async"
+          ? client.rooms()
+          : Promise.resolve(null),
+        client.refreshSeats(),
+      ]);
+      if (
+        !stopped &&
+        screen === "home" &&
+        mode === format &&
+        document.visibilityState !== "hidden"
+      ) {
+        if (directory.status === "fulfilled") {
+          if (directory.value) publicRooms = directory.value;
+        } else
+          error =
+            directory.reason instanceof Error
+              ? directory.reason.message
+              : "Unable to refresh public games.";
+        if (seats.status === "rejected")
+          error =
+            seats.reason instanceof Error
+              ? seats.reason.message
+              : "Unable to refresh saved games.";
         const list = root.querySelector("#public-rooms");
         if (list) list.innerHTML = roomList();
         const saved = root.querySelector("#saved-seats");

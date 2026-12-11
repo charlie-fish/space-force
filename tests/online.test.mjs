@@ -306,6 +306,14 @@ test("all seven players can submit private bids concurrently and only the winner
     const hidden = await t.api.get(t.roomId, t.players[0].id);
     assert.equal(hidden.game.auction.bids[6], 0);
     assert.deepEqual(
+      hidden.turnNames,
+      room.game.players.slice(0, 6).map((p) => p.name),
+    );
+    assert.deepEqual(
+      (await t.api.seatSummary(t.roomId, t.players[0].id)).turnNames,
+      hidden.turnNames,
+    );
+    assert.deepEqual(
       (await t.db.store.get(t.roomId)).game.players.map((p) => p.credits),
       credits,
     );
@@ -383,6 +391,11 @@ test("asynchronous windows persist across restart, ignore five-minute disconnect
     const delegate = await api.get(t.roomId, t.players[1].id);
     assert.equal(delegate.canAct, true);
     assert.equal(delegate.actingFor, 0);
+    assert.deepEqual(delegate.turnNames, ["Player 2"]);
+    assert.deepEqual(
+      (await api.seatSummary(t.roomId, t.players[1].id)).turnNames,
+      ["Player 2"],
+    );
     const full = await reopened.store.get(t.roomId),
       home = botCommand(full.game);
     const result = await api.command(t.roomId, t.players[1].id, {
