@@ -1323,6 +1323,46 @@ thead th {
 .final-scores > p {
   color: #b9b1c3;
 }
+.winner-confetti {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 25;
+}
+.winner-confetti i {
+  position: absolute;
+  width: 8px;
+  height: 5px;
+  border-radius: 1px;
+  opacity: 0;
+  animation: winner-burst 2s linear both;
+}
+.winner-confetti i:nth-child(3n) {
+  border-radius: 50%;
+}
+@keyframes winner-burst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.5);
+  }
+  8% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 1;
+    transform: translate3d(var(--burst-x), var(--burst-y), 0) rotate(150deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--fall-x), var(--fall-y), 0) rotate(var(--spin));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .winner-confetti {
+    display: none;
+  }
+}
 .modal-scrim {
   position: fixed;
   inset: 0;
@@ -2985,6 +3025,29 @@ svg.poker-chip {
 }
 
 /* Select the pacing before exposing its setup and joining controls. */
+.quick-play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  margin: 1.5rem 0;
+  align-items: stretch;
+}
+.quick-play-button {
+  min-width: 0;
+  font-size: max(10pt, 1.15rem);
+  font-weight: 800;
+  padding: 1rem;
+}
+.quick-play label {
+  display: grid;
+  gap: 0.3rem;
+  align-content: center;
+  font-size: max(10pt, 0.85rem);
+}
+.quick-play select {
+  min-width: 5rem;
+  width: 100%;
+}
 .play-modes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -380,6 +380,56 @@ async function startSimultaneous(a, b, s) {
   return { room, game };
 }
 
+test("PLAY NOW sits below Subscribe, defaults to two opponents and saves a shuffled local game without a network request", async () => {
+  const calls = [];
+  const b = browser("/api", { fetcher: (...args) => { calls.push(args); throw new Error("Unexpected network request"); } });
+  try {
+    await b.app.ready;
+    assert.match(b.root.querySelector(".lobby-heading").textContent, /World domination\? Think bigger\./);
+    const quick = b.root.querySelector(".quick-play");
+    assert.ok(b.root.querySelector(".community-controls").compareDocumentPosition(quick) & 4);
+    assert.ok(quick.compareDocumentPosition(b.root.querySelector(".play-modes")) & 4);
+    const select = quick.querySelector("select");
+    assert.equal(select.value, "2");
+    assert.deepEqual([...select.options].map(o => o.value), ["1", "2", "3", "4", "5", "6"]);
+    assert.equal(quick.querySelector("button").textContent, "PLAY NOW against 2 computer opponents");
+    b.click('[data-lobby-action="quick-play"]');
+    const g = b.app.getGameApp().getGame();
+    assert.equal(g.players.length, 3);
+    assert.deepEqual(g.players.map(p => p.name).sort(), ["HAL 1", "Skynet 1", "You"]);
+    assert.equal(g.config.computerPlayers.length, 2);
+    assert.equal(g.config.harderComputerPlayers.length, 1);
+    assert.equal(g.config.homeSystems, "normal");
+    assert.equal(g.config.techPreset, "random");
+    assert.equal(g.config.events, "full");
+    assert.equal(b.app.getSession(), null);
+    assert.equal(b.root.querySelector("#setup-form"), null);
+    assert.equal(b.root.querySelector(".local-mode-heading").hidden, true);
+    assert.deepEqual(JSON.parse(b.dom.window.localStorage.getItem("space-force.local-family.v1")), g);
+    b.click('[data-action="go-lobby"]');
+    b.click('[data-lobby-action="mode"][data-mode="local"]');
+    b.click('[data-action="resume"]');
+    assert.deepEqual(b.app.getGameApp().getGame(), g);
+    assert.equal(calls.length, 0);
+  } finally { b.close(); }
+});
+
+test("PLAY NOW can start a seven-player portable game with three HAL and three Skynet opponents", async () => {
+  const b = browser("/api", { url: "file:///tmp/space-force/index.html", fetcher: () => { throw new Error("Offline"); } });
+  try {
+    await b.app.ready;
+    b.input("[data-quick-opponents]", "1", "change");
+    assert.equal(b.root.querySelector(".quick-play-button").textContent, "PLAY NOW against 1 computer opponent");
+    b.input("[data-quick-opponents]", "6", "change");
+    b.click('[data-lobby-action="quick-play"]');
+    const g = b.app.getGameApp().getGame();
+    assert.equal(g.players.length, 7);
+    assert.equal(g.config.computerPlayers.length, 6);
+    assert.equal(g.config.harderComputerPlayers.length, 3);
+    assert.deepEqual(g.players.map(p => p.name).sort(), ["HAL 1", "HAL 2", "HAL 3", "Skynet 1", "Skynet 2", "Skynet 3", "You"]);
+  } finally { b.close(); }
+});
+
 test("the portable local flow has only random/rulebook Techs, Random/No Events and a blank map code", async () => {
   const b = browser("/api", { url: "file:///tmp/space-force/index.html" });
   try {

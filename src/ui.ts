@@ -80,6 +80,7 @@ import {
   reserveNotice,
   revealsHiddenInformation,
 } from "./intent.js";
+import { WinnerCelebration } from "./celebration.js";
 import type {
   Action,
   Explore,
@@ -226,9 +227,14 @@ function chipFace(
 export function mountApp(
   root: HTMLElement,
   storage?: Pick<Storage, "getItem" | "setItem" | "removeItem">,
-  appOptions: { remote?: RoomSession; onLobby?: () => void } = {},
+  appOptions: {
+    remote?: RoomSession;
+    onLobby?: () => void;
+    initialGame?: Game;
+  } = {},
 ) {
   const community = new CommunityControls(root);
+  const celebration = new WinnerCelebration(root);
   let previewCache = new WeakMap<System, string>();
   let featureCache = new WeakMap<
     Game,
@@ -1057,7 +1063,16 @@ export function mountApp(
     return `<aside class="guide" aria-label="Learn as you play"><div><span class="eyebrow">Learn as you play</span><p>${escape(g.pending ? instruction(g) : tips[g.phase])}</p></div>${button("Hide guide", "guide-off", "", false, "quiet")}</aside>`;
   }
   function landing() {
-    return `<main class="landing"><div class="landing-art"><img src="${ART.cover.image}" width="562" height="768" alt="Space Force cover: rocket fleets above a ringed planet"/><span class="cover-credit">A game by Charlie Fish</span></div><section class="landing-copy"><div class="eyebrow">Local pass-and-play · ${RELEASE_VERSION}</div><h1>Claim your<br/><span>corner of space.</span></h1><p class="lead">Plan your moves. Explore new systems. Settle the galaxy.</p><form id="setup-form"><fieldset><legend>How many players?</legend><div class="player-counts">${Array.from({ length: 6 }, (_, i) => button(String(i + 2), "count", `data-count="${i + 2}" aria-pressed="${count === i + 2}"`, false, count === i + 2 ? "selected" : "")).join("")}</div></fieldset><fieldset class="setup-options"><legend>Game options</legend><label>Home systems <select data-setting="home-systems">${Object.entries(HOME_SYSTEM_LABELS).map(([id, label]) => `<option value="${id}" ${homeSystems === id ? "selected" : ""}>${label}</option>`).join("")}</select></label>${homeSystems === "symmetrical" ? "<p>Homes are assigned randomly when you start. Seven-player games keep Adams as one of the homes.</p>" : ""}<label>Tech display <select data-setting="tech-preset">${PUBLIC_PRESETS.map((id) => `<option value="${id}" ${techPreset === id ? "selected" : ""}>${TECH_PRESETS[id].label}</option>`).join("")}</select></label><label>Events <select data-setting="event-mode"><option value="full" ${eventMode === "full" ? "selected" : ""}>Random Events</option><option value="simpler" ${eventMode === "simpler" ? "selected" : ""}>No Events (simple version)</option></select></label></fieldset><div class="name-grid">${names
+    return `<main class="landing"><div class="landing-art"><img src="${ART.cover.image}" width="562" height="768" alt="Space Force cover: rocket fleets above a ringed planet"/><span class="cover-credit">A game by Charlie Fish</span></div><section class="landing-copy"><div class="eyebrow">Local pass-and-play · ${RELEASE_VERSION}</div><h1>Claim your<br/><span>corner of space.</span></h1><p class="lead">Plan your moves. Explore new systems. Settle the galaxy.</p><form id="setup-form"><fieldset><legend>How many players?</legend><div class="player-counts">${Array.from({ length: 6 }, (_, i) => button(String(i + 2), "count", `data-count="${i + 2}" aria-pressed="${count === i + 2}"`, false, count === i + 2 ? "selected" : "")).join("")}</div></fieldset><fieldset class="setup-options"><legend>Game options</legend><label>Home systems <select data-setting="home-systems">${Object.entries(
+      HOME_SYSTEM_LABELS,
+    )
+      .map(
+        ([id, label]) =>
+          `<option value="${id}" ${homeSystems === id ? "selected" : ""}>${label}</option>`,
+      )
+      .join(
+        "",
+      )}</select></label>${homeSystems === "symmetrical" ? "<p>Homes are assigned randomly when you start. Seven-player games keep Adams as one of the homes.</p>" : ""}<label>Tech display <select data-setting="tech-preset">${PUBLIC_PRESETS.map((id) => `<option value="${id}" ${techPreset === id ? "selected" : ""}>${TECH_PRESETS[id].label}</option>`).join("")}</select></label><label>Events <select data-setting="event-mode"><option value="full" ${eventMode === "full" ? "selected" : ""}>Random Events</option><option value="simpler" ${eventMode === "simpler" ? "selected" : ""}>No Events (simple version)</option></select></label></fieldset><div class="name-grid">${names
       .slice(0, count)
       .map(
         (name, i) =>
@@ -1851,9 +1866,14 @@ export function mountApp(
     if (explicit) return explicit;
     const best = targets
       .filter((t) => Number(CARD_MAP[t.tech].cost) <= player(g).credits)
-      .reduce<
-        (typeof targets)[number] | undefined
-      >((best, t) => (!best || Number(CARD_MAP[t.tech].cost) > Number(CARD_MAP[best.tech].cost) ? t : best), undefined);
+      .reduce<(typeof targets)[number] | undefined>(
+        (best, t) =>
+          !best ||
+          Number(CARD_MAP[t.tech].cost) > Number(CARD_MAP[best.tech].cost)
+            ? t
+            : best,
+        undefined,
+      );
     return best &&
       !purchaseReason(
         g,
@@ -2973,7 +2993,9 @@ export function mountApp(
       root
         .querySelectorAll<
           HTMLInputElement | HTMLButtonElement | HTMLSelectElement
-        >('.status-decision input,.status-decision select,.status-decision button,.flexible-inline button,button[data-action="buy"],button[data-action="buy-full"],.modal button')
+        >(
+          '.status-decision input,.status-decision select,.status-decision button,.flexible-inline button,button[data-action="buy"],button[data-action="buy-full"],.modal button',
+        )
         .forEach((el) => {
           el.disabled = true;
         });
@@ -3041,6 +3063,12 @@ export function mountApp(
         results.focus({ preventScroll: true });
       }
     } else if (game?.phase !== "finished") displayedFinishedGame = null;
+    if (game?.phase === "finished")
+      celebration.show(
+        `${remote?.room ?? game.seed}:${game.revision}:${game.winners.join(",")}`,
+        game.winners.map((id) => STYLES[player(game!, id).style].color),
+      );
+    else celebration.reset();
     scheduleComputer();
     const modal = root.querySelector<HTMLElement>(".modal");
     if (modal && !modal.contains(root.ownerDocument.activeElement))
@@ -4675,7 +4703,21 @@ export function mountApp(
   root.addEventListener("pointermove", move);
   root.addEventListener("pointerup", up);
   root.addEventListener("pointercancel", up);
+  if (!remote && appOptions.initialGame) {
+    assertInvariants(appOptions.initialGame);
+    game = appOptions.initialGame;
+    count = game.players.length;
+    names = names.map((name, id) => game!.players[id]?.name ?? name);
+    techPreset = game.config.techPreset;
+    eventMode = game.config.events ?? "full";
+    homeSystems = game.config.homeSystems ?? "normal";
+    for (const id of game.config.computerPlayers ?? []) computerSeats.add(id);
+    for (const id of game.config.harderComputerPlayers ?? [])
+      harderComputerSeats.add(id);
+    save();
+  }
   render();
+  if (appOptions.initialGame) scrollToStatus();
   return {
     receiveRemote,
     connection: (message: string) => {
@@ -4720,6 +4762,7 @@ export function mountApp(
     },
     destroy: () => {
       community.destroy();
+      celebration.destroy();
       destroyed = true;
       if (computerTimer) clearTimeout(computerTimer);
       cancelPlacement();

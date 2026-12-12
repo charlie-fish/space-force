@@ -1,4 +1,5 @@
 import { computerLabel } from "./computer-labels.js";
+import { createQuickGame } from "./quick-play.js";
 import { CommunityControls } from "./community-controls.js";
 import { FEEDBACK_LINK } from "./community-content.js";
 import { ART, HOME_SYSTEM_LABELS, TECH_PRESETS } from "./content.js";
@@ -13,6 +14,7 @@ import type {
   RoomSettings,
   RoomSummary,
 } from "./online/protocol.js";
+import type { Game } from "./types.js";
 
 type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 const defaults: RoomSettings = {
@@ -53,6 +55,7 @@ export function mountGameClient(
     editSettings: RoomSettings | null = null,
     publicRooms: RoomSummary[] = [];
   let mode: "local" | "live" | "async" | null = null;
+  let quickOpponents = 2;
   const disclosures = new DisclosureState(
     storage,
     "space-force.lobby.disclosures.v1",
@@ -96,7 +99,16 @@ export function mountGameClient(
       screen === "waiting" && !responseWindows.includes(value.responseHours)
         ? `<option value="${value.responseHours}" selected disabled>${value.responseHours} hours (current)</option>`
         : "";
-    return `<div class="lobby-settings"><label>Seats <select data-room-setting="capacity">${Array.from({ length: 6 }, (_, i) => `<option value="${i + 2}" ${value.capacity === i + 2 ? "selected" : ""}>${i + 2}</option>`).join("")}</select></label>${computerControls(value)}<label>Room <select data-room-setting="visibility"><option value="private" ${value.visibility === "private" ? "selected" : ""}>Private invitation</option><option value="public" ${value.visibility === "public" ? "selected" : ""}>Public waiting game</option></select></label>${screen === "waiting" ? `<label>Play <select data-room-setting="format"><option value="live" ${value.format === "live" ? "selected" : ""}>Live online</option><option value="async" ${value.format === "async" ? "selected" : ""}>Asynchronous Online</option></select></label>` : ""}<label>Action turns <select data-room-setting="actionMode"><option value="simultaneous" ${(value.actionMode ?? "normal") === "simultaneous" ? "selected" : ""}>Simultaneous actions</option><option value="normal" ${value.actionMode === "normal" || !value.actionMode ? "selected" : ""}>Normal turns</option></select></label><label>Home systems <select data-room-setting="homeSystems">${Object.entries(HOME_SYSTEM_LABELS).map(([id, label]) => `<option value="${id}" ${(value.homeSystems ?? "normal") === id ? "selected" : ""}>${label}</option>`).join("")}</select></label><label>Tech display <select data-room-setting="techPreset">${PUBLIC_PRESETS.map((id) => `<option value="${id}" ${value.techPreset === id ? "selected" : ""}>${TECH_PRESETS[id].label}</option>`).join("")}</select></label><label>Events <select data-room-setting="events"><option value="full" ${value.events === "full" ? "selected" : ""}>Random Events</option><option value="simpler" ${value.events === "simpler" ? "selected" : ""}>No Events (simple version)</option></select></label>${value.format === "async" ? `<label>Response window <select data-room-setting="responseHours">${currentResponse}${responseWindows.map((n) => `<option value="${n}" ${value.responseHours === n ? "selected" : ""}>${n} hours</option>`).join("")}</select></label><label>Grace period <select data-room-setting="graceHours">${[12, 24, 48].map((n) => `<option value="${n}" ${value.graceHours === n ? "selected" : ""}>${n} hours</option>`).join("")}</select></label>` : ""}</div>`;
+    return `<div class="lobby-settings"><label>Seats <select data-room-setting="capacity">${Array.from({ length: 6 }, (_, i) => `<option value="${i + 2}" ${value.capacity === i + 2 ? "selected" : ""}>${i + 2}</option>`).join("")}</select></label>${computerControls(value)}<label>Room <select data-room-setting="visibility"><option value="private" ${value.visibility === "private" ? "selected" : ""}>Private invitation</option><option value="public" ${value.visibility === "public" ? "selected" : ""}>Public waiting game</option></select></label>${screen === "waiting" ? `<label>Play <select data-room-setting="format"><option value="live" ${value.format === "live" ? "selected" : ""}>Live online</option><option value="async" ${value.format === "async" ? "selected" : ""}>Asynchronous Online</option></select></label>` : ""}<label>Action turns <select data-room-setting="actionMode"><option value="simultaneous" ${(value.actionMode ?? "normal") === "simultaneous" ? "selected" : ""}>Simultaneous actions</option><option value="normal" ${value.actionMode === "normal" || !value.actionMode ? "selected" : ""}>Normal turns</option></select></label><label>Home systems <select data-room-setting="homeSystems">${Object.entries(
+      HOME_SYSTEM_LABELS,
+    )
+      .map(
+        ([id, label]) =>
+          `<option value="${id}" ${(value.homeSystems ?? "normal") === id ? "selected" : ""}>${label}</option>`,
+      )
+      .join(
+        "",
+      )}</select></label><label>Tech display <select data-room-setting="techPreset">${PUBLIC_PRESETS.map((id) => `<option value="${id}" ${value.techPreset === id ? "selected" : ""}>${TECH_PRESETS[id].label}</option>`).join("")}</select></label><label>Events <select data-room-setting="events"><option value="full" ${value.events === "full" ? "selected" : ""}>Random Events</option><option value="simpler" ${value.events === "simpler" ? "selected" : ""}>No Events (simple version)</option></select></label>${value.format === "async" ? `<label>Response window <select data-room-setting="responseHours">${currentResponse}${responseWindows.map((n) => `<option value="${n}" ${value.responseHours === n ? "selected" : ""}>${n} hours</option>`).join("")}</select></label><label>Grace period <select data-room-setting="graceHours">${[12, 24, 48].map((n) => `<option value="${n}" ${value.graceHours === n ? "selected" : ""}>${n} hours</option>`).join("")}</select></label>` : ""}</div>`;
   }
   function actionRules(value: RoomSettings) {
     return value.actionMode === "simultaneous"
@@ -175,6 +187,9 @@ export function mountGameClient(
   function introduction() {
     return `<section class="game-introduction" aria-label="About Space Force"><p class="lead">Use fiendish cunning and powerful tech to grab as many planets as you can in this wild 2-7 player strategy game.</p><p><a href="https://www.youtube.com/watch?v=b5LjEQc_m4Y" target="_blank" rel="noopener noreferrer">Watch the rules video</a></p><p>For millennia, humankind’s expansion to the stars has been slow. But now, a breakthrough in hyperspace engine technology triggers a race to expand across the galaxy. Who will dominate?</p></section>${community.markup()}`;
   }
+  function quickPlay() {
+    return `<section class="quick-play" aria-label="Quick game"><button type="button" class="primary quick-play-button" data-lobby-action="quick-play" ${busy ? "disabled" : ""}>PLAY NOW against ${quickOpponents} computer opponent${quickOpponents === 1 ? "" : "s"}</button><label>Opponents<select data-quick-opponents aria-label="Computer opponents">${Array.from({ length: 6 }, (_, i) => `<option value="${i + 1}" ${quickOpponents === i + 1 ? "selected" : ""}>${i + 1}</option>`).join("")}</select></label></section>`;
+  }
   function home() {
     if (stopped) return;
     const focused = document.activeElement as HTMLInputElement | null;
@@ -192,13 +207,13 @@ export function mountGameClient(
     disclosures.capture(root);
     screen = "home";
     const online = mode === "live" || mode === "async";
-    root.innerHTML = `<main class="online-lobby"><header class="lobby-heading"><img src="${ART.cover.image}" width="155" height="212" alt="Space Force cover"/><div><span class="eyebrow">Space Force</span><h1>Choose how to play.</h1><p>Three ways to explore the same galaxy.</p></div></header>${introduction()}${modeChoices()}${online ? `<div class="public-games-shortcut">${control("Click for public games waiting for players", "to-public-games", 'aria-controls="public-games"')}</div>` : ""}${mode === null ? savedGames() : ""}${error ? `<p class="error" role="alert">${escape(error)}</p>` : ""}${
+    root.innerHTML = `<main class="online-lobby"><header class="lobby-heading"><img src="${ART.cover.image}" width="155" height="212" alt="Space Force cover"/><div><span class="eyebrow">Space Force</span><h1>Choose how to play.</h1><p>World domination? Think bigger.</p></div></header>${introduction()}${quickPlay()}${modeChoices()}${online ? `<div class="public-games-shortcut">${control("Click for public games waiting for players", "to-public-games", 'aria-controls="public-games"')}</div>` : ""}${mode === null ? savedGames() : ""}${error ? `<p class="error" role="alert">${escape(error)}</p>` : ""}${
       online
         ? `
       ${available === false ? "<p class='scope-note'>The online service is unavailable at this address. You can still choose Pass-and-play.</p>" : ""}
       <div class="lobby-grid"><section class="console"><h2>Create a ${mode === "live" ? "Live Online" : "Asynchronous Online"} game</h2><form id="create-room"><label>Your name <input data-lobby-field="name" name="player-name" maxlength="24" autocomplete="nickname" required value="${escape(name)}"/></label>${settingsControls(settings)}<p class="timing-policy">${timing(settings)} Removal or a timer reset needs a strict majority of eligible other players. ${actionRules(settings)}</p><button class="primary" ${busy || !available ? "disabled" : ""}>${busy ? "Connecting…" : "Create room"}</button></form></section><section id="private-room" class="console" tabindex="-1" aria-labelledby="private-room-heading"><h2 id="private-room-heading">Join a private room</h2><form id="join-room"><label>Your name <input data-lobby-field="name" maxlength="24" required value="${escape(name)}" autocomplete="nickname"/></label><label>Three-word room code or invitation <input data-lobby-field="room" value="${escape(roomCode)}" required autocomplete="off" autocapitalize="none"/></label><button class="secondary" ${busy || !available ? "disabled" : ""}>Join room</button></form><details data-keep="recover"><summary>Resume with a private key</summary><form id="recover-seat"><label>Three-word private recovery key <input type="password" data-lobby-field="recovery" value="${escape(recovery)}" autocomplete="off" required/></label><button class="secondary" ${busy || !available ? "disabled" : ""}>Resume seat</button></form></details></section></div><section id="public-games" class="console" tabindex="-1" aria-labelledby="public-games-heading"><div class="section-heading"><h2 id="public-games-heading">Public games waiting for players</h2>${control("Refresh", "refresh", "", busy || !available, "quiet")}</div><div id="public-rooms">${roomList()}</div></section>${savedGames()}`
         : ""
-    }<footer class="lobby-links"><a href="/privacy/" target="_blank" rel="noopener noreferrer">Privacy</a><a class="secondary feedback-mail" href="${FEEDBACK_LINK}">Feedback</a><a href="https://github.com/charlie-fish/space-force/releases/download/v2.5.0/space-force-v2.5.0-local.zip">Download offline ZIP</a><a href="/admin/">Administration</a></footer></main>`;
+    }<footer class="lobby-links"><a href="/privacy/" target="_blank" rel="noopener noreferrer">Privacy</a><a class="secondary feedback-mail" href="${FEEDBACK_LINK}">Feedback</a><a href="https://github.com/charlie-fish/space-force/releases/download/v2.6.0/space-force-v2.6.0-local.zip">Download offline ZIP</a><a href="/admin/">Administration</a></footer></main>`;
     disclosures.restore(root);
     if (joinFocus) {
       const target = joinFocus.field
@@ -280,20 +295,21 @@ export function mountGameClient(
     else waiting();
     session.start(document);
   }
-  function showLocal() {
+  function showLocal(initialGame?: Game) {
     clearRefresh();
     mode = "local";
     disclosures.capture(root);
     active?.stop();
     active = null;
     gameApp?.destroy();
-    root.innerHTML = `<div class="online-lobby local-mode-heading">${introduction()}${modeChoices()}</div><div class="local-game-root"></div>`;
+    root.innerHTML = `<div class="online-lobby local-mode-heading" ${initialGame ? "hidden" : ""}>${introduction()}${quickPlay()}${modeChoices()}</div><div class="local-game-root"></div>`;
     screen = "local";
     gameApp = mountApp(
       root.querySelector<HTMLElement>(".local-game-root")!,
       storage,
       {
         onLobby: backHome,
+        initialGame,
       },
     );
   }
@@ -414,6 +430,16 @@ export function mountGameClient(
   const change = (event: Event) => {
     const field = event.target as HTMLSelectElement,
       key = field.dataset.roomSetting as keyof RoomSettings | undefined;
+    if (field.hasAttribute("data-quick-opponents")) {
+      const opponents = Number(field.value);
+      if (Number.isInteger(opponents) && opponents >= 1 && opponents <= 6) {
+        quickOpponents = opponents;
+        const button = root.querySelector(".quick-play-button");
+        if (button)
+          button.textContent = `PLAY NOW against ${opponents} computer opponent${opponents === 1 ? "" : "s"}`;
+      }
+      return;
+    }
     if (field.dataset.roomComputer !== undefined) {
       const value =
         screen === "waiting"
@@ -518,6 +544,10 @@ export function mountGameClient(
     );
     if (!button || button.disabled) return;
     const action = button.dataset.lobbyAction;
+    if (action === "quick-play") {
+      showLocal(createQuickGame(quickOpponents));
+      return;
+    }
     if (action === "to-public-games") {
       scrollToSection("public-games");
       return;
