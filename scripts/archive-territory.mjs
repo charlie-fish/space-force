@@ -31,6 +31,7 @@ function summary(rows, baseline) {
   };
 }
 const states = [];
+let reusedControls = 0;
 const frozen = JSON.parse(
   readFileSync("tests/fixtures/computer-v5-frozen.json", "utf8"),
 );
@@ -52,6 +53,8 @@ for (const suite of [
   "entry-diagnostic",
   "bridge-diagnostic",
   "placement-diagnostic",
+  "response-diagnostic",
+  "exit-diagnostic",
   "validation",
 ]) {
   const input = JSON.parse(
@@ -78,7 +81,19 @@ for (const suite of [
       assert.deepEqual(state.scores, r.scores);
       assert.equal(state.commands.length, r.commands);
       const id = `${suite}/${name}/${input.cases.indexOf(c)}`;
-      states.push(JSON.stringify({ id, scenario: c, state }));
+      const reusedFrom =
+        name === "baseline" && input.baselineReusedFrom
+          ? `${input.baselineReusedFrom}/baseline/${input.cases.indexOf(c)}`
+          : undefined;
+      if (reusedFrom) reusedControls++;
+      states.push(
+        JSON.stringify({
+          id,
+          scenario: c,
+          ...(reusedFrom ? { reusedFrom } : {}),
+          state,
+        }),
+      );
       return { ...r, state: id, rawStateSHA256: hash(JSON.stringify(state)) };
     });
     const times = input.times[name].slice().sort((a, b) => a - b);
@@ -133,6 +148,9 @@ for (const suite of [
     application: RELEASE_VERSION,
     engine: ENGINE_VERSION,
     suite,
+    ...(input.baselineReusedFrom
+      ? { baselineReusedFrom: input.baselineReusedFrom }
+      : {}),
     strategy: input.strategy,
     baseline: input.baseline,
     sourceSHA256: input.sourceSHA256,
@@ -163,10 +181,12 @@ writeFileSync(
     {
       file: "skynet-v6-endstates.ndjson.gz",
       records: states.length,
+      reusedControls,
+      gameExecutions: states.length - reusedControls,
       bytes: archive.length,
       sha256: hash(archive),
       contents:
-        "Synthetic all-computer benchmark games, including complete final boards and committed command histories. No human game data.",
+        "Synthetic all-computer comparison records, including complete final boards and committed command histories. Reused controls are marked by reusedFrom. No human game data.",
     },
     null,
     2,

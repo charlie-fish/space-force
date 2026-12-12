@@ -11,6 +11,7 @@ import {
   system,
   createGame,
   applyCommand,
+  scoreGame,
 } from "./helpers.mjs";
 import {
   computerObservation,
@@ -228,8 +229,8 @@ test("frozen strategy 5 is intact and this AI update leaves all rules and conten
     );
 });
 
-test("Skynet plans a legal Government Incentives bridge through a system it has yet to reveal", () => {
-  let g = setup(2, 281, {
+test("an agile Government Incentives relay brings enough Ships to improve actual action-phase points", () => {
+  let g = setup(2, 3, {
     ...config,
     computerPlayers: [0, 1],
     harderComputerPlayers: [0, 1],
@@ -241,13 +242,21 @@ test("Skynet plans a legal Government Incentives bridge through a system it has 
   g.players[0].used = ["produce", "attack"];
   g.players[1].used = ["move", "settle", "produce", "attack"];
   for (const s of g.systems) s.tokens = [];
+  // Isolate the fleet/settlement tactic from unrelated Explore rewards.
+  for (const s of g.systems)
+    for (const planet of s.planets) {
+      if (planet.explore) g.exploreBag.push(planet.explore);
+      planet.explore = null;
+    }
   tech(g, 0, "government-incentives");
+  tech(g, 0, "agility");
   const origin = system(g, g.players[0].home),
     destination = system(g, g.players[1].home);
   const bridge = g.systems.find((s) => !s.revealed);
-  ships(g, origin, 0, 4);
+  ships(g, origin, 0, 5);
   bridge.tokens = [0];
   destination.tokens = [0];
+  const initial = structuredClone(g);
   assert.equal(canMove(g, 0, origin, destination), false);
   assert.equal(previous(g, 0).command.action, "settle");
   const first = computerMove(g, 0).command;
@@ -272,9 +281,20 @@ test("Skynet plans a legal Government Incentives bridge through a system it has 
       4,
   );
   assert.equal(g.players[0].used.filter((a) => a === "move").length, 1);
+  let legacy = initial;
+  for (let i = 0; i < 40 && legacy.phase === "actions"; i++) {
+    const owner = computerDecisionOwner(legacy);
+    legacy = applyCommand(legacy, owner, previous(legacy, owner).command);
+  }
+  assert.notEqual(g.phase, "actions");
+  assert.notEqual(legacy.phase, "actions");
+  assert.ok(
+    scoreGame(g)[0].total > scoreGame(legacy)[0].total,
+    `Relay should improve actual points: ${scoreGame(g)[0].total} vs ${scoreGame(legacy)[0].total}`,
+  );
 });
 
-for (const kind of ["placement", "orientation"])
+for (const kind of ["placement", "orientation", "response"])
   test(`Skynet avoids the recorded overconfident ${kind} forecast`, () => {
     const checkpoint = JSON.parse(
       readFileSync(`tests/fixtures/skynet-v6-${kind}-checkpoint.json`, "utf8"),

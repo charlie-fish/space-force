@@ -4,6 +4,8 @@ import { publicResponse } from "./computer-response.js";
 import { closingValue } from "./computer-closing.js";
 import {
   TERRITORY_WEIGHTS,
+  guaranteedExit,
+  relayFleetDemand,
   orientationValue,
   orientationPreservesRoutes,
   territoryFeatureValue,
@@ -214,6 +216,7 @@ function moveChoices(
   to: System,
   allowed?: string[],
   variant = 0,
+  exploredExits = g.phase === "actions",
 ): ActionChoices {
   const own = g.turn,
     sources: Record<string, number> = {};
@@ -244,6 +247,8 @@ function moveChoices(
         1 -
         to.ships[own],
     );
+  if (variant === 2 && enhanced(g) && exploredExits)
+    wanted = Math.max(wanted, relayFleetDemand(g, to) ?? 0);
   const origins = ranked(
     g.systems.filter(
       (from) =>
@@ -251,23 +256,11 @@ function moveChoices(
         (!allowed || allowed.includes(from.id)) &&
         (canMove(g, own, from, to) ||
           (enhanced(g) &&
-            g.phase === "actions" &&
+            exploredExits &&
             TERRITORY_WEIGHTS.beliefs &&
             !from.revealed &&
             from.planets.some((planet) => planet.id.startsWith("forecast:")) &&
-            // A hypothetical explored tile can supply a later free MOVE.
-            // Asimov supplies neutral geometry; never look up the real hidden face.
-            canMove(
-              g,
-              own,
-              {
-                ...from,
-                revealed: true,
-                template: "system.asimov",
-                rotation: 0,
-              },
-              to,
-            ))),
+            guaranteedExit(g, from, to))),
     ),
     (s) => s.ships[own] - fleetValue(g, s),
   );
@@ -473,9 +466,11 @@ function actionChoices(
   action: Action,
   plannedCreditGoal?: number,
   variant = 0,
+  exploredExits = g.phase === "actions",
 ): ActionChoices {
   if (forcedInvestment(g, action)) return { invest: true };
-  if (action === "move") return moveChoices(g, s, undefined, variant);
+  if (action === "move")
+    return moveChoices(g, s, undefined, variant, exploredExits);
   if (action === "settle") return settleChoices(g, s, variant);
   if (action === "attack") {
     const base = attackChoices(g, s);
@@ -753,6 +748,9 @@ function creditGoal(g: Game): number {
   );
 }
 function planningTools(g: Game) {
+  // Response simulations change their phase to ACTIONS. The permission to
+  // forecast an unknown exit belongs to the real decision, not that simulation.
+  const exploredExits = g.phase === "actions";
   const opponents = hard(g) ? createOpponentModel(g) : null;
   const opportunities = purchasableTechs(g);
   const goal =
@@ -796,7 +794,24 @@ function planningTools(g: Game) {
                 variant,
               ),
             }
-          : actionChoices(forecast, target, action, goal, variant);
+          : action === "move" &&
+              g.pending?.kind === "move" &&
+              target.id === g.pending.system
+            ? moveChoices(
+                forecast,
+                target,
+                g.pending.entrySources,
+                variant,
+                exploredExits,
+              )
+            : actionChoices(
+                forecast,
+                target,
+                action,
+                goal,
+                variant,
+                exploredExits,
+              );
       entries.set(key, result);
     }
     return result;
@@ -813,7 +828,7 @@ function planningTools(g: Game) {
         }
       : {}),
     choices: (forecast: Game, target: System, action: Action, variant = 0) =>
-      actionChoices(forecast, target, action, goal, variant),
+      actionChoices(forecast, target, action, goal, variant, exploredExits),
     rootChoices,
     economy: (forecast: Game) =>
       economy[
@@ -1280,10 +1295,22 @@ export function chooseComputerCommand(observation: Game): Command {
     return { type: "orient", rotation };
   }
   if (pending?.kind === "move") {
+    const prediction =
+      g.phase === "actions" &&
+      enhanced(g) &&
+      relayFleetDemand(g, system(g, pending.system)) !== null
+        ? searchRound(g, planningTools(g), false, undefined, {
+            system: pending.system,
+            action: "move",
+            bodyOnly: true,
+            source: g.context?.source?.slice(5),
+          })
+        : null;
     const choices = moveChoices(
       g,
       system(g, pending.system),
       pending.entrySources,
+      prediction?.first.variant,
     );
     return { type: "move", sources: choices.sources! };
   }

@@ -18,6 +18,62 @@ export const TERRITORY_WEIGHTS = {
 };
 
 const mobilityCache = new WeakMap<Game, number[]>();
+
+/** Worst-case edges: only a public movement bypass can guarantee an unknown exit. */
+export function guaranteedExit(g: Game, from: System, to: System): boolean {
+  return canMove(
+    g,
+    g.turn,
+    {
+      ...from,
+      revealed: true,
+      template: "system.asimov",
+      rotation: 0,
+      extraWarp: false,
+      extraEdges: [0, 1, 2, 3, 4, 5],
+    },
+    to,
+  );
+}
+
+/** Ships for a visible, reachable follow-up SETTLE, plus both patrols. */
+export function relayFleetDemand(g: Game, target: System): number | null {
+  const own = g.turn,
+    p = g.players[own];
+  if (
+    !TERRITORY_WEIGHTS.beliefs ||
+    !hasTech(g, own, "government-incentives") ||
+    p.used.includes("settle") ||
+    eventIs(g, "cyber-attack")
+  )
+    return null;
+  const colonies = (s: System) =>
+    s.planets.filter(
+      (planet) => !planet.owners[own] && settlementSpace(g, planet, own) > 0,
+    ).length;
+  const current = target.revealed ? colonies(target) : 4;
+  const demands = g.systems
+    .filter(
+      (s) =>
+        s.id !== target.id &&
+        s.revealed &&
+        s.tokens.at(-1) === own &&
+        colonies(s) > current &&
+        (target.revealed
+          ? canMove(g, own, target, s)
+          : guaranteedExit(g, target, s)),
+    )
+    .map((s) => colonies(s) + 2 + blackHoles(s));
+  if (!demands.length) return null;
+  return Math.max(
+    0,
+    Math.max(...demands) +
+      Number(hasTech(g, own, "rapid-advance")) +
+      (target.revealed ? blackHoles(target) : 0) -
+      target.ships[own],
+  );
+}
+
 function mobility(g: Game): number[] {
   const cached = mobilityCache.get(g);
   if (cached) return cached;

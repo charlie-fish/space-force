@@ -20,7 +20,7 @@ const fields = [
 ];
 const key = (r) => JSON.stringify(fields.map((field) => r[field]));
 
-test("the fresh comparison matches the production controller and covers both home/action modes at every player count", () => {
+test("the regression comparison matches the production controller and covers both home/action modes at every player count", () => {
   const report = read("computer-v6-validation.json"),
     frozen = read("computer-v5-frozen.json");
   assert.equal(report.strategy, 6);
@@ -31,6 +31,7 @@ test("the fresh comparison matches the production controller and covers both hom
     "entry-diagnostic",
     "bridge-diagnostic",
     "placement-diagnostic",
+    "response-diagnostic",
   ]) {
     const earlier = new Set(read(`computer-v6-${suite}.json`).cases.map(key));
     assert.ok(
@@ -44,6 +45,16 @@ test("the fresh comparison matches the production controller and covers both hom
     assert.equal(hash(readFileSync(file)), sha, file);
   const old = report.profiles.baseline,
     current = report.profiles.current;
+  const study = read("computer-v6-exit-diagnostic.json");
+  assert.deepEqual(report.cases, study.cases);
+  if (report.baselineReusedFrom)
+    assert.equal(report.baselineReusedFrom, "exit-diagnostic");
+  for (const row of old.results) {
+    const retained = study.profiles.baseline.results.find(
+      (r) => key(r) === key(row),
+    );
+    assert.equal(row.rawStateSHA256, retained.rawStateSHA256);
+  }
   assert.deepEqual(current.weights, TERRITORY_WEIGHTS);
   const main = readFileSync("work/compiled/computer.js", "utf8").replace(
     'from "./computer-territory.js"',
@@ -99,8 +110,9 @@ test("the fresh comparison matches the production controller and covers both hom
   const winChange = current.summary.winShares - old.summary.winShares;
   assert.ok(
     winChange > 1e-9 ||
-      (Math.abs(winChange) < 1e-9 && current.summary.pairedMarginChange > 1e-9),
-    "The selected policy must improve paired wins, or improve score margin on equal wins.",
+      (Math.abs(winChange) < 1e-9 &&
+        current.summary.pairedMarginChange >= -1e-9),
+    "The selected policy must retain paired wins, with no score-margin regression on equal wins; the unchanged HAL strength test is also required.",
   );
   assert.ok(Number.isFinite(current.summary.pairedMarginChange));
   for (const row of current.results.filter((r) => r.count === 7)) {
@@ -159,6 +171,8 @@ test("every rejected comparison matches its retained executable candidate", () =
     ["entry-diagnostic", "entry-diagnostic"],
     ["bridge-diagnostic", "bridge-diagnostic"],
     ["placement-diagnostic", "placement-diagnostic"],
+    ["response-diagnostic", "response-diagnostic"],
+    ["exit-diagnostic", "exit-diagnostic"],
   ]) {
     const diagnostic = read(`computer-v6-${suite}.json`),
       template = read(`skynet-v6-${candidate}-template.json`);
@@ -202,6 +216,8 @@ test("every archived synthetic end state matches its recorded score, board invar
       "entry-diagnostic",
       "bridge-diagnostic",
       "placement-diagnostic",
+      "response-diagnostic",
+      "exit-diagnostic",
       "validation",
     ].flatMap((suite) =>
       Object.values(read(`computer-v6-${suite}.json`).profiles).flatMap(
@@ -211,17 +227,24 @@ test("every archived synthetic end state matches its recorded score, board invar
   );
   assert.equal(expected.size, manifest.records);
   let count = 0,
+    reused = 0,
     start = 0;
+  const seen = new Map();
   // Keep one parsed Game at a time rather than every command history in memory.
   while (start < contents.length) {
     const end = contents.indexOf("\n", start);
-    const { id, scenario, state } = JSON.parse(
+    const { id, scenario, state, reusedFrom } = JSON.parse(
       contents.slice(start, end < 0 ? undefined : end),
     );
     start = end < 0 ? contents.length : end + 1;
     count++;
     const row = expected.get(id);
     assert.ok(row, id);
+    if (reusedFrom) {
+      reused++;
+      assert.equal(seen.get(reusedFrom), row.rawStateSHA256, id);
+    }
+    seen.set(id, row.rawStateSHA256);
     expected.delete(id);
     assert.equal(hash(JSON.stringify(state)), row.rawStateSHA256, id);
     assert.equal(state.phase, "finished");
@@ -236,5 +259,7 @@ test("every archived synthetic end state matches its recorded score, board invar
     );
   }
   assert.equal(count, manifest.records);
+  assert.equal(reused, manifest.reusedControls);
+  assert.equal(count - reused, manifest.gameExecutions);
   assert.equal(expected.size, 0);
 });

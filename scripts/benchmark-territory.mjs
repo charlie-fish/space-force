@@ -121,6 +121,8 @@ if (!isMainThread) {
     }
   });
 } else {
+  const exitDiagnostic = process.argv.includes("--exit-diagnostic");
+  const responseDiagnostic = process.argv.includes("--response-diagnostic");
   const placementDiagnostic = process.argv.includes("--placement-diagnostic");
   const bridgeDiagnostic = process.argv.includes("--bridge-diagnostic");
   const entryDiagnostic = process.argv.includes("--entry-diagnostic");
@@ -130,29 +132,38 @@ if (!isMainThread) {
     diagnostic ||
     entryDiagnostic ||
     bridgeDiagnostic ||
-    placementDiagnostic;
-  const templateFile = placementDiagnostic
-    ? "skynet-v6-placement-diagnostic-template.json"
-    : bridgeDiagnostic
-      ? "skynet-v6-bridge-diagnostic-template.json"
-      : entryDiagnostic
-        ? "skynet-v6-entry-diagnostic-template.json"
-        : diagnostic
-          ? "skynet-v6-bonus-template.json"
-          : process.argv.includes("--bridge-development")
-            ? "skynet-v6-bridge-template.json"
-            : process.argv.includes("--entry-development")
-              ? "skynet-v6-entry-template.json"
-              : process.argv.includes("--follow-through-development")
-                ? "skynet-v6-follow-through-template.json"
-                : process.argv.includes("--frozen-development")
-                  ? "skynet-v6-development-template.json"
-                  : null;
+    placementDiagnostic ||
+    responseDiagnostic ||
+    exitDiagnostic;
+  const templateFile = exitDiagnostic
+    ? "skynet-v6-exit-diagnostic-template.json"
+    : responseDiagnostic
+      ? "skynet-v6-response-diagnostic-template.json"
+      : placementDiagnostic
+        ? "skynet-v6-placement-diagnostic-template.json"
+        : bridgeDiagnostic
+          ? "skynet-v6-bridge-diagnostic-template.json"
+          : entryDiagnostic
+            ? "skynet-v6-entry-diagnostic-template.json"
+            : diagnostic
+              ? "skynet-v6-bonus-template.json"
+              : process.argv.includes("--bridge-development")
+                ? "skynet-v6-bridge-template.json"
+                : process.argv.includes("--entry-development")
+                  ? "skynet-v6-entry-template.json"
+                  : process.argv.includes("--follow-through-development")
+                    ? "skynet-v6-follow-through-template.json"
+                    : process.argv.includes("--frozen-development")
+                      ? "skynet-v6-development-template.json"
+                      : null;
   const template = templateFile
     ? JSON.parse(readFileSync(`tests/fixtures/${templateFile}`, "utf8"))
     : null;
   const currentWeights =
-    bridgeDiagnostic || placementDiagnostic
+    bridgeDiagnostic ||
+    placementDiagnostic ||
+    responseDiagnostic ||
+    exitDiagnostic
       ? profiles["bridge-terrain"]
       : entryDiagnostic
         ? { belts: 0.35, contest: 2.5 }
@@ -164,21 +175,27 @@ if (!isMainThread) {
       entryDiagnostic ||
       bridgeDiagnostic ||
       placementDiagnostic ||
+      responseDiagnostic ||
+      exitDiagnostic ||
       !validation ||
       !template,
-    "Fresh validation uses the production policy.",
+    "Current validation uses the production policy.",
   );
-  const suite = placementDiagnostic
-    ? "placement-diagnostic"
-    : bridgeDiagnostic
-      ? "bridge-diagnostic"
-      : entryDiagnostic
-        ? "entry-diagnostic"
-        : diagnostic
-          ? "diagnostic"
-          : validation
-            ? "validation"
-            : "development";
+  const suite = exitDiagnostic
+    ? "exit-diagnostic"
+    : responseDiagnostic
+      ? "response-diagnostic"
+      : placementDiagnostic
+        ? "placement-diagnostic"
+        : bridgeDiagnostic
+          ? "bridge-diagnostic"
+          : entryDiagnostic
+            ? "entry-diagnostic"
+            : diagnostic
+              ? "diagnostic"
+              : validation
+                ? "validation"
+                : "development";
   const selected = process.argv
     .find((s) => s.startsWith("--profile="))
     ?.split("=")[1];
@@ -271,7 +288,9 @@ if (!isMainThread) {
                       ? 91033
                       : placementDiagnostic
                         ? 111019
-                        : 131071
+                        : responseDiagnostic
+                          ? 131071
+                          : 151121
                 : 601) +
               count * 997 +
               m * 101 +
@@ -376,6 +395,9 @@ if (!isMainThread) {
       `${file}.tmp`,
       JSON.stringify({
         suite,
+        ...(existing.baselineReusedFrom
+          ? { baselineReusedFrom: existing.baselineReusedFrom }
+          : {}),
         strategy: 6,
         baseline: 5,
         sourceSHA256,
