@@ -1,6 +1,6 @@
 # Computer opponents
 
-Application v2.3.0 names the original strategy 3 **Computer (HAL)** and the updated strategy 5 **Computer (Skynet)**. The rules engine remains 1.4.0, schema 11 and content are unchanged. Both use ordinary recorded commands. Existing easier seats continue as HAL; existing harder seats use Skynet for future decisions. Committed history and replay are preserved.
+Application v2.5.0 keeps strategy 3 as **Computer (HAL)** and advances **Computer (Skynet)** to strategy 6. The rules engine remains 1.4.0, schema 11 and content are unchanged. Both use ordinary recorded commands. Existing easier seats continue as HAL; existing harder seats use Skynet for future decisions. Committed history and replay are preserved.
 
 ## Choose opponents
 
@@ -26,6 +26,12 @@ Skynet's final-round valuation separates Investments, one final Tech purchase an
 
 There are no external AI services, model downloads, new runtime dependencies or AI API charges. Strategy receives a separate observation: hidden system designs/planets/rotations, face-down Explore outcomes, other sealed bid amounts, opponents' secret simultaneous choices, the random seed/state and unrevealed Event order are masked. Foresight exposes only the next two Events to its actual owner. The authoritative engine still validates and records the resulting command.
 
+Exploration remains part of Skynet's action planning. In 2–6-player games, during Actions, it can now forecast a newly explored system supplying Ships for a subsequent Government Incentives free MOVE using already placed action tokens. For that internal forecast it uses neutral geometry and synthetic planets, never the actual hidden face. Speculative exits do not influence PLAN placements. After a real reveal, every move uses the actual geometry and passes through the ordinary engine.
+
+When orienting a revealed hex, it retains its previous rotation preferences and uses visible entry threats to break otherwise equal choices. Opposing tokens, unused actions, applicable Techs and visible fleets can make an entry-blocking rotation useful. It also preserves every own entry/exit route available to the previous choice, checking known movement-Event expiry when another round remains. It does not change a tied rotation solely for speculative long-term mobility denial. Legal Kessler Syndrome placements compare longer-term rival restrictions against losing its own routes, including alternate paths and warp links. Agility and active movement Events use the ordinary movement rules. Buying valuations remain those of strategy 5. Experimental global bonuses, broader movement searches and revised buying valuations were removed after their comparisons.
+
+Seven-player games retain the complete strategy-5 decision policy. The terrain candidate lost a win at seven players in its comparison, so strategy 6 uses the established controller there. The final paired comparison checks identical complete seven-player states and command histories in both action modes.
+
 ## Execution and table controls
 
 Local computer turns run in short steps while the game is open, with a visible deciding message. Human action controls do not commit decisions for a computer seat. Views, history and Help remain available, and destroying/leaving the game cancels its timer. Closing a local game pauses all local execution until it is resumed.
@@ -40,9 +46,9 @@ Coverage includes complete 2–7-seat games in both action modes, save/restore a
 
 ## Comparison and strategy findings
 
-The Skynet-versus-previous-Skynet experiments and validation are recorded in [the v2.3.0 findings](STRATEGY_FINDINGS_2.3.md). The [v2.2.0 findings](STRATEGY_FINDINGS_2.2.md) preserve the previous controller’s comparison with HAL. Benchmarks are synthetic games, not calibrated promises against human players.
+The exploration and asteroid-belt comparisons are recorded in [the v2.5.0 findings](STRATEGY_FINDINGS_2.5.md). The [v2.3.0 findings](STRATEGY_FINDINGS_2.3.md) preserve the opponent-prediction and action-token experiments; [v2.2.0](STRATEGY_FINDINGS_2.2.md) preserves the earlier comparison with HAL. Benchmarks are synthetic games, not calibrated promises against human players.
 
-Reproduce the current comparison with `npm run server:build`, then `node scripts/benchmark-skynet.mjs --validation --quiet`. Follow it with `node scripts/benchmark-skynet-baseline.mjs` for paired games in which the candidate seat also uses the old controller. Use `--experiment --quiet` instead for the original bonus-only approaches, reconstructed from the frozen development template. The frozen strategy-4 controller controls every other seat. Validation covers 2–7 players, both action modes, all five rulebook presets plus Random, and Random/No Events, on fresh seeds. Every final game must finish and replay exactly. Detailed measurements are generated under ignored `work/`. Historical experiments should be reproduced from their tagged release, whose hashes are recorded in each report.
+Reproduce the current paired comparison with `npm run server:build`, then `node scripts/benchmark-territory.mjs --validation`. Development flags `--frozen-development`, `--follow-through-development`, `--entry-development` and `--bridge-development --profile=bridge-only,bridge-terrain` reproduce the development experiments; `--diagnostic`, `--entry-diagnostic`, `--bridge-diagnostic` and `--placement-diagnostic` reproduce the four rejected comparisons. Frozen strategy 5 controls every rival; paired baseline games also use it for the candidate seat. Validation covers 2–7 players, both action modes, Normal/Symmetrical homes, all rulebook presets plus Random, and Random/No Events on fresh seeds. Every game must finish and replay exactly. Atomic checkpoints, timings and complete synthetic final states are written under ignored `work/`; archived results and final states are linked from the findings. Historical experiments should be reproduced from their tagged release, whose hashes are recorded in each report.
 
 The frozen previous opponents are test-only and are not shipped to browsers. Historical evidence remains available in the [strategy-3 versus strategy-2 report](../tests/fixtures/computer-v3-validation.json) and [strategy-2 versus strategy-1 report](../tests/fixtures/computer-v2-validation.json).
 

@@ -20,6 +20,13 @@ import { computerMove as previous } from "../tests/fixtures/computer-v4.mjs";
 import { telemetry } from "./computer-telemetry.mjs";
 import { RELEASE_VERSION, ENGINE_VERSION } from "../work/compiled/version.js";
 import { OPPONENT_WEIGHTS } from "../work/compiled/computer-opponents.js";
+import { COMPUTER_VERSION } from "../work/compiled/computer.js";
+
+assert.equal(
+  COMPUTER_VERSION,
+  5,
+  "This historical benchmark requires a v2.3.0 checkout. For current Skynet use scripts/benchmark-territory.mjs; do not label a newer policy as strategy 5.",
+);
 
 const experiments = {
   race: { growth: 1.5, defense: 0.3, block: 0, tempo: 0 },

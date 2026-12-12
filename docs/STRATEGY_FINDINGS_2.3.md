@@ -78,7 +78,7 @@ On the shared development host, the 144-game run averaged 47.4 ms per computer d
 
 ## Reproduction
 
-Run `npm run server:build`, then:
+Use a v2.3.0 checkout and run `npm run server:build`, then:
 
 ```sh
 node scripts/benchmark-skynet.mjs --experiment --quiet

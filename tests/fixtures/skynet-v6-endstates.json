@@ -1,0 +1,7 @@
+{
+  "file": "skynet-v6-endstates.ndjson.gz",
+  "records": 1104,
+  "bytes": 10221850,
+  "sha256": "344bcbdc31681b8c565ddcf49125f4f234df81192adc15c50891bd8dba802936",
+  "contents": "Synthetic all-computer benchmark games, including complete final boards and committed command histories. No human game data."
+}

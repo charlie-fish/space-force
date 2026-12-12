@@ -3,6 +3,12 @@ import { createOpponentModel } from "./computer-opponents.js";
 import { publicResponse } from "./computer-response.js";
 import { closingValue } from "./computer-closing.js";
 import {
+  TERRITORY_WEIGHTS,
+  orientationValue,
+  orientationPreservesRoutes,
+  territoryFeatureValue,
+} from "./computer-territory.js";
+import {
   hardFeatureValue,
   hardMigration,
   hardTechValue,
@@ -59,7 +65,7 @@ import type {
 } from "./types.js";
 
 /** Independent of the rules version: committed computer commands replay normally. */
-export const COMPUTER_VERSION = 5;
+export const COMPUTER_VERSION = 6;
 export const EASIER_COMPUTER_VERSION = 3;
 export const computerDifficulty = (g: Game, owner = g.turn) =>
   g.config.harderComputerPlayers?.includes(computerActor(g, owner))
@@ -70,6 +76,9 @@ export const computerStrategy = (g: Game, owner = g.turn) =>
     ? COMPUTER_VERSION
     : EASIER_COMPUTER_VERSION;
 const hard = (g: Game) => computerDifficulty(g) === "harder";
+// Keep the established full-table policy: the new terrain forecast did not
+// improve seven-player development results.
+const enhanced = (g: Game) => g.players.length < 7 && hard(g);
 export const isComputer = (g: Game, id: number) =>
   g.config.computerPlayers?.includes(id) ?? false;
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
@@ -240,7 +249,25 @@ function moveChoices(
       (from) =>
         from.ships[own] > 0 &&
         (!allowed || allowed.includes(from.id)) &&
-        canMove(g, own, from, to),
+        (canMove(g, own, from, to) ||
+          (enhanced(g) &&
+            g.phase === "actions" &&
+            TERRITORY_WEIGHTS.beliefs &&
+            !from.revealed &&
+            from.planets.some((planet) => planet.id.startsWith("forecast:")) &&
+            // A hypothetical explored tile can supply a later free MOVE.
+            // Asimov supplies neutral geometry; never look up the real hidden face.
+            canMove(
+              g,
+              own,
+              {
+                ...from,
+                revealed: true,
+                template: "system.asimov",
+                rotation: 0,
+              },
+              to,
+            ))),
     ),
     (s) => s.ships[own] - fleetValue(g, s),
   );
@@ -891,7 +918,9 @@ function featureCommand(g: Game, tech: string): Command {
   const options = featureOptions(g, tech);
   const value = (option: (typeof options)[number]) => {
     if (hard(g)) {
-      const result = hardFeatureValue(g, tech, option);
+      const result =
+        (enhanced(g) ? territoryFeatureValue(g, tech, option) : null) ??
+        hardFeatureValue(g, tech, option);
       if (result !== null) return result;
     }
     const s = system(g, option.system),
@@ -1215,9 +1244,9 @@ export function chooseComputerCommand(observation: Game): Command {
     );
   if (pending?.kind === "orient") {
     const target = system(g, pending.system);
-    const rotation = ranked(pending.rotations, (rotation) => {
+    const options = pending.rotations.map((rotation) => {
       const oriented = { ...target, rotation };
-      return (
+      const value =
         sum(
           g.systems
             .filter((s) => canMove(g, p.id, oriented, s))
@@ -1227,9 +1256,27 @@ export function chooseComputerCommand(observation: Game): Command {
           g.systems
             .filter((s) => s.ships[p.id] && canMove(g, p.id, s, oriented))
             .map((s) => s.ships[p.id]),
-        )
-      );
-    })[0];
+        );
+      return { rotation, value };
+    });
+    const baseline = ranked(options, (option) => option.value)[0];
+    const rotation = enhanced(g)
+      ? ranked(
+          options.filter((option) =>
+            orientationPreservesRoutes(
+              g,
+              target,
+              option.rotation,
+              baseline.rotation,
+            ),
+          ),
+          // Preserve meaningful preferences. Deny visible entry threats only
+          // when doing so keeps every route available to the previous choice.
+          (option) =>
+            option.value +
+            orientationValue(g, target, option.rotation) * 0.000001,
+        )[0].rotation
+      : baseline.rotation;
     return { type: "orient", rotation };
   }
   if (pending?.kind === "move") {
