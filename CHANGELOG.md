@@ -1,5 +1,14 @@
 # Change log
 
+## 2.5.0
+
+- Advance Computer (Skynet) to strategy 6 while preserving Computer (HAL), game rules, hidden-information masking, commands and saved-game compatibility.
+- Retain the previous Skynet decision policy at seven players, where the terrain experiments did not improve results. The new exploration and terrain assessment applies at 2–6 players.
+- Correct an Actions-phase forecast gap so a hypothetically explored system can supply a subsequent Government Incentives free MOVE when a public movement power guarantees its exit. Carry the real decision's phase into response simulations so speculative exits stay out of PLAN placement forecasts. Never inspect the actual hidden face.
+- Compare a sufficient relay fleet for a visible, reachable follow-up SETTLE with an available action token, including patrols, known black-hole losses and Rapid Advance. Reassess this fleet after orientation, using actual entry sources. Retain the existing search width and number of movement alternatives.
+- Break otherwise equal rotation choices against public entry threats while preserving the previous choice's own routes, including after known Event expiry. Compare legal Kessler Syndrome placements by rival mobility restrictions and the computer's own routes, respecting warps, Agility and public movement Events. Preserve existing buying valuations and bounded action search.
+- Compare exploration bonuses, fleet-search and mobility variants against frozen strategy 5; remove unhelpful experimental code. Preserve all six rejected comparisons and the final regression comparison with source fingerprints and complete synthetic final boards. Keep the existing HAL strength threshold intact and test archives outside game bundles. Update the offline download to this release.
+
 ## 2.4.0
 
 - Offer Normal (random home systems) or Symmetrical (mirrored home systems) in Pass-and-play, Live Online and Asynchronous Online, with Normal as the default.

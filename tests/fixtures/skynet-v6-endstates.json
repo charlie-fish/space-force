@@ -1,0 +1,9 @@
+{
+  "file": "skynet-v6-endstates.ndjson.gz",
+  "records": 1392,
+  "reusedControls": 72,
+  "gameExecutions": 1320,
+  "bytes": 12935556,
+  "sha256": "93e430aba51add64ac3cba3c10e2685c69429121aba2bd2bdbac2ab869bfd2e7",
+  "contents": "Synthetic all-computer comparison records, including complete final boards and committed command histories. Reused controls are marked by reusedFrom. No human game data."
+}

@@ -81,7 +81,7 @@ test("difficulty follows the delegated controller and cannot be assigned to a hu
   const g = setup(3, 81, config(3, "normal", [1]));
   g.players[0].forfeited = true;
   assert.equal(computerDifficulty(g, 0), "harder");
-  assert.equal(computerStrategy(g, 0), 5);
+  assert.equal(computerStrategy(g, 0), 6);
   assert.equal(computerStrategy(g, 2), 3);
   assert.throws(
     () =>
@@ -253,7 +253,7 @@ for (const format of ["live", "async"])
         stored = await db.store.get(room);
         assert.deepEqual(replayGame(stored.game), stored.game);
         assert.ok(stored.audit.some((a) => a.details?.strategy === 3));
-        assert.ok(stored.audit.some((a) => a.details?.strategy === 5));
+        assert.ok(stored.audit.some((a) => a.details?.strategy === 6));
       } finally {
         db.close();
       }
