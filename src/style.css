@@ -3034,7 +3034,7 @@ svg.poker-chip {
 }
 .quick-play-button {
   min-width: 0;
-  font-size: 1.15rem;
+  font-size: max(10pt, 1.15rem);
   font-weight: 800;
   padding: 1rem;
 }
