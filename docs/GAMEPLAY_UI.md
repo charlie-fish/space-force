@@ -8,7 +8,7 @@ Keep Status Box plus the five View buttons together on one row on narrow screens
 
 ## Five persistent destinations
 
-The lobby provides a PLAY NOW shortcut between the subscription form and the three game modes. Choose 1–6 opponents (default two); start a local game immediately as You, using random home systems, Techs and Events. Shuffle all player seats, preserving their controller types. Split computers evenly between HAL and Skynet, with an extra Skynet when needed. Keep custom setup available through Pass-and-play.
+The lobby provides a PLAY NOW shortcut between the subscription form and the three game modes. Choose 1–6 opponents (default two); start a local game immediately as Human Player, using random home systems, Techs and Events. Shuffle all player seats, preserving their controller types. Split computers evenly between HAL and Skynet, with an extra Skynet when needed. Keep custom setup available through Pass-and-play.
 
 When viewing completed results, show a short confetti burst using the winning player's colours (all winners' colours for a tie). Do not repeat it on view changes or server refreshes, and respect reduced-motion preferences. This effect is decorative, has no sound, and changes no game state.
 

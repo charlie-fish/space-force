@@ -1,5 +1,9 @@
 # Change log
 
+## 2.6.1
+
+- Name the human seat Human Player in new PLAY NOW games. Update the portable download to this release.
+
 ## 2.6.0
 
 - Add PLAY NOW above the lobby's three game modes: choose 1–6 computer opponents (default two) and start immediately as You in pass-and-play. Split opponents between Skynet and HAL, giving Skynet any extra seat, and shuffle complete player/controller seats. Use random home systems, Techs and Events, save immediately, and retain the existing custom setup and online flows.
