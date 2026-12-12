@@ -5,7 +5,7 @@ export function createQuickGame(opponents = 2, random = Math.random) {
   if (!Number.isInteger(opponents) || opponents < 1 || opponents > 6)
     throw new RangeError("Choose one to six computer opponents.");
   const seats: { name: string; computer: boolean; skynet: boolean }[] = [
-    { name: "You", computer: false, skynet: false },
+    { name: "Human Player", computer: false, skynet: false },
     ...Array.from({ length: Math.ceil(opponents / 2) }, (_, i) => ({
       name: `Skynet ${i + 1}`,
       computer: true,

@@ -396,7 +396,7 @@ test("PLAY NOW sits below Subscribe, defaults to two opponents and saves a shuff
     b.click('[data-lobby-action="quick-play"]');
     const g = b.app.getGameApp().getGame();
     assert.equal(g.players.length, 3);
-    assert.deepEqual(g.players.map(p => p.name).sort(), ["HAL 1", "Skynet 1", "You"]);
+    assert.deepEqual(g.players.map(p => p.name).sort(), ["HAL 1", "Human Player", "Skynet 1"]);
     assert.equal(g.config.computerPlayers.length, 2);
     assert.equal(g.config.harderComputerPlayers.length, 1);
     assert.equal(g.config.homeSystems, "normal");
@@ -426,7 +426,7 @@ test("PLAY NOW can start a seven-player portable game with three HAL and three S
     assert.equal(g.players.length, 7);
     assert.equal(g.config.computerPlayers.length, 6);
     assert.equal(g.config.harderComputerPlayers.length, 3);
-    assert.deepEqual(g.players.map(p => p.name).sort(), ["HAL 1", "HAL 2", "HAL 3", "Skynet 1", "Skynet 2", "Skynet 3", "You"]);
+    assert.deepEqual(g.players.map(p => p.name).sort(), ["HAL 1", "HAL 2", "HAL 3", "Human Player", "Skynet 1", "Skynet 2", "Skynet 3"]);
   } finally { b.close(); }
 });
 
