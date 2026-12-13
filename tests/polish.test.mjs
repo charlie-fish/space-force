@@ -55,6 +55,50 @@ test("cached geometry follows new features, planets and occupied fleet positions
   assert.notDeepEqual(fleetPositions(s)[1], { x: 0, y: 0 });
 });
 
+test("cloned board updates reuse placement work while keeping hidden faces irrelevant", () => {
+  const s = fixture().systems[0];
+  s.planets[0].x += 0.0000123;
+  s.extraWarp = true;
+  s.extraHoles = 2;
+  s.ships.fill(1);
+  const layout = (tile) => ({
+    fleets: fleetPositions(tile),
+    holes: blackHolePositions(tile),
+    warp: warpPosition(tile),
+  });
+  const expected = structuredClone(layout(s));
+  const hypot = Math.hypot;
+  let distances = 0;
+  Math.hypot = (...args) => {
+    distances++;
+    return hypot(...args);
+  };
+  try {
+    for (let i = 0; i < 5; i++)
+      assert.deepEqual(layout(structuredClone(s)), expected);
+    assert.equal(
+      distances,
+      0,
+      "Unchanged layout must not repeat the open-space search",
+    );
+  } finally {
+    Math.hypot = hypot;
+  }
+  const hidden = { ...s, revealed: false };
+  const publicFleets = structuredClone(fleetPositions(hidden));
+  hidden.template = "system.adams";
+  hidden.planets = [];
+  hidden.extraHoles = 6;
+  hidden.extraWarp = false;
+  assert.deepEqual(fleetPositions(hidden), publicFleets);
+  for (let i = 0; i < 180; i++) {
+    const changed = structuredClone(s);
+    changed.planets[0].x += (i + 1) / 100000;
+    layout(changed);
+  }
+  assert.deepEqual(layout(structuredClone(s)), expected);
+});
+
 test("reused chip rims resolve inside the board and action-board chips remain self-contained", () => {
   const h = harness(),
     g = setup(7),

@@ -1,0 +1,57 @@
+{
+  "node": "v24.22.3",
+  "platform": "linux",
+  "description": "Local synthetic layout benchmark; 20 cloned 2–7-player boards per sample, five samples. Not a browser frame-rate or network measurement.",
+  "baselineModuleSHA256": "67af6d6cdb1e16fe522efc5019b550552dec30e2360d496f1bb8ee23ac09d749",
+  "currentModuleSHA256": "b83639d5bb851767b1f1cc0100238d319f2ff4afd7ed91e5084c96abc5ce16a1",
+  "systemCount": 54,
+  "samples": {
+    "baseline": [
+      {
+        "milliseconds": 496.842042,
+        "distanceChecks": 8998120
+      },
+      {
+        "milliseconds": 421.83293200000014,
+        "distanceChecks": 8998120
+      },
+      {
+        "milliseconds": 449.41811899999993,
+        "distanceChecks": 8998120
+      },
+      {
+        "milliseconds": 410.38420699999983,
+        "distanceChecks": 8998120
+      },
+      {
+        "milliseconds": 567.396751,
+        "distanceChecks": 8998120
+      }
+    ],
+    "current": [
+      {
+        "milliseconds": 21.545262999999977,
+        "distanceChecks": 0
+      },
+      {
+        "milliseconds": 20.060475999999994,
+        "distanceChecks": 0
+      },
+      {
+        "milliseconds": 20.041447000000062,
+        "distanceChecks": 0
+      },
+      {
+        "milliseconds": 17.714804999999842,
+        "distanceChecks": 0
+      },
+      {
+        "milliseconds": 19.628748000000087,
+        "distanceChecks": 0
+      }
+    ]
+  },
+  "baselineMedianMs": 449.41811899999993,
+  "currentMedianMs": 20.041447000000062,
+  "exactCoordinatesPreserved": true
+}

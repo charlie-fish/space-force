@@ -1,6 +1,6 @@
 # Designer review and next steps
 
-9 December 2026 · v2.0.0 saved major milestone
+13 December 2026 · Current playtest and launch checks
 
 Phone playtesting was completed by the designer on 30 November 2026, following desktop testing. The specific device/browser and test coverage have not been recorded.
 
@@ -15,7 +15,7 @@ Phone playtesting was completed by the designer on 30 November 2026, following d
 - [ ] Exercise live warning/removal, resignation, delegated mandatory choices, unresolved stack-token removal and last-player victory. Async defaults are confirmed at 24 hours plus 24 hours grace; closing/reopening must not extend the deadline.
 - [ ] Check catch-up history and inspect all five views while another player acts. Report the room format, player count, round/decision and observed behaviour.
 
-Code and current guide: [repository branch](https://github.com/charlie-fish/space-force/tree/prototype/normal-turns), [pull request #2](https://github.com/charlie-fish/space-force/pull/2), [change log](../CHANGELOG.md), [implemented scope](PROTOTYPE.md).
+Code and current guide: [main branch](https://github.com/charlie-fish/space-force/tree/main), [change log](../CHANGELOG.md), [implemented scope](PROTOTYPE.md), [current remaining work](NEXT_PHASE.md).
 
 ## Outstanding reminders
 
