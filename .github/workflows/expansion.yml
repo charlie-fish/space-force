@@ -1,0 +1,26 @@
+name: Offline expansion playtest
+on:
+  push:
+    branches: ["expansion/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    if: startsWith(github.ref, 'refs/heads/expansion/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run package:expansion
+      - uses: actions/upload-artifact@v4
+        with:
+          name: space-force-offline-expansion
+          path: work/expansion/
+          retention-days: 90

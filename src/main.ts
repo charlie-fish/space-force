@@ -1,5 +1,5 @@
 import "./style.css";
-import { mountGameClient } from "./lobby.js";
+import { mountOfflineExpansion } from "./expansion-offline.js";
 
 let storage: Storage | undefined;
 try {
@@ -7,4 +7,4 @@ try {
 } catch {
   /* Optional local persistence. */
 }
-mountGameClient(document.getElementById("app")!, storage);
+mountOfflineExpansion(document.getElementById("app")!, storage);

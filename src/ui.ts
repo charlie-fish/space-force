@@ -231,9 +231,13 @@ export function mountApp(
     remote?: RoomSession;
     onLobby?: () => void;
     initialGame?: Game;
+    community?: boolean;
+    exportPrefix?: string;
+    exportMetadata?: { edition: string; baseline: string };
   } = {},
 ) {
-  const community = new CommunityControls(root);
+  const community =
+    appOptions.community === false ? null : new CommunityControls(root);
   const celebration = new WinnerCelebration(root);
   let previewCache = new WeakMap<System, string>();
   let featureCache = new WeakMap<
@@ -2878,7 +2882,7 @@ export function mountApp(
       return `<div class="modal-scrim"><section class="modal card-modal" role="dialog" aria-modal="true" aria-label="${attrs(card.title)}">${button("Close ×", "close-overlay", "", false, "quiet close")}<img src="${ART.cards[activeCard].image}" width="240" height="388" alt="${attrs(card.title)}"/><div><span class="eyebrow">${card.type === "tech" ? `${card.cost} Credits` : "Event reference"}</span><h2>${escape(card.title)}</h2><p>${escape(card.text)}</p>${activeCard === "tech.disruptor" && game && isFinalRound(game) ? '<p class="token-used">Disruptor has no effect in the last round. It still scores 1 point.</p>' : ""}${card.type === "event" && game?.config.events !== "full" ? '<p class="scope-note">Event effects are disabled in this variant.</p>' : ""}</div></section></div>`;
     }
     if (!showHelp) return "";
-    return `<div class="modal-scrim"><section class="modal help-modal" role="dialog" aria-modal="true" aria-label="Help">${button("Close ×", "close-overlay", "", false, "quiet close")}<h2>One galaxy. Plenty of possibilities.</h2><ul class="keyboard-shortcuts"><li><kbd>S</kbd> Status Box</li><li><kbd>B</kbd> Board</li><li><kbd>R</kbd> Reset board view</li><li><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> Pan board</li><li><kbd>+</kbd> / <kbd>−</kbd> Zoom board</li><li><kbd>T</kbd> Techs</li><li><kbd>E</kbd> Event</li><li><kbd>A</kbd> Actions and Supply</li><li><kbd>P</kbd> Player aid</li><li><kbd>?</kbd> Help</li></ul><label class="check-row"><input type="checkbox" data-check="shortcuts" ${shortcuts ? "checked" : ""}/>Enable keyboard shortcuts</label><div class="commit-row">${button("Show contextual guide", "guide-on", "", false, "secondary")}${button("Export local game", "export", "", !game, "quiet")}</div>${community.markup("help", remote?.room ?? null)}</section></div>`;
+    return `<div class="modal-scrim"><section class="modal help-modal" role="dialog" aria-modal="true" aria-label="Help">${button("Close ×", "close-overlay", "", false, "quiet close")}<h2>One galaxy. Plenty of possibilities.</h2><ul class="keyboard-shortcuts"><li><kbd>S</kbd> Status Box</li><li><kbd>B</kbd> Board</li><li><kbd>R</kbd> Reset board view</li><li><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> Pan board</li><li><kbd>+</kbd> / <kbd>−</kbd> Zoom board</li><li><kbd>T</kbd> Techs</li><li><kbd>E</kbd> Event</li><li><kbd>A</kbd> Actions and Supply</li><li><kbd>P</kbd> Player aid</li><li><kbd>?</kbd> Help</li></ul><label class="check-row"><input type="checkbox" data-check="shortcuts" ${shortcuts ? "checked" : ""}/>Enable keyboard shortcuts</label><div class="commit-row">${button("Show contextual guide", "guide-on", "", false, "secondary")}${button("Export local game", "export", "", !game, "quiet")}</div>${community?.markup("help", remote?.room ?? null) ?? ""}</section></div>`;
   }
   function economyTracker(g: Game) {
     if (
@@ -3091,6 +3095,7 @@ export function mountApp(
           {
             application: `Space Force local prototype ${RELEASE_VERSION}`,
             exportedAt: new Date().toISOString(),
+            ...appOptions.exportMetadata,
             ...(remote
               ? {
                   room: remote.snapshot.room.id,
@@ -3108,7 +3113,7 @@ export function mountApp(
     const url = URL.createObjectURL(blob);
     const a = root.ownerDocument.createElement("a");
     a.href = url;
-    a.download = `space-force-${game.seed}-r${game.round}.json`;
+    a.download = `${appOptions.exportPrefix ?? "space-force"}-${game.seed}-r${game.round}.json`;
     root.ownerDocument.body.append(a);
     a.click();
     a.remove();
@@ -4761,7 +4766,7 @@ export function mountApp(
       render();
     },
     destroy: () => {
-      community.destroy();
+      community?.destroy();
       celebration.destroy();
       destroyed = true;
       if (computerTimer) clearTimeout(computerTimer);

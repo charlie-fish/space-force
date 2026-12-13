@@ -1,5 +1,10 @@
 # Change log
 
+## 3.0.0-expansion.0 — offline workspace only
+
+- Branch from the exact v3.0.0 base-game checkpoint. Prepare a labelled local-only launcher, isolated storage/preferences, expansion-labelled exports and a no-connections/no-form-submission policy. Add a separate offline ZIP/checksum workflow with no deployment.
+- No expansion rules or assets have been supplied/implemented. Base-game rules, engine, schema, computers and regression fixtures remain the comparison baseline; no changes from this branch are merged into the live game.
+
 ## 3.0.0
 
 - Save the complete current base game as the pre-expansion major checkpoint, with tagged local/static/Worker downloads and checksums. Preserve the v2.6.2 rules, computer policies, exact geometry, commands, saved-game schema and replay compatibility; advance the application identity only.

@@ -1,4 +1,10 @@
-# Space Force
+# Space Force — offline expansion workspace
+
+This is the separate `expansion/offline` branch, based on the immutable **v3.0.0** base-game tag. Expansion rules/assets have not yet been supplied or added. The launcher is local-only, omits online/community controls, blocks browser connections/forms, and stores saves/preferences under its own namespace. Exports identify the offline expansion edition and baseline.
+
+Run `npm ci`, then `npm run package:expansion` (Node.js 24 and Python 3). The ZIP/checksum appear in `work/expansion/`; extract the whole ZIP and open `index.html` in a desktop browser. Use local setup to choose humans, HAL or Skynet. The branch's GitHub Actions workflow provides the same offline files as downloadable artifacts, with no deployment step. See [the workflow](docs/EXPANSION_WORKFLOW.md).
+
+Do not merge or deploy this branch until the designer explicitly requests live integration after testing and balancing. The base-game release notes below describe the comparison baseline, not an implemented expansion.
 
 Optional [computer opponents](docs/COMPUTER_PLAYERS.md) are available in pass-and-play, Live Online and Asynchronous Online. Choose Human/Computer for local seats or set the online room's Computer players count. Human-only games remain the default.
 

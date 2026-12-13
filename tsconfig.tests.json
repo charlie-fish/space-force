@@ -17,6 +17,7 @@
     "src/geometry.ts",
     "src/persistence.ts",
     "src/ui.ts",
+    "src/expansion-offline.ts",
     "src/lobby.ts",
     "src/**/*.json"
   ],

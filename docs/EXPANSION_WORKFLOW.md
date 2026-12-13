@@ -14,6 +14,12 @@ Freeze the current base game at **v3.0.0**. Develop the expansion on **`expansio
 
 The starting workspace contains base-game rules until expansion rules and assets are supplied. The initial separation/build setup is not a claim that the expansion is implemented or balanced.
 
+## Prepared workspace
+
+The offline branch starts at v3.0.0 commit `aef6da914564705a8c617152296016ab3a330b04` and uses application identity `3.0.0-expansion.0`. Its main entry mounts local setup directly, without constructing an online client or community controls. Browser-storage keys are prefixed with `space-force.expansion.v3:`. Exports use `space-force-expansion-` filenames and include edition/baseline fields. A Content Security Policy blocks connections and native form submission, including when served from local HTTP.
+
+Run `npm ci`, then `npm run package:expansion` with Node.js 24 and Python 3. ZIP/checksum files appear in `work/expansion/`. The ZIP contains the complete offline client/art, START-HERE instructions and EXPANSION-BUILD.json with the baseline, source revision and dirty-build flag. The branch's `Offline expansion playtest` Actions workflow tests and packages each push, retaining downloadable artifacts for 90 days; it contains no deployment step. Preserve any build/results needed longer in the local playtest archive.
+
 ## Integration after testing
 
 Keep experimental changes on `expansion/offline`; do not merge them into `main`, push them to the Site source repository, publish a stable expansion release or deploy them until the designer asks to integrate the reviewed expansion. When that request arrives, prepare a reviewable PR covering the final rules, assets, balance evidence, compatibility/migration plan, base-game regression checks, online/private-state handling and rollout. Remove or adapt branch-only offline guards as part of that explicit integration. Do not silently turn the live base game into an experimental build.
