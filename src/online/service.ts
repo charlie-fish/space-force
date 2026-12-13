@@ -104,10 +104,10 @@ function settings(value: unknown): RoomSettings {
     v.computerDifficulties === undefined ||
       (Array.isArray(v.computerDifficulties) &&
         v.computerDifficulties.length === (v.computers ?? 0) &&
-        v.computerDifficulties.every(
-          (difficulty) => difficulty === "easier" || difficulty === "harder",
+        v.computerDifficulties.every((difficulty) =>
+          ["easier", "harder", "ultron"].includes(difficulty),
         )),
-    "Choose easier or harder for each computer seat.",
+    "Choose HAL, Skynet or Ultron for each computer seat.",
   );
   requireApi(
     v.format === "live" || v.format === "async",
@@ -1072,6 +1072,18 @@ export class OnlineService {
                   computerPlayers: room.members
                     .filter((m) => m.computer)
                     .map((m) => m.playerId!),
+                  ...(room.members.some(
+                    (m) => m.computer && m.computerDifficulty === "ultron",
+                  )
+                    ? {
+                        ultronComputerPlayers: room.members
+                          .filter(
+                            (m) =>
+                              m.computer && m.computerDifficulty === "ultron",
+                          )
+                          .map((m) => m.playerId!),
+                      }
+                    : {}),
                   ...(room.members.some(
                     (m) => m.computer && m.computerDifficulty === "harder",
                   )

@@ -284,7 +284,8 @@ export function mountApp(
   let computerTimer: ReturnType<typeof setTimeout> | null = null;
   let computerFailedRevision = -1;
   const computerSeats = new Set<number>();
-  const harderComputerSeats = new Set<number>();
+  const harderComputerSeats = new Set<number>(),
+    ultronComputerSeats = new Set<number>();
   const remote = appOptions.remote;
   let remoteDecision = remote?.snapshot.decisionId ?? null;
   let remoteBusy = false,
@@ -880,6 +881,15 @@ export function mountApp(
       ...([...computerSeats].some((id) => id < count)
         ? { computerPlayers: [...computerSeats].filter((id) => id < count) }
         : {}),
+      ...([...ultronComputerSeats].some(
+        (id) => id < count && computerSeats.has(id),
+      )
+        ? {
+            ultronComputerPlayers: [...ultronComputerSeats].filter(
+              (id) => id < count && computerSeats.has(id),
+            ),
+          }
+        : {}),
       ...([...harderComputerSeats].some(
         (id) => id < count && computerSeats.has(id),
       )
@@ -1096,7 +1106,7 @@ export function mountApp(
     return `<aside class="guide" aria-label="Learn as you play"><div><span class="eyebrow">Learn as you play</span><p>${escape(g.pending ? instruction(g) : tips[g.phase])}</p></div>${button("Hide guide", "guide-off", "", false, "quiet")}</aside>`;
   }
   function landing() {
-    return `<main class="landing"><div class="landing-art"><img src="${ART.cover.image}" width="562" height="768" alt="Space Force cover: rocket fleets above a ringed planet"/><span class="cover-credit">A game by Charlie Fish</span></div><section class="landing-copy"><div class="eyebrow">Local pass-and-play · ${RELEASE_VERSION}</div><h1>Claim your<br/><span>corner of space.</span></h1><p class="lead">Plan your moves. Explore new systems. Settle the galaxy.</p><form id="setup-form"><fieldset><legend>How many players?</legend><div class="player-counts">${Array.from({ length: 6 }, (_, i) => button(String(i + 2), "count", `data-count="${i + 2}" aria-pressed="${count === i + 2}"`, false, count === i + 2 ? "selected" : "")).join("")}</div></fieldset><fieldset class="setup-options"><legend>Game options</legend><label>Edition <select data-setting="edition"><option value="base" ${edition === "base" ? "selected" : ""}>Base game</option><option value="expansion" ${edition === "expansion" ? "selected" : ""}>Expansion (variable player powers)</option></select></label><label>Action turns <select data-setting="action-mode"><option value="normal" ${actionMode === "normal" ? "selected" : ""}>Normal turns</option><option value="simultaneous" ${actionMode === "simultaneous" ? "selected" : ""}>Simultaneous actions</option></select></label><label>Home systems <select data-setting="home-systems">${Object.entries(
+    return `<main class="landing"><div class="landing-art"><img src="${ART.cover.image}" width="562" height="768" alt="Space Force cover: rocket fleets above a ringed planet"/><span class="cover-credit">A game by Charlie Fish</span></div><section class="landing-copy"><div class="eyebrow">Local pass-and-play · ${RELEASE_VERSION}</div><h1>Claim your<br/><span>corner of space.</span></h1><p class="lead">Plan your moves. Explore new systems. Settle the galaxy.</p><form id="setup-form"><fieldset><legend>How many players?</legend><div class="player-counts">${Array.from({ length: 6 }, (_, i) => button(String(i + 2), "count", `data-count="${i + 2}" aria-pressed="${count === i + 2}"`, false, count === i + 2 ? "selected" : "")).join("")}</div></fieldset><fieldset class="setup-options"><legend>Game options</legend><label>Action turns <select data-setting="action-mode"><option value="normal" ${actionMode === "normal" ? "selected" : ""}>Normal turns</option><option value="simultaneous" ${actionMode === "simultaneous" ? "selected" : ""}>Simultaneous actions</option></select></label><label>Home systems <select data-setting="home-systems">${Object.entries(
       HOME_SYSTEM_LABELS,
     )
       .map(
@@ -1105,11 +1115,11 @@ export function mountApp(
       )
       .join(
         "",
-      )}</select></label>${homeSystems === "symmetrical" ? "<p>Homes are assigned randomly when you start. Seven-player games keep Adams as one of the homes.</p>" : ""}<label>Tech display <select data-setting="tech-preset">${PUBLIC_PRESETS.map((id) => `<option value="${id}" ${techPreset === id ? "selected" : ""}>${TECH_PRESETS[id].label}</option>`).join("")}</select></label><label>Events <select data-setting="event-mode"><option value="full" ${eventMode === "full" ? "selected" : ""}>Random Events</option><option value="simpler" ${eventMode === "simpler" ? "selected" : ""}>No Events (simple version)</option></select></label></fieldset><div class="name-grid">${names
+      )}</select></label>${homeSystems === "symmetrical" ? "<p>Homes are assigned randomly when you start. Seven-player games keep Adams as one of the homes.</p>" : ""}<label>Tech display <select data-setting="tech-preset">${PUBLIC_PRESETS.map((id) => `<option value="${id}" ${techPreset === id ? "selected" : ""}>${TECH_PRESETS[id].label}</option>`).join("")}</select></label><label>Events <select data-setting="event-mode"><option value="full" ${eventMode === "full" ? "selected" : ""}>Random Events</option><option value="simpler" ${eventMode === "simpler" ? "selected" : ""}>No Events (simple version)</option></select></label><label>Edition <select data-setting="edition"><option value="base" ${edition === "base" ? "selected" : ""}>Base game</option><option value="expansion" ${edition === "expansion" ? "selected" : ""}>Expansion (variable player powers)</option></select></label></fieldset><div class="name-grid">${names
       .slice(0, count)
       .map(
         (name, i) =>
-          `<div class="player-setup-seat"><label>${rocket(i, 23)}<span class="sr-only">Player ${i + 1} name</span><input maxlength="24" name="name-${i}" data-name="${i}" value="${attrs(name)}" aria-label="Player ${i + 1} name"/></label><label><span class="sr-only">Player ${i + 1} type</span><select data-controller="${i}" aria-label="Player ${i + 1} type"><option value="human" ${!computerSeats.has(i) ? "selected" : ""}>Human</option><option value="computer" ${computerSeats.has(i) && !harderComputerSeats.has(i) ? "selected" : ""}>${computerLabel("easier")}</option><option value="harder" ${computerSeats.has(i) && harderComputerSeats.has(i) ? "selected" : ""}>${computerLabel("harder")}</option></select></label></div>`,
+          `<div class="player-setup-seat"><label>${rocket(i, 23)}<span class="sr-only">Player ${i + 1} name</span><input maxlength="24" name="name-${i}" data-name="${i}" value="${attrs(name)}" aria-label="Player ${i + 1} name"/></label><label><span class="sr-only">Player ${i + 1} type</span><select data-controller="${i}" aria-label="Player ${i + 1} type"><option value="human" ${!computerSeats.has(i) ? "selected" : ""}>Human</option><option value="computer" ${computerSeats.has(i) && !harderComputerSeats.has(i) && !ultronComputerSeats.has(i) ? "selected" : ""}>${computerLabel("easier")}</option><option value="harder" ${computerSeats.has(i) && harderComputerSeats.has(i) ? "selected" : ""}>${computerLabel("harder")}</option><option value="ultron" ${ultronComputerSeats.has(i) ? "selected" : ""}>${computerLabel("ultron")}</option></select></label></div>`,
       )
       .join(
         "",
@@ -3032,7 +3042,7 @@ export function mountApp(
         ...g.players.slice(g.first),
         ...g.players.slice(0, g.first),
       ];
-    return `<section id="status-box" class="status-box" tabindex="-1" aria-label="Status Box"><div class="status-overview"><h2 class="status-title"><button data-action="to-status">Status Box<span class="shortcut-hint"> (S)</span></button></h2><div class="eyebrow status-phase">${phaseLabel(g)}</div><div class="turn-bar" tabindex="-1" aria-live="polite">${badge(p.style, p.name)}<span class="turn-instruction">${escape(instruction(g))}</span></div>${foresightControl(g)}<div class="status-supply resource-pills"><span><small>Reserve</small><strong>${p.reserve}</strong></span><span><small>Credits</small><strong>${p.credits}</strong></span></div>${flexibleControl(g)}<details class="player-roster" ${rosterOpen ? "open" : ""}><summary>Players & supply</summary><ul>${orderedPlayers.map((other) => `<li data-player="${other.id}">${badge(other.style, other.name)}${isComputer(g, other.id) ? `<span>${computerLabel(g.config.harderComputerPlayers?.includes(other.id) ? "harder" : "easier")}</span>` : ""}${other.forfeited ? "<span class=forfeited-label>Forfeited</span>" : ""}<span>${other.reserve} Reserve</span><span>${other.credits} Credits</span><span>${other.techs.length} Techs</span><strong>${scores.find((s) => s.player === other.id)!.total} points${g.phase === "finished" ? "" : " currently"}</strong><span>${other.used.length}/4 slots used · ${other.investedActions.length} Invested${other.freeInvestments.length ? ` (+${other.freeInvestments.length} from free actions)` : ""}</span></li>`).join("")}</ul></details>${tribesPanel(g, remote?.snapshot.playerId ?? g.turn)}${activeEventSummary(g)}${g.players.length >= 4 && g.initialEventCards === 10 ? '<p class="legacy-event-setup">Saved ten-card test game: its original deck and six-round schedule are preserved. Start a new game for the eight-card setup.</p>' : ""}${economyTracker(g)}</div><div class="status-decision">${error ? `<div class="error" role="alert">${escape(error)}</div>` : ""}<details class="since-last-turn"><summary>Since your last turn</summary>${history.length ? `<ol>${history.map((l) => `<li data-log-revision="${l.revision}"><span>Round ${l.round}</span> ${l.player === null ? "" : `<strong>${escape(player(g, l.player).name)}:</strong> `}${escape(l.text)}</li>`).join("")}</ol>` : "<p>No actions have happened since your previous decision.</p>"}</details>${localComputerTurn(g) ? '<p role="status" class="computer-thinking">Computer is deciding…</p>' : inspector(g)}${g.phase === "plan" && hasTech(g, g.turn, "strategic-stall") ? `<div class="stall-choice">${button("Pass once · Strategic Stall", "plan-pass", "", player(g).stalledRound === g.round, "secondary")}</div>` : ""}</div></section>`;
+    return `<section id="status-box" class="status-box" tabindex="-1" aria-label="Status Box"><div class="status-overview"><h2 class="status-title"><button data-action="to-status">Status Box<span class="shortcut-hint"> (S)</span></button></h2><div class="eyebrow status-phase">${phaseLabel(g)}</div><div class="turn-bar" tabindex="-1" aria-live="polite">${badge(p.style, p.name)}<span class="turn-instruction">${escape(instruction(g))}</span></div>${foresightControl(g)}<div class="status-supply resource-pills"><span><small>Reserve</small><strong>${p.reserve}</strong></span><span><small>Credits</small><strong>${p.credits}</strong></span></div>${flexibleControl(g)}<details class="player-roster" ${rosterOpen ? "open" : ""}><summary>Players & supply</summary><ul>${orderedPlayers.map((other) => `<li data-player="${other.id}">${badge(other.style, other.name)}${isComputer(g, other.id) ? `<span>${computerLabel(g.config.ultronComputerPlayers?.includes(other.id) ? "ultron" : g.config.harderComputerPlayers?.includes(other.id) ? "harder" : "easier")}</span>` : ""}${other.forfeited ? "<span class=forfeited-label>Forfeited</span>" : ""}<span>${other.reserve} Reserve</span><span>${other.credits} Credits</span><span>${other.techs.length} Techs</span><strong>${scores.find((s) => s.player === other.id)!.total} points${g.phase === "finished" ? "" : " currently"}</strong><span>${other.used.length}/4 slots used · ${other.investedActions.length} Invested${other.freeInvestments.length ? ` (+${other.freeInvestments.length} from free actions)` : ""}</span></li>`).join("")}</ul></details>${tribesPanel(g, remote?.snapshot.playerId ?? g.turn)}${activeEventSummary(g)}${g.players.length >= 4 && g.initialEventCards === 10 ? '<p class="legacy-event-setup">Saved ten-card test game: its original deck and six-round schedule are preserved. Start a new game for the eight-card setup.</p>' : ""}${economyTracker(g)}</div><div class="status-decision">${error ? `<div class="error" role="alert">${escape(error)}</div>` : ""}<details class="since-last-turn"><summary>Since your last turn</summary>${history.length ? `<ol>${history.map((l) => `<li data-log-revision="${l.revision}"><span>Round ${l.round}</span> ${l.player === null ? "" : `<strong>${escape(player(g, l.player).name)}:</strong> `}${escape(l.text)}</li>`).join("")}</ol>` : "<p>No actions have happened since your previous decision.</p>"}</details>${localComputerTurn(g) ? '<p role="status" class="computer-thinking">Computer is deciding…</p>' : inspector(g)}${g.phase === "plan" && hasTech(g, g.turn, "strategic-stall") ? `<div class="stall-choice">${button("Pass once · Strategic Stall", "plan-pass", "", player(g).stalledRound === g.round, "secondary")}</div>` : ""}</div></section>`;
   }
 
   function localComputerTurn(g: Game | null = game): boolean {
@@ -4241,11 +4251,13 @@ export function mountApp(
     }
     if (el.dataset.controller !== undefined) {
       const id = Number(el.dataset.controller);
-      if (el.value === "computer" || el.value === "harder")
+      if (["computer", "harder", "ultron"].includes(el.value))
         computerSeats.add(id);
       else computerSeats.delete(id);
       if (el.value === "harder") harderComputerSeats.add(id);
       else harderComputerSeats.delete(id);
+      if (el.value === "ultron") ultronComputerSeats.add(id);
+      else ultronComputerSeats.delete(id);
       if (/^(Player|Computer) \d+$/.test(names[id]))
         names[id] =
           `${computerSeats.has(id) ? "Computer" : "Player"} ${id + 1}`;
@@ -4978,6 +4990,8 @@ export function mountApp(
     for (const id of game.config.computerPlayers ?? []) computerSeats.add(id);
     for (const id of game.config.harderComputerPlayers ?? [])
       harderComputerSeats.add(id);
+    for (const id of game.config.ultronComputerPlayers ?? [])
+      ultronComputerSeats.add(id);
     save();
   }
   render();

@@ -1,4 +1,4 @@
-# Offline expansion playtest · 3.0.0-expansion.2
+# Offline expansion playtest · 3.0.0-expansion.3
 
 13 December 2026. Baseline: v3.0.0. This branch is an isolated playtest, not a live release or a balance claim.
 
@@ -31,7 +31,7 @@ Bright/Primitive use printed values, ignore Research Lab discounts, count Sabota
 | --- | --- |
 | Ants | Start with one Settlement on your home planet and place two, one at a time, on opponent home planets of your choice. |
 | Chameleons | Spend a Reserve rocket on an unused printed action slot to perform that action instead of the selected action. Four slots, one per action, once each for the whole game. The normal action-board slot still becomes used. |
-| Dolphins | Add the three-size-1-planet, one-warp Dolphin System bordering only your home. Dolphins cannot receive central Adams at seven players; mirrored assignments are random subject to that restriction. |
+| Dolphins | Automatically add the three-size-1-planet, one-warp Dolphin System at a random valid location bordering only your home. Dolphins cannot receive central Adams at seven players; mirrored assignments are random subject to that restriction. |
 | Elephants | After Event selection and before its effects, spend a Reserve rocket on one of two permanent card slots to apply or ignore the Event for yourself, or use normal rules without spending. |
 | Hares | MOVE INTO from up to two hexes away using a face-up intermediate system. Respect asteroid edges, with normal Tech/Event movement exceptions. |
 | Lions | Choose an exclusive printed-value 6–10 starting Tech. Mark it with 1 rocket at value 6–7, 2 at 8–9, or 3 at 10. Replace it randomly if it was in the market. Its immediate effect applies, it cannot be Sabotaged, and it scores a normal Tech point. |
@@ -56,7 +56,7 @@ New games use the designer-approved, corrected Dolphin artwork: exactly three si
 
 HAL/Skynet retain their frozen Base policies. An expansion adapter passes only the existing masked public observation into decisions, handles setup, power reactions, optional substitutions and sparkly allocation, and respects normal legality. This makes the expansion playable against computers; it is not evidence that their expansion strategy is optimal or that the powers are balanced.
 
-Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-8`. Expansion saves use engine `2.0.0-expansion.1`, schema `12`, content `tribes-objectives-powers-1`. Application revision is `3.0.0-expansion.2`. New expansion configurations record `dolphinArtwork: "current"`; older configurations retain their original three-planet SVG geometry and exactly replay their prior commands. Start a new game to use the approved artwork. Storage remains under `space-force.expansion.v3:`; exported records and portable ZIPs are labelled expansion. No Base save or online seat is imported automatically.
+Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-8`. Expansion saves use engine `2.0.0-expansion.1`, schema `12`, content `tribes-objectives-powers-1`. Application revision is `3.0.0-expansion.3`. New expansion configurations record `dolphinArtwork: "current"` and `dolphinPlacement: "random"`; older configurations retain their recorded artwork and manual placement choices, and exactly replay their prior commands. Start a new game to use the approved artwork. Storage remains under `space-force.expansion.v3:`; exported records and portable ZIPs are labelled expansion. No Base save or online seat is imported automatically.
 
 ## Playtest priorities
 
@@ -74,3 +74,20 @@ Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-
 - Production build and portable ZIP checks enforce the offline connection policy, embedded script/CSS and self-hosted art. Actual phone/browser visual playtesting and balance review remain designer playtest tasks.
 
 Dolphin art update checks cover socket alignment against measured source pixels, the printed sun’s chip centre/diameter, twelve visible stacked tokens, three ordinary settlements/full production, warp entry, Planet Killer targeting and exact legacy save/replay.
+
+
+## Setup and computer update · expansion.3
+
+Edition follows Events in each setup form. Tribe introductions label every player's card explanations **Endgame objective:** and **Power:**.
+
+New games automatically put the Dolphin System in a random valid neighboring cell bordering only its owner's home. This uses the game's seeded random generator and requires no player command. Historical games without `dolphinPlacement` keep their original manual placement/replay; their artwork is still controlled independently by `dolphinArtwork`.
+
+**Computer (Ultron)** is a new optional controller, persisted separately as `ultronComputerPlayers` (room difficulty `ultron`). It values the public Objective, weights spatial choices towards its Objective and compares the final two action slots together, evaluates Chameleon/Newt uses, protects sparkly rockets, chooses Lions' starting Tech and considers Elephant opt-ins/outs. It accounts for Investment allocation, printed Tech values, ownership markers and the trade-off between an ordinary point and the three-point Objective bonus. It can use Flexible Economy for Cautious. For two-player expansion games it retains Skynet’s tactical planner and adds Objective-aware bidding, Tech decisions and Genesis placement; broader searches scored worse in the heads-up comparison. Its Base-game fallback is Skynet. HAL and Skynet remain the existing controllers, with source hashes and command comparisons guarding their policies.
+
+Ultron receives the same masked observation as the other computers. It cannot read hidden tile faces, Explore effects, Event deck order without Foresight, another player's sealed bid/choice, the seed, or the engine random state. The selected policy preserves Skynet’s opening/round plans, then compares the remaining slots as final scoring approaches. Its bounded forecasts use fixed expectations for unrevealed systems and read-only public rule queries. Moves use the normal authoritative engine; the planner never executes hidden-state rollouts.
+
+`node scripts/benchmark-ultron.mjs --validation` records synthetic complete games, Tribes, scores, Objective success, decision timings and full end states in `work/ultron/`. Add `--ablation` to replace the designated Ultron seat with unchanged Skynet on the same setup. Compare only matched completed pairs and retain failures explicitly. These are computer tests, not proof of human difficulty or Tribe balance.
+
+A broader comparison uncovered an existing HAL/Skynet expansion-adapter edge case: Chameleons may declare an Event-forced original action when intending to substitute a different action. The normal rules reject that legacy command. Their policies remain unchanged as requested. Ultron declares the performed action and the original slot separately; targeted Recession checks cover it. Benchmark reports retain any unfinished legacy-opponent games and exclude them from completed-pair comparisons.
+
+The final 24-pair comparison and all 48 complete game records are archived in [ULTRON_PLAYTEST.md](ULTRON_PLAYTEST.md). Ultron won 11/24 designated-seat games versus 7/24 for Skynet; the small development sample is not proof of human difficulty.

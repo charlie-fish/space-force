@@ -1,0 +1,1067 @@
+import { computerActor } from "./computer.js";
+import { CARD_MAP } from "./content.js";
+import { printedTechValue } from "./tribes.js";
+import {
+  attackCost,
+  attackTargetAllowed,
+  availableSystems,
+  blackHoles,
+  canMove,
+  canSoylent,
+  eligibleTokens,
+  forcedInvestment,
+  hasTech,
+  featureOptions,
+  isFinalRound,
+  patrolBlocks,
+  production,
+  purchaseCost,
+  purchaseReason,
+  reinforceCount,
+  settlementSpace,
+  system,
+} from "./engine.js";
+import { closingValue } from "./computer-closing.js";
+import {
+  hardFeatureValue,
+  hardTechValue,
+  openingHomeValue,
+} from "./computer-hard.js";
+import { createOpponentModel } from "./computer-opponents.js";
+import {
+  copyPosition,
+  forecastAction,
+  positionValue,
+  searchRound,
+} from "./computer-search.js";
+import { ACTION_ORDER } from "./simultaneous.js";
+import {
+  legalHomeSystems,
+  lionTechOptions,
+  reinforcementSystems,
+} from "./expansion-engine.js";
+import {
+  hasAnimal,
+  objectiveProgress,
+  ordinaryShips,
+  sparklyAt,
+} from "./tribes.js";
+import { sparklyFlow } from "./rocket-trace.js";
+import type {
+  Action,
+  ActionChoices,
+  Command,
+  Game,
+  Planet,
+  System,
+} from "./types.js";
+import type { StrategyTools } from "./computer-search.js";
+
+export const ULTRON_VERSION = "ultron-1";
+const sum = (values: Record<string, number> = {}) =>
+  Object.values(values).reduce((a, b) => a + b, 0);
+const rank = <T>(values: T[], value: (v: T) => number) =>
+  values
+    .map((v, i) => ({ v, i, value: value(v) }))
+    .sort((a, b) => b.value - a.value || a.i - b.i)
+    .map((v) => v.v);
+const clone = (g: Game) => {
+  const next = copyPosition(g);
+  next.players = next.players.map((p) => ({
+    ...p,
+    techs: [...p.techs],
+    used: [...p.used],
+    ...(p.tribe
+      ? { tribe: { ...p.tribe, actions: [...p.tribe.actions] } }
+      : {}),
+    ...(p.sparkly ? { sparkly: { ...p.sparkly } } : {}),
+  }));
+  return next;
+};
+const enemyHome = (g: Game, s: System) =>
+  g.players.some((p) => p.id !== g.turn && p.home === s.id);
+
+/** Public progress only. The terminal bonus is exactly the three scoring points. */
+export function ultronObjectiveValue(g: Game, id = g.turn): number {
+  const p = g.players[id],
+    o = p.tribe?.objective;
+  if (!o) return 0;
+  const progress = objectiveProgress(g, id);
+  const final = isFinalRound(g) || g.phase === "finished";
+  const weight = final ? 12 : 2 + (4 * g.round) / g.roundLimit;
+  if (progress.met) return weight;
+  let fraction = Math.min(1, progress.current / progress.target);
+  if (o === "primitive" || o === "economical")
+    fraction = Math.max(
+      0,
+      1 - (progress.current - progress.target) / Math.max(3, progress.target),
+    );
+  if (o === "fertile") {
+    const counts = g.systems
+      .map((s) => s.planets.reduce((n, q) => n + q.owners[id], 0))
+      .sort((a, b) => b - a);
+    fraction = counts.slice(0, 4).reduce((n, c) => n + Math.min(3, c), 0) / 12;
+  }
+  // An unreachable partial criterion never earns imaginary terminal points.
+  return weight * Math.min(0.72, fraction * (final ? 0.65 : 0.8));
+}
+function objectiveDelta(before: Game, after: Game) {
+  return ultronObjectiveValue(after) - ultronObjectiveValue(before);
+}
+/** Account for the remaining public Economy when valuing resource Objectives.
+ * Buying returns spent Credits to Reserve; skipping a Tech can preserve +3.
+ * This is arithmetic over visible cards, not a rollout of hidden Events. */
+function economyObjective(
+  g: Game,
+  cards: readonly { tech: string | null; cost: number; printed: number }[],
+): number {
+  const own = g.turn,
+    p = g.players[own],
+    objective = p.tribe?.objective;
+  if (
+    !isFinalRound(g) ||
+    !["plan", "actions", "investments"].includes(g.phase) ||
+    !["bright", "primitive", "cautious", "wealthy"].includes(objective ?? "")
+  )
+    return ultronObjectiveValue(g);
+  const invested = p.invested;
+  const targets = availableSystems(g).filter((s) => s.ships[own] === 0).length;
+  const printed = printedTechValue(p);
+  let best = -Infinity,
+    ordinary = -Infinity;
+  for (let coins = 0; coins <= invested; coins++) {
+    const liquid = p.credits + coins,
+      patrols = Math.min(invested - coins, targets);
+    for (const { tech, cost, printed: extra } of cards) {
+      if (cost > liquid || (tech && p.reserve + cost < 1)) continue;
+      const current =
+        objective === "wealthy"
+          ? liquid - cost
+          : objective === "cautious"
+            ? p.reserve + cost - Number(!!tech)
+            : printed + extra;
+      const target =
+        objective === "wealthy"
+          ? g.players.length === 2
+            ? 10
+            : 6
+          : objective === "cautious"
+            ? 6
+            : objective === "bright"
+              ? g.players.length <= 3
+                ? 25
+                : 20
+              : g.players.length <= 3
+                ? 20
+                : 16;
+      const met =
+        objective === "primitive" ? current <= target : current >= target;
+      const fraction =
+        objective === "primitive"
+          ? Math.max(0, 1 - (current - target) / target)
+          : Math.min(1, current / target);
+      const bonus = met ? 12 : 12 * Math.min(0.72, fraction * 0.65);
+      const raw = (patrols + Number(!!tech)) * 4;
+      ordinary = Math.max(ordinary, raw);
+      best = Math.max(best, raw + bonus);
+    }
+  }
+  return best - ordinary;
+}
+function position(root: Game) {
+  const base = isFinalRound(root) ? closingValue(root) : positionValue;
+  const rich = {
+    ...root,
+    players: root.players.map((p) =>
+      p.id === root.turn ? { ...p, credits: 100, reserve: 1 } : p,
+    ),
+  };
+  const cards = [
+    { tech: null as string | null, cost: 0, printed: 0 },
+    ...root.market
+      .filter((t) => t !== "tech.sabotage" && !purchaseReason(rich, t))
+      .map((tech) => ({
+        tech,
+        cost: purchaseCost(root, tech),
+        printed: Number(CARD_MAP[tech].cost),
+      })),
+  ];
+  const cache = new WeakMap<Game, number>();
+  return (g: Game, topology?: readonly (readonly number[])[]) => {
+    const found = cache.get(g);
+    if (found !== undefined) return found;
+    const rival = Math.max(
+      0,
+      ...g.players
+        .filter((p) => p.id !== g.turn && !p.forfeited)
+        .map((p) => ultronObjectiveValue(g, p.id)),
+    );
+    const value =
+      base(g, topology) +
+      economyObjective(g, cards) -
+      rival * (g.players.length === 2 ? 0.7 : 0.35);
+    cache.set(g, value);
+    return value;
+  };
+}
+function planetValue(g: Game, s: System, q: Planet) {
+  const own = g.turn,
+    objective = g.players[own].tribe?.objective;
+  let value = q.owners[own] ? 0.2 : 5;
+  if (!q.owners[own] && q.owners.some((n, id) => id !== own && n))
+    value += objective === "amicable" ? 2 : 0.2;
+  if (!q.owners[own] && objective === "diverse") {
+    const count = g.systems
+      .flatMap((s) => s.planets)
+      .filter(
+        (p) => !p.blocked && p.capacity === q.capacity && p.owners[own],
+      ).length;
+    if (count < (q.capacity === 3 ? 1 : 2) && q.capacity <= 3) value += 3;
+  }
+  if (
+    objective === "invasive" &&
+    q.home &&
+    enemyHome(g, s) &&
+    !objectiveProgress(g, own).met
+  )
+    value += 4;
+  if (objective === "fertile") {
+    const n = s.planets.reduce((n, p) => n + p.owners[own], 0);
+    if (n < 3) value += n === 2 ? 3 : 1.2;
+  }
+  return (
+    value +
+    (q.owners.reduce((a, b) => a + b, 0) + 1 >= q.capacity ? 0.7 : 0) -
+    q.capacity * 0.015
+  );
+}
+function settle(g: Game, s: System, variant = 0): ActionChoices {
+  const work = clone(g),
+    target = system(work, s.id),
+    own = g.turn;
+  const settlements: Record<string, number> = {},
+    replacements: Record<string, Record<string, number>> = {};
+  let left = s.ships[own];
+  // Spread onto new planets first. Extra Settlements must not consume the
+  // last patrol Ship unless the full-spend alternative is deliberately chosen.
+  for (const q of rank(
+    target.planets.filter(
+      (q) => !q.owners[own] && settlementSpace(work, q) > 0,
+    ),
+    (q) => planetValue(work, target, q),
+  )) {
+    if (left <= (variant === 1 ? 1 : 0)) break;
+    q.owners[own]++;
+    settlements[q.id] = 1;
+    left--;
+  }
+  const keep = variant === 2 ? 0 : 1;
+  if (variant !== 1)
+    while (left > keep) {
+      const q = rank(
+        target.planets.filter((q) => settlementSpace(work, q) > 0),
+        (q) => planetValue(work, target, q),
+      )[0];
+      if (!q) break;
+      q.owners[own]++;
+      settlements[q.id] = (settlements[q.id] ?? 0) + 1;
+      left--;
+    }
+  if (canSoylent(g, s, own, settlements))
+    for (const q of rank(s.planets, (q) => planetValue(g, s, q))) {
+      if (q.owners[own] + (settlements[q.id] ?? 0)) continue;
+      const other = rank(
+        g.players.filter((p) => p.id !== own && q.owners[p.id]),
+        (p) => p.techs.length + s.ships[p.id],
+      )[0];
+      if (!other || left <= keep) continue;
+      replacements[q.id] = { [other.id]: 1 };
+      left--;
+    }
+  return { settlements, replacements };
+}
+function move(
+  g: Game,
+  to: System,
+  variant = 0,
+  allowed?: string[],
+): ActionChoices {
+  const own = g.turn,
+    p = g.players[own];
+  let wanted =
+    (to.revealed
+      ? to.planets.filter((q) => !q.owners[own] && settlementSpace(g, q) > 0)
+          .length
+      : 4) +
+    1 +
+    blackHoles(to) -
+    to.ships[own];
+  if (p.tribe?.objective === "threatening" && enemyHome(g, to))
+    wanted = Math.max(
+      wanted,
+      (g.players.length === 2 ? 2 : 3) - to.ships[own] + blackHoles(to),
+    );
+  if (p.tribe?.objective === "ubiquitous")
+    wanted = Math.max(wanted, 2 - to.ships[own]);
+  if (variant === 1) wanted = Math.max(1, 1 + blackHoles(to) - to.ships[own]);
+  if (variant === 2)
+    wanted = Math.max(
+      wanted,
+      to.ships.reduce((n, v, id) => n + (id === own ? 0 : v), 0) + 2,
+    );
+  wanted = Math.max(0, wanted);
+  const sources: Record<string, number> = {};
+  for (const from of rank(
+    g.systems.filter(
+      (s) =>
+        s.ships[own] &&
+        (!allowed || allowed.includes(s.id)) &&
+        canMove(g, own, s, to),
+    ),
+    (s) =>
+      s.ships[own] -
+      s.planets.filter((q) => !q.owners[own] && settlementSpace(g, q) > 0)
+        .length,
+  )) {
+    const keep = variant === 2 ? Number(from.ships[own] > 1) : 1;
+    const n = Math.min(wanted, Math.max(0, from.ships[own] - keep));
+    if (n) {
+      sources[from.id] = n;
+      wanted -= n;
+    }
+  }
+  return { sources, ...(!to.revealed && sum(sources) ? { reveal: true } : {}) };
+}
+function attack(g: Game, s: System, variant = 0): ActionChoices {
+  const own = g.turn,
+    budget = ordinaryShips(g, own, s.id);
+  const a = {
+    sacrifice: 0,
+    ships: {} as Record<string, number>,
+    settlements: {} as Record<string, Record<string, number>>,
+  };
+  const work = clone(g),
+    target = system(work, s.id),
+    value = positionValue;
+  for (let step = 0; step < 60; step++) {
+    let best:
+      | {
+          id: number;
+          planet?: string;
+          amount: number;
+          cost: number;
+          value: number;
+        }
+      | undefined;
+    const ns = sum(a.ships),
+      np = Object.values(a.settlements).reduce((n, v) => n + sum(v), 0);
+    for (const p of g.players.filter((p) => p.id !== own && !p.forfeited)) {
+      const options: { id: number; planet?: string; amount: number }[] = [];
+      const n = ordinaryShips(g, p.id, s.id) - (a.ships[p.id] ?? 0);
+      if (n > 0 && attackTargetAllowed(g, own, p.id, "ships"))
+        options.push({ id: p.id, amount: variant === 1 ? 1 : n });
+      if (
+        attackTargetAllowed(g, own, p.id, "settlements") &&
+        !patrolBlocks(g, s, p.id, a.ships[p.id] ?? 0)
+      )
+        for (const q of s.planets) {
+          const n =
+            q.owners[p.id] -
+            sparklyAt(p, `settlements:${q.id}`) -
+            (a.settlements[q.id]?.[p.id] ?? 0);
+          if (!q.owners[own] && n > 0)
+            options.push({
+              id: p.id,
+              planet: q.id,
+              amount: variant === 1 ? 1 : n,
+            });
+        }
+      for (const o of options) {
+        const cost = attackCost(
+          g,
+          ns + (o.planet ? 0 : o.amount),
+          np + (o.planet ? o.amount : 0),
+        );
+        if (cost > budget || (cost === s.ships[own] && variant !== 2)) continue;
+        const trial = copyPosition(work),
+          dest = system(trial, s.id);
+        dest.ships[own] -= cost - a.sacrifice;
+        trial.players[own].credits += cost - a.sacrifice;
+        if (o.planet)
+          dest.planets.find((q) => q.id === o.planet)!.owners[o.id] -= o.amount;
+        else dest.ships[o.id] -= o.amount;
+        const delta =
+          value(trial) -
+          value(work) +
+          objectiveDelta(work, trial) -
+          (hasAnimal(g, o.id, "pangolins") && g.players[o.id].reserve
+            ? 1.5
+            : 0);
+        if (delta > 0 && (!best || delta > best.value))
+          best = { ...o, cost, value: delta };
+      }
+    }
+    if (!best) break;
+    target.ships[own] -= best.cost - a.sacrifice;
+    work.players[own].credits += best.cost - a.sacrifice;
+    a.sacrifice = best.cost;
+    if (best.planet) {
+      (a.settlements[best.planet] ??= {})[best.id] =
+        (a.settlements[best.planet]?.[best.id] ?? 0) + best.amount;
+      target.planets.find((q) => q.id === best.planet)!.owners[best.id] -=
+        best.amount;
+    } else {
+      a.ships[best.id] = (a.ships[best.id] ?? 0) + best.amount;
+      target.ships[best.id] -= best.amount;
+    }
+  }
+  if (variant === 2 && isFinalRound(g)) {
+    const objective = g.players[own].tribe?.objective;
+    const needed =
+      objective === "economical"
+        ? g.systems.reduce((n, s) => n + s.ships[own], 0) -
+          (g.players.length <= 3 ? 6 : 8)
+        : objective === "wealthy"
+          ? (g.players.length === 2 ? 10 : 6) - g.players[own].credits
+          : 0;
+    // Excess sacrifices are an ordinary legal choice: exchange surplus Ships
+    // for Credits, including when no opposing pieces need to be destroyed.
+    if (needed > 0)
+      a.sacrifice = Math.max(a.sacrifice, Math.min(budget, needed));
+  }
+  return { attack: a };
+}
+function choices(
+  g: Game,
+  s: System,
+  action: Action,
+  variant = 0,
+): ActionChoices {
+  if (forcedInvestment(g, action)) return { invest: true };
+  if (action === "move") return move(g, s, variant);
+  if (action === "settle") return settle(g, s, variant);
+  if (action === "attack") return attack(g, s, variant);
+  const output = Math.min(g.players[g.turn].reserve, production(g, s));
+  const wealthy =
+    g.players[g.turn].tribe?.objective === "wealthy"
+      ? Math.max(
+          0,
+          (g.players.length === 2 ? 10 : 6) - g.players[g.turn].credits,
+        )
+      : 0;
+  return {
+    credits:
+      variant === 1 ? output : variant === 2 ? Math.min(output, wealthy) : 0,
+  };
+}
+function tools(
+  g: Game,
+  baseline?: Extract<Command, { type: "resolve" }>,
+): StrategyTools {
+  const opponents = createOpponentModel(g);
+  const cache = new WeakMap<Game, Map<string, ActionChoices>>();
+  const cached: StrategyTools["choices"] = (state, s, action, v = 0) => {
+    let row = cache.get(state);
+    if (!row) cache.set(state, (row = new Map()));
+    const key = `${s.id}:${action}:${v}`;
+    if (!row.has(key))
+      row.set(
+        key,
+        v === 3 &&
+          state === g &&
+          s.id === baseline?.system &&
+          action === baseline.action
+          ? baseline
+          : choices(state, s, action, v),
+      );
+    return row.get(key)!;
+  };
+  return {
+    choices: cached,
+    rootChoices: cached,
+    position: position(g),
+    variants: (state, s, a) => {
+      const seen = new Set<string>();
+      const variants =
+        state === g &&
+        s.id === baseline?.system &&
+        a === baseline.action &&
+        !baseline.invest &&
+        !baseline.power
+          ? [0, 1, 2, 3]
+          : [0, 1, 2];
+      return variants.filter((v) => {
+        const key = JSON.stringify(cached(state, s, a, v));
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    },
+    consumeTokens: true,
+    consumeAnyToken: opponents.consumeAnyToken,
+    quickValue: opponents.quickValue,
+    tempo: opponents.tempo,
+  };
+}
+function bestBody(g: Game, s: System, action: Action, bodyOnly = false) {
+  const t: StrategyTools = { choices },
+    evaluate = position(g);
+  const source =
+    g.pending && "source" in g.pending ? g.pending.source : g.context?.source;
+  const candidates = [0, 1, 2].map((v) => ({
+    choice: choices(g, s, action, v),
+    value: evaluate(
+      forecastAction(
+        g,
+        {
+          system: s.id,
+          action,
+          invest: false,
+          variant: v,
+          bodyOnly,
+          source: bodyOnly ? source?.slice(5) : undefined,
+        },
+        t,
+      ),
+    ),
+  }));
+  return rank(candidates, (v) => v.value)[0];
+}
+function allocation(
+  g: Game,
+  amount: number,
+  creditsAllowed: boolean,
+): Extract<Command, { type: "allocate" }> {
+  const work = clone(g),
+    p = work.players[g.turn],
+    own = g.turn,
+    ships: Record<string, number> = {};
+  const evaluate = position(g);
+  let credits = 0;
+  if (creditsAllowed) p.invested = 0;
+  for (let i = 0; i < amount; i++) {
+    const options: { system?: string; value: number }[] = [];
+    for (const s of creditsAllowed
+      ? availableSystems(work)
+      : reinforcementSystems(work)) {
+      const trial = copyPosition(work),
+        q = trial.players[own];
+      if (!creditsAllowed && !q.reserve) continue;
+      if (!creditsAllowed) q.reserve--;
+      system(trial, s.id).ships[own]++;
+      options.push({ system: s.id, value: evaluate(trial) });
+    }
+    if (creditsAllowed) {
+      const trial = copyPosition(work);
+      trial.players[own].credits++;
+      options.push({ value: evaluate(trial) });
+    }
+    const best = rank(options, (o) => o.value)[0];
+    if (
+      !best ||
+      (!creditsAllowed && isFinalRound(g) && best.value < evaluate(work) - 0.01)
+    )
+      break;
+    if (best.system) {
+      ships[best.system] = (ships[best.system] ?? 0) + 1;
+      system(work, best.system).ships[own]++;
+      if (!creditsAllowed) p.reserve--;
+    } else {
+      credits++;
+      p.credits++;
+    }
+  }
+  return { type: "allocate", credits, ships };
+}
+function powerAction(g: Game, fallback: Command): Command {
+  const p = g.players[g.turn],
+    pending = g.pending;
+  const sim = g.simultaneous;
+  const base =
+    pending?.kind === "animal" && pending.stage === "action"
+      ? { system: pending.system!, action: pending.action! }
+      : sim?.stage === "resolve" && sim.frames[p.id]?.choosePower
+        ? sim.choices[p.id]
+        : fallback.type === "resolve"
+          ? fallback
+          : null;
+  if (!base || !p.reserve) return fallback;
+  if (p.tribe?.animal !== "chameleons" && p.tribe?.animal !== "newts")
+    return fallback;
+  const isAnimal = pending?.kind === "animal",
+    isSim = !!sim?.frames[p.id]?.choosePower;
+  if (!isAnimal && !isSim && sim && p.tribe.animal === "chameleons")
+    return fallback;
+  const target = system(g, base.system),
+    evaluate = position(g);
+  const kept = bestBody(g, target, base.action, isAnimal);
+  const keepValue =
+    fallback.type === "resolve" && fallback.invest
+      ? evaluate(
+          forecastAction(
+            g,
+            { system: target.id, action: base.action, invest: true },
+            tools(g),
+          ),
+        )
+      : kept.value;
+  const actions =
+    p.tribe.animal === "chameleons"
+      ? ACTION_ORDER.filter(
+          (a) => !p.tribe!.actions.includes(a) && a !== base.action,
+        )
+      : [base.action];
+  const systems =
+    p.tribe.animal === "newts" && p.tribe.tokens < 2
+      ? g.systems.filter((s) => s.revealed && s.id !== base.system)
+      : p.tribe.animal === "chameleons"
+        ? [target]
+        : [];
+  let best:
+    | { action: Action; s: System; value: number; choice: ActionChoices }
+    | undefined;
+  for (const s of systems)
+    for (const action of actions) {
+      if (forcedInvestment(g, action)) continue;
+      const paid = clone(g);
+      paid.players[p.id].reserve--;
+      const body = bestBody(paid, system(paid, s.id), action, isAnimal);
+      const value = body.value;
+      if (
+        value > keepValue + (isFinalRound(g) ? 0.25 : 3) &&
+        (!best || value > best.value)
+      )
+        best = { s, action, value, choice: body.choice };
+    }
+  if (!best)
+    return isAnimal
+      ? { type: "animal", skip: true }
+      : isSim
+        ? fallback.type === "simPower"
+          ? fallback
+          : { type: "simPower", skip: true }
+        : fallback;
+  if (isAnimal)
+    return {
+      type: "animal",
+      ...(p.tribe.animal === "chameleons"
+        ? { action: best.action }
+        : { system: best.s.id }),
+    };
+  if (isSim) return { type: "simPower", action: best.action };
+  return {
+    type: "resolve",
+    system: base.system,
+    action: p.tribe.animal === "chameleons" ? best.action : base.action,
+    slot:
+      fallback.type === "resolve"
+        ? (fallback.slot ?? fallback.action)
+        : base.action,
+    bank: true,
+    ...best.choice,
+    invest: false,
+    power:
+      p.tribe.animal === "chameleons"
+        ? { action: best.action }
+        : { system: best.s.id },
+  };
+}
+
+/** Preview only the visible placement; an unrevealed Explore token stays unknown. */
+function genesisChoice(g: Game) {
+  const own = g.turn;
+  return rank(
+    featureOptions(g, "tech.genesis").map((option) => {
+      const trial = clone(g),
+        q = system(trial, option.system).planets.find(
+          (q) => q.id === option.planet,
+        )!;
+      trial.players[own].reserve--;
+      q.owners[own]++;
+      return {
+        option,
+        trial,
+        value:
+          (hardFeatureValue(g, "tech.genesis", option) ?? 0) +
+          objectiveDelta(g, trial),
+      };
+    }),
+    (v) => v.value,
+  )[0];
+}
+
+/** Input is an already masked observation. Never sample engine RNG or hidden decks. */
+export function ultronCommand(
+  observation: Game,
+  fallback: (g: Game) => Command,
+): Command {
+  const g = {
+    ...observation,
+    config: {
+      ...observation.config,
+      harderComputerPlayers: [
+        ...new Set([
+          ...(observation.config.harderComputerPlayers ?? []),
+          computerActor(observation, observation.turn),
+        ]),
+      ],
+    },
+  };
+  if (g.config.edition !== "expansion") return fallback(g);
+  const p = g.players[g.turn],
+    pending = g.pending;
+  let previous: Command | undefined;
+  const baseline = () => {
+    if (previous) return previous;
+    const command = fallback(g);
+    previous =
+      command.type === "resolve" && command.power?.action
+        ? {
+            ...command,
+            slot: command.slot ?? command.action,
+            action: command.power.action,
+          }
+        : command;
+    return previous;
+  };
+  if (pending?.kind === "bid" && isFinalRound(g)) {
+    const old = baseline();
+    if (old.type === "bid" && p.tribe?.objective === "wealthy") {
+      const target = g.players.length === 2 ? 10 : 6;
+      const canRecover =
+        g.revealedEvents.includes("event.capital-injection") &&
+        p.reserve >= target - p.credits + old.amount;
+      if (p.credits >= target || !canRecover)
+        return {
+          type: "bid",
+          amount: Math.min(old.amount, Math.max(0, p.credits - target)),
+        };
+    }
+    return old;
+  }
+  // Heads-up play rewards the existing tactical response model. Keep that
+  // planner, with the Objective-aware bidding above and Tech decisions below.
+  if (
+    g.players.length === 2 &&
+    !(g.phase === "tech" && !pending) &&
+    pending?.kind !== "genesis"
+  )
+    return baseline();
+  if (pending?.kind === "sparkly" && pending.flow) {
+    const placements = sparklyFlow(pending.flow, undefined, (z) => {
+      if (z.startsWith("ships:")) {
+        const s = g.systems.find((s) => `ships:${s.id}` === z);
+        return s
+          ? 5 +
+              Number(s.ships[p.id] === 1) * 3 +
+              s.ships
+                .filter((_, id) => id !== p.id)
+                .reduce((a, b) => a + b, 0) *
+                0.1
+          : 3;
+      }
+      if (z.startsWith("settlements:")) return 7;
+      return z === "reserve" ? 1 : 0;
+    });
+    if (placements) return { type: "sparkly", placements };
+  }
+  if (pending?.kind === "animal") {
+    if (pending.stage === "setup" && pending.animal === "lions") {
+      const preferences: Record<string, number> = {
+        "tech.government-incentives": 18,
+        "tech.frontier-pioneer": 14,
+        "tech.banking": 13,
+        "tech.soylent-green": 12,
+        "tech.genesis": 8,
+        "tech.mercenaries": 7,
+        "tech.filibuster": 6,
+        "tech.patrol": 4,
+      };
+      return {
+        type: "animal",
+        tech: rank(
+          lionTechOptions(g),
+          (t) =>
+            hardTechValue(g, t, preferences[t] ?? 2) + (preferences[t] ?? 0),
+        )[0],
+      };
+    }
+    if (pending.stage === "setup" && pending.animal === "storks")
+      return { type: "animal", ships: allocation(g, 3, false).ships };
+    if (pending.stage === "event") {
+      const event = g.activeEvent!,
+        selector = event.owner === p.id;
+      const optionalBeneficiaries = [
+        "all-your-base",
+        "capital-injection",
+        "hive-mind",
+        "multicultural-tension",
+        "spacetime-rip",
+        "vorsprung",
+        "el-mayarah",
+        "alliance",
+        "stealth-invasion",
+      ];
+      const negative = [
+        "famine",
+        "communist-decree",
+        "luddite-decree",
+        "ammo-shortage",
+        "black-cloud",
+        "force-field",
+        "ion-storm",
+        "turtling",
+      ];
+      let mode: "apply" | "ignore" | "normal" = "normal";
+      if (
+        !selector &&
+        optionalBeneficiaries.some((e) => event.id === `event.${e}`)
+      )
+        mode = "apply";
+      if (negative.some((e) => event.id === `event.${e}`)) {
+        const credits = p.credits,
+          ships = g.systems.reduce((n, s) => n + s.ships[p.id], 0),
+          techs = p.techs.length;
+        const harmful =
+          event.id === "event.communist-decree"
+            ? credits > 4
+            : event.id === "event.luddite-decree"
+              ? techs > 0
+              : event.id === "event.turtling"
+                ? credits > 4 &&
+                  !(isFinalRound(g) && p.tribe?.objective === "cautious")
+                : event.id === "event.famine"
+                  ? (() => {
+                      const home = system(g, p.home!);
+                      const n = home.planets.reduce(
+                        (n, q) => n + q.owners[p.id],
+                        0,
+                      );
+                      const planets = home.planets.filter(
+                        (q) => q.owners[p.id] > 0,
+                      ).length;
+                      return (
+                        planets > Math.floor(n / 2) ||
+                        (p.tribe?.objective === "fertile" && n >= 3 && n < 6)
+                      );
+                    })()
+                  : ships > 3 && !p.used.includes("attack");
+        if (harmful) mode = "ignore";
+      }
+      return { type: "animal", mode: p.reserve > 1 ? mode : "normal" };
+    }
+    if (pending.stage === "reward" && pending.animal === "minks")
+      return {
+        type: "animal",
+        amount: Math.min(
+          3,
+          Math.max(
+            0,
+            p.reserve -
+              (isFinalRound(g) && p.tribe?.objective === "cautious" ? 6 : 0),
+          ),
+        ),
+      };
+    if (pending.stage === "reward" && pending.animal === "pangolins") {
+      const s = system(g, pending.system!);
+      const q = rank(
+        s.planets.filter((q) => settlementSpace(g, q) > 0),
+        (q) => planetValue(g, s, q),
+      )[0];
+      return q &&
+        p.reserve &&
+        !(
+          isFinalRound(g) &&
+          p.tribe?.objective === "cautious" &&
+          p.reserve === 6 &&
+          q.owners[p.id]
+        )
+        ? { type: "animal", planet: q.id }
+        : { type: "animal", skip: true };
+    }
+    if (pending.stage === "action")
+      return powerAction(g, { type: "animal", skip: true });
+  }
+  if (simPowerChoice(g)) return powerAction(g, baseline());
+  if (g.phase === "homes" && !pending) {
+    const s = rank(
+      legalHomeSystems(g),
+      (s) =>
+        openingHomeValue(g, s) +
+        s.planets.filter((q) => q.capacity === 3).length *
+          Number(p.tribe?.objective === "diverse"),
+    )[0];
+    return { type: "home", system: s.id };
+  }
+  if (g.phase === "investments" && !pending)
+    return isFinalRound(g) ? allocation(g, p.invested, true) : baseline();
+  if (g.phase === "reinforce" && !pending)
+    return isFinalRound(g) || hasAnimal(g, p.id, "storks")
+      ? allocation(g, reinforceCount(g), false)
+      : baseline();
+  if (pending?.kind === "genesis") {
+    const choice = genesisChoice(g);
+    if (choice) return { type: "feature", ...choice.option };
+  }
+  if (g.phase === "tech" && !pending) {
+    const old = baseline();
+    if (old.type !== "buy") return old;
+    const options: { command: Command; value: number }[] = [
+      { command: { type: "buy", tech: null }, value: 0 },
+    ];
+    if (
+      isFinalRound(g) &&
+      p.tribe?.objective === "cautious" &&
+      p.reserve < 6 &&
+      p.credits &&
+      hasTech(g, p.id, "flexible-economy")
+    ) {
+      const count = Math.min(6 - p.reserve, p.credits),
+        trial = clone(g);
+      trial.players[p.id].reserve += count;
+      trial.players[p.id].credits -= count;
+      options.push({
+        command: { type: "returnCredits", count },
+        value: objectiveDelta(g, trial),
+      });
+    }
+    for (const t of g.market) {
+      if (t === "tech.sabotage" || purchaseReason(g, t)) continue;
+      const trial = clone(g),
+        q = trial.players[p.id],
+        cost = purchaseCost(g, t);
+      q.credits -= cost;
+      q.reserve += cost - 1;
+      q.techs.push(t);
+      const placed =
+        t === "tech.genesis" ? genesisChoice(trial)?.trial : undefined;
+      const end = placed ?? trial;
+      let recover = 0;
+      if (
+        isFinalRound(g) &&
+        p.tribe?.objective === "cautious" &&
+        hasTech(end, p.id, "flexible-economy")
+      ) {
+        recover = Math.min(
+          Math.max(0, 6 - end.players[p.id].reserve),
+          end.players[p.id].credits,
+        );
+        end.players[p.id].credits -= recover;
+        end.players[p.id].reserve += recover;
+      }
+      const delta = objectiveDelta(g, end);
+      const strategic = t === old.tech ? 3 : 1;
+      const value = isFinalRound(g)
+        ? hardTechValue(g, t, 4) +
+          delta +
+          Number(t === old.tech) * 0.05 -
+          cost * 0.0001
+        : strategic + delta + (t === old.tech ? 2 : 0);
+      if (t === old.tech || Math.abs(delta) > 0.01)
+        options.push({
+          command:
+            recover && hasTech(g, p.id, "flexible-economy")
+              ? { type: "returnCredits", count: recover }
+              : { type: "buy", tech: t },
+          value,
+        });
+    }
+    if (old.tech === "tech.sabotage") return old;
+    if (!isFinalRound(g) && !options.some((o) => o.value > 5.1)) return old;
+    return rank(options, (o) => o.value)[0].command;
+  }
+  // Retain Skynet's opening and round plans. Jointly compare the final two
+  // normal slots with public Objectives, when the scoring trade-offs are close.
+
+  if (
+    g.phase === "actions" &&
+    !pending &&
+    objectivePlanning(g) &&
+    (!g.simultaneous || g.simultaneous.stage === "resolve")
+  ) {
+    const reserved = g.simultaneous?.choices[p.id];
+    const old = baseline();
+    const planning = tools(g, old.type === "resolve" ? old : undefined);
+    const result = searchRound(
+      g,
+      planning,
+      false,
+      eligibleTokens(g).map((s) => s.id),
+      reserved
+        ? { system: reserved.system, action: reserved.action }
+        : undefined,
+    );
+    if (result) {
+      const f = result.first;
+      const command: Command = {
+        type: "resolve",
+        system: f.system,
+        action: f.action,
+        ...(reserved ? { slot: reserved.slot } : {}),
+        bank: true,
+        ...planning.choices(g, system(g, f.system), f.action, f.variant),
+        invest: f.invest,
+      };
+      return powerAction(g, command);
+    }
+  }
+  if (pending?.kind === "settle" || pending?.kind === "rapid") {
+    const s = system(g, pending.system);
+    if (pending.kind === "rapid") {
+      const q = rank(
+        s.planets.filter((q) => settlementSpace(g, q) > 0),
+        (q) => planetValue(g, s, q),
+      )[0];
+      return q
+        ? { type: "rapid", planet: q.id }
+        : { type: "rapid", skip: true };
+    }
+    if (!isFinalRound(g)) return baseline();
+    const choice = bestBody(g, s, "settle", true).choice;
+    return {
+      type: "settleBatch",
+      settlements: choice.settlements!,
+      replacements: choice.replacements,
+    };
+  }
+  if (pending?.kind === "action" && isFinalRound(g)) {
+    const s = system(g, pending.system),
+      b = bestBody(g, s, pending.action, true);
+    return { type: "act", bank: true, ...b.choice };
+  }
+  if (pending?.kind === "move" && isFinalRound(g)) {
+    const s = system(g, pending.system),
+      allowed = pending.entrySources;
+    const candidates = [0, 1, 2].map((v) => move(g, s, v, allowed));
+    const legal = candidates.filter((c) => sum(c.sources) > 0);
+    if (legal.length) {
+      const evaluate = position(g),
+        t = tools(g);
+      const choice = rank(legal, (c) =>
+        evaluate(
+          forecastAction(
+            g,
+            { system: s.id, action: "move", invest: false, bodyOnly: true },
+            { ...t, rootChoices: () => c },
+          ),
+        ),
+      )[0];
+      return { type: "move", sources: choice.sources! };
+    }
+  }
+  const command = baseline();
+  if (command.type === "resolve") return powerAction(g, command);
+  return command;
+}
+function objectivePlanning(g: Game) {
+  return (
+    isFinalRound(g) && g.phase !== "plan" && g.players[g.turn].used.length >= 2
+  );
+}
+
+function simPowerChoice(g: Game) {
+  return (
+    g.simultaneous?.stage === "resolve" &&
+    g.simultaneous.frames[g.turn]?.choosePower
+  );
+}

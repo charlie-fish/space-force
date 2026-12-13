@@ -1,9 +1,12 @@
+import { ultronCommand, ULTRON_VERSION } from "./computer-ultron.js";
 import { sparklyFlow } from "./rocket-trace.js";
 import {
   computerMove as baseMove,
   computerDecisionOwner,
   computerObservation,
   chooseComputerCommand,
+  computerActor,
+  computerStrategy as baseStrategy,
 } from "./computer.js";
 import { CARD_MAP } from "./content.js";
 import { expanded, hasAnimal, ordinaryShips, sparklyAt } from "./tribes.js";
@@ -25,7 +28,6 @@ import type { Command, Game } from "./types.js";
 export {
   computerActor,
   computerDecisionOwner,
-  computerStrategy,
   isComputer,
 } from "./computer.js";
 
@@ -288,7 +290,23 @@ export function expansionComputerCommand(g: Game): Command {
             command.settlements[q.id][id] = q.owners[id];
   return command;
 }
+export function computerStrategy(g: Game, owner = g.turn) {
+  return g.config.ultronComputerPlayers?.includes(computerActor(g, owner))
+    ? ULTRON_VERSION
+    : baseStrategy(g, owner);
+}
 export function computerMove(game: Game, owner = computerDecisionOwner(game)) {
+  if (
+    owner !== null &&
+    game.config.ultronComputerPlayers?.includes(computerActor(game, owner))
+  )
+    return {
+      owner,
+      command: ultronCommand(
+        computerObservation(game, owner),
+        expanded(game) ? expansionComputerCommand : chooseComputerCommand,
+      ),
+    };
   if (!expanded(game)) return baseMove(game, owner);
   return owner === null
     ? null

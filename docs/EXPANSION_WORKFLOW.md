@@ -7,7 +7,7 @@ Freeze the current base game at **v3.0.0**. Develop the expansion on **`expansio
 ## Offline playtests
 
 - Give the expansion a clearly labelled local-only launcher, separate browser-storage keys and separate exported game records. Never overwrite an existing base-game save or reuse a saved online seat.
-- Provide portable ZIP builds for shared-device play against humans, HAL and Skynet. Extract each build into its own folder and retain the whole `art` directory. Downloading/updating the ZIP requires a connection; playing the extracted desktop build does not.
+- Provide portable ZIP builds for shared-device play against humans, HAL, Skynet and Ultron. Extract each build into its own folder and retain the whole `art` directory. Downloading/updating the ZIP requires a connection; playing the extracted desktop build does not.
 - Keep online-room, community-signup, admin and production-service calls out of the expansion launcher. Do not deploy this branch to Sites or connect its tests to the live D1 database. Development HTTP tests may use isolated local test servers/databases.
 - Label builds by expansion revision and baseline. Record maps/seeds, player count, rules/options, human/computer roster, move history, completed/unfinished status and scores in local test exports. Keep balancing evidence separate from ordinary production game records.
 - Do not invent expansion content. Implement the supplied rules/assets in small versioned changes, with specific scenarios and deterministic comparisons against the baseline. Add separate expansion rule/content identities when its actual rules change; preserve the old baseline fixtures and save boundaries.
@@ -16,7 +16,7 @@ The designer has supplied the expansion rules. Revision `3.0.0-expansion.1` impl
 
 ## Prepared workspace
 
-The offline branch starts at v3.0.0 commit `aef6da914564705a8c617152296016ab3a330b04` and now uses application identity `3.0.0-expansion.2`. Its main entry mounts local setup directly, without constructing an online client or community controls. Browser-storage keys are prefixed with `space-force.expansion.v3:`. Exports use `space-force-expansion-` filenames and include edition/baseline fields. A Content Security Policy blocks connections and native form submission, including when served from local HTTP.
+The offline branch starts at v3.0.0 commit `aef6da914564705a8c617152296016ab3a330b04` and now uses application identity `3.0.0-expansion.3`. Its main entry mounts local setup directly, without constructing an online client or community controls. Browser-storage keys are prefixed with `space-force.expansion.v3:`. Exports use `space-force-expansion-` filenames and include edition/baseline fields. A Content Security Policy blocks connections and native form submission, including when served from local HTTP.
 
 Run `npm ci`, then `npm run package:expansion` with Node.js 24 and Python 3. ZIP/checksum files appear in `work/expansion/`. The ZIP contains the complete offline client/art, START-HERE instructions and EXPANSION-BUILD.json with the baseline, source revision and dirty-build flag. The branch's `Offline expansion playtest` Actions workflow tests and packages each push, retaining downloadable artifacts for 90 days; it contains no deployment step. Preserve any build/results needed longer in the local playtest archive.
 

@@ -157,12 +157,58 @@ export function beginTribeSetup(g: Game) {
   g.expansion!.queue = order(g);
   nextTribeSetup(g);
 }
+function placeDolphinSystem(g: Game, cell: { q: number; r: number }) {
+  const p = player(g);
+  const art =
+      ART.systems[
+        g.config.dolphinArtwork === "current"
+          ? "system.dolphin-v2"
+          : "system.dolphin"
+      ],
+    id = `dolphin-${p.id}`;
+  g.systems.push({
+    id,
+    template: art.id,
+    name: "Dolphin",
+    q: cell.q,
+    r: cell.r,
+    role: "dolphin",
+    revealed: true,
+    rotation: 0,
+    planets: art.planets.map((q, i) => ({
+      id: `${id}.p${i}`,
+      capacity: q.capacity,
+      home: q.home,
+      x: q.x,
+      y: q.y,
+      owners: g.players.map(() => 0),
+      explore: null,
+      blocked: false,
+    })),
+    ships: g.players.map(() => 0),
+    tokens: [],
+    extraHoles: 0,
+    extraWarp: false,
+    extraEdges: [],
+  });
+  log(
+    g,
+    "Dolphins: added the Dolphin System with three size-1 planets and a warp.",
+  );
+}
 export function nextTribeSetup(g: Game) {
   g.pending = null;
   g.context = null;
   let id: number | undefined;
   while ((id = g.expansion!.queue.shift()) !== undefined) {
     const animal = player(g, id).tribe!.animal;
+    if (animal === "dolphins" && g.config.dolphinPlacement === "random") {
+      g.turn = id;
+      const options = dolphinOptions(g);
+      check(options.length, "No valid Dolphin System position remains.");
+      placeDolphinSystem(g, options[Math.floor(random(g) * options.length)]);
+      continue;
+    }
     if (["ants", "dolphins", "lions", "storks"].includes(animal)) {
       g.turn = id;
       g.pending = { kind: "animal", animal, stage: "setup" };
@@ -388,42 +434,7 @@ export function handleAnimalCommand(
         dolphinOptions(g).some((o) => o.q === command.q && o.r === command.r),
         "The Dolphin System must border only your home.",
       );
-      const art =
-          ART.systems[
-            g.config.dolphinArtwork === "current"
-              ? "system.dolphin-v2"
-              : "system.dolphin"
-          ],
-        id = `dolphin-${p.id}`;
-      g.systems.push({
-        id,
-        template: art.id,
-        name: "Dolphin",
-        q: command.q!,
-        r: command.r!,
-        role: "dolphin",
-        revealed: true,
-        rotation: 0,
-        planets: art.planets.map((q, i) => ({
-          id: `${id}.p${i}`,
-          capacity: q.capacity,
-          home: q.home,
-          x: q.x,
-          y: q.y,
-          owners: g.players.map(() => 0),
-          explore: null,
-          blocked: false,
-        })),
-        ships: g.players.map(() => 0),
-        tokens: [],
-        extraHoles: 0,
-        extraWarp: false,
-        extraEdges: [],
-      });
-      log(
-        g,
-        "Dolphins: added the Dolphin System with three size-1 planets and a warp.",
-      );
+      placeDolphinSystem(g, { q: command.q!, r: command.r! });
       nextTribeSetup(g);
     } else if (pending.animal === "lions") {
       const tech = command.tech!;

@@ -195,6 +195,7 @@ function initializeGame(
   config: GameConfig,
   historicalEventCount?: 8 | 10,
   preserveDolphinArtwork = false,
+  preserveDolphinPlacement = false,
 ): Game {
   const eventCount = historicalEventCount ?? (count <= 3 ? 10 : 8);
   requireRule(
@@ -234,6 +235,9 @@ function initializeGame(
       events: config.events ?? "simpler",
       ...(config.edition === "expansion" && !preserveDolphinArtwork
         ? { dolphinArtwork: "current" as const }
+        : {}),
+      ...(config.edition === "expansion" && !preserveDolphinPlacement
+        ? { dolphinPlacement: "random" as const }
         : {}),
     },
     seed: seed >>> 0,
@@ -3750,6 +3754,8 @@ export function replayGame(
     record.initialEventCards,
     record.config.edition === "expansion" &&
       record.config.dolphinArtwork !== "current",
+    record.config.edition === "expansion" &&
+      record.config.dolphinPlacement !== "random",
   );
   game.legacyRulesUntil = integer(
     record.legacyRulesUntil,
@@ -3853,6 +3859,18 @@ export function assertInvariants(g: Game) {
           (id) => Number.isInteger(id) && id >= 0 && id < g.players.length,
         ),
       "Choose valid, distinct computer-controlled seats.",
+    );
+  if (g.config.ultronComputerPlayers !== undefined)
+    requireRule(
+      Array.isArray(g.config.ultronComputerPlayers) &&
+        new Set(g.config.ultronComputerPlayers).size ===
+          g.config.ultronComputerPlayers.length &&
+        g.config.ultronComputerPlayers.every(
+          (id) =>
+            g.config.computerPlayers?.includes(id) &&
+            !g.config.harderComputerPlayers?.includes(id),
+        ),
+      "Ultron seats must be distinct computer-controlled seats, separate from Skynet.",
     );
   if (g.config.harderComputerPlayers !== undefined)
     requireRule(

@@ -48,7 +48,22 @@ export function tribesPanel(g: Game, viewer = g.turn) {
 export function tribeIntro(g: Game) {
   const p = g.pending;
   if (p?.kind !== "ack" || p.after.kind !== "tribeIntro") return "";
-  return `<div class="modal-scrim"><section class="modal tribe-intro" role="dialog" aria-modal="true" aria-label="Your Tribe"><h2>${escape(g.players[g.turn].name)} · ${escape(p.title)}</h2><p>These cards are public for the whole game.</p>${p.messages.map((m, i) => `${i === 2 ? "<h3>Other Tribes</h3>" : ""}<p>${escape(m)}</p>`).join("")}${button("Continue to setup", "acknowledge")}</section></div>`;
+  const own = g.players[g.turn];
+  const description = (id: number) => {
+    const t = g.players[id].tribe!;
+    const power =
+      t.animal === "dolphins" && g.config.dolphinPlacement === "random"
+        ? "The Dolphin System is automatically placed in a random valid location bordering only your home. It has three size-1 planets and a warp gate."
+        : ANIMALS[t.animal].text;
+    return `<p><strong>Endgame objective:</strong> ${escape(OBJECTIVES[t.objective].text)} +3 points if met when the game ends.</p><p><strong>Power:</strong> ${escape(power)}</p>`;
+  };
+  return `<div class="modal-scrim"><section class="modal tribe-intro" role="dialog" aria-modal="true" aria-label="Your Tribe"><h2>${escape(own.name)} · ${escape(p.title)}</h2><p>These cards are public for the whole game.</p>${description(own.id)}<h3>Other Tribes</h3>${g.players
+    .filter((q) => q.id !== own.id)
+    .map(
+      (q) =>
+        `<h4>${escape(q.name)} · ${escape(tribeName(q))}</h4>${description(q.id)}`,
+    )
+    .join("")}${button("Continue to setup", "acknowledge")}</section></div>`;
 }
 export function animalPanel(
   g: Game,

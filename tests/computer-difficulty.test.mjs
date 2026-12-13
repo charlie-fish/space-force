@@ -264,7 +264,12 @@ test("local seats expose both exact labels and save the selected harder controll
     const choices = [
       ...h.root.querySelector('[data-controller="1"]').options,
     ].map((o) => o.textContent);
-    assert.deepEqual(choices, ["Human", "Computer (HAL)", "Computer (Skynet)"]);
+    assert.deepEqual(choices, [
+      "Human",
+      "Computer (HAL)",
+      "Computer (Skynet)",
+      "Computer (Ultron)",
+    ]);
     h.input('[data-controller="1"]', "harder");
     h.root
       .querySelector("#setup-form")
@@ -398,13 +403,13 @@ test("only a waiting-room host can change difficulties, and invalid lists leave 
       api.lobbyAction(host.room.id, host.you, "settings", {
         settings: { ...settings, computerDifficulties: ["unknown"] },
       }),
-      /Choose easier or harder/,
+      /Choose HAL, Skynet or Ultron/,
     );
     await assert.rejects(
       api.lobbyAction(host.room.id, host.you, "settings", {
         settings: { ...settings, computerDifficulties: ["easier", "harder"] },
       }),
-      /Choose easier or harder/,
+      /Choose HAL, Skynet or Ultron/,
     );
     assert.deepEqual(
       (await api.get(host.room.id, host.you)).room.settings

@@ -1,5 +1,12 @@
 # Change log
 
+## 3.0.0-expansion.3 — automatic Dolphins and Ultron
+
+- Move Edition after Events in local and online setup; label each Tribe introduction with Endgame objective and Power.
+- Automatically choose a seeded random valid Dolphin location in new expansion games. Preserve manual placement and exact replay for historical records.
+- Add Computer (Ultron) as an independent controller with public Objective scoring, Objective-aware spatial choices, endgame resource/Tech choices and Power Animal decisions. Keep HAL/Skynet policy sources and their decisions unchanged; Ultron uses Skynet in Base games.
+- Retain offline-only packaging, isolated saves and the frozen live v3.0.0 checkpoint. Add controller, rules, privacy, replay and reproducible strength checks.
+
 ## 3.0.0-expansion.2 — approved Dolphin system art
 
 - Replace the placeholder in new expansion games with the approved, corrected Dolphin graphic: three size-one planets, one sun and one warp, with no Earth-like/home planet or asteroid belt.

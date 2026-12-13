@@ -1,0 +1,136 @@
+{
+  "application": "3.0.0-expansion.3",
+  "strategy": "ultron-1",
+  "date": "2026-12-13",
+  "scope": "Offline synthetic expansion games; separate from live/user game records.",
+  "method": "One Ultron among unchanged Skynets, compared with the same designated seat in an all-Skynet game. Two seeds, normal/simultaneous turns, both home layouts; four pairs per player count. Final code rerun after development variants. These are development comparisons, not a statistically independent human-difficulty test.",
+  "cases": 24,
+  "ultronWinShare": 11,
+  "skynetWinShare": 7,
+  "groups": [
+    {
+      "count": 2,
+      "games": 4,
+      "ultronWinShare": 3,
+      "skynetWinShare": 3,
+      "ultronMeanScore": 25.25,
+      "skynetMeanScore": 25.25,
+      "ultronMeanMargin": 1.5,
+      "skynetMeanMargin": 1.5,
+      "ultronObjectives": 2,
+      "skynetObjectives": 2
+    },
+    {
+      "count": 3,
+      "games": 4,
+      "ultronWinShare": 2,
+      "skynetWinShare": 2,
+      "ultronMeanScore": 27.5,
+      "skynetMeanScore": 28.75,
+      "ultronMeanMargin": -0.25,
+      "skynetMeanMargin": -0.25,
+      "ultronObjectives": 3,
+      "skynetObjectives": 3
+    },
+    {
+      "count": 4,
+      "games": 4,
+      "ultronWinShare": 3,
+      "skynetWinShare": 1,
+      "ultronMeanScore": 28.5,
+      "skynetMeanScore": 25.75,
+      "ultronMeanMargin": 0.75,
+      "skynetMeanMargin": -0.75,
+      "ultronObjectives": 2,
+      "skynetObjectives": 0
+    },
+    {
+      "count": 5,
+      "games": 4,
+      "ultronWinShare": 1,
+      "skynetWinShare": 0,
+      "ultronMeanScore": 25.75,
+      "skynetMeanScore": 25.25,
+      "ultronMeanMargin": -2,
+      "skynetMeanMargin": -4,
+      "ultronObjectives": 2,
+      "skynetObjectives": 1
+    },
+    {
+      "count": 6,
+      "games": 4,
+      "ultronWinShare": 1,
+      "skynetWinShare": 1,
+      "ultronMeanScore": 26.75,
+      "skynetMeanScore": 26.25,
+      "ultronMeanMargin": -1.5,
+      "skynetMeanMargin": -2.75,
+      "ultronObjectives": 3,
+      "skynetObjectives": 2
+    },
+    {
+      "count": 7,
+      "games": 4,
+      "ultronWinShare": 1,
+      "skynetWinShare": 0,
+      "ultronMeanScore": 26.75,
+      "skynetMeanScore": 25,
+      "ultronMeanMargin": 0.25,
+      "skynetMeanMargin": -2,
+      "ultronObjectives": 2,
+      "skynetObjectives": 0
+    }
+  ],
+  "failures": {
+    "ultron": [],
+    "skynet": []
+  },
+  "provenance": {
+    "ultron": {
+      "sourceSHA256": {
+        "computer-ultron.ts": "e3bd047881be0e0d79ba4d20ffa8f59047e27c7c00dce4b654408aea7e173c62",
+        "computer-expansion.ts": "0d9580447d10b8955233575193528a753bb1a9e4a633d79b5e781f5383b2b70b",
+        "computer.ts": "ea5fb70eb319e3222fc87416226105e50b462dd16b23efc6f8bd5e7e148a8a51",
+        "computer-search.ts": "722572c7ae9363c39b0984f4fa5631374bae5f399a27e551e76a0d8e7a098692"
+      },
+      "compiledSHA256": {
+        "computer-ultron.js": "9a7d9e831c2bdf8b3546f2262ad05ac73223906e4cce450a6f92d91c08e1f101",
+        "computer-expansion.js": "35f396fca70eee2d082dfad51494746b6e5c97d40721e58f8a603ad2b37cda45",
+        "computer.js": "def6ed8e98f4b1f48676eb73ef89fe70241eb552abba28f6d05ce9599c9cbe47",
+        "computer-search.js": "57ea796a2a00bd4e82cb4ff07e5a6027973334e6f773d8dfc98e46656bd83d71"
+      }
+    },
+    "baseline": {
+      "sourceSHA256": {
+        "computer-ultron.ts": "fa9703ddc0eaa109f83b0c63655b454b26b704cf5fb3b053c97c67a2bc550d1e",
+        "computer-expansion.ts": "0d9580447d10b8955233575193528a753bb1a9e4a633d79b5e781f5383b2b70b",
+        "computer.ts": "ea5fb70eb319e3222fc87416226105e50b462dd16b23efc6f8bd5e7e148a8a51",
+        "computer-search.ts": "722572c7ae9363c39b0984f4fa5631374bae5f399a27e551e76a0d8e7a098692"
+      },
+      "compiledSHA256": {
+        "computer-ultron.js": "0d041ccca35929134f864b94ce13327edb7ecadd4c74a114e82d5580297ac034",
+        "computer-expansion.js": "35f396fca70eee2d082dfad51494746b6e5c97d40721e58f8a603ad2b37cda45",
+        "computer.js": "def6ed8e98f4b1f48676eb73ef89fe70241eb552abba28f6d05ce9599c9cbe47",
+        "computer-search.js": "57ea796a2a00bd4e82cb4ff07e5a6027973334e6f773d8dfc98e46656bd83d71"
+      }
+    },
+    "note": "The all-Skynet baseline never executes the Ultron module; the unchanged Skynet sources/compiled policy are retained from that run."
+  },
+  "archive": {
+    "path": "catalog/expansion/ultron-1-comparison.json.gz",
+    "bytes": 507715,
+    "sha256": "74e14feb6609ded8e173521ca86550a15c65a1439cc1abe04602f93b64215bdb",
+    "games": 48
+  },
+  "timing": {
+    "ultronMeanOfGameDecisionMeansMs": 20.581789812423153,
+    "ultronMaxDecisionMs": 451.6063190000132,
+    "note": "Development machine timings; not phone latency guarantees."
+  },
+  "limitations": [
+    "Four comparisons per count are a small sample.",
+    "Two-player Ultron retains the stronger measured tactical policy; this small comparison matches Skynet at that count.",
+    "No claim of human difficulty or balanced Tribes.",
+    "Earlier experiments exposed a legacy Chameleon/Event command error; no such failures occurred in these final 48 games."
+  ]
+}

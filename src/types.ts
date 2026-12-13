@@ -44,7 +44,7 @@ export interface Tribe {
 }
 
 export type Action = "move" | "settle" | "produce" | "attack";
-export type ComputerDifficulty = "easier" | "harder";
+export type ComputerDifficulty = "easier" | "harder" | "ultron";
 export type Phase =
   | "homes"
   | "plan"
@@ -412,10 +412,13 @@ export interface GameConfig {
   edition?: "base" | "expansion";
   /** New artwork geometry; absence in saved records preserves the original Dolphin map. */
   dolphinArtwork?: "current";
+  /** New games place Dolphins automatically; absent in historical replays. */
+  dolphinPlacement?: "random";
   /** Optional seat controllers; absent on existing, entirely human games. */
   computerPlayers?: number[];
   /** Absent keeps the original strategy-3 controller for existing computer games. */
   harderComputerPlayers?: number[];
+  ultronComputerPlayers?: number[];
   actionMode?: "normal" | "simultaneous";
   /** Absent preserves the original random homes and player choice. */
   homeSystems?: "normal" | "symmetrical";
