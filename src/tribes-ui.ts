@@ -78,10 +78,10 @@ export function animalPanel(
     return `<section class="console sparkly-choice"><h2>Tortoises · choose your rockets</h2><p>The move is committed. Choose which physical rockets are sparkly blue. They resist ATTACK and cannot attack; other losses still apply.</p><p><strong>${total} / 5 sparkly rockets assigned</strong></p>${Object.entries(
       pending.bounds,
     )
-      .filter(([, v]) => v.max > 0)
+      .filter(([, v]) => v.min < v.max)
       .map(
         ([z, v]) =>
-          `<label class="quantity-row"><span>${escape(sparklyZoneName(g, z))}${v.min === v.max ? " · fixed" : ""}</span><input type="number" min="${v.min}" max="${v.max}" value="${draft.sparkly![z] ?? 0}" data-sparkly-zone="${z}" aria-label="Sparkly ${escape(sparklyZoneName(g, z))}" ${v.min === v.max ? "readonly" : ""}></label>`,
+          `<label class="quantity-row"><span>${escape(sparklyZoneName(g, z))}</span><input type="number" min="${v.min}" max="${v.max}" value="${draft.sparkly![z] ?? 0}" data-sparkly-zone="${z}" aria-label="Sparkly ${escape(sparklyZoneName(g, z))}"></label>`,
       )
       .join(
         "",

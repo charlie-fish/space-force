@@ -3244,3 +3244,32 @@ svg.poker-chip {
 .lion-techs button {display:flex;flex-direction:column;align-items:center;gap:.3rem;max-width:150px}
 .animal-decision [aria-pressed=true] {outline:3px solid #195677;background:#fff2c2;color:#171123}
 .tribe-intro {max-height:90vh;overflow:auto}
+
+.player-badge.has-tribe > .player-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.player-tribe {
+  font-size: max(10pt, 0.8em);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.header-player > .player-badge.has-tribe > .player-identity {
+  max-width: 180px;
+  overflow: visible;
+  text-overflow: clip;
+}
+.header-player > .player-badge.has-tribe {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.header-player.has-tribe {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}

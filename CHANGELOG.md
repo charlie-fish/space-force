@@ -1,5 +1,11 @@
 # Change log
 
+## 3.0.0-expansion.4 — visible Tribes and linked sparkly allocation
+
+- Show the displayed player’s Tribe beside their name in the Status Box and page header, including narrow screens.
+- Show only adjustable Tortoise colour inputs. Link changes to Reserve, or other movable locations when Reserve is fixed, while preserving all five sparkly rockets and their legal transfer paths.
+- Update linked inputs in place so keyboard/spinner focus stays put. Retain existing rules, saved-game identities, computer policies and offline isolation.
+
 ## 3.0.0-expansion.3 — automatic Dolphins and Ultron
 
 - Move Edition after Events in local and online setup; label each Tribe introduction with Endgame objective and Power.

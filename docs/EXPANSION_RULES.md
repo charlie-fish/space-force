@@ -1,4 +1,4 @@
-# Offline expansion playtest · 3.0.0-expansion.3
+# Offline expansion playtest · 3.0.0-expansion.4
 
 13 December 2026. Baseline: v3.0.0. This branch is an isolated playtest, not a live release or a balance claim.
 
@@ -56,7 +56,7 @@ New games use the designer-approved, corrected Dolphin artwork: exactly three si
 
 HAL/Skynet retain their frozen Base policies. An expansion adapter passes only the existing masked public observation into decisions, handles setup, power reactions, optional substitutions and sparkly allocation, and respects normal legality. This makes the expansion playable against computers; it is not evidence that their expansion strategy is optimal or that the powers are balanced.
 
-Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-8`. Expansion saves use engine `2.0.0-expansion.1`, schema `12`, content `tribes-objectives-powers-1`. Application revision is `3.0.0-expansion.3`. New expansion configurations record `dolphinArtwork: "current"` and `dolphinPlacement: "random"`; older configurations retain their recorded artwork and manual placement choices, and exactly replay their prior commands. Start a new game to use the approved artwork. Storage remains under `space-force.expansion.v3:`; exported records and portable ZIPs are labelled expansion. No Base save or online seat is imported automatically.
+Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-8`. Expansion saves use engine `2.0.0-expansion.1`, schema `12`, content `tribes-objectives-powers-1`. Application revision is `3.0.0-expansion.4`. New expansion configurations record `dolphinArtwork: "current"` and `dolphinPlacement: "random"`; older configurations retain their recorded artwork and manual placement choices, and exactly replay their prior commands. Start a new game to use the approved artwork. Storage remains under `space-force.expansion.v3:`; exported records and portable ZIPs are labelled expansion. No Base save or online seat is imported automatically.
 
 ## Playtest priorities
 
@@ -91,3 +91,9 @@ Ultron receives the same masked observation as the other computers. It cannot re
 A broader comparison uncovered an existing HAL/Skynet expansion-adapter edge case: Chameleons may declare an Event-forced original action when intending to substitute a different action. The normal rules reject that legacy command. Their policies remain unchanged as requested. Ultron declares the performed action and the original slot separately; targeted Recession checks cover it. Benchmark reports retain any unfinished legacy-opponent games and exclude them from completed-pair comparisons.
 
 The final 24-pair comparison and all 48 complete game records are archived in [ULTRON_PLAYTEST.md](ULTRON_PLAYTEST.md). Ultron won 11/24 designated-seat games versus 7/24 for Skynet; the small development sample is not proof of human difficulty.
+
+## Player identification and sparkly controls · expansion.4
+
+The Status Box and page header show the Tribe of the player whose name appears there. The labels remain visible on narrow screens. Base-game badges retain their original presentation.
+
+Tortoise colour choices show only locations whose blue-rocket count can change. Fixed assignments remain included in the five-rocket total and final commitment. Editing a location balances against Reserve where the committed transfers allow it; editing Reserve balances movable locations. If Reserve is fixed, the other adjustable locations balance each other. Every draft follows the chronological transfer graph, including ATTACK protection; counts and game rules remain unchanged. Inputs update in place without losing focus.

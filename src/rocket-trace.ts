@@ -166,6 +166,7 @@ export function sparklyFlow(
   requested?: Record<string, number>,
   target?: string | ((zone: string) => number),
   maximum = true,
+  preserve?: Record<string, number>,
 ) {
   const zones = [
     ...new Set([
@@ -218,21 +219,31 @@ export function sparklyFlow(
     layer = next;
   }
   const ends = Object.fromEntries(
-    zones.map((z) => [
-      z,
-      edge(
-        layer[z],
-        sink,
-        requested ? (requested[z] ?? 0) : Math.min(5, counts[z] ?? 0),
+    zones.map((z) => {
+      const capacity = requested
+        ? (requested[z] ?? 0)
+        : Math.min(5, counts[z] ?? 0);
+      const cost =
         typeof target === "function"
           ? -target(z)
           : z === target
             ? maximum
               ? -1
               : 1
-            : 0,
-      ),
-    ]),
+            : 0;
+      // UI edits can favour keeping existing assignments. The default graph and
+      // its tie order stay unchanged for rules, replay and computer decisions.
+      const keep = Math.min(capacity, Math.max(0, preserve?.[z] ?? 0));
+      return [
+        z,
+        keep
+          ? [
+              edge(layer[z], sink, keep, cost - 1),
+              edge(layer[z], sink, capacity - keep, cost),
+            ]
+          : [edge(layer[z], sink, capacity, cost)],
+      ];
+    }),
   );
   let total = 0;
   while (total < 5) {
@@ -276,7 +287,7 @@ export function sparklyFlow(
   }
   return Object.fromEntries(
     zones
-      .map((z) => [z, ends[z].original - ends[z].capacity])
+      .map((z) => [z, ends[z].reduce((n, e) => n + e.original - e.capacity, 0)])
       .filter(([, n]) => n),
   );
 }
