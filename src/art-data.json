@@ -1975,6 +1975,76 @@
         "sha256": "aff66e754ff110ae88cd241ec7a9d36a6becd57c212c4ffd6ace36dd85cc4ff2",
         "description": "Designer-requested Mirror artwork, final spacing revision; shared by all Mirror instances."
       }
+    },
+    "system.dolphin-v2": {
+      "id": "system.dolphin-v2",
+      "name": "Dolphin",
+      "image": "/art/systems/dolphin-v2.webp",
+      "width": 800,
+      "height": 924,
+      "bytes": 178798,
+      "sun": {
+        "x": 0.495287,
+        "y": 0.467706,
+        "radiusX": 0.141388,
+        "radiusY": 0.122494
+      },
+      "planets": [
+        {
+          "capacity": 1,
+          "x": 0.273028,
+          "y": 0.313502,
+          "radiusX": 0.068552,
+          "radiusY": 0.059391,
+          "home": false,
+          "settlementSlots": [
+            {
+              "x": 0.273028,
+              "y": 0.313502
+            }
+          ]
+        },
+        {
+          "capacity": 1,
+          "x": 0.736044,
+          "y": 0.352616,
+          "radiusX": 0.068552,
+          "radiusY": 0.059391,
+          "home": false,
+          "settlementSlots": [
+            {
+              "x": 0.736044,
+              "y": 0.352616
+            }
+          ]
+        },
+        {
+          "capacity": 1,
+          "x": 0.205028,
+          "y": 0.579062,
+          "radiusX": 0.068552,
+          "radiusY": 0.059391,
+          "home": false,
+          "settlementSlots": [
+            {
+              "x": 0.205028,
+              "y": 0.579062
+            }
+          ]
+        }
+      ],
+      "homePlanetIndex": null,
+      "blockedEdges": [],
+      "fixedBlackHoles": [],
+      "fixedWarps": [
+        {
+          "x": 0.51928,
+          "y": 0.202673,
+          "radiusX": 0.145673,
+          "radiusY": 0.109131
+        }
+      ],
+      "source": "Designer-approved corrected Dolphin artwork: three size-1 planets, one sun, one warp; no home planet or asteroids. Capacity marker centres measured on the approved image."
     }
   },
   "cards": {

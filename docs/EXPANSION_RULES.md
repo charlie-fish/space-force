@@ -1,4 +1,4 @@
-# Offline expansion playtest · 3.0.0-expansion.1
+# Offline expansion playtest · 3.0.0-expansion.2
 
 13 December 2026. Baseline: v3.0.0. This branch is an isolated playtest, not a live release or a balance claim.
 
@@ -52,17 +52,17 @@ Lions receive immediate acquisition effects during setup, before PLAN. A startin
 
 ## Assets, computers and compatibility
 
-The Dolphin System currently uses a lightweight, replaceable SVG in the existing asset manifest. Objective/Animal rules use text panels; final card artwork has not been supplied. No generated illustrations are presented as designer-approved art.
+New games use the designer-approved, corrected Dolphin artwork: exactly three size-one planets, one sun and one warp, without a home planet, black hole or asteroid belt. The WebP is optimised for browser use; the three socket anchors are measured from the printed grey circles. The action chip diameter matches the sun. Ordinary planet selection, capacity, settling, full-planet production, warp movement and Tech targeting apply. Objective/Animal rules use text panels; final card artwork has not been supplied.
 
 HAL/Skynet retain their frozen Base policies. An expansion adapter passes only the existing masked public observation into decisions, handles setup, power reactions, optional substitutions and sparkly allocation, and respects normal legality. This makes the expansion playable against computers; it is not evidence that their expansion strategy is optimal or that the powers are balanced.
 
-Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-8`. Expansion saves use engine `2.0.0-expansion.1`, schema `12`, content `tribes-objectives-powers-1`. Application revision is `3.0.0-expansion.1`. Storage remains under `space-force.expansion.v3:`; exported records and portable ZIPs are labelled expansion. No Base save or online seat is imported automatically.
+Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-8`. Expansion saves use engine `2.0.0-expansion.1`, schema `12`, content `tribes-objectives-powers-1`. Application revision is `3.0.0-expansion.2`. New expansion configurations record `dolphinArtwork: "current"`; older configurations retain their original three-planet SVG geometry and exactly replay their prior commands. Start a new game to use the approved artwork. Storage remains under `space-force.expansion.v3:`; exported records and portable ZIPs are labelled expansion. No Base save or online seat is imported automatically.
 
 ## Playtest priorities
 
 - Compare Tribe strength over repeated, rotated seats at 2–7 players and both home layouts. Record the seed, turn mode, Tribes, final board, Objective success, scores and any unfinished decisions.
 - Exercise optional power timing in mixed-human games, especially Elephants with ongoing Events, Newts with ATTACK, Chameleon free-action chains and Tortoise placement choices.
-- Review the temporary Dolphin artwork and all public Tribe explanations on desktop and phone.
+- Review the corrected Dolphin artwork and all public Tribe explanations on desktop and phone.
 - Export games with the in-game Game record button. Keep expansion results separate from live records. Integration, final art and balance tuning follow designer review; do not deploy or merge this branch meanwhile.
 
 ## Validation record
@@ -72,3 +72,5 @@ Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-
 - New focused rules/UI/privacy/isolated-room checks and complete-game tests cover every Animal, all Objectives, transfer provenance, final colour choices, conservation, save/restore and exact replay.
 - Fifteen synthetic development games finished across every player count and both action modes, with both home layouts and one all-Skynet case. The summary is in `catalog/expansion/playtest-3.0.0-expansion.1.json`; rerun `node scripts/expansion-smoke.mjs` after test compilation to generate complete local records. These are completion checks, not a controlled balance comparison. Separate final-code full-game tests cover two-player normal, seven-player simultaneous, and five-player simultaneous play.
 - Production build and portable ZIP checks enforce the offline connection policy, embedded script/CSS and self-hosted art. Actual phone/browser visual playtesting and balance review remain designer playtest tasks.
+
+Dolphin art update checks cover socket alignment against measured source pixels, the printed sun’s chip centre/diameter, twelve visible stacked tokens, three ordinary settlements/full production, warp entry, Planet Killer targeting and exact legacy save/replay.

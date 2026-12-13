@@ -13,7 +13,9 @@ import {
 
 test("all self-hosted artwork references exist and system hit areas remain inside their source hex", () => {
   const items = [
-    ...Object.values(manifest.systems).filter((s) => s.id !== "system.dolphin"),
+    ...Object.values(manifest.systems).filter(
+      (s) => !s.id.startsWith("system.dolphin"),
+    ),
     ...Object.values(manifest.cards),
     ...Object.values(manifest.aids),
     ...Object.values(manifest.backs),
@@ -38,7 +40,7 @@ test("all self-hosted artwork references exist and system hit areas remain insid
 test("settlement anchors cover all 156 capacity indicators and rotate with their hex", () => {
   let total = 0;
   for (const tile of Object.values(ART.systems).filter(
-    (s) => s.id !== "system.dolphin",
+    (s) => !s.id.startsWith("system.dolphin"),
   ))
     for (const p of tile.planets) {
       assert.equal(p.settlementSlots.length, p.capacity);

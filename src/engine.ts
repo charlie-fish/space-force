@@ -194,6 +194,7 @@ function initializeGame(
   names: string[],
   config: GameConfig,
   historicalEventCount?: 8 | 10,
+  preserveDolphinArtwork = false,
 ): Game {
   const eventCount = historicalEventCount ?? (count <= 3 ? 10 : 8);
   requireRule(
@@ -228,7 +229,13 @@ function initializeGame(
         ? EXPANSION_ENGINE_VERSION
         : ENGINE_VERSION,
     content: config.edition === "expansion" ? EXPANSION_CONTENT : GAME_CONTENT,
-    config: { ...clone(config), events: config.events ?? "simpler" },
+    config: {
+      ...clone(config),
+      events: config.events ?? "simpler",
+      ...(config.edition === "expansion" && !preserveDolphinArtwork
+        ? { dolphinArtwork: "current" as const }
+        : {}),
+    },
     seed: seed >>> 0,
     rng: seed >>> 0,
     revision: 0,
@@ -310,7 +317,7 @@ function initializeGame(
         (t) =>
           t.homePlanetIndex === null &&
           t.id !== "system.asimov" &&
-          t.id !== "system.dolphin",
+          !t.id.startsWith("system.dolphin"),
       )
       .map((t) => t.id),
   );
@@ -3741,6 +3748,8 @@ export function replayGame(
     record.players.map((p) => p.name),
     record.config,
     record.initialEventCards,
+    record.config.edition === "expansion" &&
+      record.config.dolphinArtwork !== "current",
   );
   game.legacyRulesUntil = integer(
     record.legacyRulesUntil,

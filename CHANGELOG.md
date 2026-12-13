@@ -1,5 +1,12 @@
 # Change log
 
+## 3.0.0-expansion.2 — approved Dolphin system art
+
+- Replace the placeholder in new expansion games with the approved, corrected Dolphin graphic: three size-one planets, one sun and one warp, with no Earth-like/home planet or asteroid belt.
+- Calibrate planet hit areas, all three settlement sockets, sun/chip diameter and warp avoidance to the actual artwork. Reuse ordinary planning, stacked tokens, settling, production, movement and Tech targeting.
+- Record the artwork revision in new expansion configurations; retain the original geometry/art for older saves and exact command replay. Keep Base maps, rules, saves, live deployment and offline isolation unchanged.
+
+
 ## 3.0.0-expansion.1 — offline variable player powers
 
 - Add selectable Base/Expansion settings, public random Tribe dealing, individual setup announcements, a public Tribes panel, all twelve Objective criteria and a final Objective scoring column (+3 when met).

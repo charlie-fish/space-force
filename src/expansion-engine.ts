@@ -388,7 +388,12 @@ export function handleAnimalCommand(
         dolphinOptions(g).some((o) => o.q === command.q && o.r === command.r),
         "The Dolphin System must border only your home.",
       );
-      const art = ART.systems["system.dolphin"],
+      const art =
+          ART.systems[
+            g.config.dolphinArtwork === "current"
+              ? "system.dolphin-v2"
+              : "system.dolphin"
+          ],
         id = `dolphin-${p.id}`;
       g.systems.push({
         id,
@@ -401,8 +406,8 @@ export function handleAnimalCommand(
         rotation: 0,
         planets: art.planets.map((q, i) => ({
           id: `${id}.p${i}`,
-          capacity: 1,
-          home: false,
+          capacity: q.capacity,
+          home: q.home,
           x: q.x,
           y: q.y,
           owners: g.players.map(() => 0),

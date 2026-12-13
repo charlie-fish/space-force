@@ -1,0 +1,1172 @@
+{
+  "schema": 12,
+  "engine": "2.0.0-expansion.1",
+  "content": "tribes-objectives-powers-1",
+  "config": {
+    "edition": "expansion",
+    "actionMode": "normal",
+    "homeSystems": "symmetrical",
+    "techPreset": "random",
+    "scenario": "standard",
+    "events": "full",
+    "computerPlayers": [
+      0,
+      1
+    ]
+  },
+  "seed": 3,
+  "rng": 872447861,
+  "revision": 29,
+  "round": 2,
+  "phase": "plan",
+  "turn": 1,
+  "first": 1,
+  "players": [
+    {
+      "id": 0,
+      "name": "Player 1",
+      "style": 0,
+      "reserve": 26,
+      "credits": 2,
+      "invested": 0,
+      "techs": [
+        "tech.research-lab"
+      ],
+      "used": [],
+      "investedActions": [],
+      "home": "s1_1",
+      "unplaced": 4,
+      "stalledRound": 0,
+      "freeInvestments": [],
+      "tribe": {
+        "objective": "bright",
+        "animal": "dolphins",
+        "tokens": 0,
+        "actions": []
+      },
+      "slotOwners": {}
+    },
+    {
+      "id": 1,
+      "name": "Player 2",
+      "style": 1,
+      "reserve": 24,
+      "credits": 5,
+      "invested": 0,
+      "techs": [],
+      "used": [],
+      "investedActions": [],
+      "home": "s0_0",
+      "unplaced": 4,
+      "stalledRound": 0,
+      "freeInvestments": [],
+      "tribe": {
+        "objective": "amicable",
+        "animal": "minks",
+        "tokens": 0,
+        "actions": []
+      },
+      "slotOwners": {}
+    }
+  ],
+  "systems": [
+    {
+      "id": "s0_0",
+      "template": "system.mirror",
+      "name": "Mirror 1",
+      "q": 0,
+      "r": 0,
+      "role": "home",
+      "revealed": true,
+      "rotation": 0,
+      "planets": [
+        {
+          "id": "s0_0.p0",
+          "capacity": 6,
+          "home": true,
+          "x": 0.710616,
+          "y": 0.682999,
+          "owners": [
+            0,
+            3
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_0.p1",
+          "capacity": 1,
+          "home": false,
+          "x": 0.261986,
+          "y": 0.709725,
+          "owners": [
+            0,
+            1
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_0.p2",
+          "capacity": 2,
+          "home": false,
+          "x": 0.145548,
+          "y": 0.467706,
+          "owners": [
+            0,
+            1
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_0.p3",
+          "capacity": 2,
+          "home": false,
+          "x": 0.33476,
+          "y": 0.219005,
+          "owners": [
+            0,
+            1
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_0.p4",
+          "capacity": 3,
+          "home": false,
+          "x": 0.730308,
+          "y": 0.301411,
+          "owners": [
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        }
+      ],
+      "ships": [
+        0,
+        5
+      ],
+      "tokens": [],
+      "extraHoles": 0,
+      "extraWarp": false,
+      "extraEdges": []
+    },
+    {
+      "id": "s1_1",
+      "template": "system.mirror",
+      "name": "Mirror 2",
+      "q": 1,
+      "r": 1,
+      "role": "home",
+      "revealed": true,
+      "rotation": 0,
+      "planets": [
+        {
+          "id": "s1_1.p0",
+          "capacity": 6,
+          "home": true,
+          "x": 0.710616,
+          "y": 0.682999,
+          "owners": [
+            3,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s1_1.p1",
+          "capacity": 1,
+          "home": false,
+          "x": 0.261986,
+          "y": 0.709725,
+          "owners": [
+            1,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s1_1.p2",
+          "capacity": 2,
+          "home": false,
+          "x": 0.145548,
+          "y": 0.467706,
+          "owners": [
+            1,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s1_1.p3",
+          "capacity": 2,
+          "home": false,
+          "x": 0.33476,
+          "y": 0.219005,
+          "owners": [
+            1,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s1_1.p4",
+          "capacity": 3,
+          "home": false,
+          "x": 0.730308,
+          "y": 0.301411,
+          "owners": [
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        }
+      ],
+      "ships": [
+        5,
+        0
+      ],
+      "tokens": [],
+      "extraHoles": 0,
+      "extraWarp": false,
+      "extraEdges": []
+    },
+    {
+      "id": "s1_0",
+      "template": "system.le-guin",
+      "q": 1,
+      "r": 0,
+      "role": "hidden",
+      "revealed": false,
+      "rotation": 0,
+      "planets": [
+        {
+          "id": "s1_0.p0",
+          "capacity": 2,
+          "home": false,
+          "x": 0.744782,
+          "y": 0.314148,
+          "owners": [
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s1_0.p1",
+          "capacity": 2,
+          "home": false,
+          "x": 0.815107,
+          "y": 0.651519,
+          "owners": [
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s1_0.p2",
+          "capacity": 1,
+          "home": false,
+          "x": 0.258446,
+          "y": 0.293446,
+          "owners": [
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s1_0.p3",
+          "capacity": 1,
+          "home": false,
+          "x": 0.253494,
+          "y": 0.666207,
+          "owners": [
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        }
+      ],
+      "ships": [
+        0,
+        0
+      ],
+      "tokens": [],
+      "extraHoles": 0,
+      "extraWarp": false,
+      "extraEdges": []
+    },
+    {
+      "id": "s0_1",
+      "template": "system.harrison",
+      "q": 0,
+      "r": 1,
+      "role": "hidden",
+      "revealed": false,
+      "rotation": 0,
+      "planets": [
+        {
+          "id": "s0_1.p0",
+          "capacity": 2,
+          "home": false,
+          "x": 0.685096,
+          "y": 0.261242,
+          "owners": [
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_1.p1",
+          "capacity": 2,
+          "home": false,
+          "x": 0.263143,
+          "y": 0.311272,
+          "owners": [
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_1.p2",
+          "capacity": 2,
+          "home": false,
+          "x": 0.809899,
+          "y": 0.609827,
+          "owners": [
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_1.p3",
+          "capacity": 2,
+          "home": false,
+          "x": 0.280972,
+          "y": 0.704736,
+          "owners": [
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        }
+      ],
+      "ships": [
+        0,
+        0
+      ],
+      "tokens": [],
+      "extraHoles": 0,
+      "extraWarp": false,
+      "extraEdges": []
+    },
+    {
+      "id": "dolphin-0",
+      "template": "system.dolphin",
+      "name": "Dolphin",
+      "q": 2,
+      "r": 1,
+      "role": "dolphin",
+      "revealed": true,
+      "rotation": 0,
+      "planets": [
+        {
+          "id": "dolphin-0.p0",
+          "capacity": 1,
+          "home": false,
+          "x": 0.3,
+          "y": 0.25,
+          "owners": [
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "dolphin-0.p1",
+          "capacity": 1,
+          "home": false,
+          "x": 0.77,
+          "y": 0.57,
+          "owners": [
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "dolphin-0.p2",
+          "capacity": 1,
+          "home": false,
+          "x": 0.28,
+          "y": 0.75,
+          "owners": [
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        }
+      ],
+      "ships": [
+        0,
+        0
+      ],
+      "tokens": [],
+      "extraHoles": 0,
+      "extraWarp": false,
+      "extraEdges": []
+    }
+  ],
+  "exploreBag": [
+    "credit2",
+    "blackHole",
+    "credit1",
+    "otherShips",
+    "otherShips",
+    "otherSettlement",
+    "credit2",
+    "credit2",
+    "otherSettlement",
+    "blackHole",
+    "otherSettlement",
+    "otherSettlement",
+    "credit3",
+    "otherShips",
+    "credit1",
+    "credit2"
+  ],
+  "events": [
+    "event.ceasefire",
+    "event.galactic-summit",
+    "event.gravitational-lensing",
+    "event.economic-boom",
+    "event.luddite-decree",
+    "event.recession",
+    "event.capital-injection",
+    "event.spacetime-rip"
+  ],
+  "revealedEvents": [
+    "event.communist-decree",
+    "event.vorsprung"
+  ],
+  "eventHistory": [
+    [
+      "event.communist-decree",
+      "event.vorsprung"
+    ]
+  ],
+  "initialEventCards": 10,
+  "roundLimit": 6,
+  "activeEvent": {
+    "id": "event.vorsprung",
+    "owner": 0,
+    "round": 1
+  },
+  "auction": {
+    "bids": [
+      3,
+      3
+    ],
+    "winner": 0,
+    "paid": 3
+  },
+  "eventSelections": [
+    {
+      "round": 1,
+      "candidates": [
+        "event.communist-decree",
+        "event.vorsprung"
+      ],
+      "selected": "event.vorsprung",
+      "owner": 0,
+      "bids": [
+        3,
+        3
+      ]
+    }
+  ],
+  "eventFlow": null,
+  "market": [
+    "tech.assembly-line",
+    "tech.filibuster",
+    "tech.death-sun",
+    "tech.agility",
+    "tech.banking",
+    "tech.government-incentives",
+    "tech.research-lab",
+    "tech.planet-nine",
+    "tech.strategic-stall",
+    "tech.frontier-pioneer"
+  ],
+  "finalEconomy": false,
+  "pending": null,
+  "context": null,
+  "features": {
+    "blackHole": false,
+    "warp": false,
+    "asteroid": false,
+    "planet": false
+  },
+  "disruptions": [],
+  "log": [
+    {
+      "revision": 1,
+      "round": 1,
+      "player": null,
+      "text": "Local Random game created. Full Events and sealed bidding enabled."
+    },
+    {
+      "revision": 1,
+      "round": 1,
+      "player": null,
+      "text": "Expansion: dealt one public Objective and one Power Animal to each player, without replacement."
+    },
+    {
+      "revision": 2,
+      "round": 1,
+      "player": 0,
+      "text": "Assigned Mirror 2 as home."
+    },
+    {
+      "revision": 2,
+      "round": 1,
+      "player": 1,
+      "text": "Assigned Mirror 1 as home."
+    },
+    {
+      "revision": 3,
+      "round": 1,
+      "player": 0,
+      "text": "Dolphins: added the Dolphin System with three size-1 planets and a warp."
+    },
+    {
+      "revision": 3,
+      "round": 1,
+      "player": null,
+      "text": "Tribe setup complete. Begin PLAN."
+    },
+    {
+      "revision": 4,
+      "round": 1,
+      "player": 0,
+      "text": "Placed an action chip in Mirror 2."
+    },
+    {
+      "revision": 5,
+      "round": 1,
+      "player": 1,
+      "text": "Placed an action chip in Mirror 1."
+    },
+    {
+      "revision": 6,
+      "round": 1,
+      "player": 0,
+      "text": "Placed an action chip in Mirror 2."
+    },
+    {
+      "revision": 7,
+      "round": 1,
+      "player": 1,
+      "text": "Placed an action chip in Mirror 1."
+    },
+    {
+      "revision": 8,
+      "round": 1,
+      "player": 0,
+      "text": "Placed an action chip in Unexplored system."
+    },
+    {
+      "revision": 9,
+      "round": 1,
+      "player": 1,
+      "text": "Placed an action chip in Unexplored system."
+    },
+    {
+      "revision": 10,
+      "round": 1,
+      "player": 0,
+      "text": "Placed an action chip in Dolphin."
+    },
+    {
+      "revision": 11,
+      "round": 1,
+      "player": 1,
+      "text": "Placed an action chip in Unexplored system."
+    },
+    {
+      "revision": 12,
+      "round": 1,
+      "player": 0,
+      "text": "Placed 1 Settlement on a planet in Mirror 2."
+    },
+    {
+      "revision": 12,
+      "round": 1,
+      "player": 0,
+      "text": "Placed 1 Settlement on a planet in Mirror 2."
+    },
+    {
+      "revision": 12,
+      "round": 1,
+      "player": 0,
+      "text": "Placed 1 Settlement on a planet in Mirror 2."
+    },
+    {
+      "revision": 13,
+      "round": 1,
+      "player": 1,
+      "text": "Placed 1 Settlement on a planet in Mirror 1."
+    },
+    {
+      "revision": 13,
+      "round": 1,
+      "player": 1,
+      "text": "Placed 1 Settlement on a planet in Mirror 1."
+    },
+    {
+      "revision": 13,
+      "round": 1,
+      "player": 1,
+      "text": "Placed 1 Settlement on a planet in Mirror 1."
+    },
+    {
+      "revision": 14,
+      "round": 1,
+      "player": 0,
+      "text": "Produced 5 Credits and 0 Ships in Mirror 2."
+    },
+    {
+      "revision": 15,
+      "round": 1,
+      "player": 1,
+      "text": "Produced 5 Credits and 0 Ships in Mirror 1."
+    },
+    {
+      "revision": 16,
+      "round": 1,
+      "player": 0,
+      "text": "Invested 1 Reserve rocket for MOVE."
+    },
+    {
+      "revision": 17,
+      "round": 1,
+      "player": 1,
+      "text": "Invested 1 Reserve rocket for MOVE."
+    },
+    {
+      "revision": 18,
+      "round": 1,
+      "player": 0,
+      "text": "Invested 1 Reserve rocket for ATTACK."
+    },
+    {
+      "revision": 19,
+      "round": 1,
+      "player": 1,
+      "text": "Invested 1 Reserve rocket for ATTACK."
+    },
+    {
+      "revision": 20,
+      "round": 1,
+      "player": 0,
+      "text": "Allocated 0 Credits and 2 Ships."
+    },
+    {
+      "revision": 21,
+      "round": 1,
+      "player": 1,
+      "text": "Allocated 0 Credits and 2 Ships."
+    },
+    {
+      "revision": 21,
+      "round": 1,
+      "player": null,
+      "text": "Two Events revealed. Enter sealed bids in player order; only the winner pays. Zero bids are allowed."
+    },
+    {
+      "revision": 22,
+      "round": 1,
+      "player": 0,
+      "text": "Sealed bid committed."
+    },
+    {
+      "revision": 23,
+      "round": 1,
+      "player": 1,
+      "text": "Sealed bid committed."
+    },
+    {
+      "revision": 23,
+      "round": 1,
+      "player": null,
+      "text": "Bids revealed: Player 1 3 \u00b7 Player 2 3. Player 1 wins and returns 3 Credits to Reserve."
+    },
+    {
+      "revision": 24,
+      "round": 1,
+      "player": 0,
+      "text": "Selected Vorsprung. Discarded Communist Decree."
+    },
+    {
+      "revision": 25,
+      "round": 1,
+      "player": 0,
+      "text": "Bought Research Lab for 0 Credits."
+    },
+    {
+      "revision": 26,
+      "round": 1,
+      "player": 0,
+      "text": "Passed the Tech purchase."
+    },
+    {
+      "revision": 27,
+      "round": 1,
+      "player": 1,
+      "text": "Passed the Tech purchase."
+    },
+    {
+      "revision": 28,
+      "round": 1,
+      "player": 0,
+      "text": "Allocated 0 Credits and 3 Ships."
+    },
+    {
+      "revision": 29,
+      "round": 1,
+      "player": 1,
+      "text": "Allocated 0 Credits and 3 Ships."
+    },
+    {
+      "revision": 29,
+      "round": 1,
+      "player": null,
+      "text": "Passed first player to Player 2."
+    },
+    {
+      "revision": 29,
+      "round": 2,
+      "player": null,
+      "text": "Round 2: plan four action tokens each."
+    }
+  ],
+  "commands": [
+    {
+      "actor": 0,
+      "command": {
+        "type": "acknowledge"
+      }
+    },
+    {
+      "actor": 1,
+      "command": {
+        "type": "acknowledge"
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "animal",
+        "q": 2,
+        "r": 1
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "plan",
+        "system": "s1_1"
+      }
+    },
+    {
+      "actor": 1,
+      "command": {
+        "type": "plan",
+        "system": "s0_0"
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "plan",
+        "system": "s1_1"
+      }
+    },
+    {
+      "actor": 1,
+      "command": {
+        "type": "plan",
+        "system": "s0_0"
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "plan",
+        "system": "s1_0"
+      }
+    },
+    {
+      "actor": 1,
+      "command": {
+        "type": "plan",
+        "system": "s0_1"
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "plan",
+        "system": "dolphin-0"
+      }
+    },
+    {
+      "actor": 1,
+      "command": {
+        "type": "plan",
+        "system": "s1_0"
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "resolve",
+        "system": "s1_1",
+        "action": "settle",
+        "bank": true,
+        "settlements": {
+          "s1_1.p1": 1,
+          "s1_1.p2": 1,
+          "s1_1.p3": 1
+        }
+      }
+    },
+    {
+      "actor": 1,
+      "command": {
+        "type": "resolve",
+        "system": "s0_0",
+        "action": "settle",
+        "bank": true,
+        "settlements": {
+          "s0_0.p1": 1,
+          "s0_0.p2": 1,
+          "s0_0.p3": 1
+        }
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "resolve",
+        "system": "s1_1",
+        "action": "produce",
+        "bank": true,
+        "credits": 5
+      }
+    },
+    {
+      "actor": 1,
+      "command": {
+        "type": "resolve",
+        "system": "s0_0",
+        "action": "produce",
+        "bank": true,
+        "credits": 5
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "resolve",
+        "system": "dolphin-0",
+        "action": "move",
+        "bank": true,
+        "sources": {},
+        "invest": true
+      }
+    },
+    {
+      "actor": 1,
+      "command": {
+        "type": "resolve",
+        "system": "s1_0",
+        "action": "move",
+        "bank": true,
+        "sources": {},
+        "invest": true
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "resolve",
+        "system": "s1_0",
+        "action": "attack",
+        "bank": true,
+        "attack": {
+          "sacrifice": 0,
+          "ships": {},
+          "settlements": {}
+        },
+        "invest": true
+      }
+    },
+    {
+      "actor": 1,
+      "command": {
+        "type": "resolve",
+        "system": "s0_1",
+        "action": "attack",
+        "bank": true,
+        "attack": {
+          "sacrifice": 0,
+          "ships": {},
+          "settlements": {}
+        },
+        "invest": true
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "allocate",
+        "credits": 0,
+        "ships": {
+          "s1_1": 2
+        }
+      }
+    },
+    {
+      "actor": 1,
+      "command": {
+        "type": "allocate",
+        "credits": 0,
+        "ships": {
+          "s0_0": 2
+        }
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "bid",
+        "amount": 3
+      }
+    },
+    {
+      "actor": 1,
+      "command": {
+        "type": "bid",
+        "amount": 3
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "selectEvent",
+        "event": "event.vorsprung"
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "eventChoice",
+        "tech": "tech.research-lab"
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "buy",
+        "tech": null
+      }
+    },
+    {
+      "actor": 1,
+      "command": {
+        "type": "buy",
+        "tech": null
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "allocate",
+        "credits": 0,
+        "ships": {
+          "s1_1": 3
+        }
+      }
+    },
+    {
+      "actor": 1,
+      "command": {
+        "type": "allocate",
+        "credits": 0,
+        "ships": {
+          "s0_0": 3
+        }
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "player": 0,
+      "revision": 0
+    },
+    {
+      "player": 1,
+      "revision": 1
+    },
+    {
+      "player": 0,
+      "revision": 2
+    },
+    {
+      "player": 0,
+      "revision": 3
+    },
+    {
+      "player": 1,
+      "revision": 4
+    },
+    {
+      "player": 0,
+      "revision": 5
+    },
+    {
+      "player": 1,
+      "revision": 6
+    },
+    {
+      "player": 0,
+      "revision": 7
+    },
+    {
+      "player": 1,
+      "revision": 8
+    },
+    {
+      "player": 0,
+      "revision": 9
+    },
+    {
+      "player": 1,
+      "revision": 10
+    },
+    {
+      "player": 0,
+      "revision": 11
+    },
+    {
+      "player": 1,
+      "revision": 12
+    },
+    {
+      "player": 0,
+      "revision": 13
+    },
+    {
+      "player": 1,
+      "revision": 14
+    },
+    {
+      "player": 0,
+      "revision": 15
+    },
+    {
+      "player": 1,
+      "revision": 16
+    },
+    {
+      "player": 0,
+      "revision": 17
+    },
+    {
+      "player": 1,
+      "revision": 18
+    },
+    {
+      "player": 0,
+      "revision": 19
+    },
+    {
+      "player": 1,
+      "revision": 20
+    },
+    {
+      "player": 0,
+      "revision": 21
+    },
+    {
+      "player": 1,
+      "revision": 22
+    },
+    {
+      "player": 0,
+      "revision": 23
+    },
+    {
+      "player": 0,
+      "revision": 24
+    },
+    {
+      "player": 0,
+      "revision": 25
+    },
+    {
+      "player": 1,
+      "revision": 26
+    },
+    {
+      "player": 0,
+      "revision": 27
+    },
+    {
+      "player": 1,
+      "revision": 28
+    },
+    {
+      "player": 1,
+      "revision": 29
+    }
+  ],
+  "scores": [],
+  "winners": [],
+  "endgameQueue": [],
+  "legacyRulesUntil": 0,
+  "reserveRecoveryFrom": 0,
+  "confirmedTechRulesFrom": 0,
+  "activeReserveChecksFrom": 0,
+  "expansion": {
+    "stage": "ready",
+    "queue": [],
+    "returns": []
+  }
+}

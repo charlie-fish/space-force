@@ -410,6 +410,8 @@ export interface Simultaneous {
 export interface GameConfig {
   /** Missing retains the frozen base-game setup and random sequence. */
   edition?: "base" | "expansion";
+  /** New artwork geometry; absence in saved records preserves the original Dolphin map. */
+  dolphinArtwork?: "current";
   /** Optional seat controllers; absent on existing, entirely human games. */
   computerPlayers?: number[];
   /** Absent keeps the original strategy-3 controller for existing computer games. */
