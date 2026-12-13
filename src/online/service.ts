@@ -11,7 +11,11 @@ import {
   revealsHiddenInformation,
 } from "../intent.js";
 import type { Command, Game } from "../types.js";
-import { computerStrategy, computerActor, computerMove } from "../computer.js";
+import {
+  computerStrategy,
+  computerActor,
+  computerMove,
+} from "../computer-expansion.js";
 import {
   actionView,
   attackWaitingFor,
@@ -139,7 +143,12 @@ function settings(value: unknown): RoomSettings {
     Number.isInteger(v.graceHours) && v.graceHours! >= 1 && v.graceHours! <= 72,
     "Grace periods must be 1–72 hours.",
   );
+  requireApi(
+    v.edition === undefined || ["base", "expansion"].includes(v.edition),
+    "Choose Base game or Expansion.",
+  );
   return {
+    ...(v.edition === "expansion" ? { edition: v.edition } : {}),
     ...(v.computers ? { computers: v.computers } : {}),
     ...(v.computers && v.computerDifficulties
       ? { computerDifficulties: v.computerDifficulties.slice() }
@@ -221,6 +230,10 @@ function optionalForfeit(g: Game): Command | null {
   const p = g.pending;
   if (!p) return null;
   if (p.kind === "ack") return { type: "acknowledge" };
+  if (p.kind === "sparkly")
+    return { type: "sparkly", placements: { ...g.players[p.owner].sparkly } };
+  if (p.kind === "animal" && ["reward", "action", "event"].includes(p.stage))
+    return { type: "animal", skip: true };
   if (p.kind === "reserve") return { type: "finishReserve" };
   if (p.kind === "rapid") return { type: "rapid", skip: true };
   if (p.kind === "feature" && p.optional)
@@ -673,6 +686,9 @@ export class OnlineService {
                 canDeclareDependency: false,
                 chooseAction:
                   owner !== undefined && Boolean(s.frames[owner]?.chooseAction),
+                ...(owner !== undefined && s.frames[owner]?.choosePower
+                  ? { choosePower: true }
+                  : {}),
                 attackWaitingFor:
                   self === null ? [] : attackWaitingFor(game, self),
               };
@@ -979,6 +995,7 @@ export class OnlineService {
           actionMode:
             requested?.actionMode ?? room.settings.actionMode ?? "normal",
           homeSystems: requested?.homeSystems ?? room.settings.homeSystems,
+          edition: requested?.edition ?? room.settings.edition,
         });
         requireApi(
           next.capacity >=

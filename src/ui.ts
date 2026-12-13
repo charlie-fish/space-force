@@ -1,9 +1,25 @@
+import {
+  tribesPanel,
+  tribeIntro,
+  animalPanel,
+  animalActionControls,
+} from "./tribes-ui.js";
+import type { ExpansionDraft } from "./tribes-ui.js";
+import {
+  expanded,
+  ordinaryShips,
+  sparklyAt,
+  rocketSupply,
+  hasAnimal,
+} from "./tribes.js";
+import { legalHomeSystems, reinforcementSystems } from "./expansion-engine.js";
 import { computerLabel } from "./computer-labels.js";
 import { CommunityControls } from "./community-controls.js";
 import {
   EVENT_BATCHES,
   ONE_OFF_EVENTS,
   earthFirstOverridesDisruptor,
+  eventApplies,
 } from "./events.js";
 import {
   ACTION_LABELS,
@@ -69,7 +85,11 @@ import { restoreGame } from "./persistence.js";
 import { RELEASE_VERSION } from "./version.js";
 import { escape } from "./html.js";
 import { DisclosureState } from "./disclosure.js";
-import { computerActor, computerMove, isComputer } from "./computer.js";
+import {
+  computerActor,
+  computerMove,
+  isComputer,
+} from "./computer-expansion.js";
 import { PUBLIC_PRESETS } from "./online/protocol.js";
 import type { OnlineSnapshot, CommandReply } from "./online/protocol.js";
 import { renderGame } from "./online/client.js";
@@ -110,7 +130,7 @@ interface BoardGesture {
 type View = "board" | "techs" | "event" | "actions" | "player_aid";
 const defaultDecisionView = (g: Game): View =>
   !g.pending && g.phase === "tech" ? "techs" : "board";
-interface Draft {
+interface Draft extends ExpansionDraft {
   action: Action | null;
   slot?: Action;
   eventAmount?: number;
@@ -337,6 +357,9 @@ export function mountApp(
   let count = 2;
   let techPreset: GameConfig["techPreset"] = "random";
   let eventMode: NonNullable<GameConfig["events"]> = "full";
+  let edition: "base" | "expansion" = "base";
+  let actionMode: "normal" | "simultaneous" = "normal";
+  let tribesOpen = false;
   let homeSystems: NonNullable<GameConfig["homeSystems"]> = "normal";
   let privateBidder: number | null = null;
   let bidAmount = 0;
@@ -628,7 +651,7 @@ export function mountApp(
       ].includes(game.pending.kind)
     ) {
       view = "board";
-      if ("system" in game.pending) selected = game.pending.system;
+      if ("system" in game.pending) selected = game.pending.system ?? null;
     } else if (game.phase === "tech") view = "techs";
     else if (game.phase === "event") view = "event";
     else if (game.phase === "reinforce" || game.phase === "pass")
@@ -848,6 +871,8 @@ export function mountApp(
     reserveWarningOpen = true;
     game = createGame(count, seedFrom(mapCode || String(Date.now())), names, {
       techPreset,
+      ...(edition === "expansion" ? { edition } : {}),
+      ...(actionMode === "simultaneous" ? { actionMode } : {}),
       ...(homeSystems === "symmetrical" ? { homeSystems } : {}),
       scenario: "standard",
       events: eventMode,
@@ -894,7 +919,7 @@ export function mountApp(
       if (loaded.pending?.kind === "orient")
         orientation = loaded.pending.rotations[0];
       if (loaded.pending && "system" in loaded.pending)
-        selected = loaded.pending.system;
+        selected = loaded.pending.system ?? null;
       if (loaded.pending?.kind === "action") {
         draft.action = loaded.pending.action;
         draft.invest = forcedInvestment(loaded, loaded.pending.action);
@@ -929,7 +954,7 @@ export function mountApp(
     extra = "",
   ) {
     const text = attrs(label.replace(/<[^>]*>/g, ""));
-    return `<label class="quantity-row"><span>${label}</span><span class="quantity-stepper">${button("−", "step-number", `data-delta="-1" aria-label="Decrease ${text}"`, value <= 0)}<input inputmode="numeric" type="number" min="0" max="${Math.max(0, max)}" value="${Math.max(0, value)}" data-number="${field}" ${extra} aria-label="${text}"/>${button("+", "step-number", `data-delta="1" aria-label="Increase ${text}"`, value >= max)}</span></label>`;
+    return `<label class="quantity-row"><span>${label}</span><span class="quantity-stepper">${button("−", "step-number", `data-delta="-1" aria-label="Decrease ${text}"`, value <= 0 || extra.includes("readonly"))}<input inputmode="numeric" type="number" min="0" max="${Math.max(0, max)}" value="${Math.max(0, value)}" data-number="${field}" ${extra} aria-label="${text}"/>${button("+", "step-number", `data-delta="1" aria-label="Increase ${text}"`, value >= max || extra.includes("readonly"))}</span></label>`;
   }
   function phaseLabel(g: Game) {
     return {
@@ -982,6 +1007,10 @@ export function mountApp(
         : `Waiting for ${remote.snapshot.room.members.find((m) => m.id === remote.snapshot.clocks[0]?.memberId)?.name ?? player(g).name}. You can inspect the game while waiting.`;
     }
     const pending = g.pending;
+    if (pending?.kind === "animal")
+      return `${pending.animal[0].toUpperCase() + pending.animal.slice(1)}: choose how to use your Power Animal.`;
+    if (pending?.kind === "sparkly")
+      return "Tortoises: choose which of your rockets are sparkly blue.";
     if (pending?.kind === "bid")
       return remote
         ? "Enter your private sealed bid. Only the winner pays and selects the Event."
@@ -1067,7 +1096,7 @@ export function mountApp(
     return `<aside class="guide" aria-label="Learn as you play"><div><span class="eyebrow">Learn as you play</span><p>${escape(g.pending ? instruction(g) : tips[g.phase])}</p></div>${button("Hide guide", "guide-off", "", false, "quiet")}</aside>`;
   }
   function landing() {
-    return `<main class="landing"><div class="landing-art"><img src="${ART.cover.image}" width="562" height="768" alt="Space Force cover: rocket fleets above a ringed planet"/><span class="cover-credit">A game by Charlie Fish</span></div><section class="landing-copy"><div class="eyebrow">Local pass-and-play · ${RELEASE_VERSION}</div><h1>Claim your<br/><span>corner of space.</span></h1><p class="lead">Plan your moves. Explore new systems. Settle the galaxy.</p><form id="setup-form"><fieldset><legend>How many players?</legend><div class="player-counts">${Array.from({ length: 6 }, (_, i) => button(String(i + 2), "count", `data-count="${i + 2}" aria-pressed="${count === i + 2}"`, false, count === i + 2 ? "selected" : "")).join("")}</div></fieldset><fieldset class="setup-options"><legend>Game options</legend><label>Home systems <select data-setting="home-systems">${Object.entries(
+    return `<main class="landing"><div class="landing-art"><img src="${ART.cover.image}" width="562" height="768" alt="Space Force cover: rocket fleets above a ringed planet"/><span class="cover-credit">A game by Charlie Fish</span></div><section class="landing-copy"><div class="eyebrow">Local pass-and-play · ${RELEASE_VERSION}</div><h1>Claim your<br/><span>corner of space.</span></h1><p class="lead">Plan your moves. Explore new systems. Settle the galaxy.</p><form id="setup-form"><fieldset><legend>How many players?</legend><div class="player-counts">${Array.from({ length: 6 }, (_, i) => button(String(i + 2), "count", `data-count="${i + 2}" aria-pressed="${count === i + 2}"`, false, count === i + 2 ? "selected" : "")).join("")}</div></fieldset><fieldset class="setup-options"><legend>Game options</legend><label>Edition <select data-setting="edition"><option value="base" ${edition === "base" ? "selected" : ""}>Base game</option><option value="expansion" ${edition === "expansion" ? "selected" : ""}>Expansion (variable player powers)</option></select></label><label>Action turns <select data-setting="action-mode"><option value="normal" ${actionMode === "normal" ? "selected" : ""}>Normal turns</option><option value="simultaneous" ${actionMode === "simultaneous" ? "selected" : ""}>Simultaneous actions</option></select></label><label>Home systems <select data-setting="home-systems">${Object.entries(
       HOME_SYSTEM_LABELS,
     )
       .map(
@@ -1094,8 +1123,9 @@ export function mountApp(
     size: number,
     angle = 0,
     ghost = false,
+    sparkly = false,
   ) {
-    return `<g class="${ghost ? "settlement-draft" : "settlement-piece"}" transform="translate(${x} ${y}) rotate(${angle}) scale(${size / 40})" ${ghost ? 'opacity=".48"' : ""}><path d="${SHAPES[id]}" fill="${STYLES[id].color}" fill-rule="evenodd" stroke="${id === 5 ? "#352d42" : "#f4ebd3"}" stroke-width="2"/></g>`;
+    return `<g class="${ghost ? "settlement-draft" : "settlement-piece"}" transform="translate(${x} ${y}) rotate(${angle}) scale(${size / 40})" ${ghost ? 'opacity=".48"' : ""}><path d="${SHAPES[id]}" fill="${sparkly ? "#50caff" : STYLES[id].color}" fill-rule="evenodd" stroke="${id === 5 ? "#352d42" : "#f4ebd3"}" stroke-width="2"/>${sparkly ? '<path d="M0 -8V8M-6 0H6M-4 -5L4 5M-4 5L4 -5" stroke="#fff" stroke-width="2"/>' : ""}</g>`;
   }
   function slotsFor(s: System, index: number, count: number) {
     const p = s.planets[index],
@@ -1143,7 +1173,7 @@ export function mountApp(
         .map((n, id) => (n ? `${player(game!, id).name}: ${n}` : ""))
         .filter(Boolean)
         .join(", ")}`,
-    )}" viewBox="${(p.x - rx) * 400} ${(p.y - ry) * 462} ${rx * 800} ${ry * 924}">${image}${owners.map((id, j) => glyph(id, slots[j].x * 400, slots[j].y * 462, 27)).join("")}</svg>`;
+    )}" viewBox="${(p.x - rx) * 400} ${(p.y - ry) * 462} ${rx * 800} ${ry * 924}">${image}${owners.map((id, j) => glyph(id, slots[j].x * 400, slots[j].y * 462, 27, 0, false, owners.slice(0, j + 1).filter((owner) => owner === id).length <= sparklyAt(player(game!, id), `settlements:${p.id}`))).join("")}</svg>`;
   }
   function systemLayers(
     g: Game,
@@ -1197,7 +1227,20 @@ export function mountApp(
               .map((id, j) => {
                 const slot = slots[j] ?? { x: p.x, y: p.y },
                   point = rotatePoint(slot.x, slot.y, rotation);
-                return glyph(id, point.x, point.y, 24, 0, j >= occupied.length);
+                const ownerIndex = occupied
+                  .slice(0, j + 1)
+                  .filter((owner) => owner === id).length;
+                return glyph(
+                  id,
+                  point.x,
+                  point.y,
+                  24,
+                  0,
+                  j >= occupied.length,
+                  j < occupied.length &&
+                    ownerIndex <=
+                      sparklyAt(player(g, id), `settlements:${p.id}`),
+                );
               })
               .join("");
             return `<g ${miniature ? `data-preview-planet="${p.id}"` : `data-system="${s.id}" data-planet="${p.id}"`}><title>${p.home ? "Home planet" : `Planet ${i + 1}`}: ${occupied.length}/${p.capacity} Settlements${p.explore ? (p.exploreFaceUp ? `, Explore token: ${exploreLabel(p.explore)}` : ", hidden Explore token") : ""}</title>${i >= art.planets.length ? `<image href="${ART.features.planet.image}" x="${center.x - 16}" y="${center.y - 16}" width="32" height="32" transform="rotate(${rotation * 60} ${center.x} ${center.y})"/>` : ""}<circle cx="${center.x}" cy="${center.y}" r="${size + 2}" fill="transparent" stroke="${!miniature && selectedPlanet === p.id ? "#fff2c2" : "transparent"}" stroke-width="2"/>${colonies}${p.explore ? `<g class="explore-token"><circle cx="${center.x - size * 0.72}" cy="${center.y - size * 0.72}" r="7" fill="#d7bf78" stroke="#332a35"/>${p.exploreFaceUp && p.explore === "blackHole" ? `<image class="revealed-explore-hole" href="${ART.features.blackHole.image}" x="${center.x - size * 0.72 - 7}" y="${center.y - size * 0.72 - 7}" width="14" height="14"/>` : `<text x="${center.x - size * 0.72}" y="${center.y - size * 0.72 + 3}" class="explore-label">${p.exploreFaceUp ? exploreSymbol(p.explore!) : "?"}</text>`}</g>` : ""}</g>`;
@@ -1209,7 +1252,7 @@ export function mountApp(
         if (!n) return "";
         const pos = positions[id],
           point = rotatePoint(pos.x, pos.y, rotation);
-        return `<g class="fleet-badge" data-fleet-player="${id}" data-center-x="${point.x}" data-center-y="${point.y}" data-x="${pos.x}" data-y="${pos.y}" aria-label="${attrs(player(g, id).name)}: ${n} Ships"><rect x="${point.x - 16}" y="${point.y - 10}" width="33" height="20" rx="6" fill="#211d32" fill-opacity=".92"/>${glyph(id, point.x - 5, point.y, 16, 90)}<text x="${point.x + 9}" y="${point.y + 4}" class="fleet-label">${n}</text></g>`;
+        return `<g class="fleet-badge" data-fleet-player="${id}" data-center-x="${point.x}" data-center-y="${point.y}" data-x="${pos.x}" data-y="${pos.y}" aria-label="${attrs(player(g, id).name)}: ${n} Ships"><rect x="${point.x - 16}" y="${point.y - 10}" width="33" height="20" rx="6" fill="#211d32" fill-opacity=".92"/>${glyph(id, point.x - 5, point.y, 16, 90)}<text x="${point.x + 9}" y="${point.y + 4}" class="fleet-label">${n}</text>${sparklyAt(player(g, id), `ships:${s.id}`) ? `<text x="${point.x}" y="${point.y + 20}" class="sparkly-fleet" fill="#50caff">✦${sparklyAt(player(g, id), `ships:${s.id}`)}</text>` : ""}</g>`;
       })
       .join("");
     const radius = s.revealed ? Math.min(28, art.sun.radiusX * W) : 25;
@@ -1593,7 +1636,7 @@ export function mountApp(
         g,
         totals.ships + (kind === "ships" ? n - value : 0),
         totals.settlements + (kind === "settlements" ? n - value : 0),
-      ) > s.ships[g.turn]
+      ) > ordinaryShips(g, g.turn, s.id)
     )
       n--;
     return n;
@@ -1646,10 +1689,13 @@ export function mountApp(
       return !s.planets.some((p) => p.owners[g.turn] > 0);
     if (action === "attack")
       return (
-        (s.ships[g.turn] === 0 && !hasTech(g, g.turn, "cloaking")) ||
+        (ordinaryShips(g, g.turn, s.id) === 0 &&
+          !hasTech(g, g.turn, "cloaking")) ||
         !(
           s.ships.some(
-            (n, id) => attackTargetAllowed(g, g.turn, id, "ships") && n > 0,
+            (_n, id) =>
+              attackTargetAllowed(g, g.turn, id, "ships") &&
+              ordinaryShips(g, id, s.id) > 0,
           ) ||
           s.planets.some(
             (p) =>
@@ -1811,7 +1857,7 @@ export function mountApp(
     } else if (effect.kind === "reinforce") {
       const allocations = recoveryAllocations(g, pending);
       quantity = sumOwners(Object.values(allocations));
-      controls = availableSystems(g, pending.owner)
+      controls = reinforcementSystems(g, pending.owner)
         .map((s) =>
           numberControl(
             `Additional Ships in ${escape(nameOf(s))}`,
@@ -1870,14 +1916,9 @@ export function mountApp(
     if (explicit) return explicit;
     const best = targets
       .filter((t) => Number(CARD_MAP[t.tech].cost) <= player(g).credits)
-      .reduce<(typeof targets)[number] | undefined>(
-        (best, t) =>
-          !best ||
-          Number(CARD_MAP[t.tech].cost) > Number(CARD_MAP[best.tech].cost)
-            ? t
-            : best,
-        undefined,
-      );
+      .reduce<
+        (typeof targets)[number] | undefined
+      >((best, t) => (!best || Number(CARD_MAP[t.tech].cost) > Number(CARD_MAP[best.tech].cost) ? t : best), undefined);
     return best &&
       !purchaseReason(
         g,
@@ -1984,7 +2025,7 @@ export function mountApp(
       return `<p class="action-event-reminder">${shared.length ? `El Mayarah: your ${shared.length} shared planet${shared.length === 1 ? "" : "s"} produce${shared.length === 1 ? "s" : ""} double (2 rockets per planet, or 4 when full), adding ${bonus} production here. Output remains limited by Reserve.` : "El Mayarah: you have no shared planets in this system, so it adds no production here."}</p>`;
     }
     if (draft.action !== "attack") return "";
-    let text = eventIs(g, "black-cloud")
+    let text = eventApplies(g, "black-cloud", g.turn)
       ? "Black Cloud: Ships cannot be targeted. Only opposing Settlements may be attacked."
       : "";
     if (eventIs(g, "alliance")) {
@@ -1999,7 +2040,7 @@ export function mountApp(
     return text ? `<p class="action-event-reminder">${escape(text)}</p>` : "";
   }
   function attackEmptyState(g: Game, kind: "ships" | "settlements") {
-    if (kind === "ships" && eventIs(g, "black-cloud"))
+    if (kind === "ships" && eventApplies(g, "black-cloud", g.turn))
       return "Black Cloud prevents targeting Ships.";
     if (eventIs(g, "alliance") && g.activeEvent!.ally === g.turn)
       return `Alliance protects ${escape(player(g, g.activeEvent!.owner).name)}'s ${kind === "ships" ? "Ships" : "Settlements"}. No other eligible targets are available.`;
@@ -2008,7 +2049,7 @@ export function mountApp(
       : "No opposing Settlements.";
   }
   function investmentChoice(g: Game) {
-    return `<label class="check-row invest-choice"><input type="checkbox" data-check="invest" ${draft.invest ? "checked" : ""} ${draft.action && forcedInvestment(g, draft.action) ? "disabled" : ""}/><strong>Invest instead of acting</strong>${draft.invest && eventIs(g, "economic-boom") ? '<span class="investment-event-reminder">Economic Boom: Invest two rockets instead of one (subject to Reserve).</span>' : ""}</label>`;
+    return `<label class="check-row invest-choice"><input type="checkbox" data-check="invest" ${draft.invest ? "checked" : ""} ${draft.action && forcedInvestment(g, draft.action) ? "disabled" : ""}/><strong>Invest instead of acting</strong>${draft.invest && eventApplies(g, "economic-boom", g.turn) ? '<span class="investment-event-reminder">Economic Boom: Invest two rockets instead of one (subject to Reserve).</span>' : ""}</label>`;
   }
 
   function actionForm(g: Game, s: System) {
@@ -2036,7 +2077,7 @@ export function mountApp(
     if (draft.action === "attack") {
       const totals = attackTotals(),
         used = attackCost(g, totals.ships, totals.settlements);
-      return `<div class="attack-controls"><p>${hasTech(g, g.turn, "death-sun") ? `Each sacrificed Ship removes up to ${shipDamage(g, true)} opposing Ships <strong>or</strong> 2 opposing Settlements. A sacrifice cannot mix the two target types.` : `Each sacrificed Ship removes up to ${shipDamage(g)} opposing Ships <strong>or</strong> one Settlement.`} All casualties become Credits.</p>${numberControl(`Your Ships to sacrifice (out of ${s.ships[g.turn]})`, "sacrifice", draft.sacrifice, s.ships[g.turn])}<p class="attack-budget">${draft.sacrifice} / ${used} sacrifices needed by these targets.</p><div class="attack-columns"><div><h4>Opposing Ships</h4>${
+      return `<div class="attack-controls"><p>${hasTech(g, g.turn, "death-sun") ? `Each sacrificed Ship removes up to ${shipDamage(g, true)} opposing Ships <strong>or</strong> 2 opposing Settlements. A sacrifice cannot mix the two target types.` : `Each sacrificed Ship removes up to ${shipDamage(g)} opposing Ships <strong>or</strong> one Settlement.`} All casualties become Credits.</p>${numberControl(`Your Ships to sacrifice (out of ${ordinaryShips(g, g.turn, s.id)}${expanded(g) ? " ordinary Ships" : ""})`, "sacrifice", draft.sacrifice, ordinaryShips(g, g.turn, s.id))}<p class="attack-budget">${draft.sacrifice} / ${used} sacrifices needed by these targets.</p><div class="attack-columns"><div><h4>Opposing Ships</h4>${
         g.players
           .filter(
             (other) =>
@@ -2049,7 +2090,13 @@ export function mountApp(
               `${rocket(other.style)} ${escape(other.name)}`,
               "target-ships",
               value,
-              attackLimit(g, s, "ships", s.ships[other.id], value),
+              attackLimit(
+                g,
+                s,
+                "ships",
+                ordinaryShips(g, other.id, s.id),
+                value,
+              ),
               `data-id="${other.id}"`,
             );
           })
@@ -2085,7 +2132,8 @@ export function mountApp(
                               g,
                               s,
                               "settlements",
-                              planet.owners[other.id],
+                              planet.owners[other.id] -
+                                sparklyAt(other, `settlements:${planet.id}`),
                               value,
                             ),
                         `data-id="${other.id}" data-planet="${planet.id}"`,
@@ -2119,6 +2167,10 @@ export function mountApp(
       : "";
   }
   function inspector(g: Game) {
+    const animal = animalPanel(g, draft, (s, i) =>
+      i === undefined ? systemIllustration(g, s) : planetIllustration(s, i),
+    );
+    if (animal !== null) return animal;
     const simultaneous = simultaneousPanel(g);
     if (simultaneous !== null) return simultaneous;
     if (remote && !remote.snapshot.canAct) return observerInspector(g);
@@ -2242,7 +2294,8 @@ export function mountApp(
         "",
         !s.revealed ||
           !s.planets.some((p) => p.home) ||
-          g.players.some((p) => p.home === s.id),
+          g.players.some((p) => p.home === s.id) ||
+          (expanded(g) && !legalHomeSystems(g).some((t) => t.id === s.id)),
         "primary",
       );
     else if (g.phase === "plan")
@@ -2272,10 +2325,19 @@ export function mountApp(
   }
 
   function selectableStacks(g: Game) {
-    const sim = remote?.snapshot.simultaneous;
+    const sim = remote?.snapshot.simultaneous ?? g.simultaneous;
     return sim && sim.stage !== "choose" ? [] : eligibleTokens(g);
   }
   function initializeSimultaneousDraft(g: Game) {
+    if (!remote && g.simultaneous?.stage === "resolve" && !g.pending) {
+      const choice = g.simultaneous.choices[g.turn];
+      selected = choice.system;
+      draft.action = choice.action;
+      draft.slot = choice.slot;
+      draft.power = choice.power;
+      draft.invest = defaultInvest(g, system(g, choice.system), choice.action);
+      return;
+    }
     const sim = remote?.snapshot.simultaneous,
       choice = sim?.choices[g.turn];
     if (
@@ -2291,9 +2353,57 @@ export function mountApp(
     }
   }
   function rootActionControls(g: Game, s: System) {
-    return `${actionEventReminders(g, s)}${techEffectPreview(g)}${actionForm(g, s)}${!draft.invest && hasTech(g, g.turn, "banking") && g.phase === "actions" ? `<label class="check-row"><input type="checkbox" data-check="bank" ${draft.bank ? "checked" : ""}/>Banking: also Invest if Reserve allows</label>` : ""}${investmentChoice(g)}<div class="commit-row">${button("Commit action", "commit-action", "", false, "primary")}</div><small>Change your selection freely before Commit. Hidden reveals and committed moves stay locked.</small>`;
+    return `${!g.pending ? animalActionControls(g, draft, s.id) : ""}${actionEventReminders(g, draft.power?.system ? system(g, draft.power.system) : s)}${techEffectPreview(g)}${actionForm(g, draft.power?.system ? system(g, draft.power.system) : s)}${!draft.invest && hasTech(g, g.turn, "banking") && g.phase === "actions" ? `<label class="check-row"><input type="checkbox" data-check="bank" ${draft.bank ? "checked" : ""}/>Banking: also Invest if Reserve allows</label>` : ""}${investmentChoice(g)}<div class="commit-row">${button("Commit action", "commit-action", "", false, "primary")}</div><small>Change your selection freely before Commit. Hidden reveals and committed moves stay locked.</small>`;
   }
   function simultaneousPanel(g: Game): string | null {
+    const powerFrame =
+      g.simultaneous?.stage === "resolve"
+        ? g.simultaneous.frames[g.turn]
+        : undefined;
+    if (
+      !g.pending &&
+      (powerFrame?.choosePower || remote?.snapshot.simultaneous?.choosePower)
+    ) {
+      const p = player(g),
+        choice = (remote?.snapshot.simultaneous ?? g.simultaneous)!.choices[
+          g.turn
+        ];
+      return `<section class="console"><h2>Chameleons · choose your performed action</h2><p>Your ${ACTION_LABELS[choice.slot]} slot is committed. Keep its action or spend a Reserve rocket on an unused Chameleon slot. ATTACK waits for this choice.</p>${(
+        Object.keys(ACTION_LABELS) as Action[]
+      )
+        .filter((a) => !p.tribe!.actions.includes(a))
+        .map((a) =>
+          button(
+            ACTION_LABELS[a],
+            "sim-power",
+            `data-kind="${a}"`,
+            p.reserve === 0,
+            "secondary",
+          ),
+        )
+        .join(
+          "",
+        )}${button("Keep the normal action", "sim-power-skip", "", false, "primary")}</section>`;
+    }
+
+    if (
+      !remote &&
+      g.simultaneous &&
+      !g.pending &&
+      g.simultaneous.stage !== "insurance"
+    ) {
+      const sim = g.simultaneous,
+        choice = sim.choices[g.turn];
+      if (sim.stage === "choose") {
+        const s = selected ? system(g, selected) : null;
+        return `<section class="console"><h2>Secret token and slot choice</h2><p>Select a stack with your colour on top. Pass the device after locking your choice.</p>${s ? stackOrder(g, s) : ""}${s && eligibleTokens(g).some((t) => t.id === s.id) ? `<div class="action-grid">${(Object.keys(ACTION_LABELS) as Action[]).map((a) => button(ACTION_LABELS[a], "select-action", `data-kind="${a}"`, player(g).used.includes(a), draft.action === a ? "selected" : "secondary")).join("")}</div>${button("Lock secret choice", "sim-lock", "", !draft.action, "primary")}` : "Select a system."}</section>`;
+      }
+      if (sim.frames[g.turn].chooseAction)
+        return `<section class="console"><h2>Flexibility · choose an action</h2>${(Object.keys(ACTION_LABELS) as Action[]).map((a) => button(ACTION_LABELS[a], "sim-action", `data-kind="${a}"`, false, draft.action === a ? "selected" : "secondary")).join("")}${button("Choose action", "sim-confirm-action")}</section>`;
+      if (!choice) return null;
+      const s = system(g, choice.system);
+      return `<section class="console" id="system-status"><h2>${ACTION_LABELS[choice.action]} · ${escape(nameOf(s))}</h2><p>All choices are revealed. MOVE INTO, SETTLE and PRODUCE resolve before ATTACK. Newts resolve last.</p>${rootActionControls(g, s)}</section>`;
+    }
     const state = remote?.snapshot,
       sim = state?.simultaneous;
     if (!state || !sim || sim.stage === "insurance") return null;
@@ -2383,7 +2493,9 @@ export function mountApp(
       excess -= reduction;
     }
     if (invest)
-      for (const s of availableSystems(g)) {
+      for (const s of g.phase === "reinforce"
+        ? reinforcementSystems(g)
+        : availableSystems(g)) {
         if (s.id === id) continue;
         const reduction = Math.min(draft.allocation[s.id] ?? 0, excess);
         draft.allocation[s.id] = (draft.allocation[s.id] ?? 0) - reduction;
@@ -2398,8 +2510,9 @@ export function mountApp(
       amount = investments ? p.invested : reinforceCount(g),
       allocatedShips = sumOwners(Object.values(draft.allocation));
     const credits = investments ? (draft.credits ?? amount) : 0;
-    return `<section class="console"><div class="eyebrow">${investments ? "Investments" : "Reinforcements"}</div><h2>Allocate ${investments ? amount : `up to ${amount}`} rockets</h2><p>${investments ? "Choose Credits or Ships (anywhere you have a Settlement). Clicking a legal system on the board adds one Ship there." : "Place Ships at home or in a system where you have a Settlement. Click the board or use the quantities below."}</p>${!investments && amount < reinforceAllowance(g) ? `<p class="reserve-shortfall">Reserve limits your reinforcements: ${amount} available out of ${reinforceAllowance(g)}.</p>` : ""}${investments ? numberControl("Take as Credits", "allocate-credits", credits, amount) : ""}${availableSystems(
-      g,
+    return `<section class="console"><div class="eyebrow">${investments ? "Investments" : "Reinforcements"}</div><h2>Allocate ${investments ? amount : `up to ${amount}`} rockets</h2><p>${investments ? "Choose Credits or Ships (anywhere you have a Settlement). Clicking a legal system on the board adds one Ship there." : hasAnimal(g, g.turn, "storks") ? "Storks: place Ships in any face-up systems. Click the board or use the quantities below." : "Place Ships at home or in a system where you have a Settlement. Click the board or use the quantities below."}</p>${!investments && amount < reinforceAllowance(g) ? `<p class="reserve-shortfall">Reserve limits your reinforcements: ${amount} available out of ${reinforceAllowance(g)}.</p>` : ""}${investments ? numberControl("Take as Credits", "allocate-credits", credits, amount) : ""}${(investments
+      ? availableSystems(g)
+      : reinforcementSystems(g)
     )
       .map((s) => {
         const n = draft.allocation[s.id] ?? 0,
@@ -2447,9 +2560,12 @@ export function mountApp(
   function actionsView(g: Game) {
     const p = player(g, remote?.snapshot.playerId ?? g.turn);
     const live = scoreGame(g).find((s) => s.player === p.id)!;
-    return `<section class="actions-view"><div class="section-heading"><span class="eyebrow">Your action board</span><h2>${escape(p.name)}’s Actions</h2><p>Four action slots. You can do each action once per round.</p></div><div class="personal-board"><div class="supply reserve"><h3>Reserve</h3>${rocket(p.style, 68)}<strong>${p.reserve}</strong><span>Uncommitted rockets</span></div><div class="action-board">${(Object.keys(ACTION_LABELS) as Action[]).map((action) => `<div class="action-slot ${p.used.includes(action) ? "used" : ""}"><div class="receiving-slot">${p.used.includes(action) ? `<svg class="poker-chip" aria-hidden="true" viewBox="-29 -29 58 60">${chipFace(p.slotOwners?.[action] ?? p.style, 0, 0, 26)}</svg>` : '<span class="empty-chip"></span>'}</div><strong>${ACTION_LABELS[action]}</strong><small>${p.investedActions.includes(action) ? `${rocket(p.style, 18).repeat(investmentAmount(g))} Invested this round` : p.blockedAction === action ? "Blocked by Politics" : p.used.includes(action) ? "Used this round" : "Available"}</small></div>`).join("")}</div><div class="supply credits"><h3>Credits</h3>${rocket(p.style, 68)}<strong>${p.credits}</strong><span>Spend on Tech</span></div></div><div class="resource-breakdown"><span><strong>${p.invested}</strong> Invested${p.freeInvestments.length ? ` (${p.freeInvestments.length} from free actions)` : ""}</span><span><strong>${g.systems.reduce((n, s) => n + s.ships[p.id], 0)}</strong> Ships</span><span><strong>${g.systems.reduce((n, s) => n + s.planets.reduce((a, planet) => a + planet.owners[p.id], 0), 0)}</strong> Settlements</span><span><strong>${p.techs.length}</strong> Tech markers</span><span><strong>40</strong> Rockets total</span></div><p class="score-preview">Current position: ${live.planets} settled planets + ${live.systems} patrolled systems + ${live.techs} Techs = <strong>${live.total} points</strong></p><p class="muted">Resolve chips on the Board. Select a stack, assign an unused slot, then act or Invest.</p>${button("Return to Board", "to-board", "", false, "secondary")}</section>`;
+    return `<section class="actions-view"><div class="section-heading"><span class="eyebrow">Your action board</span><h2>${escape(p.name)}’s Actions</h2><p>Four action slots. You can do each action once per round.</p></div><div class="personal-board"><div class="supply reserve"><h3>Reserve</h3>${rocket(p.style, 68)}<strong>${p.reserve}</strong><span>Uncommitted rockets</span>${sparklyAt(p, "reserve") ? `<span class="sparkly-key">✦ ${sparklyAt(p, "reserve")} sparkly blue</span>` : ""}</div><div class="action-board">${(Object.keys(ACTION_LABELS) as Action[]).map((action) => `<div class="action-slot ${p.used.includes(action) ? "used" : ""}"><div class="receiving-slot">${p.used.includes(action) ? `<svg class="poker-chip" aria-hidden="true" viewBox="-29 -29 58 60">${chipFace(p.slotOwners?.[action] ?? p.style, 0, 0, 26)}</svg>` : '<span class="empty-chip"></span>'}</div><strong>${ACTION_LABELS[action]}</strong><small>${p.investedActions.includes(action) ? `${rocket(p.style, 18).repeat(investmentAmount(g))} Invested this round` : p.blockedAction === action ? "Blocked by Politics" : p.used.includes(action) ? "Used this round" : "Available"}</small></div>`).join("")}</div><div class="supply credits"><h3>Credits</h3>${rocket(p.style, 68)}<strong>${p.credits}</strong><span>Spend on Tech</span>${sparklyAt(p, "credits") ? `<span class="sparkly-key">✦ ${sparklyAt(p, "credits")} sparkly blue</span>` : ""}</div></div><div class="resource-breakdown"><span><strong>${p.invested}</strong> Invested${p.freeInvestments.length ? ` (${p.freeInvestments.length} from free actions)` : ""}</span><span><strong>${g.systems.reduce((n, s) => n + s.ships[p.id], 0)}</strong> Ships</span><span><strong>${g.systems.reduce((n, s) => n + s.planets.reduce((a, planet) => a + planet.owners[p.id], 0), 0)}</strong> Settlements</span><span><strong>${p.techs.length + Math.max(0, (p.tribe?.lionMarkers ?? 1) - 1)}</strong> Tech markers</span>${p.tribe?.tokens ? `<span><strong>${p.tribe.tokens}</strong> Power Animal markers</span>` : ""}<span><strong>${rocketSupply(p)}</strong> Rockets total</span></div><p class="score-preview">Current position: ${live.planets} settled planets + ${live.systems} patrolled systems + ${live.techs} Techs = <strong>${live.total} points</strong></p><p class="muted">Resolve chips on the Board. Select a stack, assign an unused slot, then act or Invest.</p>${button("Return to Board", "to-board", "", false, "secondary")}</section>`;
   }
   function purchaseButtons(g: Game, id: string) {
+    const lion = g.players.find((p) => p.tribe?.lionTech === id);
+    if (lion)
+      return `<p class="token-used lion-exclusive">Lions: exclusive to ${escape(lion.name)} · ${lion.tribe!.lionMarkers} ownership rocket${lion.tribe!.lionMarkers === 1 ? "" : "s"}. Cannot be bought or Sabotaged.</p>`;
     if (remote && !remote.snapshot.canAct) return "";
     if (g.phase !== "tech" || g.pending) return "";
     if (id === "tech.sabotage") {
@@ -2485,7 +2601,12 @@ export function mountApp(
   function techView(g: Game) {
     const claiming = choosingVorsprung(g),
       claimOptions = claiming ? eventTechOptions(g) : [];
-    return `<section><div class="section-heading"><span class="eyebrow">${escape(TECH_PRESETS[g.config.techPreset].label)} · shared Tech display</span><h2>Technology for a growing empire.</h2><p>${g.market.length} shared Techs. Multiple players can own a card; each purchase uses one Reserve rocket as its marker.</p>${claiming ? `<p>Vorsprung: select an eligible card, then commit. Double-click a card to select and commit.</p>${vorsprungCommitControls(g)}` : ""}${g.phase === "tech" && !g.pending ? button("Pass this purchase", "pass-tech", "", false, "secondary") : '<span class="small-tag">Purchases happen during Economy</span>'}</div><div class="tech-grid">${g.market
+    return `<section><div class="section-heading"><span class="eyebrow">${escape(TECH_PRESETS[g.config.techPreset].label)} · shared Tech display</span><h2>Technology for a growing empire.</h2><p>${g.market.length} shared Techs. Multiple players can own a card; each purchase uses one Reserve rocket as its marker.</p>${claiming ? `<p>Vorsprung: select an eligible card, then commit. Double-click a card to select and commit.</p>${vorsprungCommitControls(g)}` : ""}${g.phase === "tech" && !g.pending ? button("Pass this purchase", "pass-tech", "", false, "secondary") : '<span class="small-tag">Purchases happen during Economy</span>'}</div><div class="tech-grid">${[
+      ...g.market,
+      ...g.players.flatMap((p) =>
+        p.tribe?.lionTech ? [p.tribe.lionTech] : [],
+      ),
+    ]
       .slice()
       .sort(
         (a, b) =>
@@ -2677,7 +2798,7 @@ export function mountApp(
                           "event-migration",
                           values[planet.id][owner.id],
                           originalTotals[owner.id],
-                          `data-id="${owner.id}" data-planet="${planet.id}"`,
+                          `data-id="${owner.id}" data-planet="${planet.id}" ${g.activeEvent?.ignore?.includes(owner.id) ? "readonly" : ""}`,
                         ),
                       )
                       .join("")}</div></div>`,
@@ -2757,12 +2878,12 @@ export function mountApp(
     return `<section class="aid-view"><div class="section-heading"><h2>Player aid</h2></div><div class="aid-faces"><article><h3>Actions</h3><img src="${ART.aids.actions.image}" width="530" height="810" loading="lazy" alt="Player aid Actions face"/><dl><dt>Move into</dt><dd>Bring Ships from adjacent systems. Warps connect; asteroid belts block unless you have Agility. Each destination black hole destroys one incoming Ship, returned as a Credit.</dd><dt>Settle</dt><dd>Convert Ships into Settlements within capacity; resolve Explore tokens first.</dd><dt>Produce</dt><dd>One Ship or Credit per planet you settle, plus one for each such planet that is full.</dd><dt>Attack</dt><dd>Each sacrificed Ship destroys up to two opposing Ships or one Settlement. All casualties become Credits. You cannot attack Settlements on a planet you share.</dd></dl></article><article><h3>Play sequence & scoring</h3><img src="${ART.aids.sequence.image}" width="530" height="810" loading="lazy" alt="Player aid play sequence and scoring face"/><dl><dt>Plan</dt><dd>Place all four chips in player order.</dd><dt>Actions</dt><dd>Resolve top chips into unused slots, acting or Investing. Turns without an eligible top chip are skipped.</dd><dt>Economy</dt><dd>Cash Investments, draw Events and bid to select one, buy one Tech, reinforce, and pass first player. Simpler Events skip bidding and card effects.</dd><dt>Score</dt><dd>One point per settled planet, system with your Ships, and owned Tech. Credits break ties; remaining ties share victory.</dd></dl></article></div></section>`;
   }
   function finalScores(g: Game) {
-    return `<section id="expedition-results" class="final-scores" tabindex="-1" aria-label="Expedition results"><div class="eyebrow">Expedition complete</div><h1>${g.winners.map((id) => escape(player(g, id).name)).join(" & ")}<br/><span>${g.winners.length > 1 ? "share the galaxy." : "rules the galaxy."}</span></h1>${g.endReason === "last_player_remaining" ? "<p>The last remaining player wins. The scores below show the final position.</p>" : "<p>Credits break points ties. A remaining tie is a shared victory.</p>"}<div class="score-table-wrap"><table><thead><tr><th>Players</th><th>Planets Settled</th><th>Systems Patrolled</th><th>Techs Owned</th><th>Total Score</th><th>Credits</th></tr></thead><tbody>${g.scores
+    return `<section id="expedition-results" class="final-scores" tabindex="-1" aria-label="Expedition results"><div class="eyebrow">Expedition complete</div><h1>${g.winners.map((id) => escape(player(g, id).name)).join(" & ")}<br/><span>${g.winners.length > 1 ? "share the galaxy." : "rules the galaxy."}</span></h1>${g.endReason === "last_player_remaining" ? "<p>The last remaining player wins. The scores below show the final position.</p>" : "<p>Credits break points ties. A remaining tie is a shared victory.</p>"}<div class="score-table-wrap"><table><thead><tr><th>Players</th><th>Planets Settled</th><th>Systems Patrolled</th><th>Techs Owned</th>${expanded(g) ? "<th>Objective</th>" : ""}<th>Total Score</th><th>Credits</th></tr></thead><tbody>${g.scores
       .slice()
       .sort((a, b) => b.total - a.total || b.credits - a.credits)
       .map(
         (s) =>
-          `<tr class="${g.winners.includes(s.player) ? "winner" : ""}"><th>${badge(s.player, player(g, s.player).name)}${player(g, s.player).forfeited ? " <span class=forfeited-label>Forfeited</span>" : ""}</th><td>${s.planets}</td><td>${s.systems}</td><td>${s.techs}</td><td><strong>${s.total}</strong></td><td>${s.credits}</td></tr>`,
+          `<tr class="${g.winners.includes(s.player) ? "winner" : ""}"><th>${badge(s.player, player(g, s.player).name)}${player(g, s.player).forfeited ? " <span class=forfeited-label>Forfeited</span>" : ""}</th><td>${s.planets}</td><td>${s.systems}</td><td>${s.techs}</td>${expanded(g) ? `<td>${s.objective ?? 0}</td>` : ""}<td><strong>${s.total}</strong></td><td>${s.credits}</td></tr>`,
       )
       .join(
         "",
@@ -2851,6 +2972,14 @@ export function mountApp(
     return "";
   }
   function overlay() {
+    if (
+      game &&
+      !localComputerTurn(game) &&
+      (!remote || remote.snapshot.canAct)
+    ) {
+      const intro = tribeIntro(game);
+      if (intro) return intro;
+    }
     const prompt = onlinePrompt();
     if (prompt) return prompt;
     if (onlineQuestion && remote) {
@@ -2903,15 +3032,15 @@ export function mountApp(
         ...g.players.slice(g.first),
         ...g.players.slice(0, g.first),
       ];
-    return `<section id="status-box" class="status-box" tabindex="-1" aria-label="Status Box"><div class="status-overview"><h2 class="status-title"><button data-action="to-status">Status Box<span class="shortcut-hint"> (S)</span></button></h2><div class="eyebrow status-phase">${phaseLabel(g)}</div><div class="turn-bar" tabindex="-1" aria-live="polite">${badge(p.style, p.name)}<span class="turn-instruction">${escape(instruction(g))}</span></div>${foresightControl(g)}<div class="status-supply resource-pills"><span><small>Reserve</small><strong>${p.reserve}</strong></span><span><small>Credits</small><strong>${p.credits}</strong></span></div>${flexibleControl(g)}<details class="player-roster" ${rosterOpen ? "open" : ""}><summary>Players & supply</summary><ul>${orderedPlayers.map((other) => `<li data-player="${other.id}">${badge(other.style, other.name)}${isComputer(g, other.id) ? `<span>${computerLabel(g.config.harderComputerPlayers?.includes(other.id) ? "harder" : "easier")}</span>` : ""}${other.forfeited ? "<span class=forfeited-label>Forfeited</span>" : ""}<span>${other.reserve} Reserve</span><span>${other.credits} Credits</span><span>${other.techs.length} Techs</span><strong>${scores.find((s) => s.player === other.id)!.total} points${g.phase === "finished" ? "" : " currently"}</strong><span>${other.used.length}/4 slots used · ${other.investedActions.length} Invested${other.freeInvestments.length ? ` (+${other.freeInvestments.length} from free actions)` : ""}</span></li>`).join("")}</ul></details>${activeEventSummary(g)}${g.players.length >= 4 && g.initialEventCards === 10 ? '<p class="legacy-event-setup">Saved ten-card test game: its original deck and six-round schedule are preserved. Start a new game for the eight-card setup.</p>' : ""}${economyTracker(g)}</div><div class="status-decision">${error ? `<div class="error" role="alert">${escape(error)}</div>` : ""}<details class="since-last-turn"><summary>Since your last turn</summary>${history.length ? `<ol>${history.map((l) => `<li data-log-revision="${l.revision}"><span>Round ${l.round}</span> ${l.player === null ? "" : `<strong>${escape(player(g, l.player).name)}:</strong> `}${escape(l.text)}</li>`).join("")}</ol>` : "<p>No actions have happened since your previous decision.</p>"}</details>${localComputerTurn(g) ? '<p role="status" class="computer-thinking">Computer is deciding…</p>' : inspector(g)}${g.phase === "plan" && hasTech(g, g.turn, "strategic-stall") ? `<div class="stall-choice">${button("Pass once · Strategic Stall", "plan-pass", "", player(g).stalledRound === g.round, "secondary")}</div>` : ""}</div></section>`;
+    return `<section id="status-box" class="status-box" tabindex="-1" aria-label="Status Box"><div class="status-overview"><h2 class="status-title"><button data-action="to-status">Status Box<span class="shortcut-hint"> (S)</span></button></h2><div class="eyebrow status-phase">${phaseLabel(g)}</div><div class="turn-bar" tabindex="-1" aria-live="polite">${badge(p.style, p.name)}<span class="turn-instruction">${escape(instruction(g))}</span></div>${foresightControl(g)}<div class="status-supply resource-pills"><span><small>Reserve</small><strong>${p.reserve}</strong></span><span><small>Credits</small><strong>${p.credits}</strong></span></div>${flexibleControl(g)}<details class="player-roster" ${rosterOpen ? "open" : ""}><summary>Players & supply</summary><ul>${orderedPlayers.map((other) => `<li data-player="${other.id}">${badge(other.style, other.name)}${isComputer(g, other.id) ? `<span>${computerLabel(g.config.harderComputerPlayers?.includes(other.id) ? "harder" : "easier")}</span>` : ""}${other.forfeited ? "<span class=forfeited-label>Forfeited</span>" : ""}<span>${other.reserve} Reserve</span><span>${other.credits} Credits</span><span>${other.techs.length} Techs</span><strong>${scores.find((s) => s.player === other.id)!.total} points${g.phase === "finished" ? "" : " currently"}</strong><span>${other.used.length}/4 slots used · ${other.investedActions.length} Invested${other.freeInvestments.length ? ` (+${other.freeInvestments.length} from free actions)` : ""}</span></li>`).join("")}</ul></details>${tribesPanel(g, remote?.snapshot.playerId ?? g.turn)}${activeEventSummary(g)}${g.players.length >= 4 && g.initialEventCards === 10 ? '<p class="legacy-event-setup">Saved ten-card test game: its original deck and six-round schedule are preserved. Start a new game for the eight-card setup.</p>' : ""}${economyTracker(g)}</div><div class="status-decision">${error ? `<div class="error" role="alert">${escape(error)}</div>` : ""}<details class="since-last-turn"><summary>Since your last turn</summary>${history.length ? `<ol>${history.map((l) => `<li data-log-revision="${l.revision}"><span>Round ${l.round}</span> ${l.player === null ? "" : `<strong>${escape(player(g, l.player).name)}:</strong> `}${escape(l.text)}</li>`).join("")}</ol>` : "<p>No actions have happened since your previous decision.</p>"}</details>${localComputerTurn(g) ? '<p role="status" class="computer-thinking">Computer is deciding…</p>' : inspector(g)}${g.phase === "plan" && hasTech(g, g.turn, "strategic-stall") ? `<div class="stall-choice">${button("Pass once · Strategic Stall", "plan-pass", "", player(g).stalledRound === g.round, "secondary")}</div>` : ""}</div></section>`;
   }
 
   function localComputerTurn(g: Game | null = game): boolean {
     return Boolean(
       !remote &&
-      g &&
-      g.phase !== "finished" &&
-      isComputer(g, computerActor(g, g.turn)),
+        g &&
+        g.phase !== "finished" &&
+        isComputer(g, computerActor(g, g.turn)),
     );
   }
   function scheduleComputer() {
@@ -2944,6 +3073,9 @@ export function mountApp(
   }
   function render() {
     if (destroyed) return;
+    tribesOpen =
+      root.querySelector<HTMLDetailsElement>("details.tribes")?.open ??
+      tribesOpen;
     disclosures?.capture(root);
     syncOnlinePrompts();
     const focused = root.ownerDocument.activeElement as HTMLElement | null;
@@ -2993,13 +3125,13 @@ export function mountApp(
         .join("")}</ol></details></footer></div>${overlay()}`;
     }
     disclosures?.restore(root);
+    const tribes = root.querySelector<HTMLDetailsElement>("details.tribes");
+    if (tribes) tribes.open = tribesOpen;
     if (remote && (remoteBusy || remote.pending)) {
       root
         .querySelectorAll<
           HTMLInputElement | HTMLButtonElement | HTMLSelectElement
-        >(
-          '.status-decision input,.status-decision select,.status-decision button,.flexible-inline button,button[data-action="buy"],button[data-action="buy-full"],.modal button',
-        )
+        >('.status-decision input,.status-decision select,.status-decision button,.flexible-inline button,button[data-action="buy"],button[data-action="buy-full"],.modal button')
         .forEach((el) => {
           el.disabled = true;
         });
@@ -3144,7 +3276,7 @@ export function mountApp(
   function rotateOrientation(delta: number) {
     if (game?.pending?.kind !== "orient") return;
     orientation = (orientation + delta + 6) % 6;
-    selected = game.pending.system;
+    selected = game.pending.system ?? null;
     selectedPlanet = null;
     selectedEdge = null;
     error = "";
@@ -3262,7 +3394,10 @@ export function mountApp(
         ? choice("commit-filibuster", `${s.id}:${draft.tokenIndex ?? ""}`)
         : null;
     if (pending?.kind === "insurance")
-      return availableSystems(g).some((s) => s.id === target.system)
+      return (g.phase === "reinforce"
+        ? reinforcementSystems(g)
+        : availableSystems(g)
+      ).some((s) => s.id === target.system)
         ? choice("insurance-ship", s.id, s.id)
         : null;
     if (pending?.kind === "reserve" && pending.effect.kind === "reinforce")
@@ -3271,8 +3406,17 @@ export function mountApp(
       )
         ? choice("complete-reserve")
         : null;
+    if (
+      pending?.kind === "animal" &&
+      ((["ants", "pangolins"].includes(pending.animal) && target.planet) ||
+        (pending.animal === "newts" && s.revealed))
+    )
+      return choice("commit-animal", `${s.id}:${target.planet ?? ""}`);
     if (!pending && ["investments", "reinforce"].includes(g.phase))
-      return availableSystems(g).some((s) => s.id === target.system)
+      return (g.phase === "reinforce"
+        ? reinforcementSystems(g)
+        : availableSystems(g)
+      ).some((s) => s.id === target.system)
         ? choice("allocate")
         : null;
     if (pending?.kind === "action" && pending.system === s.id)
@@ -3340,6 +3484,13 @@ export function mountApp(
               ? tokens.lastIndexOf(game.turn)
               : undefined;
     }
+    if (game.pending?.kind === "animal")
+      draft.animal = {
+        ...draft.animal,
+        type: "animal",
+        system: hit.system,
+        planet: hit.planet,
+      };
     selected = hit.system;
     if (
       game.pending?.kind === "eventChoice" &&
@@ -3354,15 +3505,15 @@ export function mountApp(
       time = Date.now();
     const sameTap = Boolean(
       confirmation &&
-      gesture &&
-      previous &&
-      previous.key === confirmation.key &&
-      previous.actor === game.turn &&
-      previous.revision === game.revision &&
-      previous.source === gesture.source &&
-      time >= previous.time &&
-      time - previous.time <= 450 &&
-      Math.hypot(gesture.x - previous.x, gesture.y - previous.y) <= 24,
+        gesture &&
+        previous &&
+        previous.key === confirmation.key &&
+        previous.actor === game.turn &&
+        previous.revision === game.revision &&
+        previous.source === gesture.source &&
+        time >= previous.time &&
+        time - previous.time <= 450 &&
+        Math.hypot(gesture.x - previous.x, gesture.y - previous.y) <= 24,
     );
     const confirm = Boolean(gesture?.confirm || (gesture?.track && sameTap));
     if (confirmation && game.pending?.kind === "eventChoice") {
@@ -3547,11 +3698,14 @@ export function mountApp(
     const active =
       game.pending?.kind === "action"
         ? game.pending.system
-        : remote?.snapshot.simultaneous?.stage === "resolve"
-          ? remote.snapshot.simultaneous.choices[game.turn].system
-          : selected;
+        : !remote && game.simultaneous?.stage === "resolve"
+          ? game.simultaneous.choices[game.turn].system
+          : remote?.snapshot.simultaneous?.stage === "resolve"
+            ? remote.snapshot.simultaneous.choices[game.turn].system
+            : selected;
     const command: Command = {
       type: "resolve",
+      ...(draft.power && !draft.invest ? { power: draft.power } : {}),
       system: active,
       action: draft.action,
       ...(draft.slot ? { slot: draft.slot } : {}),
@@ -3855,12 +4009,56 @@ export function mountApp(
         perform({ type: "scramble", system: selected ?? undefined });
       else if (action === "skip-scramble")
         perform({ type: "scramble", skip: true });
+      else if (action === "commit-sparkly")
+        perform({
+          type: "sparkly",
+          placements: draft.sparkly ?? { ...player(game).sparkly },
+        });
+      else if (action === "animal-target") {
+        draft.animal = {
+          ...draft.animal,
+          type: "animal",
+          system: data.systemId,
+          planet: data.planet,
+        };
+        selected = data.systemId!;
+        selectedPlanet = data.planet ?? null;
+        render();
+      } else if (action === "animal-tech") {
+        draft.animal = { type: "animal", tech: data.tech };
+        render();
+      } else if (action === "animal-dolphin")
+        perform({ type: "animal", q: Number(data.q), r: Number(data.r) });
+      else if (action === "animal-mode")
+        perform({
+          type: "animal",
+          mode: data.mode as "apply" | "ignore" | "normal",
+        });
+      else if (action === "animal-action")
+        perform({ type: "animal", action: data.kind as Action });
+      else if (action === "skip-animal")
+        perform({ type: "animal", skip: true });
+      else if (action === "commit-animal")
+        perform({
+          ...draft.animal,
+          type: "animal",
+          ...(game.pending?.kind === "animal" && game.pending.animal === "minks"
+            ? {
+                amount:
+                  draft.animal?.amount ?? Math.min(3, player(game).reserve),
+              }
+            : {}),
+        });
       else if (action === "choose-home" && selected)
         perform({ type: "home", system: selected });
       else if (action === "place-chip" && selected)
         perform({ type: "plan", system: selected });
       else if (action === "sim-lock" && selected && draft.action)
         perform({ type: "simSelect", system: selected, slot: draft.action });
+      else if (action === "sim-power")
+        perform({ type: "simPower", action: data.kind as Action });
+      else if (action === "sim-power-skip")
+        perform({ type: "simPower", skip: true });
       else if (action === "sim-action") {
         draft.action = data.kind as Action;
         render();
@@ -4058,6 +4256,60 @@ export function mountApp(
       mapCode = el.value;
       return;
     }
+    if (el.dataset.setting === "edition") {
+      edition = el.value as "base" | "expansion";
+      render();
+      return;
+    }
+    if (el.dataset.setting === "action-mode") {
+      actionMode = el.value as "normal" | "simultaneous";
+      render();
+      return;
+    }
+    if (game && el.dataset.power) {
+      const choice = game.simultaneous?.choices[game.turn];
+      if (el.dataset.power === "action") {
+        if (choice) {
+          perform({
+            type: "simPower",
+            ...(el.value ? { action: el.value as Action } : { skip: true }),
+          });
+          return;
+        }
+        const slot = draft.slot ?? draft.action!;
+        draft.slot = slot;
+        draft.action = (el.value || slot) as Action;
+        draft.power = el.value ? { action: el.value as Action } : undefined;
+      } else draft.power = el.value ? { system: el.value } : undefined;
+      draft.sources = {};
+      draft.settlements = {};
+      draft.credits = 0;
+      draft.invest = false;
+      render();
+      return;
+    }
+    if (game && el.dataset.sparklyZone) {
+      draft.sparkly ??= { ...player(game).sparkly };
+      draft.sparkly[el.dataset.sparklyZone] = Math.max(
+        Number(el.min),
+        Math.min(Number(el.max), Math.floor(Number(el.value) || 0)),
+      );
+      render();
+      return;
+    }
+    if (
+      game &&
+      (el.dataset.animalShips || el.hasAttribute("data-animal-amount"))
+    ) {
+      draft.animal ??= { type: "animal" };
+      const n = Math.max(0, Math.min(3, Math.floor(Number(el.value) || 0)));
+      if (el.dataset.animalShips) {
+        draft.animal.ships ??= { [player(game).home!]: 3 };
+        draft.animal.ships[el.dataset.animalShips] = n;
+      } else draft.animal.amount = n;
+      render();
+      return;
+    }
     if (el.dataset.setting === "event-mode") {
       eventMode = el.value as NonNullable<GameConfig["events"]>;
       render();
@@ -4082,8 +4334,13 @@ export function mountApp(
     }
     if (el.dataset.check) {
       if (el.dataset.check === "shortcuts") shortcuts = el.checked;
-      else if (el.dataset.check === "invest") draft.invest = el.checked;
-      else if (el.dataset.check === "bank") draft.bank = el.checked;
+      else if (el.dataset.check === "invest") {
+        draft.invest = el.checked;
+        if (el.checked && !game?.simultaneous) {
+          if (draft.power?.action) draft.action = draft.slot ?? draft.action;
+          draft.power = undefined;
+        }
+      } else if (el.dataset.check === "bank") draft.bank = el.checked;
       render();
       if (el.dataset.check === "invest") scrollToSystemStatus();
       return;
@@ -4716,6 +4973,8 @@ export function mountApp(
     techPreset = game.config.techPreset;
     eventMode = game.config.events ?? "full";
     homeSystems = game.config.homeSystems ?? "normal";
+    edition = game.config.edition ?? "base";
+    actionMode = game.config.actionMode ?? "normal";
     for (const id of game.config.computerPlayers ?? []) computerSeats.add(id);
     for (const id of game.config.harderComputerPlayers ?? [])
       harderComputerSeats.add(id);
@@ -4750,7 +5009,7 @@ export function mountApp(
       draft = freshDraft();
       selected =
         value.pending && "system" in value.pending
-          ? value.pending.system
+          ? (value.pending.system ?? null)
           : null;
       if (value.pending?.kind === "orient")
         orientation = value.pending.rotations[0];

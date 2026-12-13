@@ -42,8 +42,14 @@ export function migrationPlan(
     );
     owners.forEach((n, id) => {
       check(
-        Number.isInteger(n) && n >= 0 && n <= 40,
-        "Settlement counts must be whole numbers from 0 to 40.",
+        Number.isInteger(n) &&
+          n >= 0 &&
+          n <= (g.config.edition === "expansion" ? 50 : 40),
+        `Settlement counts must be whole numbers from 0 to ${g.config.edition === "expansion" ? 50 : 40}.`,
+      );
+      check(
+        !g.activeEvent?.ignore?.includes(id) || n === planet.owners[id],
+        "Elephants opting out keep their Settlements in place.",
       );
       actual[id] += n;
     });

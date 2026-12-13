@@ -214,13 +214,27 @@ test("Skynet rotates a revealed asteroid belt to deny a rival's next entry while
   );
 });
 
-test("frozen strategy 5 is intact and this AI update leaves all rules and content byte-identical", () => {
+test("frozen strategy 5 and unchanged Base content stay intact alongside separately versioned expansion rules", () => {
   const frozen = JSON.parse(
     readFileSync("tests/fixtures/computer-v5-frozen.json", "utf8"),
   );
+  // These shared rule files now contain explicitly selected expansion branches.
+  // Exact Base final-state/replay fixtures are retained by major-milestone.test.mjs.
   for (const [file, expected] of Object.entries({
     ...frozen.frozenSHA256,
-    ...frozen.rulesSHA256,
+    ...Object.fromEntries(
+      Object.entries(frozen.rulesSHA256).filter(
+        ([file]) =>
+          ![
+            "src/engine.ts",
+            "src/events.ts",
+            "src/simultaneous.ts",
+            "src/migration.ts",
+            "src/types.ts",
+            "src/art-data.json",
+          ].includes(file),
+      ),
+    ),
   }))
     assert.equal(
       createHash("sha256").update(readFileSync(file)).digest("hex"),

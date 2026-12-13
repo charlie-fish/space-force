@@ -12,11 +12,11 @@ Freeze the current base game at **v3.0.0**. Develop the expansion on **`expansio
 - Label builds by expansion revision and baseline. Record maps/seeds, player count, rules/options, human/computer roster, move history, completed/unfinished status and scores in local test exports. Keep balancing evidence separate from ordinary production game records.
 - Do not invent expansion content. Implement the supplied rules/assets in small versioned changes, with specific scenarios and deterministic comparisons against the baseline. Add separate expansion rule/content identities when its actual rules change; preserve the old baseline fixtures and save boundaries.
 
-The starting workspace contains base-game rules until expansion rules and assets are supplied. The initial separation/build setup is not a claim that the expansion is implemented or balanced.
+The designer has supplied the expansion rules. Revision `3.0.0-expansion.1` implements the twelve Objectives and twelve Power Animals for offline playtesting; it is not a balance claim. See [confirmed rules and playtest notes](EXPANSION_RULES.md).
 
 ## Prepared workspace
 
-The offline branch starts at v3.0.0 commit `aef6da914564705a8c617152296016ab3a330b04` and uses application identity `3.0.0-expansion.0`. Its main entry mounts local setup directly, without constructing an online client or community controls. Browser-storage keys are prefixed with `space-force.expansion.v3:`. Exports use `space-force-expansion-` filenames and include edition/baseline fields. A Content Security Policy blocks connections and native form submission, including when served from local HTTP.
+The offline branch starts at v3.0.0 commit `aef6da914564705a8c617152296016ab3a330b04` and now uses application identity `3.0.0-expansion.1`. Its main entry mounts local setup directly, without constructing an online client or community controls. Browser-storage keys are prefixed with `space-force.expansion.v3:`. Exports use `space-force-expansion-` filenames and include edition/baseline fields. A Content Security Policy blocks connections and native form submission, including when served from local HTTP.
 
 Run `npm ci`, then `npm run package:expansion` with Node.js 24 and Python 3. ZIP/checksum files appear in `work/expansion/`. The ZIP contains the complete offline client/art, START-HERE instructions and EXPANSION-BUILD.json with the baseline, source revision and dirty-build flag. The branch's `Offline expansion playtest` Actions workflow tests and packages each push, retaining downloadable artifacts for 90 days; it contains no deployment step. Preserve any build/results needed longer in the local playtest archive.
 

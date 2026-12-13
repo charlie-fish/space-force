@@ -29,7 +29,7 @@ writeFileSync(
       version,
       baseline,
       edition: "offline-expansion",
-      expansionRulesImplemented: false,
+      expansionRulesImplemented: true,
       commit: execFileSync("git", ["rev-parse", "HEAD"], {
         encoding: "utf8",
       }).trim(),
@@ -45,7 +45,7 @@ writeFileSync(
 );
 writeFileSync(
   "work/portable/START-HERE.txt",
-  `Space Force offline expansion workspace ${version}\n\nBased on ${baseline.tag}. Expansion rules have not been supplied/implemented yet.\nExtract the entire ZIP; keep art next to index.html. Open index.html in a desktop browser.\nUse the local setup to choose Human, HAL or Skynet seats. No online rooms or community services are available. Browser connections/forms are blocked by the build's offline policy.\nExpansion saves/preferences use a separate namespace. Exported game records have an expansion filename and edition/baseline metadata. Base-game saves and online seats are not imported.\nOn iPhone, the Files preview cannot run the game reliably; use a local static HTTP server and Safari for device tests.\nKeep this build and its exported test games separate from production. No expansion merge/deployment has been authorised.\n`,
+  `Space Force offline expansion workspace ${version}\n\nBased on ${baseline.tag}. Objectives and all twelve Power Animals are implemented for offline playtesting. Choose Base game or Expansion (variable player powers) in Game options.\nExtract the entire ZIP; keep art next to index.html. Open index.html in a desktop browser.\nUse local setup to choose Human, HAL or Skynet seats, normal/simultaneous actions and normal/mirrored homes. Cards are public; Objective points are awarded only at final scoring. The Dolphin System uses a temporary replaceable vector graphic. No online rooms or community services are available. Browser connections/forms are blocked by the build's offline policy.\nExpansion saves/preferences use a separate namespace. Exported game records have an expansion filename and edition/baseline metadata. Base-game saves and online seats are not imported.\nOn iPhone, the Files preview cannot run the game reliably; use a local static HTTP server and Safari for device tests.\nKeep this build and its exported test games separate from production. No expansion merge/deployment has been authorised.\n`,
 );
 mkdirSync("work/expansion", { recursive: true });
 const archive = resolve(`work/expansion/space-force-${version}-local.zip`);

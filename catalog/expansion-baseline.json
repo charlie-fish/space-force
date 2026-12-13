@@ -4,5 +4,10 @@
   "engine": "1.4.0",
   "schema": 11,
   "content": "event-decks-board-targets-8",
-  "expansionRulesImplemented": false
+  "expansionRulesImplemented": true,
+  "expansion": {
+    "engine": "2.0.0-expansion.1",
+    "schema": 12,
+    "content": "tribes-objectives-powers-1"
+  }
 }

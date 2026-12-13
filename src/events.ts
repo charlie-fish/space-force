@@ -71,18 +71,23 @@ export const ONE_OFF_EVENTS = [
 export const eventIs = (g: Game, event: string, owner?: number): boolean =>
   g.config.events === "full" &&
   g.activeEvent?.id === `event.${event}` &&
-  (owner === undefined || g.activeEvent.owner === owner);
+  (owner === undefined ||
+    ((g.activeEvent.owner === owner ||
+      g.activeEvent.apply?.includes(owner) === true) &&
+      !g.activeEvent.ignore?.includes(owner)));
+export const eventApplies = (g: Game, event: string, player: number) =>
+  eventIs(g, event) && !g.activeEvent?.ignore?.includes(player);
 
 export function forcedInvestment(g: Game, action: Action) {
   return (
-    (action === "attack" && eventIs(g, "ceasefire")) ||
-    (action === "produce" && eventIs(g, "recession"))
+    (action === "attack" && eventApplies(g, "ceasefire", g.turn)) ||
+    (action === "produce" && eventApplies(g, "recession", g.turn))
   );
 }
 export const investmentAmount = (g: Game) =>
-  eventIs(g, "economic-boom") ? 2 : 1;
+  eventApplies(g, "economic-boom", g.turn) ? 2 : 1;
 export const shipDamage = (g: Game, deathSun = false) =>
-  (eventIs(g, "ammo-shortage") ? 1 : 2) + (deathSun ? 1 : 0);
+  (eventApplies(g, "ammo-shortage", g.turn) ? 1 : 2) + (deathSun ? 1 : 0);
 export function earthFirstOverridesDisruptor(
   g: Game,
   owner: number,
@@ -90,7 +95,12 @@ export function earthFirstOverridesDisruptor(
 ) {
   return (
     eventIs(g, "earth-first") &&
-    g.players.some((p) => p.id !== owner && p.home === systemId)
+    g.players.some(
+      (p) =>
+        p.id !== owner &&
+        p.home === systemId &&
+        eventApplies(g, "earth-first", p.id),
+    )
   );
 }
 export function attackTargetAllowed(
@@ -101,17 +111,19 @@ export function attackTargetAllowed(
 ) {
   return (
     attacker !== target &&
-    !(kind === "ships" && eventIs(g, "black-cloud")) &&
+    !(kind === "ships" && eventApplies(g, "black-cloud", attacker)) &&
     !(
       eventIs(g, "alliance") &&
-      g.activeEvent!.ally === attacker &&
-      g.activeEvent!.owner === target
+      !g.activeEvent!.ignore?.includes(target) &&
+      !g.activeEvent!.ignore?.includes(attacker) &&
+      (g.activeEvent!.allies?.[target] === attacker ||
+        (g.activeEvent!.ally === attacker && g.activeEvent!.owner === target))
     )
   );
 }
 export function planReason(g: Game, s: System, id = g.turn): string | null {
   if (
-    eventIs(g, "earth-first") &&
+    eventApplies(g, "earth-first", id) &&
     !g.systems.some((s) => s.tokens.includes(id))
   ) {
     // Earth First requires this home placement and overrides an opposing Disruptor.
@@ -120,9 +132,9 @@ export function planReason(g: Game, s: System, id = g.turn): string | null {
     return null;
   }
   if (
-    !eventIs(g, "luddite-decree") &&
     g.disruptions.some(
       (d) =>
+        !eventApplies(g, "luddite-decree", d.owner) &&
         d.round === g.round &&
         d.system === s.id &&
         d.owner !== id &&

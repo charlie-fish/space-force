@@ -1,4 +1,47 @@
-import type { ENGINE_VERSION, GAME_SCHEMA, GAME_CONTENT } from "./version.js";
+import type { SparklyTrace } from "./rocket-trace.js";
+import type {
+  ENGINE_VERSION,
+  GAME_SCHEMA,
+  GAME_CONTENT,
+  EXPANSION_ENGINE_VERSION,
+  EXPANSION_SCHEMA,
+  EXPANSION_CONTENT,
+} from "./version.js";
+
+export type ObjectiveId =
+  | "amicable"
+  | "bright"
+  | "cautious"
+  | "diverse"
+  | "economical"
+  | "fertile"
+  | "invasive"
+  | "primitive"
+  | "sprawling"
+  | "threatening"
+  | "ubiquitous"
+  | "wealthy";
+export type AnimalId =
+  | "ants"
+  | "chameleons"
+  | "dolphins"
+  | "elephants"
+  | "hares"
+  | "lions"
+  | "minks"
+  | "newts"
+  | "pangolins"
+  | "rats"
+  | "storks"
+  | "tortoises";
+export interface Tribe {
+  objective: ObjectiveId;
+  animal: AnimalId;
+  tokens: number;
+  actions: Action[];
+  lionTech?: string;
+  lionMarkers?: number;
+}
 
 export type Action = "move" | "settle" | "produce" | "attack";
 export type ComputerDifficulty = "easier" | "harder";
@@ -65,6 +108,9 @@ export interface Player {
   blockedAction?: Action;
   slotOwners?: Partial<Record<Action, number>>;
   forfeited?: boolean;
+  tribe?: Tribe;
+  /** Five Tortoise rockets, counted within the ordinary aggregate inventories. */
+  sparkly?: Record<string, number>;
 }
 export interface MovePayload {
   sources: Record<string, number>;
@@ -97,8 +143,15 @@ export interface ActionContext {
   afterHooks?: string[];
   bankDone?: boolean;
   afterOrderChosen?: boolean;
+  attacked?: number[];
+  pangolinsDone?: boolean;
 }
-export type SettlementResume = "settle" | "genesis" | "rapid" | "event";
+export type SettlementResume =
+  | "settle"
+  | "genesis"
+  | "rapid"
+  | "event"
+  | "animal";
 export type ReserveEffect =
   | { kind: "ships"; system: string }
   | { kind: "credits" }
@@ -117,6 +170,27 @@ export interface ReserveRecovery {
   messages: string[];
 }
 export type Continuation =
+  | {
+      kind: "exploreReward";
+      owner: number;
+      gained: boolean;
+      after: Continuation;
+    }
+  | { kind: "tribeIntro" }
+  | { kind: "tribeSetup" }
+  | {
+      kind: "animalReward";
+      animal: "minks" | "pangolins";
+      owner: number;
+      system?: string;
+      after: Continuation;
+    }
+  | {
+      kind: "animalReturn";
+      turn: number;
+      context: ActionContext | null;
+      after: Continuation;
+    }
   | { kind: "eventRewards" }
   | { kind: "productionDone" }
   | { kind: "actionDone"; actor: number }
@@ -135,6 +209,29 @@ export type Continuation =
     }
   | { kind: "settlementNext"; system: string; resume: SettlementResume };
 export type Pending =
+  | {
+      kind: "animal";
+      animal: AnimalId;
+      stage: "setup" | "action" | "event" | "reward";
+      owner?: number;
+      system?: string;
+      action?: Action;
+      source?: string;
+      choices?: ActionChoices;
+      after?: Continuation;
+    }
+  | {
+      kind: "sparkly";
+      owner: number;
+      bounds: Record<string, { min: number; max: number }>;
+      flow?: SparklyTrace;
+      restore: {
+        phase?: Game["phase"];
+        turn: number;
+        pending: Pending | null;
+        context: ActionContext | null;
+      };
+    }
   | ReserveRecovery
   | { kind: "bid" }
   | { kind: "eventSelect" }
@@ -194,11 +291,12 @@ export interface Score {
   techs: number;
   credits: number;
   total: number;
+  objective?: number;
 }
 export interface Game {
-  schema: typeof GAME_SCHEMA;
-  engine: typeof ENGINE_VERSION;
-  content: typeof GAME_CONTENT;
+  schema: typeof GAME_SCHEMA | typeof EXPANSION_SCHEMA;
+  engine: typeof ENGINE_VERSION | typeof EXPANSION_ENGINE_VERSION;
+  content: typeof GAME_CONTENT | typeof EXPANSION_CONTENT;
   config: GameConfig;
   seed: number;
   rng: number;
@@ -220,6 +318,9 @@ export interface Game {
     owner: number;
     round: number;
     ally?: number;
+    apply?: number[];
+    ignore?: number[];
+    allies?: Record<number, number>;
   } | null;
   auction: {
     bids: (number | null)[];
@@ -269,8 +370,18 @@ export interface Game {
   endReason?: "last_player_remaining";
   forfeitCycle?: { round: number; phase: Phase; first: number };
   simultaneous?: Simultaneous;
+  expansion?: {
+    stage: "intro" | "homes" | "powers" | "ready";
+    queue: number[];
+    returns: Continuation[];
+    elephants?: number[];
+    selectingEvent?: string;
+    scramblers?: number[];
+    setupTech?: boolean;
+  };
 }
 export interface SimultaneousChoice {
+  power?: { action: Action };
   system: string;
   slot: Action;
   action: Action;
@@ -282,6 +393,8 @@ export interface SimultaneousFrame {
   done: boolean;
   version: number;
   chooseAction?: boolean;
+  /** Holds the attack barrier until a Chameleon confirms its performed action. */
+  choosePower?: boolean;
 }
 export interface Simultaneous {
   wave: number;
@@ -295,6 +408,8 @@ export interface Simultaneous {
   insurance: number[];
 }
 export interface GameConfig {
+  /** Missing retains the frozen base-game setup and random sequence. */
+  edition?: "base" | "expansion";
   /** Optional seat controllers; absent on existing, entirely human games. */
   computerPlayers?: number[];
   /** Absent keeps the original strategy-3 controller for existing computer games. */
@@ -336,6 +451,7 @@ export interface EventChoices {
   skip?: boolean;
 }
 export interface ActionChoices {
+  power?: { action?: Action; system?: string };
   invest?: boolean;
   bank?: boolean;
   sources?: Record<string, number>;
@@ -348,9 +464,24 @@ export interface ActionChoices {
   replacements?: Replacements;
 }
 export type Command =
+  | {
+      type: "animal";
+      action?: Action;
+      system?: string;
+      planet?: string;
+      tech?: string;
+      q?: number;
+      r?: number;
+      amount?: number;
+      ships?: Record<string, number>;
+      skip?: boolean;
+      mode?: "apply" | "ignore" | "normal";
+    }
+  | { type: "sparkly"; placements: Record<string, number> }
   | { type: "simSelect"; system: string; slot: Action }
   | { type: "simReady"; dependency: boolean; action?: Action }
   | { type: "simAction"; action: Action }
+  | { type: "simPower"; action?: Action; skip?: boolean }
   | { type: "simDependency"; wave: number }
   | { type: "forfeit"; player: number }
   | { type: "bid"; amount: number }

@@ -1,5 +1,13 @@
 # Change log
 
+## 3.0.0-expansion.1 — offline variable player powers
+
+- Add selectable Base/Expansion settings, public random Tribe dealing, individual setup announcements, a public Tribes panel, all twelve Objective criteria and a final Objective scoring column (+3 when met).
+- Implement all twelve Power Animals, permanent card markers, exclusive Lions Techs with immediate effects, a temporary replaceable Dolphin hex, and the two-player size-3 safeguard. Preserve the designer’s confirmed Event, movement, reactive reward, Tortoise and Newt sequencing rulings.
+- Track the five sparkly rockets through physical locations with player choices and ATTACK-only protection. Resolve Newts after all other simultaneous actions and confirm Chameleon action types before the ATTACK barrier.
+- Extend local/public-observation computer decisions, versioned saves/replay and isolated room-setting support. Keep the offline launcher’s network block, storage isolation, frozen Base rules and computer policies; no live integration or deployment.
+
+
 ## 3.0.0-expansion.0 — offline workspace only
 
 - Branch from the exact v3.0.0 base-game checkpoint. Prepare a labelled local-only launcher, isolated storage/preferences, expansion-labelled exports and a no-connections/no-form-submission policy. Add a separate offline ZIP/checksum workflow with no deployment.

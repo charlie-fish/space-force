@@ -1,6 +1,6 @@
 import type { Game, ComputerDifficulty } from "../types.js";
 import { restoreGame } from "../persistence.js";
-import { ENGINE_VERSION } from "../version.js";
+import { ENGINE_VERSION, EXPANSION_ENGINE_VERSION } from "../version.js";
 import type { RoomSettings } from "./protocol.js";
 import { wordCode } from "./codes.js";
 
@@ -156,7 +156,13 @@ export class RoomStore {
       room.pause.requestId = `legacy:${room.id}:${room.version}`;
       room.pause.requester = room.pause.votes[0];
     }
-    if (room.game && room.game.engine !== ENGINE_VERSION)
+    if (
+      room.game &&
+      room.game.engine !==
+        (room.game.config.edition === "expansion"
+          ? EXPANSION_ENGINE_VERSION
+          : ENGINE_VERSION)
+    )
       room.game = restoreGame(room.game);
     return room;
   }

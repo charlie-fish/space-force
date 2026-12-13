@@ -1,0 +1,1549 @@
+{
+  "version": "3.0.0-expansion.1",
+  "synthetic": true,
+  "records": [
+    {
+      "version": "3.0.0-expansion.1",
+      "synthetic": true,
+      "purpose": "Rules, completion, conservation, restore and replay; not balance evidence",
+      "count": 2,
+      "actionMode": "normal",
+      "seed": 3,
+      "config": {
+        "edition": "expansion",
+        "actionMode": "normal",
+        "homeSystems": "symmetrical",
+        "techPreset": "random",
+        "scenario": "standard",
+        "events": "full",
+        "computerPlayers": [
+          0,
+          1
+        ]
+      },
+      "revision": 202,
+      "tribes": [
+        {
+          "objective": "bright",
+          "animal": "dolphins",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "amicable",
+          "animal": "minks",
+          "tokens": 0,
+          "actions": []
+        }
+      ],
+      "scores": [
+        {
+          "player": 0,
+          "planets": 16,
+          "systems": 2,
+          "techs": 6,
+          "credits": 10,
+          "total": 27,
+          "objective": 3
+        },
+        {
+          "player": 1,
+          "planets": 17,
+          "systems": 4,
+          "techs": 5,
+          "credits": 9,
+          "total": 29,
+          "objective": 3
+        }
+      ],
+      "winners": [
+        1
+      ],
+      "sha256": "02b42dc59d5e254a426a53046d24e7d53bb8b3789a0a43be34e95ae5a9b79f6a"
+    },
+    {
+      "version": "3.0.0-expansion.1",
+      "synthetic": true,
+      "purpose": "Rules, completion, conservation, restore and replay; not balance evidence",
+      "count": 2,
+      "actionMode": "simultaneous",
+      "seed": 3,
+      "config": {
+        "edition": "expansion",
+        "actionMode": "simultaneous",
+        "homeSystems": "symmetrical",
+        "techPreset": "random",
+        "scenario": "standard",
+        "events": "full",
+        "computerPlayers": [
+          0,
+          1
+        ]
+      },
+      "revision": 220,
+      "tribes": [
+        {
+          "objective": "amicable",
+          "animal": "tortoises",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "ubiquitous",
+          "animal": "chameleons",
+          "tokens": 1,
+          "actions": [
+            "produce"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "player": 0,
+          "planets": 15,
+          "systems": 4,
+          "techs": 4,
+          "credits": 11,
+          "total": 26,
+          "objective": 3
+        },
+        {
+          "player": 1,
+          "planets": 15,
+          "systems": 4,
+          "techs": 3,
+          "credits": 7,
+          "total": 22,
+          "objective": 0
+        }
+      ],
+      "winners": [
+        0
+      ],
+      "sha256": "6ac7d502af71073f3b731b1bdd928272a126ea9feba0d9030e5a62d71a3ccbf3"
+    },
+    {
+      "version": "3.0.0-expansion.1",
+      "synthetic": true,
+      "purpose": "Rules, completion, conservation, restore and replay; not balance evidence",
+      "count": 3,
+      "actionMode": "normal",
+      "seed": 3,
+      "config": {
+        "edition": "expansion",
+        "actionMode": "normal",
+        "homeSystems": "symmetrical",
+        "techPreset": "random",
+        "scenario": "standard",
+        "events": "full",
+        "computerPlayers": [
+          0,
+          1,
+          2
+        ]
+      },
+      "revision": 282,
+      "tribes": [
+        {
+          "objective": "bright",
+          "animal": "dolphins",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "amicable",
+          "animal": "minks",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "cautious",
+          "animal": "ants",
+          "tokens": 0,
+          "actions": []
+        }
+      ],
+      "scores": [
+        {
+          "player": 0,
+          "planets": 14,
+          "systems": 5,
+          "techs": 6,
+          "credits": 4,
+          "total": 28,
+          "objective": 3
+        },
+        {
+          "player": 1,
+          "planets": 18,
+          "systems": 7,
+          "techs": 5,
+          "credits": 5,
+          "total": 33,
+          "objective": 3
+        },
+        {
+          "player": 2,
+          "planets": 16,
+          "systems": 6,
+          "techs": 5,
+          "credits": 11,
+          "total": 27,
+          "objective": 0
+        }
+      ],
+      "winners": [
+        1
+      ],
+      "sha256": "050da370e83bafde3a6a10639969eb82d2ed2754ce40e038558fa7d647eed07e"
+    },
+    {
+      "version": "3.0.0-expansion.1",
+      "synthetic": true,
+      "purpose": "Rules, completion, conservation, restore and replay; not balance evidence",
+      "count": 3,
+      "actionMode": "simultaneous",
+      "seed": 3,
+      "config": {
+        "edition": "expansion",
+        "actionMode": "simultaneous",
+        "homeSystems": "symmetrical",
+        "techPreset": "random",
+        "scenario": "standard",
+        "events": "full",
+        "computerPlayers": [
+          0,
+          1,
+          2
+        ]
+      },
+      "revision": 314,
+      "tribes": [
+        {
+          "objective": "amicable",
+          "animal": "tortoises",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "ubiquitous",
+          "animal": "chameleons",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "diverse",
+          "animal": "lions",
+          "tokens": 0,
+          "actions": [],
+          "lionTech": "tech.genesis",
+          "lionMarkers": 1
+        }
+      ],
+      "scores": [
+        {
+          "player": 0,
+          "planets": 11,
+          "systems": 6,
+          "techs": 3,
+          "credits": 12,
+          "total": 20,
+          "objective": 0
+        },
+        {
+          "player": 1,
+          "planets": 15,
+          "systems": 6,
+          "techs": 3,
+          "credits": 9,
+          "total": 24,
+          "objective": 0
+        },
+        {
+          "player": 2,
+          "planets": 11,
+          "systems": 5,
+          "techs": 6,
+          "credits": 4,
+          "total": 22,
+          "objective": 0
+        }
+      ],
+      "winners": [
+        1
+      ],
+      "sha256": "eda2036af4ac6af80c6c0c869abbbb26edb427e2a99ea76730e298906a5a6064"
+    },
+    {
+      "version": "3.0.0-expansion.1",
+      "synthetic": true,
+      "purpose": "Rules, completion, conservation, restore and replay; not balance evidence",
+      "count": 4,
+      "actionMode": "normal",
+      "seed": 3,
+      "config": {
+        "edition": "expansion",
+        "actionMode": "normal",
+        "homeSystems": "symmetrical",
+        "techPreset": "random",
+        "scenario": "standard",
+        "events": "full",
+        "computerPlayers": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "revision": 296,
+      "tribes": [
+        {
+          "objective": "bright",
+          "animal": "dolphins",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "amicable",
+          "animal": "minks",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "cautious",
+          "animal": "ants",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "fertile",
+          "animal": "pangolins",
+          "tokens": 0,
+          "actions": []
+        }
+      ],
+      "scores": [
+        {
+          "player": 0,
+          "planets": 15,
+          "systems": 5,
+          "techs": 4,
+          "credits": 6,
+          "total": 27,
+          "objective": 3
+        },
+        {
+          "player": 1,
+          "planets": 14,
+          "systems": 7,
+          "techs": 4,
+          "credits": 5,
+          "total": 25,
+          "objective": 0
+        },
+        {
+          "player": 2,
+          "planets": 14,
+          "systems": 6,
+          "techs": 3,
+          "credits": 12,
+          "total": 23,
+          "objective": 0
+        },
+        {
+          "player": 3,
+          "planets": 12,
+          "systems": 6,
+          "techs": 4,
+          "credits": 3,
+          "total": 22,
+          "objective": 0
+        }
+      ],
+      "winners": [
+        0
+      ],
+      "sha256": "f6fdfdfbc786e77713bad9ca2c04da282370ab74938bb990019da7f9de601219"
+    },
+    {
+      "version": "3.0.0-expansion.1",
+      "synthetic": true,
+      "purpose": "Rules, completion, conservation, restore and replay; not balance evidence",
+      "count": 4,
+      "actionMode": "simultaneous",
+      "seed": 3,
+      "config": {
+        "edition": "expansion",
+        "actionMode": "simultaneous",
+        "homeSystems": "symmetrical",
+        "techPreset": "random",
+        "scenario": "standard",
+        "events": "full",
+        "computerPlayers": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "revision": 315,
+      "tribes": [
+        {
+          "objective": "amicable",
+          "animal": "tortoises",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "ubiquitous",
+          "animal": "chameleons",
+          "tokens": 1,
+          "actions": [
+            "produce"
+          ]
+        },
+        {
+          "objective": "diverse",
+          "animal": "lions",
+          "tokens": 0,
+          "actions": [],
+          "lionTech": "tech.genesis",
+          "lionMarkers": 1
+        },
+        {
+          "objective": "cautious",
+          "animal": "dolphins",
+          "tokens": 0,
+          "actions": []
+        }
+      ],
+      "scores": [
+        {
+          "player": 0,
+          "planets": 15,
+          "systems": 6,
+          "techs": 2,
+          "credits": 5,
+          "total": 26,
+          "objective": 3
+        },
+        {
+          "player": 1,
+          "planets": 15,
+          "systems": 6,
+          "techs": 3,
+          "credits": 3,
+          "total": 27,
+          "objective": 3
+        },
+        {
+          "player": 2,
+          "planets": 15,
+          "systems": 4,
+          "techs": 4,
+          "credits": 10,
+          "total": 23,
+          "objective": 0
+        },
+        {
+          "player": 3,
+          "planets": 12,
+          "systems": 5,
+          "techs": 3,
+          "credits": 11,
+          "total": 20,
+          "objective": 0
+        }
+      ],
+      "winners": [
+        1
+      ],
+      "sha256": "f63209bb19a3d00b74920e32f4f2db532a076a56f186b505f0ea4bd512c41b0f"
+    },
+    {
+      "version": "3.0.0-expansion.1",
+      "synthetic": true,
+      "purpose": "Rules, completion, conservation, restore and replay; not balance evidence",
+      "count": 5,
+      "actionMode": "normal",
+      "seed": 3,
+      "config": {
+        "edition": "expansion",
+        "actionMode": "normal",
+        "homeSystems": "symmetrical",
+        "techPreset": "random",
+        "scenario": "standard",
+        "events": "full",
+        "computerPlayers": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "revision": 392,
+      "tribes": [
+        {
+          "objective": "bright",
+          "animal": "dolphins",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "amicable",
+          "animal": "minks",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "cautious",
+          "animal": "ants",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "fertile",
+          "animal": "pangolins",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "economical",
+          "animal": "tortoises",
+          "tokens": 0,
+          "actions": []
+        }
+      ],
+      "scores": [
+        {
+          "player": 0,
+          "planets": 13,
+          "systems": 7,
+          "techs": 5,
+          "credits": 4,
+          "total": 28,
+          "objective": 3
+        },
+        {
+          "player": 1,
+          "planets": 15,
+          "systems": 5,
+          "techs": 4,
+          "credits": 4,
+          "total": 27,
+          "objective": 3
+        },
+        {
+          "player": 2,
+          "planets": 15,
+          "systems": 6,
+          "techs": 3,
+          "credits": 6,
+          "total": 24,
+          "objective": 0
+        },
+        {
+          "player": 3,
+          "planets": 13,
+          "systems": 6,
+          "techs": 4,
+          "credits": 8,
+          "total": 23,
+          "objective": 0
+        },
+        {
+          "player": 4,
+          "planets": 18,
+          "systems": 6,
+          "techs": 4,
+          "credits": 3,
+          "total": 28,
+          "objective": 0
+        }
+      ],
+      "winners": [
+        0
+      ],
+      "sha256": "5d7517210181ffd933b50c3276c9d78de1ddb0f41b9db625780e241524e59e3d"
+    },
+    {
+      "version": "3.0.0-expansion.1",
+      "synthetic": true,
+      "purpose": "Rules, completion, conservation, restore and replay; not balance evidence",
+      "count": 5,
+      "actionMode": "simultaneous",
+      "seed": 3,
+      "config": {
+        "edition": "expansion",
+        "actionMode": "simultaneous",
+        "homeSystems": "symmetrical",
+        "techPreset": "random",
+        "scenario": "standard",
+        "events": "full",
+        "computerPlayers": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "revision": 482,
+      "tribes": [
+        {
+          "objective": "amicable",
+          "animal": "tortoises",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "ubiquitous",
+          "animal": "chameleons",
+          "tokens": 1,
+          "actions": [
+            "produce"
+          ]
+        },
+        {
+          "objective": "diverse",
+          "animal": "lions",
+          "tokens": 0,
+          "actions": [],
+          "lionTech": "tech.genesis",
+          "lionMarkers": 1
+        },
+        {
+          "objective": "cautious",
+          "animal": "dolphins",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "primitive",
+          "animal": "newts",
+          "tokens": 0,
+          "actions": []
+        }
+      ],
+      "scores": [
+        {
+          "player": 0,
+          "planets": 15,
+          "systems": 7,
+          "techs": 3,
+          "credits": 2,
+          "total": 25,
+          "objective": 0
+        },
+        {
+          "player": 1,
+          "planets": 13,
+          "systems": 8,
+          "techs": 3,
+          "credits": 8,
+          "total": 24,
+          "objective": 0
+        },
+        {
+          "player": 2,
+          "planets": 15,
+          "systems": 5,
+          "techs": 5,
+          "credits": 1,
+          "total": 28,
+          "objective": 3
+        },
+        {
+          "player": 3,
+          "planets": 16,
+          "systems": 6,
+          "techs": 3,
+          "credits": 7,
+          "total": 25,
+          "objective": 0
+        },
+        {
+          "player": 4,
+          "planets": 12,
+          "systems": 7,
+          "techs": 3,
+          "credits": 0,
+          "total": 25,
+          "objective": 3
+        }
+      ],
+      "winners": [
+        2
+      ],
+      "sha256": "224743f4c68d5579a564876a5fd1de61370a7f4d7d8d61546e3727441408036e"
+    },
+    {
+      "version": "3.0.0-expansion.1",
+      "synthetic": true,
+      "purpose": "Rules, completion, conservation, restore and replay; not balance evidence",
+      "count": 6,
+      "actionMode": "normal",
+      "seed": 3,
+      "config": {
+        "edition": "expansion",
+        "actionMode": "normal",
+        "homeSystems": "symmetrical",
+        "techPreset": "random",
+        "scenario": "standard",
+        "events": "full",
+        "computerPlayers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "revision": 462,
+      "tribes": [
+        {
+          "objective": "bright",
+          "animal": "dolphins",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "amicable",
+          "animal": "minks",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "cautious",
+          "animal": "ants",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "fertile",
+          "animal": "pangolins",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "economical",
+          "animal": "tortoises",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "diverse",
+          "animal": "rats",
+          "tokens": 0,
+          "actions": []
+        }
+      ],
+      "scores": [
+        {
+          "player": 0,
+          "planets": 12,
+          "systems": 5,
+          "techs": 5,
+          "credits": 9,
+          "total": 25,
+          "objective": 3
+        },
+        {
+          "player": 1,
+          "planets": 14,
+          "systems": 3,
+          "techs": 4,
+          "credits": 9,
+          "total": 21,
+          "objective": 0
+        },
+        {
+          "player": 2,
+          "planets": 12,
+          "systems": 6,
+          "techs": 4,
+          "credits": 8,
+          "total": 22,
+          "objective": 0
+        },
+        {
+          "player": 3,
+          "planets": 19,
+          "systems": 7,
+          "techs": 4,
+          "credits": 0,
+          "total": 33,
+          "objective": 3
+        },
+        {
+          "player": 4,
+          "planets": 16,
+          "systems": 7,
+          "techs": 3,
+          "credits": 3,
+          "total": 26,
+          "objective": 0
+        },
+        {
+          "player": 5,
+          "planets": 14,
+          "systems": 8,
+          "techs": 4,
+          "credits": 2,
+          "total": 26,
+          "objective": 0
+        }
+      ],
+      "winners": [
+        3
+      ],
+      "sha256": "4d963b30cce0b6f67f98123e5774f42dbf31f63e1d5960ff0c84f081066cba43"
+    },
+    {
+      "version": "3.0.0-expansion.1",
+      "synthetic": true,
+      "purpose": "Rules, completion, conservation, restore and replay; not balance evidence",
+      "count": 6,
+      "actionMode": "simultaneous",
+      "seed": 3,
+      "config": {
+        "edition": "expansion",
+        "actionMode": "simultaneous",
+        "homeSystems": "symmetrical",
+        "techPreset": "random",
+        "scenario": "standard",
+        "events": "full",
+        "computerPlayers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "revision": 562,
+      "tribes": [
+        {
+          "objective": "amicable",
+          "animal": "tortoises",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "ubiquitous",
+          "animal": "chameleons",
+          "tokens": 1,
+          "actions": [
+            "produce"
+          ]
+        },
+        {
+          "objective": "diverse",
+          "animal": "lions",
+          "tokens": 0,
+          "actions": [],
+          "lionTech": "tech.genesis",
+          "lionMarkers": 1
+        },
+        {
+          "objective": "cautious",
+          "animal": "dolphins",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "primitive",
+          "animal": "newts",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "fertile",
+          "animal": "ants",
+          "tokens": 0,
+          "actions": []
+        }
+      ],
+      "scores": [
+        {
+          "player": 0,
+          "planets": 17,
+          "systems": 8,
+          "techs": 3,
+          "credits": 4,
+          "total": 28,
+          "objective": 0
+        },
+        {
+          "player": 1,
+          "planets": 13,
+          "systems": 7,
+          "techs": 3,
+          "credits": 12,
+          "total": 23,
+          "objective": 0
+        },
+        {
+          "player": 2,
+          "planets": 13,
+          "systems": 6,
+          "techs": 5,
+          "credits": 3,
+          "total": 24,
+          "objective": 0
+        },
+        {
+          "player": 3,
+          "planets": 14,
+          "systems": 8,
+          "techs": 3,
+          "credits": 4,
+          "total": 25,
+          "objective": 0
+        },
+        {
+          "player": 4,
+          "planets": 18,
+          "systems": 4,
+          "techs": 3,
+          "credits": 9,
+          "total": 28,
+          "objective": 3
+        },
+        {
+          "player": 5,
+          "planets": 13,
+          "systems": 6,
+          "techs": 4,
+          "credits": 8,
+          "total": 23,
+          "objective": 0
+        }
+      ],
+      "winners": [
+        4
+      ],
+      "sha256": "e7158d10005da274a9e1818ac536ce8a58ddf61b0080c988d9b845a86381f725"
+    },
+    {
+      "version": "3.0.0-expansion.1",
+      "synthetic": true,
+      "purpose": "Rules, completion, conservation, restore and replay; not balance evidence",
+      "count": 7,
+      "actionMode": "normal",
+      "seed": 3,
+      "config": {
+        "edition": "expansion",
+        "actionMode": "normal",
+        "homeSystems": "symmetrical",
+        "techPreset": "random",
+        "scenario": "standard",
+        "events": "full",
+        "computerPlayers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "revision": 530,
+      "tribes": [
+        {
+          "objective": "bright",
+          "animal": "dolphins",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "amicable",
+          "animal": "minks",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "cautious",
+          "animal": "ants",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "fertile",
+          "animal": "pangolins",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "economical",
+          "animal": "tortoises",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "diverse",
+          "animal": "rats",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "threatening",
+          "animal": "hares",
+          "tokens": 0,
+          "actions": []
+        }
+      ],
+      "scores": [
+        {
+          "player": 0,
+          "planets": 14,
+          "systems": 6,
+          "techs": 3,
+          "credits": 4,
+          "total": 23,
+          "objective": 0
+        },
+        {
+          "player": 1,
+          "planets": 13,
+          "systems": 5,
+          "techs": 4,
+          "credits": 6,
+          "total": 22,
+          "objective": 0
+        },
+        {
+          "player": 2,
+          "planets": 15,
+          "systems": 7,
+          "techs": 3,
+          "credits": 6,
+          "total": 25,
+          "objective": 0
+        },
+        {
+          "player": 3,
+          "planets": 14,
+          "systems": 6,
+          "techs": 4,
+          "credits": 3,
+          "total": 24,
+          "objective": 0
+        },
+        {
+          "player": 4,
+          "planets": 17,
+          "systems": 7,
+          "techs": 4,
+          "credits": 1,
+          "total": 28,
+          "objective": 0
+        },
+        {
+          "player": 5,
+          "planets": 18,
+          "systems": 6,
+          "techs": 5,
+          "credits": 1,
+          "total": 32,
+          "objective": 3
+        },
+        {
+          "player": 6,
+          "planets": 12,
+          "systems": 7,
+          "techs": 4,
+          "credits": 6,
+          "total": 26,
+          "objective": 3
+        }
+      ],
+      "winners": [
+        5
+      ],
+      "sha256": "bfd942dabee61398a57ce0f0f652a7b25eaad058c10c9bfadec170ae897e9856"
+    },
+    {
+      "version": "3.0.0-expansion.1",
+      "synthetic": true,
+      "purpose": "Rules, completion, conservation, restore and replay; not balance evidence",
+      "count": 7,
+      "actionMode": "simultaneous",
+      "seed": 3,
+      "config": {
+        "edition": "expansion",
+        "actionMode": "simultaneous",
+        "homeSystems": "symmetrical",
+        "techPreset": "random",
+        "scenario": "standard",
+        "events": "full",
+        "computerPlayers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "revision": 644,
+      "tribes": [
+        {
+          "objective": "amicable",
+          "animal": "tortoises",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "ubiquitous",
+          "animal": "chameleons",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "diverse",
+          "animal": "lions",
+          "tokens": 0,
+          "actions": [],
+          "lionTech": "tech.genesis",
+          "lionMarkers": 1
+        },
+        {
+          "objective": "cautious",
+          "animal": "dolphins",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "primitive",
+          "animal": "newts",
+          "tokens": 1,
+          "actions": []
+        },
+        {
+          "objective": "fertile",
+          "animal": "ants",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "sprawling",
+          "animal": "hares",
+          "tokens": 0,
+          "actions": []
+        }
+      ],
+      "scores": [
+        {
+          "player": 0,
+          "planets": 10,
+          "systems": 8,
+          "techs": 2,
+          "credits": 8,
+          "total": 20,
+          "objective": 0
+        },
+        {
+          "player": 1,
+          "planets": 13,
+          "systems": 6,
+          "techs": 3,
+          "credits": 3,
+          "total": 25,
+          "objective": 3
+        },
+        {
+          "player": 2,
+          "planets": 10,
+          "systems": 5,
+          "techs": 4,
+          "credits": 10,
+          "total": 22,
+          "objective": 3
+        },
+        {
+          "player": 3,
+          "planets": 15,
+          "systems": 3,
+          "techs": 4,
+          "credits": 14,
+          "total": 22,
+          "objective": 0
+        },
+        {
+          "player": 4,
+          "planets": 11,
+          "systems": 7,
+          "techs": 3,
+          "credits": 7,
+          "total": 24,
+          "objective": 3
+        },
+        {
+          "player": 5,
+          "planets": 13,
+          "systems": 4,
+          "techs": 3,
+          "credits": 14,
+          "total": 20,
+          "objective": 0
+        },
+        {
+          "player": 6,
+          "planets": 14,
+          "systems": 4,
+          "techs": 4,
+          "credits": 3,
+          "total": 25,
+          "objective": 3
+        }
+      ],
+      "winners": [
+        1,
+        6
+      ],
+      "sha256": "d21c80ac07184dd43181d155955974b30faee6ea19721da125366774a403bd72"
+    },
+    {
+      "version": "3.0.0-expansion.1",
+      "synthetic": true,
+      "purpose": "Rules, completion, conservation, restore and replay; not balance evidence",
+      "count": 5,
+      "actionMode": "simultaneous",
+      "seed": 2,
+      "config": {
+        "edition": "expansion",
+        "actionMode": "simultaneous",
+        "homeSystems": "normal",
+        "techPreset": "random",
+        "scenario": "standard",
+        "events": "full",
+        "computerPlayers": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "revision": 497,
+      "tribes": [
+        {
+          "objective": "threatening",
+          "animal": "chameleons",
+          "tokens": 1,
+          "actions": [
+            "produce"
+          ]
+        },
+        {
+          "objective": "sprawling",
+          "animal": "newts",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "diverse",
+          "animal": "minks",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "ubiquitous",
+          "animal": "rats",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "primitive",
+          "animal": "elephants",
+          "tokens": 2,
+          "actions": []
+        }
+      ],
+      "scores": [
+        {
+          "player": 0,
+          "planets": 11,
+          "systems": 6,
+          "techs": 4,
+          "credits": 8,
+          "total": 24,
+          "objective": 3
+        },
+        {
+          "player": 1,
+          "planets": 12,
+          "systems": 6,
+          "techs": 4,
+          "credits": 9,
+          "total": 25,
+          "objective": 3
+        },
+        {
+          "player": 2,
+          "planets": 20,
+          "systems": 6,
+          "techs": 4,
+          "credits": 4,
+          "total": 33,
+          "objective": 3
+        },
+        {
+          "player": 3,
+          "planets": 15,
+          "systems": 5,
+          "techs": 4,
+          "credits": 4,
+          "total": 24,
+          "objective": 0
+        },
+        {
+          "player": 4,
+          "planets": 16,
+          "systems": 6,
+          "techs": 3,
+          "credits": 3,
+          "total": 28,
+          "objective": 3
+        }
+      ],
+      "winners": [
+        2
+      ],
+      "sha256": "8dbf4ed182c055dfcecc8ac41a8959a7e8de6849b3819e4a79feecace14aad69"
+    },
+    {
+      "version": "3.0.0-expansion.1",
+      "synthetic": true,
+      "purpose": "Rules, completion, conservation, restore and replay; not balance evidence",
+      "count": 7,
+      "actionMode": "normal",
+      "seed": 0,
+      "config": {
+        "edition": "expansion",
+        "actionMode": "normal",
+        "homeSystems": "normal",
+        "techPreset": "random",
+        "scenario": "standard",
+        "events": "full",
+        "computerPlayers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "revision": 513,
+      "tribes": [
+        {
+          "objective": "wealthy",
+          "animal": "ants",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "economical",
+          "animal": "dolphins",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "bright",
+          "animal": "rats",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "sprawling",
+          "animal": "newts",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "ubiquitous",
+          "animal": "pangolins",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "amicable",
+          "animal": "tortoises",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "diverse",
+          "animal": "hares",
+          "tokens": 0,
+          "actions": []
+        }
+      ],
+      "scores": [
+        {
+          "player": 0,
+          "planets": 15,
+          "systems": 8,
+          "techs": 4,
+          "credits": 6,
+          "total": 30,
+          "objective": 3
+        },
+        {
+          "player": 1,
+          "planets": 11,
+          "systems": 8,
+          "techs": 4,
+          "credits": 8,
+          "total": 23,
+          "objective": 0
+        },
+        {
+          "player": 2,
+          "planets": 16,
+          "systems": 7,
+          "techs": 4,
+          "credits": 13,
+          "total": 27,
+          "objective": 0
+        },
+        {
+          "player": 3,
+          "planets": 15,
+          "systems": 7,
+          "techs": 4,
+          "credits": 6,
+          "total": 29,
+          "objective": 3
+        },
+        {
+          "player": 4,
+          "planets": 16,
+          "systems": 7,
+          "techs": 4,
+          "credits": 7,
+          "total": 27,
+          "objective": 0
+        },
+        {
+          "player": 5,
+          "planets": 17,
+          "systems": 6,
+          "techs": 4,
+          "credits": 2,
+          "total": 30,
+          "objective": 3
+        },
+        {
+          "player": 6,
+          "planets": 16,
+          "systems": 8,
+          "techs": 4,
+          "credits": 7,
+          "total": 28,
+          "objective": 0
+        }
+      ],
+      "winners": [
+        0
+      ],
+      "sha256": "cd5278c0cfedfe2983ac24fc2dd1c9a379a5c91e30a04480d0028ebb42ad927e"
+    },
+    {
+      "version": "3.0.0-expansion.1",
+      "synthetic": true,
+      "purpose": "Rules, completion, conservation, restore and replay; not balance evidence",
+      "count": 3,
+      "actionMode": "normal",
+      "seed": 1,
+      "harder": true,
+      "config": {
+        "edition": "expansion",
+        "actionMode": "normal",
+        "homeSystems": "symmetrical",
+        "techPreset": "random",
+        "scenario": "standard",
+        "events": "full",
+        "computerPlayers": [
+          0,
+          1,
+          2
+        ],
+        "harderComputerPlayers": [
+          0,
+          1,
+          2
+        ]
+      },
+      "revision": 310,
+      "tribes": [
+        {
+          "objective": "diverse",
+          "animal": "lions",
+          "tokens": 0,
+          "actions": [],
+          "lionTech": "tech.genesis",
+          "lionMarkers": 1
+        },
+        {
+          "objective": "invasive",
+          "animal": "minks",
+          "tokens": 0,
+          "actions": []
+        },
+        {
+          "objective": "economical",
+          "animal": "rats",
+          "tokens": 0,
+          "actions": []
+        }
+      ],
+      "scores": [
+        {
+          "player": 0,
+          "planets": 15,
+          "systems": 6,
+          "techs": 5,
+          "credits": 0,
+          "total": 29,
+          "objective": 3
+        },
+        {
+          "player": 1,
+          "planets": 16,
+          "systems": 5,
+          "techs": 6,
+          "credits": 2,
+          "total": 30,
+          "objective": 3
+        },
+        {
+          "player": 2,
+          "planets": 18,
+          "systems": 6,
+          "techs": 4,
+          "credits": 2,
+          "total": 28,
+          "objective": 0
+        }
+      ],
+      "winners": [
+        1
+      ],
+      "sha256": "218312fdb595a3af44d5abffeff44407ed93bce6669490661b16737dd315cf91"
+    }
+  ],
+  "notes": [
+    "Synthetic rules-completion/restore/replay checks, not a balanced competition or human playtest.",
+    "Complete final states and command histories are generated under work/expansion-playtests by scripts/expansion-smoke.mjs.",
+    "The frozen Base checkout remains at aef6da914564705a8c617152296016ab3a330b04."
+  ]
+}

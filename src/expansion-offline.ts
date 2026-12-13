@@ -22,7 +22,7 @@ export function mountOfflineExpansion(
 ) {
   root.ownerDocument.title = "Space Force · Offline expansion playtest";
   root.innerHTML =
-    '<aside class="scope-note" role="note"><strong>Offline expansion playtest</strong> · Base game v3.0.0. Expansion rules have not been added yet.</aside><div class="expansion-game"></div>';
+    '<aside class="scope-note" role="note"><strong>Offline expansion playtest</strong> · Base game v3.0.0. Objectives & variable player powers · isolated offline saves.</aside><div class="expansion-game"></div>';
   return mountApp(
     root.querySelector<HTMLElement>(".expansion-game")!,
     expansionStorage(storage),
