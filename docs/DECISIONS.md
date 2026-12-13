@@ -31,7 +31,7 @@ The [rules review](RULES_REVIEW.md) records the confirmed answers to all eight o
 
 Undo is now confirmed as pre-commit only and forbidden after a hidden-information reveal. P01–P05 are also settled. No further rules decisions are needed to start the normal-turn rules/UI prototype.
 
-Player access now includes public waiting-game discovery and private invitations, with guest names, protected seat-resume credentials, and no compulsory account. Room hosts manage waiting-room seats/settings; rules, scoring, and secret views remain server-enforced. The public lobby is now in scope; ranked matchmaking, global chat, competitive ratings, bots, and solo rules remain future features. Proposed lobby defaults are a 120-second waiting-room host-transfer grace and a 30-minute empty-lobby expiry, both configurable and subject to playtesting.
+Player access includes public waiting-game discovery and private invitations, with guest names, protected seat-resume credentials, and no compulsory account. Room hosts manage waiting-room seats/settings; rules, scoring, and secret views remain server-enforced. HAL and Skynet computer opponents are implemented in all modes. Ranked matchmaking, global chat and competitive ratings are outside the current scope; a separate solo ruleset is future expansion content. The confirmed live waiting-room policies are a 120-second host-transfer grace and a 30-minute unattended-room expiry; asynchronous waiting rooms expire after seven inactive days. Their upkeep automation remains outstanding.
 
 ## Needed before public deployment or collecting addresses
 

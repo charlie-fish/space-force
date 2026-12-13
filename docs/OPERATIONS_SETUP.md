@@ -1,8 +1,10 @@
 # Backup, monitoring and cleanup setup
 
-10 December 2026. The [confirmed policy](OPERATIONS_POLICY.md) supplies the timing, retention and recovery targets. No further game-rule decisions are needed to start implementation.
+Rechecked 13 December 2026. The [confirmed policy](OPERATIONS_POLICY.md) supplies the timing, retention and recovery targets. No further game-rule decisions are needed to start implementation.
 
 The alert recipient is **charlie@fictionontheweb.co.uk**. The live Site currently has only its owner-access and community-protection secrets configured. No outgoing-mail service is configured and no email account is connected, so the requested test email has **not been sent**. The alert address in the policy records a destination; it does not activate email delivery.
+
+The 13 December Site inspection still listed only those two production secrets and no linked scheduled automations. Managed-host backup capabilities and a complete restore path have not been verified; absence of application jobs does not establish what backups the hosting provider may hold.
 
 ## Remaining owner input and access
 

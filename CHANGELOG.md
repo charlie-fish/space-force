@@ -1,5 +1,10 @@
 # Change log
 
+## 2.6.2
+
+- Reuse derived planet/feature/fleet coordinates across cloned game updates and identical Mirror homes, with bounded caches of 64 feature layouts and 128 fleet layouts. Retain hidden-system masking, exact coordinates and invalidation for new planets, black holes, warps and occupied fleets. Keep all rules, computer policies, commands, saves and online behaviour unchanged.
+- Add a reproducible layout comparison and checks for cloned updates, hidden-face independence and cache eviction. Refresh the remaining-work documents and correct stale asynchronous/default, asset and computer-opponent entries. Update the portable download to this release.
+
 ## 2.6.1
 
 - Name the human seat Human Player in new PLAY NOW games. Update the portable download to this release.

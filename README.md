@@ -4,7 +4,9 @@ Optional [computer opponents](docs/COMPUTER_PLAYERS.md) are available in pass-an
 
 A browser implementation of Charlie Fish's board game for **2–7 players**, on desktop or phone.
 
-**v2.6.1: Play immediately against the computers.** The lobby's PLAY NOW button starts a saved local game as Human Player against 1–6 opponents (two by default), with an even mix of HAL and Skynet and the extra seat assigned to Skynet. Player order is shuffled; home systems, Techs and Events use their random defaults. Completed results celebrate the winner's colours with a short confetti burst, respecting reduced-motion preferences.
+**v2.6.2: Reuse board-layout work across updates.** Bounded caches retain the same exact piece positions while avoiding repeated open-space calculations. Rules, computer strategies and saved games are unchanged. See [performance evidence](docs/PERFORMANCE.md) and [the current to-do list](docs/NEXT_PHASE.md).
+
+The lobby's PLAY NOW button starts a saved local game as Human Player against 1–6 opponents (two by default), with an even mix of HAL and Skynet and the extra seat assigned to Skynet. Player order is shuffled; home systems, Techs and Events use their random defaults. Completed results celebrate the winner's colours with a short confetti burst, respecting reduced-motion preferences.
 
 Skynet retains its v2.5 exploration-chain and asteroid-belt tactics in 2–6-player games, and its previous policy at seven players. HAL is unchanged. See [the comparison findings](docs/STRATEGY_FINDINGS_2.5.md).
 

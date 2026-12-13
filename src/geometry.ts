@@ -93,8 +93,9 @@ export function fleetPositions(s: System): Point[] {
       extraHoles: 0,
     });
   const layout = featureLayout(s);
-  const fleetKey = s.ships.map((n) => Number(n > 0)).join("");
-  if (layout.fleetKey === fleetKey) return layout.fleets;
+  const fleetKey = `${layout.key}:${s.ships.map((n) => Number(n > 0)).join("")}`;
+  const cached = recall(fleetCache, fleetKey);
+  if (cached) return cached;
   const holes = layout.holes;
   const occupied: Space[] = holes.map((p) => ({
     ...p,
@@ -108,14 +109,14 @@ export function fleetPositions(s: System): Point[] {
       radiusX: WARP_WIDTH / 2 / HEX_WIDTH,
       radiusY: WARP_HEIGHT / 400,
     });
-  layout.fleets = s.ships.map((n) => {
+  const fleets = s.ships.map((n) => {
     if (!n) return { x: 0, y: 0 };
     const p = findOpenSpace(s, 0.19, 0.1, occupied);
     occupied.push({ ...p, radiusX: 0.105, radiusY: 0.06 });
     return p;
   });
-  layout.fleetKey = fleetKey;
-  return layout.fleets;
+  remember(fleetCache, fleetKey, fleets, 128);
+  return fleets;
 }
 
 export function warpPosition(s: System): Point | null {
@@ -130,10 +131,28 @@ interface Layout {
   key: string;
   holes: (Point & { radius: number })[];
   warp: Point | null;
-  fleetKey: string | null;
-  fleets: Point[];
 }
-const layoutCache = new WeakMap<System, Layout>();
+// Reuse derived coordinates across cloned game updates and identical Mirror homes.
+// Bound both caches; no System, game, player or private choice is retained.
+const layoutCache = new Map<string, Layout>();
+const fleetCache = new Map<string, Point[]>();
+function recall<T>(cache: Map<string, T>, key: string): T | undefined {
+  const value = cache.get(key);
+  if (value !== undefined) {
+    cache.delete(key);
+    cache.set(key, value);
+  }
+  return value;
+}
+function remember<T>(
+  cache: Map<string, T>,
+  key: string,
+  value: T,
+  limit: number,
+) {
+  cache.set(key, value);
+  if (cache.size > limit) cache.delete(cache.keys().next().value!);
+}
 function featureLayout(s: System): Layout {
   // Coordinates/features determine free space. Settlement ownership and rotation do not.
   const key = JSON.stringify([
@@ -142,8 +161,8 @@ function featureLayout(s: System): Layout {
     s.extraWarp,
     s.planets.map((p) => [p.x, p.y, p.blocked]),
   ]);
-  const cached = layoutCache.get(s);
-  if (cached?.key === key) return cached;
+  const cached = recall(layoutCache, key);
+  if (cached) return cached;
   const holes = calculateBlackHoles(s);
   const warp = s.extraWarp
     ? findOpenSpace(
@@ -157,8 +176,8 @@ function featureLayout(s: System): Layout {
         })),
       )
     : null;
-  const layout: Layout = { key, holes, warp, fleetKey: null, fleets: [] };
-  layoutCache.set(s, layout);
+  const layout: Layout = { key, holes, warp };
+  remember(layoutCache, key, layout, 64);
   return layout;
 }
 function calculateBlackHoles(s: System): (Point & { radius: number })[] {

@@ -1,6 +1,6 @@
 # Reminders and asset handoffs
 
-Updated 23 November 2026. Keep this checklist current as files and checks arrive. These are persistent project reminders, not scheduled notifications.
+Reviewed 13 December 2026. Keep this checklist current as files and checks arrive. These are persistent project reminders, not scheduled notifications.
 
 Review priorities and next steps: [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md).
 
@@ -25,6 +25,7 @@ Review priorities and next steps: [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md).
 - [x] Upgrade to strategy 2 with joint round planning, useful Tech savings, improved bidding/combat/endgame decisions and a recorded 128-game comparison against the frozen first strategy.
 - [x] Upgrade to strategy 3 with alternative action payloads, Tech-budget planning, complete combat targets and additional fairness/save-compatibility checks against the frozen previous opponent.
 - [x] Add separately selectable Computer (easier) and Computer (harder), mixed online rooms, preserved legacy decisions and stronger public-information tactics.
+- [x] Rename the controllers HAL and Skynet, deliver the reviewed exploration/asteroid tactics and retain the established seven-player policy. Add Normal/Symmetrical home setup, PLAY NOW against 1–6 computers (Human Player), and winner-colour confetti.
 - [ ] Designer-playtest computer strength, tactical choices and readability on desktop and phone; difficulty against humans remains uncalibrated.
 
 - [x] Save major local milestone v1.0.0: safe rules-query/layout efficiency improvements, unchanged functionality, older-save compatibility and a versioned release archive. See [the milestone guide](PLAYTEST_CHANGES_1.0.md).
@@ -52,12 +53,12 @@ Review priorities and next steps: [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md).
 - [x] Implement the confirmed five-minute majority-removal core with reviewed phase handling, skipped turns, audit records, and automatic last-player victory.
 
 - [ ] Complete the personal first-play tutorial in [TUTORIAL.md](TUTORIAL.md). An initial skippable/replayable local phase guide is implemented. Reminder issue #1 stays closed; per-seat progress and later multiplayer teaching remain outstanding.
-- [x] Implement [asynchronous normal turns](ASYNCHRONOUS_PLAY.md) with protected resume, catch-up history and the confirmed 48-hour response plus 24-hour grace default; live five-minute inactivity does not apply.
+- [x] Implement [asynchronous normal turns](ASYNCHRONOUS_PLAY.md) with protected resume, catch-up history and the confirmed 24-hour response plus 24-hour grace default; hosts may choose 12/24/48/72 response hours. Live five-minute inactivity does not apply.
 - [x] Build the public/private normal-turn lobby with reviewed readiness/settings, protected seats and fair reconnect handling.
 - [x] Implement selectable simultaneous actions, default for all new online rooms, with 4+ guidance and normal-turn choice.
 - [ ] Playtest simultaneous privacy/direct-resolution/attack-barrier/Tech-chain/dropout behaviour on separate devices.
 - [ ] Add directory filters, absent-host handover and stale-room expiry.
-- [ ] Prepare approved component images/models from the TTS references, verify their versions against the PDFs/rulings, and create optimised self-hosted web assets. The ZIP contains a preview, not the full linked art/model files.
+- [x] Prepare optimised, self-hosted component artwork from the supplied PDFs and card/Mirror updates, with the approved SVG rockets. Archiving the remote original art/models linked by TTS remains optional; the received ZIP contains a preview rather than those linked originals.
 
 - [x] Prepare web assets and centre anchors from `13th hex.pdf`: **Asimov only for six players, Adams only for seven**. The supplied Asimov artwork replaces the old blank-hex task.
 - [ ] Archive the original `SPACE FORCE.png` binary and prepare an optimised web copy when it is available to the asset pipeline. Its supplied appearance is already recorded as the cover reference.
