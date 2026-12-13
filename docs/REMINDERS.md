@@ -4,6 +4,8 @@ Reviewed 13 December 2026. Keep this checklist current as files and checks arriv
 
 Review priorities and next steps: [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md).
 
+- [x] Save v3.0.0 as the base-game major checkpoint before expansion work. Keep expansion development/testing/balancing offline on a separate branch; integrate into the live version only when the designer requests it. See [EXPANSION_WORKFLOW.md](EXPANSION_WORKFLOW.md).
+
 - [x] Implement private owner administration, game/settings/board/result inspection, release notes and safe exports; add explicit-consent newsletter collection/export/withdrawal and a managed on-site feedback inbox (9 December 2026). See [ADMINISTRATION.md](ADMINISTRATION.md).
 - [x] Simplify Help to shortcuts, the enable checkbox, guide/export controls and feedback/subscribe options; use online-specific Foresight privacy wording.
 - [ ] Owner-playtest ChatGPT admin sign-in, subscriber export/withdrawal and feedback review on desktop and phone. Agree campaign-provider and wider-launch retention/backup policies before sending news.

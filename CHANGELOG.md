@@ -1,5 +1,10 @@
 # Change log
 
+## 3.0.0
+
+- Save the complete current base game as the pre-expansion major checkpoint, with tagged local/static/Worker downloads and checksums. Preserve the v2.6.2 rules, computer policies, exact geometry, commands, saved-game schema and replay compatibility; advance the application identity only.
+- Record the designer's requirement to develop and balance the expansion offline on a separate branch/workspace before any integration into the live game. Update the offline base-game download to v3.0.0.
+
 ## 2.6.2
 
 - Reuse derived planet/feature/fleet coordinates across cloned game updates and identical Mirror homes, with bounded caches of 64 feature layouts and 128 fleet layouts. Retain hidden-system masking, exact coordinates and invalidation for new planets, black holes, warps and occupied fleets. Keep all rules, computer policies, commands, saves and online behaviour unchanged.

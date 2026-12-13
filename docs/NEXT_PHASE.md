@@ -2,6 +2,8 @@
 
 13 December 2026 · Current delivery and remaining work
 
+The current base game is saved as **v3.0.0**. The designer's next expansion work must use the separate offline branch/workspace and testing process in [EXPANSION_WORKFLOW.md](EXPANSION_WORKFLOW.md), with no live integration until requested.
+
 All 30 Techs and 30 Events, bidding, 2–7-player local/live/asynchronous games, simultaneous actions, protected public/private rooms, dropout handling, owner administration and consented subscriptions are implemented. Computer (HAL), Computer (Skynet), Normal/Symmetrical homes, PLAY NOW, offline downloads and winner confetti are also delivered. PLAY NOW names the human seat Human Player. Desktop and initial phone playtests are complete. The remaining work below is not evidence of a known game-rule failure.
 
 1. **Finish the multiplayer alpha checks.** The designer has completed desktop and phone testing. Public Site access is enabled at https://www.spaceforce.digital. Room invitations and protected seats remain separate. Both domains and certificates are active; www is the canonical address. Confirm hosting terms before wider launch. Verify complete two-player and seven-player online games, phone sleep/reconnect, recovery on a second device, pause/idle votes, private bids/Foresight and final scores. Retain a wider browser/device and accessibility matrix; the initial phone playtest is no longer an outstanding handoff.
