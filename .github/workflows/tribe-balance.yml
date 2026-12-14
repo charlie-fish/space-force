@@ -1,0 +1,65 @@
+name: Offline Ultron Tribe study
+on:
+  push:
+    branches: ["expansion/**"]
+    paths:
+      - "catalog/expansion/ultron-2-manifest.json.gz"
+      - ".github/workflows/tribe-balance.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    if: startsWith(github.ref, 'refs/heads/expansion/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm exec -- tsc -p tsconfig.tests.json
+      - name: Play and replay assigned offline games
+        run: node scripts/tribe-selfplay.mjs --manifest catalog/expansion/ultron-2-manifest.json.gz --output work/tribe-results --workers 2 --shard ${{ matrix.shard }}/12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ultron-2-tribe-shard-${{ matrix.shard }}
+          path: work/tribe-results/
+          retention-days: 90
+  collect:
+    if: startsWith(github.ref, 'refs/heads/expansion/')
+    needs: study
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm exec -- tsc -p tsconfig.tests.json
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ultron-2-tribe-shard-*
+          path: work/tribe-results
+          merge-multiple: true
+      - name: Verify complete coverage and create report
+        run: |
+          node -e 'require("node:fs").writeFileSync("work/tribe-manifest.json",require("node:zlib").gunzipSync(require("node:fs").readFileSync("catalog/expansion/ultron-2-manifest.json.gz")))'
+          node scripts/tribe-balance-report.mjs --manifest work/tribe-manifest.json --records work/tribe-results --output work/tribe-report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ultron-2-complete-study
+          path: |
+            work/tribe-results/
+            work/tribe-report/
+          retention-days: 90

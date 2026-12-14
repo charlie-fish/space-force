@@ -28,6 +28,7 @@ import { OBJECTIVE_IDS, objectiveProgress } from "../work/compiled/tribes.js";
 import {
   ultronCommand,
   ultronObjectiveValue,
+  ultronInputGuard,
 } from "../work/compiled/computer-ultron.js";
 import { sqliteStore } from "../server/sqlite.mjs";
 import { OnlineService } from "../work/compiled/online/service.js";
@@ -265,13 +266,13 @@ test("Ultron cannot be assigned to humans, duplicate seats or a Skynet seat", ()
     /Ultron seats/,
   );
   const g = setup();
-  assert.equal(computerStrategy(g, 0), "ultron-1");
+  assert.equal(computerStrategy(g, 0), "ultron-2");
   assert.equal(computerStrategy(g, 1), 6);
   g.config.harderComputerPlayers = [];
   assert.equal(computerStrategy(g, 1), 3);
   g.players[0].forfeited = true;
   g.config.ultronComputerPlayers = [1];
-  assert.equal(computerStrategy(g, 0), "ultron-1");
+  assert.equal(computerStrategy(g, 0), "ultron-2");
 });
 test("HAL and Skynet retain their exact expansion decisions and frozen source files", () => {
   for (const mode of ["normal", "simultaneous"]) {
@@ -653,4 +654,105 @@ test("Ultron can legally sacrifice surplus ordinary Ships for Economical while p
   const after = applyCommand(g, 0, c);
   assert.ok(system(after, home.id).ships[0] > 0);
   assert.ok(objectiveProgress(after, 0).met);
+});
+
+test("Ultron scores unmet Objectives as zero at the actual endgame boundary", () => {
+  const g = setup();
+  g.phase = "endgame";
+  objective(g, "cautious");
+  g.players[0].reserve = 5;
+  assert.equal(ultronObjectiveValue(g, 0), 0);
+  g.players[0].reserve = 6;
+  assert.equal(ultronObjectiveValue(g, 0), 12);
+});
+
+test("Ultron considers complete two-Ship garrisons when allocating final Investments", () => {
+  const g = animalSetup("hares"),
+    p = g.players[0];
+  objective(g, "ubiquitous");
+  g.phase = "investments";
+  g.round = g.roundLimit;
+  g.turn = 0;
+  g.pending = null;
+  g.context = null;
+  p.techs = [];
+  p.credits = 0;
+  p.invested = 4;
+  for (const s of g.systems) s.ships[0] = 0;
+  const homes = g.players.map((p) => system(g, p.home));
+  homes[0].ships[0] = 2;
+  for (const s of homes.slice(1)) s.planets.find((q) => q.home).owners[0]++;
+  p.reserve =
+    40 -
+    p.invested -
+    g.systems.reduce(
+      (n, s) => n + s.ships[0] + s.planets.reduce((n, q) => n + q.owners[0], 0),
+      0,
+    );
+  const c = computerMove(g, 0).command;
+  assert.equal(c.type, "allocate");
+  assert.equal(c.credits, 0);
+  assert.deepEqual(
+    c.ships,
+    Object.fromEntries(homes.slice(1).map((s) => [s.id, 2])),
+  );
+  const end = applyCommand(g, 0, c);
+  assert.ok(objectiveProgress(end, 0).met);
+});
+
+test("a Chameleon's last Reserve rocket cannot also be allocated as production", () => {
+  const g = actionPosition("chameleons");
+  g.players[0].reserve = 1;
+  const command = {
+    type: "resolve",
+    system: g.players[0].home,
+    action: "produce",
+    slot: "attack",
+    credits: 1,
+  };
+  g.simultaneous = {
+    stage: "resolve",
+    choices: { 0: { power: { action: "produce" } } },
+    frames: { 0: { started: false } },
+  };
+  const corrected = ultronInputGuard(g, Object.freeze(command));
+  assert.equal(corrected.credits, 0);
+  assert.equal(command.credits, 1);
+  g.simultaneous.frames[0].started = true;
+  assert.equal(ultronInputGuard(g, command), command);
+});
+
+test("Ultron completes Flexibility's performed-action choice before submitting an action payload", () => {
+  const g = actionPosition("storks");
+  g.simultaneous = {
+    stage: "resolve",
+    participants: [0],
+    choices: {
+      0: { system: g.players[0].home, slot: "attack", action: "attack" },
+    },
+    frames: {
+      0: {
+        chooseAction: true,
+        started: false,
+        done: false,
+        pending: null,
+        context: null,
+      },
+    },
+  };
+  const resolve = {
+    type: "resolve",
+    system: g.players[0].home,
+    action: "produce",
+    credits: 1,
+  };
+  assert.deepEqual(ultronInputGuard(g, resolve), {
+    type: "simAction",
+    action: "produce",
+  });
+  const command = ultronCommand(computerObservation(g, 0), () => ({
+    type: "simAction",
+    action: "settle",
+  }));
+  assert.equal(command.type, "simAction");
 });

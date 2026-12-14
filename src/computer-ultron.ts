@@ -28,6 +28,7 @@ import {
   openingHomeValue,
 } from "./computer-hard.js";
 import { createOpponentModel } from "./computer-opponents.js";
+import { publicResponse } from "./computer-response.js";
 import {
   copyPosition,
   forecastAction,
@@ -57,10 +58,10 @@ import type {
 } from "./types.js";
 import type { StrategyTools } from "./computer-search.js";
 
-export const ULTRON_VERSION = "ultron-1";
+export const ULTRON_VERSION = "ultron-2";
 const sum = (values: Record<string, number> = {}) =>
   Object.values(values).reduce((a, b) => a + b, 0);
-const rank = <T>(values: T[], value: (v: T) => number) =>
+const rank = <T>(values: readonly T[], value: (v: T) => number) =>
   values
     .map((v, i) => ({ v, i, value: value(v) }))
     .sort((a, b) => b.value - a.value || a.i - b.i)
@@ -87,7 +88,9 @@ export function ultronObjectiveValue(g: Game, id = g.turn): number {
     o = p.tribe?.objective;
   if (!o) return 0;
   const progress = objectiveProgress(g, id);
-  const final = isFinalRound(g) || g.phase === "finished";
+  if (g.phase === "finished" || g.phase === "endgame")
+    return progress.met ? 12 : 0;
+  const final = isFinalRound(g);
   const weight = final ? 12 : 2 + (4 * g.round) / g.roundLimit;
   if (progress.met) return weight;
   let fraction = Math.min(1, progress.current / progress.target);
@@ -121,11 +124,77 @@ function economyObjective(
   if (
     !isFinalRound(g) ||
     !["plan", "actions", "investments"].includes(g.phase) ||
-    !["bright", "primitive", "cautious", "wealthy"].includes(objective ?? "")
+    ![
+      "bright",
+      "primitive",
+      "cautious",
+      "wealthy",
+      "sprawling",
+      "economical",
+      "threatening",
+      "ubiquitous",
+    ].includes(objective ?? "")
   )
     return ultronObjectiveValue(g);
   const invested = p.invested;
-  const targets = availableSystems(g).filter((s) => s.ships[own] === 0).length;
+  const available = availableSystems(g);
+  const targets = available.filter((s) => s.ships[own] === 0).length;
+  const fleet = g.systems.reduce((n, s) => n + s.ships[own], 0);
+  const threatening = g.systems.filter((s) => enemyHome(g, s));
+  const invasion = threatening.reduce((n, s) => n + s.ships[own], 0);
+  const fleets = Array.from({ length: invested + 1 }, (_, ships) => {
+    const patrols = Math.min(ships, targets);
+    if (["bright", "primitive", "cautious", "wealthy"].includes(objective!))
+      return { met: false, patrols };
+    if (objective === "sprawling")
+      return {
+        met: fleet + ships >= (g.players.length === 2 ? 7 : 10),
+        patrols,
+      };
+    if (objective === "economical")
+      return { met: fleet + ships <= (g.players.length <= 3 ? 6 : 8), patrols };
+    if (objective === "threatening") {
+      const needed = Math.max(0, (g.players.length === 2 ? 2 : 3) - invasion);
+      const legal = available.filter((s) => enemyHome(g, s));
+      const newHomes = Math.min(
+        needed,
+        legal.filter((s) => !s.ships[own]).length,
+      );
+      return {
+        met: needed <= ships && (!needed || !!legal.length),
+        patrols:
+          newHomes + Math.min(Math.max(0, ships - needed), targets - newHomes),
+      };
+    }
+    // Fill three garrisons of two Ships, retaining the best patrol allocation.
+    const held = g.systems.filter((s) => s.ships[own] >= 2).length;
+    let best = held >= 3 ? patrols : -1;
+    const options = available.filter((s) => s.ships[own] < 2);
+    const choose = (
+      at: number,
+      left: number,
+      cost: number,
+      newPatrols: number,
+    ) => {
+      if (cost > ships) return;
+      if (!left) {
+        best = Math.max(
+          best,
+          newPatrols + Math.min(ships - cost, targets - newPatrols),
+        );
+        return;
+      }
+      for (let i = at; i <= options.length - left; i++)
+        choose(
+          i + 1,
+          left - 1,
+          cost + 2 - options[i].ships[own],
+          newPatrols + Number(!options[i].ships[own]),
+        );
+    };
+    if (held < 3) choose(0, 3 - held, 0, 0);
+    return { met: best >= 0, patrols: Math.max(0, best) };
+  });
   const printed = printedTechValue(p);
   let best = -Infinity,
     ordinary = -Infinity;
@@ -134,7 +203,7 @@ function economyObjective(
       patrols = Math.min(invested - coins, targets);
     for (const { tech, cost, printed: extra } of cards) {
       if (cost > liquid || (tech && p.reserve + cost < 1)) continue;
-      const current =
+      let current =
         objective === "wealthy"
           ? liquid - cost
           : objective === "cautious"
@@ -154,22 +223,41 @@ function economyObjective(
               : g.players.length <= 3
                 ? 20
                 : 16;
-      const met =
+      if (objective === "cautious" && hasTech(g, own, "flexible-economy"))
+        current += Math.min(Math.max(0, 6 - current), liquid - cost);
+      let met =
         objective === "primitive" ? current <= target : current >= target;
       const fraction =
         objective === "primitive"
           ? Math.max(0, 1 - (current - target) / target)
           : Math.min(1, current / target);
-      const bonus = met ? 12 : 12 * Math.min(0.72, fraction * 0.65);
+      const resource = ["bright", "primitive", "cautious", "wealthy"].includes(
+        objective!,
+      );
+      if (!resource) met = fleets[invested - coins].met;
+      const bonus = met
+        ? 12
+        : resource
+          ? 12 * Math.min(0.72, fraction * 0.65)
+          : 0;
       const raw = (patrols + Number(!!tech)) * 4;
       ordinary = Math.max(ordinary, raw);
-      best = Math.max(best, raw + bonus);
+      const goalRaw =
+        !resource && met
+          ? (fleets[invested - coins].patrols + Number(!!tech)) * 4
+          : raw;
+      best = Math.max(best, raw, goalRaw + bonus);
     }
   }
   return best - ordinary;
 }
 function position(root: Game) {
-  const base = isFinalRound(root) ? closingValue(root) : positionValue;
+  const base =
+    root.phase === "endgame"
+      ? terminalPosition
+      : isFinalRound(root)
+        ? closingValue(root)
+        : positionValue;
   const rich = {
     ...root,
     players: root.players.map((p) =>
@@ -203,6 +291,28 @@ function position(root: Game) {
     cache.set(g, value);
     return value;
   };
+}
+function terminalPosition(g: Game): number {
+  const points = g.players.map(
+    (p) =>
+      p.techs.length +
+      g.systems.reduce(
+        (n, s) =>
+          n +
+          Number(s.ships[p.id] > 0) +
+          s.planets.filter((q) => q.owners[p.id] > 0).length,
+        0,
+      ),
+  );
+  return (
+    points[g.turn] * 4 -
+    Math.max(
+      0,
+      ...points.filter((_, id) => id !== g.turn && !g.players[id].forfeited),
+    ) *
+      (g.players.length === 2 ? 2.5 : 1.7) +
+    g.players[g.turn].credits * 0.035
+  );
 }
 function planetValue(g: Game, s: System, q: Planet) {
   const own = g.turn,
@@ -476,7 +586,7 @@ function tools(
       );
     return row.get(key)!;
   };
-  return {
+  const result: StrategyTools = {
     choices: cached,
     rootChoices: cached,
     position: position(g),
@@ -501,7 +611,18 @@ function tools(
     consumeAnyToken: opponents.consumeAnyToken,
     quickValue: opponents.quickValue,
     tempo: opponents.tempo,
+    evaluate: opponents.evaluate,
   };
+  // Preserve the tactical reply search while adding Objectives. The shared
+  // base-game response heuristic otherwise replaces the final-round score
+  // with a base-only score, which would erase the Objective bonus.
+  const response = publicResponse(g, result, choices, opponents.predictions);
+  const base = closingValue(g);
+  result.finish = (after, plan, placements, planning) =>
+    response(after, plan, placements, planning) +
+    result.position!(after) -
+    base(after);
+  return result;
 }
 function bestBody(g: Game, s: System, action: Action, bodyOnly = false) {
   const t: StrategyTools = { choices },
@@ -527,7 +648,7 @@ function bestBody(g: Game, s: System, action: Action, bodyOnly = false) {
   }));
   return rank(candidates, (v) => v.value)[0];
 }
-function allocation(
+function greedyAllocation(
   g: Game,
   amount: number,
   creditsAllowed: boolean,
@@ -572,6 +693,95 @@ function allocation(
     }
   }
   return { type: "allocate", credits, ships };
+}
+/** Seed complete Objective allocations before greedy filling. A two-Ship
+ * garrison must be considered together; its first Ship alone is not the goal. */
+function allocation(
+  g: Game,
+  amount: number,
+  creditsAllowed: boolean,
+): Extract<Command, { type: "allocate" }> {
+  const old = greedyAllocation(g, amount, creditsAllowed);
+  if (!creditsAllowed || !isFinalRound(g)) return old;
+  const own = g.turn,
+    p = g.players[own],
+    evaluate = position(g),
+    available = availableSystems(g),
+    seeds: Record<string, number>[] = [{}];
+  if (p.tribe?.objective === "ubiquitous") {
+    const needed = 3 - g.systems.filter((s) => s.ships[own] >= 2).length;
+    const options = available.filter((s) => s.ships[own] < 2);
+    const choose = (
+      at: number,
+      left: number,
+      ships: Record<string, number>,
+    ) => {
+      if (!left) {
+        seeds.push(ships);
+        return;
+      }
+      for (let i = at; i <= options.length - left; i++)
+        choose(i + 1, left - 1, {
+          ...ships,
+          [options[i].id]: 2 - options[i].ships[own],
+        });
+    };
+    if (needed > 0) choose(0, needed, {});
+  }
+  if (
+    p.tribe?.objective === "threatening" ||
+    p.tribe?.objective === "sprawling"
+  ) {
+    const threatening = p.tribe.objective === "threatening";
+    const current = g.systems
+      .filter((s) => !threatening || enemyHome(g, s))
+      .reduce((n, s) => n + s.ships[own], 0);
+    const target = threatening
+      ? g.players.length === 2
+        ? 2
+        : 3
+      : g.players.length === 2
+        ? 7
+        : 10;
+    const targets = rank(
+      available.filter((s) => !threatening || enemyHome(g, s)),
+      (s) => Number(!s.ships[own]),
+    );
+    const ships: Record<string, number> = {};
+    if (targets.length && target > current) {
+      for (let i = 0; i < target - current; i++) {
+        const s = targets[Math.min(i, targets.length - 1)];
+        ships[s.id] = (ships[s.id] ?? 0) + 1;
+      }
+      seeds.push(ships);
+    }
+  }
+  const candidates = [old];
+  for (const forced of seeds)
+    for (let coins = 0; coins <= amount - sum(forced); coins++) {
+      const trial = clone(g);
+      trial.players[own].credits += coins;
+      trial.players[own].invested = 0;
+      for (const [id, n] of Object.entries(forced))
+        system(trial, id).ships[own] += n;
+      const rest = greedyAllocation(trial, amount - coins - sum(forced), true);
+      const ships = { ...rest.ships };
+      for (const [id, n] of Object.entries(forced))
+        ships[id] = (ships[id] ?? 0) + n;
+      candidates.push({
+        type: "allocate",
+        credits: coins + rest.credits,
+        ships,
+      });
+    }
+  return rank(candidates, (c) => {
+    const trial = clone(g);
+    trial.players[own].invested = 0;
+    trial.players[own].credits += c.credits;
+    for (const [id, n] of Object.entries(c.ships))
+      system(trial, id).ships[own] += n;
+    return evaluate(trial);
+  })[0];
 }
 function powerAction(g: Game, fallback: Command): Command {
   const p = g.players[g.turn],
@@ -691,7 +901,7 @@ function genesisChoice(g: Game) {
 }
 
 /** Input is an already masked observation. Never sample engine RNG or hidden decks. */
-export function ultronCommand(
+function decideUltron(
   observation: Game,
   fallback: (g: Game) => Command,
 ): Command {
@@ -743,6 +953,7 @@ export function ultronCommand(
   // planner, with the Objective-aware bidding above and Tech decisions below.
   if (
     g.players.length === 2 &&
+    !isFinalRound(g) &&
     !(g.phase === "tech" && !pending) &&
     pending?.kind !== "genesis"
   )
@@ -882,7 +1093,29 @@ export function ultronCommand(
     if (pending.stage === "action")
       return powerAction(g, { type: "animal", skip: true });
   }
+  if (
+    g.simultaneous?.stage === "resolve" &&
+    g.simultaneous.frames[p.id]?.chooseAction
+  ) {
+    if (!isFinalRound(g)) return baseline();
+    const target = system(g, g.simultaneous.choices[p.id].system);
+    return {
+      type: "simAction",
+      action: rank(
+        ACTION_ORDER,
+        (action) => bestBody(g, target, action).value,
+      )[0],
+    };
+  }
   if (simPowerChoice(g)) return powerAction(g, baseline());
+  if (pending?.kind === "eminent") {
+    const home = system(g, p.home!),
+      evaluate = position(g);
+    return {
+      type: "eminent",
+      use: bestBody(g, home, "settle").value > evaluate(g) + 0.001,
+    };
+  }
   if (g.phase === "homes" && !pending) {
     const s = rank(
       legalHomeSystems(g),
@@ -940,7 +1173,7 @@ export function ultronCommand(
       if (
         isFinalRound(g) &&
         p.tribe?.objective === "cautious" &&
-        hasTech(end, p.id, "flexible-economy")
+        hasTech(g, p.id, "flexible-economy")
       ) {
         recover = Math.min(
           Math.max(0, 6 - end.players[p.id].reserve),
@@ -973,11 +1206,15 @@ export function ultronCommand(
   // Retain Skynet's opening and round plans. Jointly compare the final two
   // normal slots with public Objectives, when the scoring trade-offs are close.
 
+  if (g.phase === "plan" && !pending && isFinalRound(g)) {
+    const result = searchRound(g, tools(g), true);
+    if (result) return { type: "plan", system: result.placement };
+  }
   if (
     g.phase === "actions" &&
     !pending &&
     objectivePlanning(g) &&
-    (!g.simultaneous || g.simultaneous.stage === "resolve")
+    (!g.simultaneous || ["choose", "resolve"].includes(g.simultaneous.stage))
   ) {
     const reserved = g.simultaneous?.choices[p.id];
     const old = baseline();
@@ -993,6 +1230,8 @@ export function ultronCommand(
     );
     if (result) {
       const f = result.first;
+      if (g.simultaneous?.stage === "choose")
+        return { type: "simSelect", system: f.system, slot: f.action };
       const command: Command = {
         type: "resolve",
         system: f.system,
@@ -1064,4 +1303,45 @@ function simPowerChoice(g: Game) {
     g.simultaneous?.stage === "resolve" &&
     g.simultaneous.frames[g.turn]?.choosePower
   );
+}
+
+/** A card slot consumes its Reserve rocket before the replacement action.
+ * Keep a production allocation legal even when that was the last rocket. */
+export function ultronInputGuard(g: Game, command: Command): Command {
+  if (
+    command.type === "resolve" &&
+    g.simultaneous?.stage === "resolve" &&
+    g.simultaneous.frames[g.turn]?.chooseAction
+  )
+    return { type: "simAction", action: command.action };
+  if ((command.type !== "resolve" && command.type !== "act") || command.invest)
+    return command;
+  const choice = g.simultaneous?.choices[g.turn],
+    action =
+      command.type === "resolve"
+        ? command.action
+        : g.pending?.kind === "action"
+          ? g.pending.action
+          : undefined,
+    pays =
+      !!command.power ||
+      (command.type === "resolve" &&
+        !!choice?.power &&
+        !g.simultaneous?.frames[g.turn]?.started);
+  if (action !== "produce" || !pays) return command;
+  return {
+    ...command,
+    credits: Math.min(
+      command.credits ?? 0,
+      Math.max(0, g.players[g.turn].reserve - 1),
+    ),
+  };
+}
+
+/** The caller has already removed all hidden information from this view. */
+export function ultronCommand(
+  observation: Game,
+  fallback: (g: Game) => Command,
+): Command {
+  return ultronInputGuard(observation, decideUltron(observation, fallback));
 }

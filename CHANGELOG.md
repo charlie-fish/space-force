@@ -1,5 +1,11 @@
 # Change log
 
+## 3.0.0-expansion.5 — Ultron self-play and Tribe balance study
+
+- Advance only Ultron to strategy `ultron-2`: plan final-round Objective thresholds together with Investments and Techs, retain public tactical reply estimates, and consider complete fleet allocations and optional endgame conversions.
+- Correct the Ultron Chameleon production allocation when a permanent power slot spends its last Reserve rocket, and finish Flexibility’s performed-action choice before committing an action. Keep HAL, Skynet, game rules, saves and offline isolation unchanged.
+- Add reproducible, seat-balanced all-Ultron Tribe studies, retained commands/final boards, and downloadable win-rate tables for all 144 Tribes at each player count.
+
 ## 3.0.0-expansion.4 — visible Tribes and linked sparkly allocation
 
 - Show the displayed player’s Tribe beside their name in the Status Box and page header, including narrow screens.
