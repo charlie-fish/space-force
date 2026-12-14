@@ -32,3 +32,5 @@ The expansion remains offline on expansion/offline. HAL, Skynet and live v3.0.0 
 The six-page balance-heatmaps.pdf presents every combination at each player count. all-144-tribes.md includes the complete table, pooled summaries and observations to investigate. verification.json records ordinary-engine replay spot checks and the source/run identity. The normal initial round limits apply; Ragnarök can shorten games according to its existing rule.
 
 To regenerate the PDF after the CSV/HTML report, run `python3 scripts/plot-tribe-report.py catalog/expansion/ultron-2` (Matplotlib and NumPy required only for this optional report step).
+
+Animal Power analysis is in animal-power-usage.html and animal-power-usage.md, with CSVs and per-appearance data. It uses the same 1,440-game cohort and includes exact Hare route attribution and a replay audit of every Pangolin placement.

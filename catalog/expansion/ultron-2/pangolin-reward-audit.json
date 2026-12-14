@@ -1,0 +1,7608 @@
+{
+  "counts": {
+    "1": 572
+  },
+  "results": [
+    {
+      "game": "balance-2-1-40",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 88,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 109,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 134,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-6",
+      "players": 4,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-0-64",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 159,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 199,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        },
+        {
+          "revision": 201,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-7",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 156,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 212,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-112",
+      "players": 5,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-61",
+      "players": 7,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 285,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Adams."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-81",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 55,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 128,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-82",
+      "players": 6,
+      "player": 5,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-57",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 98,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-36",
+      "players": 2,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-85",
+      "players": 4,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 229,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-22",
+      "players": 4,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-1",
+      "players": 7,
+      "player": 6,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-103",
+      "players": 4,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-39",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 262,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-52",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 81,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        },
+        {
+          "revision": 146,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-63",
+      "players": 7,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-2-100",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 117,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 151,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 188,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 218,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-96",
+      "players": 6,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-1-35",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 86,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 110,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 143,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-2",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 222,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-114",
+      "players": 7,
+      "player": 6,
+      "rewards": [
+        {
+          "revision": 363,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Dolphin."
+          ]
+        },
+        {
+          "revision": 375,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Dolphin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-140",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 103,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 139,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-19",
+      "players": 4,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 354,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-85",
+      "players": 5,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 135,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 352,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 422,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-17",
+      "players": 7,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-2-23",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 106,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 137,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-137",
+      "players": 6,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-137",
+      "players": 4,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 275,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 330,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 332,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-54",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 150,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 165,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 194,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        },
+        {
+          "revision": 196,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-115",
+      "players": 6,
+      "player": 4,
+      "rewards": [
+        {
+          "revision": 257,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 334,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-133",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 145,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 208,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 257,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-11",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 165,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 273,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        },
+        {
+          "revision": 275,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 320,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-94",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 114,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 135,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-95",
+      "players": 5,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-128",
+      "players": 5,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-123",
+      "players": 7,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-54",
+      "players": 6,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-91",
+      "players": 4,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 200,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 203,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 271,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-113",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 139,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 173,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-41",
+      "players": 4,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-91",
+      "players": 7,
+      "player": 6,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-70",
+      "players": 7,
+      "player": 6,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-29",
+      "players": 4,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-0-25",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 137,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-50",
+      "players": 4,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-1-116",
+      "players": 4,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 161,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-2",
+      "players": 7,
+      "player": 6,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-1-86",
+      "players": 4,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 283,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-1",
+      "players": 4,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-1-88",
+      "players": 4,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 262,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 352,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-88",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 225,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 229,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-56",
+      "players": 4,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 269,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-138",
+      "players": 7,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 378,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Adams."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-20",
+      "players": 4,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-104",
+      "players": 7,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-0-121",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 60,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 98,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 177,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-79",
+      "players": 6,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-1-125",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 160,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 169,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-90",
+      "players": 5,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-1-80",
+      "players": 4,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 277,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 350,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-138",
+      "players": 6,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 317,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-55",
+      "players": 4,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 284,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-79",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 52,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 100,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-7",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 190,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-96",
+      "players": 5,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-1-2",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 154,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-43",
+      "players": 7,
+      "player": 6,
+      "rewards": [
+        {
+          "revision": 240,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        },
+        {
+          "revision": 312,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 362,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 464,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 476,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-36",
+      "players": 7,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 501,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Adams."
+          ]
+        },
+        {
+          "revision": 511,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Adams."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-34",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 200,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-39",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 205,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-92",
+      "players": 5,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 218,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-22",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 184,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-46",
+      "players": 5,
+      "player": 4,
+      "rewards": [
+        {
+          "revision": 334,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-48",
+      "players": 4,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 140,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-85",
+      "players": 7,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 360,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-59",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 92,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 136,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 179,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 218,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-122",
+      "players": 7,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 371,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-89",
+      "players": 7,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-119",
+      "players": 7,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 283,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 367,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 384,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-143",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 234,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-55",
+      "players": 7,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 356,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-95",
+      "players": 4,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 212,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 280,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 347,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-115",
+      "players": 4,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 135,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 205,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 241,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-83",
+      "players": 6,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-98",
+      "players": 6,
+      "player": 5,
+      "rewards": [
+        {
+          "revision": 336,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 343,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-134",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 41,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 76,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 138,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-109",
+      "players": 6,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 328,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-81",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 28,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 54,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 128,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 172,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-39",
+      "players": 5,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-71",
+      "players": 7,
+      "player": 4,
+      "rewards": [
+        {
+          "revision": 390,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 482,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-60",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 161,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 268,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 277,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-15",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 212,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-59",
+      "players": 4,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 141,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 271,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-9",
+      "players": 6,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-1-107",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 217,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-73",
+      "players": 7,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-99",
+      "players": 7,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 361,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 529,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-11",
+      "players": 4,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 152,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 207,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-104",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 103,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 142,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-80",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 104,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 191,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-126",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 50,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 133,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 170,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-61",
+      "players": 4,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-103",
+      "players": 7,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 447,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-26",
+      "players": 6,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-2-0",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 67,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 103,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 143,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-49",
+      "players": 4,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-1-142",
+      "players": 4,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 220,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 273,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 280,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-27",
+      "players": 4,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-1-126",
+      "players": 4,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-94",
+      "players": 7,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 461,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 512,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 599,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-125",
+      "players": 6,
+      "player": 5,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-1-52",
+      "players": 3,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-51",
+      "players": 6,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 439,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-55",
+      "players": 4,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 190,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-136",
+      "players": 7,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 558,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Adams."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-21",
+      "players": 6,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 314,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 382,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 413,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 440,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 512,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-1",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 140,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-76",
+      "players": 3,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-0-142",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 77,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 108,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 140,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        },
+        {
+          "revision": 167,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-27",
+      "players": 5,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-41",
+      "players": 7,
+      "player": 5,
+      "rewards": [
+        {
+          "revision": 517,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-133",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 267,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-118",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 154,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-79",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 113,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 199,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-122",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 158,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-25",
+      "players": 7,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 512,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-103",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 80,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 111,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 137,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-142",
+      "players": 4,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 216,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-99",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 107,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 137,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 172,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-30",
+      "players": 6,
+      "player": 4,
+      "rewards": [
+        {
+          "revision": 432,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 549,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-66",
+      "players": 7,
+      "player": 6,
+      "rewards": [
+        {
+          "revision": 381,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 396,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-143",
+      "players": 7,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-134",
+      "players": 6,
+      "player": 5,
+      "rewards": [
+        {
+          "revision": 270,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 295,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 297,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 376,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 409,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        },
+        {
+          "revision": 419,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 515,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 542,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-40",
+      "players": 5,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 241,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-25",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 112,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 132,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-98",
+      "players": 3,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-2-47",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 75,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 105,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 132,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-54",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 73,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 105,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-54",
+      "players": 5,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 340,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-135",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 77,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 129,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 192,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 235,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 257,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-37",
+      "players": 7,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-96",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 258,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-83",
+      "players": 5,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-1-62",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 211,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        },
+        {
+          "revision": 253,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 255,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-10",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 276,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-132",
+      "players": 4,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-47",
+      "players": 6,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-127",
+      "players": 7,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-109",
+      "players": 7,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-97",
+      "players": 5,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 277,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 329,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-4",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 105,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 127,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-23",
+      "players": 6,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-134",
+      "players": 7,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-126",
+      "players": 6,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 252,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-59",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 124,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 162,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 261,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-139",
+      "players": 6,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-101",
+      "players": 7,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 469,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-16",
+      "players": 6,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-6",
+      "players": 5,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-88",
+      "players": 7,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 489,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-31",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 169,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 224,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-118",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 119,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-122",
+      "players": 6,
+      "player": 5,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-87",
+      "players": 4,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 215,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 263,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-58",
+      "players": 4,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-28",
+      "players": 5,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-1-129",
+      "players": 4,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-91",
+      "players": 5,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-33",
+      "players": 5,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-106",
+      "players": 7,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-64",
+      "players": 5,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-0-76",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 114,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 156,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-55",
+      "players": 5,
+      "player": 4,
+      "rewards": [
+        {
+          "revision": 277,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-124",
+      "players": 7,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-117",
+      "players": 5,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-32",
+      "players": 5,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-34",
+      "players": 6,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-1-123",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 311,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-109",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 195,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-69",
+      "players": 4,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-27",
+      "players": 7,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 379,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 393,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-15",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 172,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-120",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 105,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-14",
+      "players": 7,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 379,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 403,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 532,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-18",
+      "players": 4,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-25",
+      "players": 6,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-22",
+      "players": 7,
+      "player": 5,
+      "rewards": [
+        {
+          "revision": 274,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-69",
+      "players": 4,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 203,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-67",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 194,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-27",
+      "players": 6,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 303,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-37",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 115,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 198,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-141",
+      "players": 6,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-1-57",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 291,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-33",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 98,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-69",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 47,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 111,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-51",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 154,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-142",
+      "players": 5,
+      "player": 4,
+      "rewards": [
+        {
+          "revision": 425,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-5",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 214,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 224,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 291,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 304,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 355,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-4",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 225,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-9",
+      "players": 5,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-118",
+      "players": 6,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 246,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 304,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 316,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-100",
+      "players": 7,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-94",
+      "players": 6,
+      "player": 5,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-134",
+      "players": 5,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 353,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 356,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-7",
+      "players": 7,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 360,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-99",
+      "players": 5,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-45",
+      "players": 4,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-1-105",
+      "players": 4,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 163,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 209,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-33",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 268,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        },
+        {
+          "revision": 286,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        },
+        {
+          "revision": 333,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-62",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 99,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 131,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 176,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-56",
+      "players": 7,
+      "player": 4,
+      "rewards": [
+        {
+          "revision": 361,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Adams."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-63",
+      "players": 6,
+      "player": 5,
+      "rewards": [
+        {
+          "revision": 313,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-7",
+      "players": 5,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-112",
+      "players": 7,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 515,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-128",
+      "players": 6,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-31",
+      "players": 7,
+      "player": 4,
+      "rewards": [
+        {
+          "revision": 375,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Adams."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-90",
+      "players": 6,
+      "player": 5,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-1-74",
+      "players": 4,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 214,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 221,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-81",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 207,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-28",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 143,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-109",
+      "players": 4,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 282,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-78",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 110,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 150,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-143",
+      "players": 4,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 261,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-25",
+      "players": 4,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-117",
+      "players": 7,
+      "player": 6,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-28",
+      "players": 7,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-49",
+      "players": 6,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-0-27",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 151,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        },
+        {
+          "revision": 204,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-91",
+      "players": 6,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-104",
+      "players": 5,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-0-70",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 96,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 133,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 205,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-50",
+      "players": 6,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 511,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-37",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 132,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 154,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 213,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-13",
+      "players": 5,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 260,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-79",
+      "players": 7,
+      "player": 6,
+      "rewards": [
+        {
+          "revision": 531,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 543,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 555,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-78",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 151,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-4",
+      "players": 5,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 190,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 258,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 272,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-110",
+      "players": 4,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-113",
+      "players": 6,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-1-23",
+      "players": 4,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 104,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-75",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 56,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 75,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 131,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-17",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 146,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 198,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 204,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 252,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 267,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-1",
+      "players": 6,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-0-87",
+      "players": 3,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-139",
+      "players": 4,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 206,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-74",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 77,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 110,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 130,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-85",
+      "players": 4,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 225,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 356,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-90",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 80,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 108,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 131,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-71",
+      "players": 4,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-28",
+      "players": 6,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-0-62",
+      "players": 2,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-12",
+      "players": 5,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-84",
+      "players": 4,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-62",
+      "players": 5,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-96",
+      "players": 7,
+      "player": 5,
+      "rewards": [
+        {
+          "revision": 597,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-49",
+      "players": 5,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 288,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 371,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-136",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 57,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 79,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 108,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-105",
+      "players": 6,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-1-1",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 292,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-42",
+      "players": 3,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-106",
+      "players": 6,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-0-48",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 158,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 200,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-84",
+      "players": 7,
+      "player": 6,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-1-131",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 28,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 109,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 136,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 173,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-102",
+      "players": 5,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-2-132",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 67,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 103,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 127,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 162,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-143",
+      "players": 6,
+      "player": 4,
+      "rewards": [
+        {
+          "revision": 323,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-39",
+      "players": 7,
+      "player": 5,
+      "rewards": [
+        {
+          "revision": 283,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-66",
+      "players": 4,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-2",
+      "players": 6,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 324,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 437,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 441,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 445,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-96",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 174,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 208,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 210,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 254,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 261,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-128",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 160,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-3",
+      "players": 4,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-1-129",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 122,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-77",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 150,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-141",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 147,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 252,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-105",
+      "players": 7,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-35",
+      "players": 5,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-43",
+      "players": 6,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 236,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 401,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-86",
+      "players": 6,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-116",
+      "players": 7,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-112",
+      "players": 6,
+      "player": 5,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-124",
+      "players": 5,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-1-65",
+      "players": 3,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-29",
+      "players": 6,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-1-24",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 84,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 110,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-51",
+      "players": 7,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 280,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-90",
+      "players": 7,
+      "player": 5,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-0",
+      "players": 4,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-1-11",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 97,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 131,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-16",
+      "players": 7,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 507,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Adams."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-83",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 100,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 235,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 288,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-37",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 77,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        },
+        {
+          "revision": 111,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 142,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        },
+        {
+          "revision": 169,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-63",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 56,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 111,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 140,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-44",
+      "players": 5,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-72",
+      "players": 7,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-1-38",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 160,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 215,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-130",
+      "players": 6,
+      "player": 5,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-70",
+      "players": 5,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-0-86",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 113,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-20",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 156,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 191,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-68",
+      "players": 5,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 356,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 359,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 451,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-44",
+      "players": 7,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 379,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Adams."
+          ]
+        },
+        {
+          "revision": 606,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Adams."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-111",
+      "players": 6,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-1-83",
+      "players": 4,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-2-52",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 44,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 71,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 109,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 138,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-36",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 163,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 212,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 254,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-18",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 128,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 164,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-142",
+      "players": 6,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 411,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-38",
+      "players": 7,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-0-55",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 186,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 229,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-53",
+      "players": 7,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 505,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-75",
+      "players": 4,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 87,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-21",
+      "players": 7,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 217,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Dolphin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-107",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 181,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 334,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 341,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Dolphin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-60",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 144,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 171,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-78",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 222,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-98",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 86,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 111,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 143,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-135",
+      "players": 5,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-1-5",
+      "players": 4,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-125",
+      "players": 4,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 276,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-86",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 268,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 290,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-24",
+      "players": 6,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 307,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 400,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-89",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 222,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 261,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 266,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-51",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 137,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-38",
+      "players": 4,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 288,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-75",
+      "players": 5,
+      "player": 4,
+      "rewards": [
+        {
+          "revision": 201,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-100",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 87,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 142,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 174,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-116",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 150,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-35",
+      "players": 7,
+      "player": 6,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-140",
+      "players": 7,
+      "player": 5,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-103",
+      "players": 5,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-0-34",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 111,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        },
+        {
+          "revision": 145,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-12",
+      "players": 4,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 280,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-121",
+      "players": 7,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-131",
+      "players": 7,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 326,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 583,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-141",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 288,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-77",
+      "players": 5,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 260,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 425,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-111",
+      "players": 7,
+      "player": 5,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-114",
+      "players": 5,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-89",
+      "players": 4,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 322,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 369,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-31",
+      "players": 6,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 145,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 319,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-48",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 140,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-129",
+      "players": 6,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 317,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 381,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 391,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 417,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 506,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-129",
+      "players": 3,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-44",
+      "players": 4,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-135",
+      "players": 6,
+      "player": 4,
+      "rewards": [
+        {
+          "revision": 342,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-123",
+      "players": 5,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 244,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-132",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 161,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-40",
+      "players": 6,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-6",
+      "players": 7,
+      "player": 5,
+      "rewards": [
+        {
+          "revision": 438,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-100",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 110,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 139,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-38",
+      "players": 5,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-121",
+      "players": 6,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-66",
+      "players": 6,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-76",
+      "players": 6,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-88",
+      "players": 5,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 194,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 197,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 263,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 270,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 316,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 321,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-21",
+      "players": 5,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 116,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-18",
+      "players": 6,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-1-88",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 167,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 200,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 202,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 273,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-111",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 54,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 82,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 107,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 134,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-13",
+      "players": 4,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-13",
+      "players": 7,
+      "player": 4,
+      "rewards": [
+        {
+          "revision": 380,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 386,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 414,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Adams."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-60",
+      "players": 7,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 456,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Adams."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-111",
+      "players": 5,
+      "player": 4,
+      "rewards": [
+        {
+          "revision": 472,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-30",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 217,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-128",
+      "players": 7,
+      "player": 5,
+      "rewards": [
+        {
+          "revision": 356,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-120",
+      "players": 4,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-78",
+      "players": 6,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 489,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-26",
+      "players": 4,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-0-70",
+      "players": 3,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-1-78",
+      "players": 4,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 212,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 265,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 267,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 270,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-49",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 183,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-76",
+      "players": 4,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 262,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-102",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 116,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 159,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 176,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-73",
+      "players": 4,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-93",
+      "players": 5,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-98",
+      "players": 5,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-2-56",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 76,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 102,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 142,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-112",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 74,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 108,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 132,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 159,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-2",
+      "players": 5,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 233,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-54",
+      "players": 4,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-0-137",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 157,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-74",
+      "players": 7,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 189,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-99",
+      "players": 4,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-68",
+      "players": 6,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 448,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-21",
+      "players": 3,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-37",
+      "players": 6,
+      "player": 5,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-23",
+      "players": 4,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 299,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-95",
+      "players": 7,
+      "player": 5,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-3",
+      "players": 6,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-0-65",
+      "players": 3,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-1-87",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 218,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-15",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 84,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 112,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 139,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-41",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 147,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 199,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-73",
+      "players": 6,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-33",
+      "players": 7,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 493,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 505,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-22",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 221,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 288,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-2",
+      "players": 4,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-129",
+      "players": 7,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-89",
+      "players": 6,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 425,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 429,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-122",
+      "players": 5,
+      "player": 1,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-58",
+      "players": 7,
+      "player": 6,
+      "rewards": [
+        {
+          "revision": 333,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-121",
+      "players": 4,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-6-0-55",
+      "players": 6,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 308,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-26",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 303,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-97",
+      "players": 6,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 293,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-46",
+      "players": 7,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 260,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Dolphin."
+          ]
+        },
+        {
+          "revision": 268,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Dolphin."
+          ]
+        },
+        {
+          "revision": 340,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-81",
+      "players": 6,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-101",
+      "players": 5,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-0-63",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 82,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 108,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 142,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-1-84",
+      "players": 3,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 91,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 153,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 278,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-24",
+      "players": 3,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-0-99",
+      "players": 3,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-40",
+      "players": 7,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 274,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-135",
+      "players": 7,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-2-1-143",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 107,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 173,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-118",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 68,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 98,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 138,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-95",
+      "players": 6,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 583,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-92",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 120,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 145,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-94",
+      "players": 2,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-112",
+      "players": 4,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 267,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 273,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 345,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-107",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 273,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        },
+        {
+          "revision": 361,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-67",
+      "players": 7,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 361,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        },
+        {
+          "revision": 513,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-94",
+      "players": 4,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-79",
+      "players": 5,
+      "player": 4,
+      "rewards": [
+        {
+          "revision": 273,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 346,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Willis."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-1-16",
+      "players": 4,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 150,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 207,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 259,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-84",
+      "players": 3,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 207,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-64",
+      "players": 6,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 374,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 483,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-54",
+      "players": 7,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 351,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 494,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-52",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 159,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-110",
+      "players": 7,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-81",
+      "players": 7,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 301,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Simak."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-3",
+      "players": 5,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 341,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 343,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-82",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 100,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 129,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 163,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-42",
+      "players": 6,
+      "player": 5,
+      "rewards": []
+    },
+    {
+      "game": "balance-7-0-30",
+      "players": 7,
+      "player": 5,
+      "rewards": [
+        {
+          "revision": 521,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Adams."
+          ]
+        },
+        {
+          "revision": 617,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-81",
+      "players": 5,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 192,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-11",
+      "players": 4,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-3-0-14",
+      "players": 3,
+      "player": 2,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-57",
+      "players": 5,
+      "player": 0,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-10",
+      "players": 4,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 286,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-74",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 74,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 110,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 137,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 175,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        },
+        {
+          "revision": 207,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-88",
+      "players": 6,
+      "player": 3,
+      "rewards": []
+    },
+    {
+      "game": "balance-4-0-61",
+      "players": 4,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 146,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-0-133",
+      "players": 2,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 66,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 101,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 133,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 180,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-4-0-118",
+      "players": 4,
+      "player": 1,
+      "rewards": [
+        {
+          "revision": 156,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 226,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Harrison."
+          ]
+        },
+        {
+          "revision": 229,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Jemisin."
+          ]
+        },
+        {
+          "revision": 270,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 288,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-19",
+      "players": 7,
+      "player": 5,
+      "rewards": [
+        {
+          "revision": 390,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Heinlein."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-1-1",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 137,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-6-0-103",
+      "players": 6,
+      "player": 4,
+      "rewards": []
+    },
+    {
+      "game": "balance-5-0-65",
+      "players": 5,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 262,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        },
+        {
+          "revision": 364,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-7-0-80",
+      "players": 7,
+      "player": 3,
+      "rewards": [
+        {
+          "revision": 482,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Attwood."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-3-0-40",
+      "players": 3,
+      "player": 2,
+      "rewards": [
+        {
+          "revision": 221,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Butler."
+          ]
+        },
+        {
+          "revision": 264,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Le Guin."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-2-2-24",
+      "players": 2,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 83,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 105,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Bujold."
+          ]
+        },
+        {
+          "revision": 150,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        }
+      ]
+    },
+    {
+      "game": "balance-5-0-50",
+      "players": 5,
+      "player": 0,
+      "rewards": [
+        {
+          "revision": 258,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Clarke."
+          ]
+        },
+        {
+          "revision": 328,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        },
+        {
+          "revision": 346,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Lem."
+          ]
+        },
+        {
+          "revision": 351,
+          "depth": 0,
+          "placed": 1,
+          "placement_logs": [
+            "Placed 1 Settlement on a planet in Banks."
+          ]
+        }
+      ]
+    }
+  ]
+}
