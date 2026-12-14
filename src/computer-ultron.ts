@@ -955,7 +955,10 @@ function decideUltron(
     g.players.length === 2 &&
     !isFinalRound(g) &&
     !(g.phase === "tech" && !pending) &&
-    pending?.kind !== "genesis"
+    pending?.kind !== "genesis" &&
+    pending?.kind !== "animal" &&
+    pending?.kind !== "sparkly" &&
+    !(g.phase === "reinforce" && hasAnimal(g, p.id, "storks"))
   )
     return baseline();
   if (pending?.kind === "sparkly" && pending.flow) {
@@ -1029,6 +1032,23 @@ function decideUltron(
         optionalBeneficiaries.some((e) => event.id === `event.${e}`)
       )
         mode = "apply";
+      const shared = g.systems
+        .flatMap((s) => s.planets)
+        .filter(
+          (q) => q.owners[p.id] && q.owners.some((n, id) => id !== p.id && n),
+        ).length;
+      if (
+        mode === "apply" &&
+        ((["event.hive-mind", "event.el-mayarah"].includes(event.id) &&
+          !shared) ||
+          (event.id === "event.multicultural-tension" &&
+            !g.systems.some(
+              (s) =>
+                enemyHome(g, s) &&
+                s.planets.some((q) => q.home && settlementSpace(g, q) > 0),
+            )))
+      )
+        mode = "normal";
       if (negative.some((e) => event.id === `event.${e}`)) {
         const credits = p.credits,
           ships = g.systems.reduce((n, s) => n + s.ships[p.id], 0),
@@ -1056,23 +1076,48 @@ function decideUltron(
                         (p.tribe?.objective === "fertile" && n >= 3 && n < 6)
                       );
                     })()
-                  : ships > 3 && !p.used.includes("attack");
+                  : ships > 3;
         if (harmful) mode = "ignore";
       }
       return { type: "animal", mode: p.reserve > 1 ? mode : "normal" };
     }
-    if (pending.stage === "reward" && pending.animal === "minks")
-      return {
-        type: "animal",
-        amount: Math.min(
-          3,
-          Math.max(
-            0,
-            p.reserve -
-              (isFinalRound(g) && p.tribe?.objective === "cautious" ? 6 : 0),
-          ),
+    if (pending.stage === "reward" && pending.animal === "minks") {
+      const limit = Math.min(
+        3,
+        Math.max(
+          0,
+          p.reserve -
+            (isFinalRound(g) && p.tribe?.objective === "cautious" ? 6 : 0),
         ),
-      };
+      );
+      if (!limit || isFinalRound(g)) return { type: "animal", amount: limit };
+      // Preserve production stock once the next useful Tech is funded. This
+      // asks the ordinary buying policy about visible cards, never a deck.
+      const funded = clone(g);
+      funded.players[p.id].credits += limit;
+      funded.players[p.id].reserve -= limit;
+      const purchase = fallback({
+        ...funded,
+        phase: "tech",
+        pending: null,
+        context: null,
+        simultaneous: undefined,
+      });
+      const needed =
+        purchase.type === "buy" && purchase.tech
+          ? Math.max(
+              0,
+              purchaseCost(
+                funded,
+                purchase.tech,
+                p.id,
+                !!purchase.fullPrice,
+                purchase.value ?? 0,
+              ) - p.credits,
+            )
+          : limit;
+      return { type: "animal", amount: Math.min(limit, needed) };
+    }
     if (pending.stage === "reward" && pending.animal === "pangolins") {
       const s = system(g, pending.system!);
       const q = rank(
@@ -1305,8 +1350,8 @@ function simPowerChoice(g: Game) {
   );
 }
 
-/** A card slot consumes its Reserve rocket before the replacement action.
- * Keep a production allocation legal even when that was the last rocket. */
+/** Public-input corrections only: preserve Flexibility sequencing, pay a power
+ * marker before production, and recheck Patrol after ordinary-Ship limits. */
 export function ultronInputGuard(g: Game, command: Command): Command {
   if (
     command.type === "resolve" &&
@@ -1314,6 +1359,34 @@ export function ultronInputGuard(g: Game, command: Command): Command {
     g.simultaneous.frames[g.turn]?.chooseAction
   )
     return { type: "simAction", action: command.action };
+  if (
+    (command.type === "resolve" || command.type === "act") &&
+    !command.invest &&
+    command.attack
+  ) {
+    const originalAttack = command.attack;
+    const target =
+      command.power?.system ??
+      (command.type === "resolve"
+        ? command.system
+        : g.pending && "system" in g.pending
+          ? g.pending.system
+          : g.context?.system);
+    const s = g.systems.find((s) => s.id === target);
+    if (
+      s &&
+      Object.values(originalAttack.settlements).some((targets) =>
+        Object.entries(targets).some(
+          ([id, n]) =>
+            n > 0 &&
+            patrolBlocks(g, s, Number(id), originalAttack.ships[id] ?? 0),
+        ),
+      )
+    ) {
+      const repaired = bestBody(g, s, "attack", true).choice.attack;
+      if (repaired) command = { ...command, attack: repaired };
+    }
+  }
   if ((command.type !== "resolve" && command.type !== "act") || command.invest)
     return command;
   const choice = g.simultaneous?.choices[g.turn],

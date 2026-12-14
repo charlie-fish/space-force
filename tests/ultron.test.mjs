@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { gunzipSync } from "node:zlib";
 import {
   createGame,
   applyCommand,
@@ -755,4 +756,99 @@ test("Ultron completes Flexibility's performed-action choice before submitting a
     action: "settle",
   }));
   assert.equal(command.type, "simAction");
+});
+
+test("Ultron rebuilds a Patrol-blocked attack after capping ordinary Ships, preserving sparkly rockets", () => {
+  const r = JSON.parse(
+    gunzipSync(
+      readFileSync(
+        new URL("./fixtures/ultron-patrol-failure.json.gz", import.meta.url),
+      ),
+    ),
+  );
+  assert.throws(
+    () => applyCommand(r.game, r.move.owner, r.move.command),
+    /Patrol protects/,
+  );
+  const c = ultronInputGuard(
+    computerObservation(r.game, r.move.owner),
+    r.move.command,
+  );
+  assert.notDeepEqual(c, r.move.command);
+  const next = applyCommand(r.game, r.move.owner, c);
+  assertInvariants(next);
+  assert.ok(c.attack.sacrifice <= 2);
+});
+
+test("Ultron Minks preserve Reserve when their visible next Tech is funded, and collect toward an unaffordable one", () => {
+  const g = animalSetup("minks"),
+    p = g.players[0];
+  g.phase = "actions";
+  g.turn = 0;
+  g.pending = { kind: "animal", animal: "minks", stage: "reward" };
+  p.reserve = 15;
+  p.credits = 7;
+  const buy = (view) => {
+    assert.equal(view.phase, "tech");
+    assert.equal(view.seed, 0);
+    return {
+      type: "buy",
+      tech: view.players[0].credits >= 7 ? "tech.government-incentives" : null,
+    };
+  };
+  assert.deepEqual(ultronCommand(computerObservation(g, 0), buy), {
+    type: "animal",
+    amount: 0,
+  });
+  p.credits = 5;
+  assert.deepEqual(ultronCommand(computerObservation(g, 0), buy), {
+    type: "animal",
+    amount: 2,
+  });
+  p.credits = 0;
+  assert.deepEqual(ultronCommand(computerObservation(g, 0), buy), {
+    type: "animal",
+    amount: 3,
+  });
+});
+
+test("Ultron Elephants keep an opt-in slot when Hive Mind has no shared planet to reward", () => {
+  const g = animalSetup("elephants");
+  for (const s of g.systems)
+    for (const q of s.planets)
+      if (q.owners[0]) q.owners = q.owners.map((n, id) => (id === 0 ? n : 0));
+  g.phase = "event";
+  g.turn = 0;
+  g.pending = { kind: "animal", animal: "elephants", stage: "event" };
+  g.activeEvent = { id: "event.hive-mind", owner: 1 };
+  assert.deepEqual(computerMove(g, 0).command, {
+    type: "animal",
+    mode: "normal",
+  });
+});
+
+test("two-player Ultron Lions can choose an ongoing starting engine instead of only a one-off effect", () => {
+  let g;
+  for (let seed = 0; seed < 200; seed++) {
+    g = createGame(2, seed, [], options(2));
+    if (g.players[0].tribe.animal === "lions") break;
+  }
+  assert.equal(g.players[0].tribe.animal, "lions");
+  for (
+    let i = 0;
+    i < 80 &&
+    !(
+      g.pending?.kind === "animal" &&
+      g.pending.stage === "setup" &&
+      g.turn === 0
+    );
+    i++
+  ) {
+    const m = computerMove(g);
+    g = applyCommand(g, m.owner, m.command);
+  }
+  const c = computerMove(g, 0).command;
+  assert.deepEqual(c, { type: "animal", tech: "tech.government-incentives" });
+  const next = applyCommand(g, 0, c);
+  assert.equal(next.players[0].tribe.lionTech, "tech.government-incentives");
 });

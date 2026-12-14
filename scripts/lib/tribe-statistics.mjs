@@ -11,6 +11,12 @@ export function wilson(successes, n) {
 }
 
 export function summarizePlayers(rows, players) {
+  const mean = (field) => {
+    const values = rows.map((p) => p[field]).filter(Number.isFinite);
+    return values.length
+      ? values.reduce((a, b) => a + b, 0) / values.length
+      : null;
+  };
   const n = rows.length,
     victories = rows.filter((p) => p.win).length,
     sole = rows.filter((p) => p.win && p.winShare === 1).length,
@@ -40,6 +46,11 @@ export function summarizePlayers(rows, players) {
     normal_appearances: rows.filter((p) => p.mode === "normal").length,
     simultaneous_appearances: rows.filter((p) => p.mode === "simultaneous")
       .length,
+    mean_reserve: mean("reserve"),
+    mean_credits: mean("credits"),
+    mean_ships: mean("ships"),
+    mean_tech_value: mean("techValue"),
+    mean_power_slots: mean("powerSlots"),
   };
 }
 

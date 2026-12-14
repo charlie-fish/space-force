@@ -4,6 +4,7 @@ on:
     branches: ["expansion/**"]
     paths:
       - "catalog/expansion/ultron-2-manifest.json.gz"
+      - "catalog/expansion/ultron-2-strength-manifest.json.gz"
       - ".github/workflows/tribe-balance.yml"
   workflow_dispatch:
 permissions:
@@ -34,9 +35,33 @@ jobs:
           name: ultron-2-tribe-shard-${{ matrix.shard }}
           path: work/tribe-results/
           retention-days: 90
+  strength:
+    if: startsWith(github.ref, 'refs/heads/expansion/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm exec -- tsc -p tsconfig.tests.json
+      - name: Compare revised and previous Ultron in every seat
+        run: node scripts/tribe-selfplay.mjs --manifest catalog/expansion/ultron-2-strength-manifest.json.gz --output work/tribe-strength --workers 2 --shard ${{ matrix.shard }}/6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ultron-2-strength-shard-${{ matrix.shard }}
+          path: work/tribe-strength/
+          retention-days: 90
   collect:
     if: startsWith(github.ref, 'refs/heads/expansion/')
-    needs: study
+    needs: [study, strength]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -52,14 +77,23 @@ jobs:
           pattern: ultron-2-tribe-shard-*
           path: work/tribe-results
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ultron-2-strength-shard-*
+          path: work/tribe-strength
+          merge-multiple: true
       - name: Verify complete coverage and create report
+        # Strength and balance records remain separate datasets.
         run: |
           node -e 'require("node:fs").writeFileSync("work/tribe-manifest.json",require("node:zlib").gunzipSync(require("node:fs").readFileSync("catalog/expansion/ultron-2-manifest.json.gz")))'
-          node scripts/tribe-balance-report.mjs --manifest work/tribe-manifest.json --records work/tribe-results --output work/tribe-report
+          node scripts/tribe-strength-report.mjs --records work/tribe-strength --output work/tribe-strength-report
+          node scripts/tribe-balance-report.mjs --manifest work/tribe-manifest.json --records work/tribe-results --output work/tribe-report --strength work/tribe-strength-report/strength-comparison.json
       - uses: actions/upload-artifact@v4
         with:
           name: ultron-2-complete-study
           path: |
             work/tribe-results/
             work/tribe-report/
+            work/tribe-strength/
+            work/tribe-strength-report/
           retention-days: 90

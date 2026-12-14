@@ -24,3 +24,14 @@ jobs:
           name: space-force-offline-expansion
           path: work/expansion/
           retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('catalog/expansion/ultron-2/summary.json') != ''
+        with:
+          name: space-force-ultron-2-balance
+          path: catalog/expansion/ultron-2/
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: space-force-expansion-playable
+          path: work/portable/
+          retention-days: 90
