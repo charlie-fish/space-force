@@ -89,7 +89,7 @@ test("Bright awards its bonus at 24 printed value for 2–3 players and still 20
     assert.equal(scoreGame(g)[0].objective, 3);
   }
 });
-test("Threatening requires four Ships summed across opponent homes, excluding own home and other systems", () => {
+test("Threatening requires three Ships summed across opponent homes, excluding own home and other systems", () => {
   for (const count of [2, 3, 7]) {
     const g = setup(count),
       p = g.players[0];
@@ -103,16 +103,16 @@ test("Threatening requires four Ships summed across opponent homes, excluding ow
       s.ships[0] = 0;
     }
     const a = system(g, g.players[1].home);
-    a.ships[0] = 3;
-    p.reserve -= 3;
+    a.ships[0] = 2;
+    p.reserve -= 2;
     system(g, p.home).ships[0] = 4;
     p.reserve -= 4;
-    assert.equal(objectiveProgress(g, 0).current, 3);
+    assert.equal(objectiveProgress(g, 0).current, 2);
     assert.equal(objectiveProgress(g, 0).met, false);
     const b = count >= 3 ? system(g, g.players[2].home) : a;
     b.ships[0]++;
     p.reserve--;
-    assert.equal(objectiveProgress(g, 0).current, 4);
+    assert.equal(objectiveProgress(g, 0).current, 3);
     assert.equal(objectiveProgress(g, 0).met, true);
     assertInvariants(g);
   }

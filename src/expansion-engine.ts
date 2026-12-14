@@ -7,7 +7,7 @@ import {
   expanded,
   hasAnimal,
   revisedTribes,
-  currentTribes,
+  thirdTribes,
   tribeName,
   objectiveText,
   animalText,
@@ -167,7 +167,8 @@ function placeDolphinSystem(g: Game, cell: { q: number; r: number }) {
       ART.systems[
         g.config.dolphinArtwork === "two-planets"
           ? "system.dolphin-v3"
-          : g.config.dolphinArtwork === "current"
+          : g.config.dolphinArtwork === "current" ||
+              g.config.dolphinArtwork === "three-planets"
             ? "system.dolphin-v2"
             : "system.dolphin"
       ],
@@ -465,7 +466,7 @@ export function handleAnimalCommand(
         "Choose a legal starting Tech worth 6–10.",
       );
       const cost = Number(CARD_MAP[tech].cost),
-        markers = currentTribes(g)
+        markers = thirdTribes(g)
           ? 3
           : revisedTribes(g)
             ? cost === 6

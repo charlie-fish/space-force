@@ -61,7 +61,7 @@ import type {
 } from "./types.js";
 import type { StrategyTools } from "./computer-search.js";
 
-export const ULTRON_VERSION = "ultron-2-cards-3";
+export const ULTRON_VERSION = "ultron-2-cards-4";
 const sum = (values: Record<string, number> = {}) =>
   Object.values(values).reduce((a, b) => a + b, 0);
 const rank = <T>(values: readonly T[], value: (v: T) => number) =>
@@ -106,7 +106,9 @@ export function ultronObjectiveValue(g: Game, id = g.turn): number {
     const counts = g.systems
       .map((s) => s.planets.reduce((n, q) => n + q.owners[id], 0))
       .sort((a, b) => b - a);
-    fraction = counts.slice(0, 4).reduce((n, c) => n + Math.min(3, c), 0) / 12;
+    fraction =
+      counts.slice(0, progress.target).reduce((n, c) => n + Math.min(3, c), 0) /
+      (3 * progress.target);
   }
   // An unreachable partial criterion never earns imaginary terminal points.
   return weight * Math.min(0.72, fraction * (final ? 0.65 : 0.8));

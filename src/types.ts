@@ -10,6 +10,8 @@ import type {
   LEGACY_EXPANSION_CONTENT,
   PREVIOUS_EXPANSION_ENGINE,
   PREVIOUS_EXPANSION_CONTENT,
+  THIRD_EXPANSION_ENGINE,
+  THIRD_EXPANSION_CONTENT,
 } from "./version.js";
 
 export type ObjectiveId =
@@ -303,11 +305,13 @@ export interface Game {
     | typeof ENGINE_VERSION
     | typeof EXPANSION_ENGINE_VERSION
     | typeof PREVIOUS_EXPANSION_ENGINE
+    | typeof THIRD_EXPANSION_ENGINE
     | typeof LEGACY_EXPANSION_ENGINE;
   content:
     | typeof GAME_CONTENT
     | typeof EXPANSION_CONTENT
     | typeof PREVIOUS_EXPANSION_CONTENT
+    | typeof THIRD_EXPANSION_CONTENT
     | typeof LEGACY_EXPANSION_CONTENT;
   config: GameConfig;
   seed: number;
@@ -423,7 +427,7 @@ export interface GameConfig {
   /** Missing retains the frozen base-game setup and random sequence. */
   edition?: "base" | "expansion";
   /** New artwork geometry; absence in saved records preserves the original Dolphin map. */
-  dolphinArtwork?: "current" | "two-planets";
+  dolphinArtwork?: "current" | "two-planets" | "three-planets";
   /** New games place Dolphins automatically; absent in historical replays. */
   dolphinPlacement?: "random";
   /** Optional seat controllers; absent on existing, entirely human games. */

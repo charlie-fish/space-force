@@ -211,7 +211,7 @@ test("new Dolphins are automatically placed at seeded random valid locations, wi
         const p = g.players.find((p) => p.tribe.animal === "dolphins"),
           s = g.systems.find((s) => s.id === `dolphin-${p.id}`);
         assert.ok(s);
-        assert.equal(s.planets.length, 2);
+        assert.equal(s.planets.length, 3);
         assert.ok(s.planets.every((q) => q.capacity === 1 && !q.home));
         const before = {
           ...g,
@@ -267,13 +267,13 @@ test("Ultron cannot be assigned to humans, duplicate seats or a Skynet seat", ()
     /Ultron seats/,
   );
   const g = setup();
-  assert.equal(computerStrategy(g, 0), "ultron-2-cards-3");
+  assert.equal(computerStrategy(g, 0), "ultron-2-cards-4");
   assert.equal(computerStrategy(g, 1), 6);
   g.config.harderComputerPlayers = [];
   assert.equal(computerStrategy(g, 1), 3);
   g.players[0].forfeited = true;
   g.config.ultronComputerPlayers = [1];
-  assert.equal(computerStrategy(g, 0), "ultron-2-cards-3");
+  assert.equal(computerStrategy(g, 0), "ultron-2-cards-4");
 });
 test("HAL and Skynet retain their exact expansion decisions and frozen source files", () => {
   for (const mode of ["normal", "simultaneous"]) {

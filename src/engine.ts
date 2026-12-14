@@ -67,6 +67,8 @@ import {
   LEGACY_EXPANSION_CONTENT,
   PREVIOUS_EXPANSION_ENGINE,
   PREVIOUS_EXPANSION_CONTENT,
+  THIRD_EXPANSION_ENGINE,
+  THIRD_EXPANSION_CONTENT,
 } from "./version.js";
 import {
   expanded,
@@ -239,7 +241,9 @@ function initializeGame(
             engine: PREVIOUS_EXPANSION_ENGINE,
             content: PREVIOUS_EXPANSION_CONTENT,
           }
-        : { engine: EXPANSION_ENGINE_VERSION, content: EXPANSION_CONTENT };
+        : historicalExpansion === THIRD_EXPANSION_CONTENT
+          ? { engine: THIRD_EXPANSION_ENGINE, content: THIRD_EXPANSION_CONTENT }
+          : { engine: EXPANSION_ENGINE_VERSION, content: EXPANSION_CONTENT };
   const g: Game = {
     schema: config.edition === "expansion" ? EXPANSION_SCHEMA : GAME_SCHEMA,
     engine:
@@ -252,7 +256,7 @@ function initializeGame(
       ...clone(config),
       events: config.events ?? "simpler",
       ...(config.edition === "expansion" && !preserveDolphinArtwork
-        ? { dolphinArtwork: "two-planets" as const }
+        ? { dolphinArtwork: "three-planets" as const }
         : {}),
       ...(config.edition === "expansion" && !preserveDolphinPlacement
         ? { dolphinPlacement: "random" as const }
@@ -3781,14 +3785,16 @@ export function replayGame(
     record.config,
     record.initialEventCards,
     record.config.edition === "expansion" &&
-      record.config.dolphinArtwork !== "two-planets",
+      record.config.dolphinArtwork !== "three-planets",
     record.config.edition === "expansion" &&
       record.config.dolphinPlacement !== "random",
     record.config.edition === "expansion"
       ? (record.content ??
-          (record.config.dolphinArtwork === "two-planets"
+          (record.config.dolphinArtwork === "three-planets"
             ? EXPANSION_CONTENT
-            : LEGACY_EXPANSION_CONTENT))
+            : record.config.dolphinArtwork === "two-planets"
+              ? THIRD_EXPANSION_CONTENT
+              : LEGACY_EXPANSION_CONTENT))
       : undefined,
   );
   game.legacyRulesUntil = integer(
@@ -3836,6 +3842,8 @@ export function assertInvariants(g: Game) {
       ? g.schema === EXPANSION_SCHEMA &&
           ((g.engine === EXPANSION_ENGINE_VERSION &&
             g.content === EXPANSION_CONTENT) ||
+            (g.engine === THIRD_EXPANSION_ENGINE &&
+              g.content === THIRD_EXPANSION_CONTENT) ||
             (g.engine === PREVIOUS_EXPANSION_ENGINE &&
               g.content === PREVIOUS_EXPANSION_CONTENT) ||
             (g.engine === LEGACY_EXPANSION_ENGINE &&

@@ -1,6 +1,10 @@
 import { CARD_MAP } from "./content.js";
 import type { AnimalId, Game, ObjectiveId, Player } from "./types.js";
-import { EXPANSION_CONTENT, PREVIOUS_EXPANSION_CONTENT } from "./version.js";
+import {
+  EXPANSION_CONTENT,
+  PREVIOUS_EXPANSION_CONTENT,
+  THIRD_EXPANSION_CONTENT,
+} from "./version.js";
 
 export const OBJECTIVES: Record<ObjectiveId, { name: string; text: string }> = {
   amicable: {
@@ -25,7 +29,7 @@ export const OBJECTIVES: Record<ObjectiveId, { name: string; text: string }> = {
   },
   fertile: {
     name: "Fertile",
-    text: "At least 3 Settlements in each of 4 different systems.",
+    text: "At least 3 Settlements in each of 3 different systems.",
   },
   invasive: {
     name: "Invasive",
@@ -41,7 +45,7 @@ export const OBJECTIVES: Record<ObjectiveId, { name: string; text: string }> = {
   },
   threatening: {
     name: "Threatening",
-    text: "At least 4 Ships in opponent home systems.",
+    text: "At least 3 Ships in opponent home systems.",
   },
   ubiquitous: {
     name: "Ubiquitous",
@@ -68,7 +72,7 @@ export const ANIMALS: Record<
   },
   dolphins: {
     name: "Dolphins",
-    text: "Add the Dolphin System bordering only your outer home: a sun, two size-1 planets and a warp gate.",
+    text: "Add the Dolphin System bordering only your outer home: a sun, three size-1 planets and a warp gate.",
     slots: 0,
   },
   elephants: {
@@ -123,9 +127,22 @@ export const expanded = (g: Game) => g.config.edition === "expansion";
 /** Existing expansion records retain their original cards and rocket supply. */
 export const revisedTribes = (g: Game) =>
   expanded(g) &&
-  (g.content === PREVIOUS_EXPANSION_CONTENT || g.content === EXPANSION_CONTENT);
-export const currentTribes = (g: Game) =>
+  (g.content === PREVIOUS_EXPANSION_CONTENT ||
+    g.content === THIRD_EXPANSION_CONTENT ||
+    g.content === EXPANSION_CONTENT);
+export const thirdTribes = (g: Game) =>
+  expanded(g) &&
+  (g.content === THIRD_EXPANSION_CONTENT || g.content === EXPANSION_CONTENT);
+export const fourthTribes = (g: Game) =>
   expanded(g) && g.content === EXPANSION_CONTENT;
+const thirdObjectiveText: Partial<Record<ObjectiveId, string>> = {
+  fertile: "At least 3 Settlements in each of 4 different systems.",
+  threatening: "At least 4 Ships in opponent home systems.",
+};
+const thirdAnimalText: Partial<Record<AnimalId, string>> = {
+  dolphins:
+    "Add the Dolphin System bordering only your outer home: a sun, two size-1 planets and a warp gate.",
+};
 const previousObjectiveText: Partial<Record<ObjectiveId, string>> = {
   bright:
     "Printed Tech values total at least 25 with 2–3 players, or 20 with 4–7. Sabotage is 0; exclude Lions' starting Tech.",
@@ -155,11 +172,13 @@ const oldAnimalText: Partial<Record<AnimalId, string>> = {
 };
 export const objectiveText = (g: Game, id: ObjectiveId) =>
   (!revisedTribes(g) && oldObjectiveText[id]) ||
-  (!currentTribes(g) && previousObjectiveText[id]) ||
+  (!thirdTribes(g) && previousObjectiveText[id]) ||
+  (!fourthTribes(g) && thirdObjectiveText[id]) ||
   OBJECTIVES[id].text;
 export const animalText = (g: Game, id: AnimalId) =>
   (!revisedTribes(g) && oldAnimalText[id]) ||
-  (!currentTribes(g) && previousAnimalText[id]) ||
+  (!thirdTribes(g) && previousAnimalText[id]) ||
+  (!fourthTribes(g) && thirdAnimalText[id]) ||
   ANIMALS[id].text;
 export const hasAnimal = (g: Game, id: number, animal: AnimalId) =>
   expanded(g) && g.players[id]?.tribe?.animal === animal;
@@ -210,7 +229,7 @@ export function objectiveProgress(g: Game, id = g.turn) {
       break;
     case "bright":
       current = printedTechValue(p);
-      target = g.players.length <= 3 ? (currentTribes(g) ? 24 : 25) : 20;
+      target = g.players.length <= 3 ? (thirdTribes(g) ? 24 : 25) : 20;
       met = current >= target;
       break;
     case "cautious":
@@ -236,7 +255,7 @@ export function objectiveProgress(g: Game, id = g.turn) {
       current = g.systems.filter(
         (s) => s.planets.reduce((n, q) => n + q.owners[id], 0) >= 3,
       ).length;
-      target = 4;
+      target = fourthTribes(g) ? 3 : 4;
       met = current >= target;
       break;
     case "invasive":
@@ -262,11 +281,13 @@ export function objectiveProgress(g: Game, id = g.turn) {
       current = g.systems
         .filter((s) => enemyHomes.has(s.id))
         .reduce((n, s) => n + s.ships[id], 0);
-      target = currentTribes(g)
-        ? 4
-        : !revisedTribes(g) && g.players.length === 2
-          ? 2
-          : 3;
+      target = fourthTribes(g)
+        ? 3
+        : thirdTribes(g)
+          ? 4
+          : !revisedTribes(g) && g.players.length === 2
+            ? 2
+            : 3;
       met = current >= target;
       break;
     case "ubiquitous":

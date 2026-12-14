@@ -1,5 +1,12 @@
 # Change log
 
+## 3.0.0-expansion.8 — Fertile, Threatening and Dolphins
+
+- Require three Settlements in each of three systems for Fertile and three Ships in opponent homes for Threatening.
+- Restore the approved three-planet Dolphin tile and its calibrated geometry, settlement anchors, sun and warp. Preserve automatic edge-home placement and older saved layouts.
+- Retain Bright, Lions and every other expansion.7 card. Parameterise Ultron's Fertile progress by the rule threshold; retain its heuristics and Lions choice cap.
+- Preserve earlier expansion rule identities and exact replay, rerun the matched 1,440-game study, and provide offline playtests and complete balance records. Leave live v3.0.0 unchanged.
+
 ## 3.0.0-expansion.7 — Bright, Threatening and Lions
 
 - Lower Bright to printed Tech value 24 at 2–3 players; keep 20 at 4–7. Require four Ships in opponent home systems for Threatening.
