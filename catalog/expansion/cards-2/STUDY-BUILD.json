@@ -1,0 +1,16 @@
+{
+  "application": "3.0.0-expansion.6",
+  "strategy": "ultron-2-cards-2",
+  "engine": "2.0.0-expansion.2",
+  "content": "tribes-objectives-powers-2",
+  "source_commit": "174a615313832c6c3ed02c5659b681d6ccce2805",
+  "github_study_run": 49292422956,
+  "github_study_url": "https://github.com/charlie-fish/space-force/actions/runs/49292422956",
+  "games": 1440,
+  "player_results": 5472,
+  "tribe_player_count_cells": 864,
+  "manifest_sha256": "9c473d2bb4769a3c6dc3234f8bc5e24dec88b0670e43fd1e7aeb7559fd97508f",
+  "previous_source_commit": "373dac966c6b72030063198571935fe2d50b47be",
+  "offline": true,
+  "date": "2026-12-14"
+}

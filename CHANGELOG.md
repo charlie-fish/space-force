@@ -1,5 +1,13 @@
 # Change log
 
+## 3.0.0-expansion.6 — revised Tribe cards
+
+- Apply the designer’s revised Cautious, Primitive, Sprawling, Threatening and Wealthy criteria, Lion marker costs, 45-rocket Rat supply and six-Ship Stork opening with three additional Ships restricted to opponent homes.
+- Give Dolphins two size-one planets, preserving the printed warp, normal settlement sockets and sun/token geometry. Explain why central Adams is unavailable to Dolphins.
+- Limit Ultron Lions’ Government Incentives and next-ranked starting Tech to one third each using isolated, saved public rotation metadata. Retain hidden-information masking and unchanged HAL/Skynet policies.
+- Preserve old expansion saves under their original rule/content identity. Keep new games offline and maintain the frozen base/live checkpoint.
+- Rerun the predeclared 1,440-game Tribe schedule against the archived cohort and retain every new final board/command journal, complete 144-Tribe tables and paired balance comparisons.
+
 ## 3.0.0-expansion.5 — Ultron self-play and Tribe balance study
 
 - Advance only Ultron to strategy `ultron-2`: plan final-round Objective thresholds together with Investments and Techs, retain public tactical reply estimates, and consider complete fleet allocations and optional endgame conversions.

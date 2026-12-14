@@ -55,7 +55,7 @@ with PdfPages(target, metadata={"Title": "Space Force: all 144 Tribes by player 
         fig.text(.5, .908, f"Cells show win rate including shared victories. Cohort mean: {mean:.1f}%.", ha="center", fontsize=11)
         fig.text(.08, .085, "PRELIMINARY: only 5–8 observations per combination/count. Zero observed wins does not mean a Tribe cannot win.", fontsize=10)
         fig.text(.08, .061, "Use the pooled Objective/Animal results for initial signals. CSVs include sample sizes, uncertainty and win shares with ties split.", fontsize=10)
-        fig.text(.08, .037, "Ultron-2 · offline expansion 3.0.0-expansion.5 · random normal homes, Techs and Events · 14 December 2026", fontsize=10)
+        fig.text(.08, .037, f"{summary['strategy']} · offline expansion {summary['application']} · random normal homes, Techs and Events · 14 December 2026", fontsize=10)
         pdf.savefig(fig)
         plt.close(fig)
 
