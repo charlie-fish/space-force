@@ -7,7 +7,7 @@ import json
 import shutil
 import sys
 
-root=Path(sys.argv[1] if len(sys.argv)>1 else 'catalog/expansion/cards-7')
+root=Path(sys.argv[1] if len(sys.argv)>1 else 'catalog/expansion/cards-8')
 revision=int(root.name.split('-')[-1])
 run=int(sys.argv[2]) if len(sys.argv)>2 else None
 assert run, 'Pass the GitHub study run ID as the second argument'
@@ -47,6 +47,11 @@ if setup.exists():shutil.copyfile(setup,root/'SETUP-CONTROL.json')
 (root/'baseline').mkdir(exist_ok=True)
 for name in ['summary.json','manifest.json.gz','games.jsonl.gz','README.md']:
     shutil.copyfile(baseline/name,root/'baseline'/name)
+if revision >= 8:
+    for name in ['comparison.json','comparison.md','card-comparison.csv','elephant-migration-audit.json','elephant-migration-audit.md']:
+        shutil.copyfile(baseline/name,root/'baseline'/name)
+    shutil.copyfile(baseline/'comparison.html',root/'earlier-card-changes.html')
+    shutil.copyfile(baseline/'card-comparison.csv',root/'earlier-card-comparison.csv')
 if revision >= 5:
     for study in ['ultron-2']+[f'cards-{i}' for i in range(2,revision-1)]:
         destination=root/'historical'/study
@@ -63,6 +68,8 @@ for name in analysis_scripts:
 readme=(root/'README.md').read_text()
 readme=readme.split('The separate strength comparison rotates')[0].split('\n## Card revision comparison')[0].rstrip()
 readme+=f'''\n\n## Card revision comparison\n\nOpen comparison.html for the matched before/after analysis, or comparison.md for plain text. card-comparison.csv and balance-comparison.csv record every pooled card/player-count result and the dispersion measure; lions-starting-techs.csv audits the Tech selection caps. report.html and balance-heatmaps.pdf show the new 144-Tribe results. all-144-tribes.csv is the spreadsheet version.\n\n{spec['description']}\n\nEach Tribe/count cell still has only 5–8 appearances; use the pooled results as preliminary evidence. Mean relative absolute deviation from equal win share is lower when pooled card balance is closer to equal. Approximate paired bootstrap intervals resample whole games within player count and action mode and are not adjusted for multiple comparisons.\n\nThe baseline/ folder preserves {baseline.name}'s 1,440-game corpus, manifest and summary. The top-level corpus contains the 1,440 new games, not a mixture of cohorts. No scheduled game is discarded. Full new command replay was required by the study runner. No human game records, live services or production data were used.\n\nThe source is frozen at commit {build['commit']} on expansion/offline. Compiled source hashes are in manifest.json.gz and every game record. Reproduce the study from that commit, then run the retained reporting scripts from the reporting commit. SHA256SUMS.txt covers all included data and reports. No expansion merge or live deployment has occurred.\n'''
+if revision >= 8:
+    readme += '\n## Restored opt-out: regression comparison\n\nExpansion.13 restores Migration opt-out alongside duplication. The unchanged Ultron policy does not choose immunity. Its 1,440 games repeat expansion.12 outcomes; this is regression verification, not independent balance evidence for opt-out. Open earlier-card-changes.html for the preceding Wealthy/Migration balance comparison against expansion.11, or earlier-card-comparison.csv for its spreadsheet. baseline/comparison.md also retains the plain-text comparison. Focused engine/UI/replay tests exercise the restored human choice.\n'
 if revision >= 7:
     readme += '\n## Elephants and Migration\n\nOpen elephant-migration-audit.md for actual opt-in counts, copies as selecting/non-selecting player, and additional completed redistributions by player count. The audit checks the recorded choices and resolution count for every selected Migration. wealthy-history.csv contains historical Wealthy thresholds and success rates.\n'
 (root/'README.md').write_text(readme)
@@ -76,6 +83,11 @@ if revision >= 5 and 'href="history-comparison.html"' not in page:
     page=page.replace('<div class="links">','<div class="links"><a href="history-comparison.html">All versions and card rankings</a><a href="card-rankings.csv" download>Rankings CSV</a><a href="fertile-history.csv" download>Fertile history CSV</a>',1)
 if revision >= 7 and 'href="elephant-migration-audit.md"' not in page:
     page=page.replace('<div class="links">','<div class="links"><a href="elephant-migration-audit.md" download>Elephants Migration use audit</a><a href="wealthy-history.csv" download>Wealthy history CSV</a>',1)
+if revision >= 8 and 'href="earlier-card-changes.html"' not in page:
+    page=page.replace('<div class="links">','<div class="links"><a href="earlier-card-changes.html">Wealthy/Migration balance changes</a><a href="earlier-card-comparison.csv" download>Earlier card changes CSV</a>',1)
+    comparison=(root/'comparison.html').read_text()
+    comparison=comparison.replace('<p><a href="report.html">','<p><a href="earlier-card-changes.html">Wealthy/Migration changes against expansion.11</a> · <a href="report.html">',1)
+    (root/'comparison.html').write_text(comparison)
 (root/'report.html').write_text(page)
 rows=[f'# All 144 Tribes — card revision {revision}','',
       'Win rate includes sole and shared victories. Appearances per cell remain 5–8; the report contains uncertainty and fractional win shares.','',

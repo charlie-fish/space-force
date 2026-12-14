@@ -6,7 +6,7 @@ import gzip
 import json
 import sys
 
-root = Path(sys.argv[1] if len(sys.argv) > 1 else 'catalog/expansion/cards-7')
+root = Path(sys.argv[1] if len(sys.argv) > 1 else 'catalog/expansion/cards-8')
 spec = json.loads(gzip.decompress((root / 'manifest.json.gz').read_bytes()))
 baseline = root.parent / spec['previous_study']
 if not (baseline / 'games.jsonl.gz').exists():
@@ -19,7 +19,7 @@ for cohort in [baseline, root]:
     with gzip.open(cohort / 'games.jsonl.gz', 'rt') as f:
         for line in f:
             r = json.loads(line)
-            current = r['final']['content'] == 'tribes-objectives-powers-8'
+            current = r['final']['content'] in ['tribes-objectives-powers-8','tribes-objectives-powers-9']
             assert r['c']['id'] not in seen
             seen.add(r['c']['id'])
             elephant = next((i for i, t in enumerate(r['c']['deal']) if t['animal'] == 'elephants'), None)
@@ -51,7 +51,7 @@ for cohort in [baseline, root]:
             resolutions = [c for c in segment if c['command']['type'] == 'eventChoice']
             expected = [selector]
             if mode == 'ignore':
-                expected = [] if selector == elephant else [selector]
+                expected = [selector] if current else [] if selector == elephant else [selector]
             elif mode == 'apply' and (selector != elephant or current):
                 expected.append(elephant)
             # Ragnarök can repeat an Event phase without advancing the first
@@ -67,7 +67,7 @@ for cohort in [baseline, root]:
                 assert all(any(t['id'] == system and t['revealed'] for t in r['final']['systems']) for system in copied['systems'])
             s['extra_redistributions_applied'] += applied
             s['extra_redistributions_declined_after_use'] += bool(copied and copied.get('skip'))
-            if current:
+            if r['final']['content'] == 'tribes-objectives-powers-8':
                 assert mode != 'ignore'
             details.append({'application': summary['application'], 'game': r['c']['id'],
                             'players': r['c']['count'], 'elephant_player': elephant,
@@ -93,7 +93,7 @@ with (root / 'elephant-migration-audit.csv').open('w', newline='') as f:
     w.writeheader()
     w.writerows(rows)
 lines = ['# Elephants and Migration: actual power use', '', result['method'], '',
-         'The previous policy did not opt into Migration. The revised policy uses the existing public Migration planner to opt in when it finds a beneficial redistribution, subject to its unchanged Reserve/slot checks. Even when selected, a copy can be declined later if preceding redistributions remove its benefit.', '',
+         'The original pre-expansion.12 policy did not opt into Migration. Expansion.12 and .13 use the existing public Migration planner to opt in when it finds a beneficial redistribution, subject to its unchanged Reserve/slot checks. The unchanged expansion.13 policy does not choose restored Migration immunity. Even when selected, a copy can be declined later if preceding redistributions remove its benefit.', '',
          '| Build | Players | Elephants appearances | Migration selected | Power decision offered | Duplicate uses | As selector | As non-selector | Extra redistributions applied |',
          '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
 for r in rows:

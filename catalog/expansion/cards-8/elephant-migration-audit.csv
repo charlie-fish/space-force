@@ -1,0 +1,13 @@
+application,players,elephant_appearances,migration_selected_games,power_decisions_offered,no_power_decision,power_declined,power_uses,duplicate_uses,immunity_uses,duplicate_as_selector,duplicate_as_nonselector,extra_redistributions_applied,extra_redistributions_declined_after_use,migration_duplication_per_opportunity_pct
+3.0.0-expansion.12,2,72,28,27,1,1,26,26,0,15,11,26,0,96.29629629629629
+3.0.0-expansion.12,3,72,33,29,4,4,25,25,0,13,12,25,0,86.20689655172414
+3.0.0-expansion.12,4,96,26,23,3,1,22,22,0,6,16,22,0,95.65217391304348
+3.0.0-expansion.12,5,60,16,12,4,1,11,11,0,5,6,11,0,91.66666666666667
+3.0.0-expansion.12,6,72,18,17,1,0,17,17,0,3,14,17,0,100.0
+3.0.0-expansion.12,7,84,27,21,6,1,20,20,0,3,17,20,0,95.23809523809524
+3.0.0-expansion.13,2,72,28,27,1,1,26,26,0,15,11,26,0,96.29629629629629
+3.0.0-expansion.13,3,72,33,29,4,4,25,25,0,13,12,25,0,86.20689655172414
+3.0.0-expansion.13,4,96,26,23,3,1,22,22,0,6,16,22,0,95.65217391304348
+3.0.0-expansion.13,5,60,16,12,4,1,11,11,0,5,6,11,0,91.66666666666667
+3.0.0-expansion.13,6,72,18,17,1,0,17,17,0,3,14,17,0,100.0
+3.0.0-expansion.13,7,84,27,21,6,1,20,20,0,3,17,20,0,95.23809523809524

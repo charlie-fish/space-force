@@ -1,0 +1,4543 @@
+{
+  "method": "Count the Elephants decision and all Migration resolutions between each selected Migration and the next Event selection. Verify the expected actor counts for the recorded rule version. Applied means a non-skipped additional two-system redistribution; this does not claim an independent causal effect on wins.",
+  "rows": [
+    {
+      "application": "3.0.0-expansion.11",
+      "players": 2,
+      "elephant_appearances": 72,
+      "migration_selected_games": 28,
+      "power_decisions_offered": 27,
+      "no_power_decision": 1,
+      "power_declined": 27,
+      "power_uses": 0,
+      "duplicate_uses": 0,
+      "immunity_uses": 0,
+      "duplicate_as_selector": 0,
+      "duplicate_as_nonselector": 0,
+      "extra_redistributions_applied": 0,
+      "extra_redistributions_declined_after_use": 0,
+      "migration_duplication_per_opportunity_pct": 0.0
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "players": 3,
+      "elephant_appearances": 72,
+      "migration_selected_games": 33,
+      "power_decisions_offered": 29,
+      "no_power_decision": 4,
+      "power_declined": 29,
+      "power_uses": 0,
+      "duplicate_uses": 0,
+      "immunity_uses": 0,
+      "duplicate_as_selector": 0,
+      "duplicate_as_nonselector": 0,
+      "extra_redistributions_applied": 0,
+      "extra_redistributions_declined_after_use": 0,
+      "migration_duplication_per_opportunity_pct": 0.0
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "players": 4,
+      "elephant_appearances": 96,
+      "migration_selected_games": 26,
+      "power_decisions_offered": 23,
+      "no_power_decision": 3,
+      "power_declined": 23,
+      "power_uses": 0,
+      "duplicate_uses": 0,
+      "immunity_uses": 0,
+      "duplicate_as_selector": 0,
+      "duplicate_as_nonselector": 0,
+      "extra_redistributions_applied": 0,
+      "extra_redistributions_declined_after_use": 0,
+      "migration_duplication_per_opportunity_pct": 0.0
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "players": 5,
+      "elephant_appearances": 60,
+      "migration_selected_games": 16,
+      "power_decisions_offered": 12,
+      "no_power_decision": 4,
+      "power_declined": 12,
+      "power_uses": 0,
+      "duplicate_uses": 0,
+      "immunity_uses": 0,
+      "duplicate_as_selector": 0,
+      "duplicate_as_nonselector": 0,
+      "extra_redistributions_applied": 0,
+      "extra_redistributions_declined_after_use": 0,
+      "migration_duplication_per_opportunity_pct": 0.0
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "players": 6,
+      "elephant_appearances": 72,
+      "migration_selected_games": 18,
+      "power_decisions_offered": 17,
+      "no_power_decision": 1,
+      "power_declined": 17,
+      "power_uses": 0,
+      "duplicate_uses": 0,
+      "immunity_uses": 0,
+      "duplicate_as_selector": 0,
+      "duplicate_as_nonselector": 0,
+      "extra_redistributions_applied": 0,
+      "extra_redistributions_declined_after_use": 0,
+      "migration_duplication_per_opportunity_pct": 0.0
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "players": 7,
+      "elephant_appearances": 84,
+      "migration_selected_games": 27,
+      "power_decisions_offered": 21,
+      "no_power_decision": 6,
+      "power_declined": 21,
+      "power_uses": 0,
+      "duplicate_uses": 0,
+      "immunity_uses": 0,
+      "duplicate_as_selector": 0,
+      "duplicate_as_nonselector": 0,
+      "extra_redistributions_applied": 0,
+      "extra_redistributions_declined_after_use": 0,
+      "migration_duplication_per_opportunity_pct": 0.0
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "players": 2,
+      "elephant_appearances": 72,
+      "migration_selected_games": 28,
+      "power_decisions_offered": 27,
+      "no_power_decision": 1,
+      "power_declined": 1,
+      "power_uses": 26,
+      "duplicate_uses": 26,
+      "immunity_uses": 0,
+      "duplicate_as_selector": 15,
+      "duplicate_as_nonselector": 11,
+      "extra_redistributions_applied": 26,
+      "extra_redistributions_declined_after_use": 0,
+      "migration_duplication_per_opportunity_pct": 96.29629629629629
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "players": 3,
+      "elephant_appearances": 72,
+      "migration_selected_games": 33,
+      "power_decisions_offered": 29,
+      "no_power_decision": 4,
+      "power_declined": 4,
+      "power_uses": 25,
+      "duplicate_uses": 25,
+      "immunity_uses": 0,
+      "duplicate_as_selector": 13,
+      "duplicate_as_nonselector": 12,
+      "extra_redistributions_applied": 25,
+      "extra_redistributions_declined_after_use": 0,
+      "migration_duplication_per_opportunity_pct": 86.20689655172414
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "players": 4,
+      "elephant_appearances": 96,
+      "migration_selected_games": 26,
+      "power_decisions_offered": 23,
+      "no_power_decision": 3,
+      "power_declined": 1,
+      "power_uses": 22,
+      "duplicate_uses": 22,
+      "immunity_uses": 0,
+      "duplicate_as_selector": 6,
+      "duplicate_as_nonselector": 16,
+      "extra_redistributions_applied": 22,
+      "extra_redistributions_declined_after_use": 0,
+      "migration_duplication_per_opportunity_pct": 95.65217391304348
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "players": 5,
+      "elephant_appearances": 60,
+      "migration_selected_games": 16,
+      "power_decisions_offered": 12,
+      "no_power_decision": 4,
+      "power_declined": 1,
+      "power_uses": 11,
+      "duplicate_uses": 11,
+      "immunity_uses": 0,
+      "duplicate_as_selector": 5,
+      "duplicate_as_nonselector": 6,
+      "extra_redistributions_applied": 11,
+      "extra_redistributions_declined_after_use": 0,
+      "migration_duplication_per_opportunity_pct": 91.66666666666667
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "players": 6,
+      "elephant_appearances": 72,
+      "migration_selected_games": 18,
+      "power_decisions_offered": 17,
+      "no_power_decision": 1,
+      "power_declined": 0,
+      "power_uses": 17,
+      "duplicate_uses": 17,
+      "immunity_uses": 0,
+      "duplicate_as_selector": 3,
+      "duplicate_as_nonselector": 14,
+      "extra_redistributions_applied": 17,
+      "extra_redistributions_declined_after_use": 0,
+      "migration_duplication_per_opportunity_pct": 100.0
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "players": 7,
+      "elephant_appearances": 84,
+      "migration_selected_games": 27,
+      "power_decisions_offered": 21,
+      "no_power_decision": 6,
+      "power_declined": 1,
+      "power_uses": 20,
+      "duplicate_uses": 20,
+      "immunity_uses": 0,
+      "duplicate_as_selector": 3,
+      "duplicate_as_nonselector": 17,
+      "extra_redistributions_applied": 20,
+      "extra_redistributions_declined_after_use": 0,
+      "migration_duplication_per_opportunity_pct": 95.23809523809524
+    }
+  ],
+  "games": [
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-82",
+      "players": 6,
+      "elephant_player": 1,
+      "selector": 2,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-0-57",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-141",
+      "players": 7,
+      "elephant_player": 3,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-0-102",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-0-103",
+      "players": 4,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-103",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-0-39",
+      "players": 4,
+      "elephant_player": 2,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-63",
+      "players": 7,
+      "elephant_player": 5,
+      "selector": 4,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        4
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-1-117",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-1-96",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 2,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-61",
+      "players": 6,
+      "elephant_player": 3,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-74",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-31",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 2,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-1-86",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 3,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-28",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-0-109",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-2-96",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-0-17",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 3,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-5-0-18",
+      "players": 5,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-124",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-62",
+      "players": 6,
+      "elephant_player": 5,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-1-66",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 2,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-5-0-96",
+      "players": 5,
+      "elephant_player": 4,
+      "selector": 4,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        4
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-2-109",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-55",
+      "players": 7,
+      "elephant_player": 5,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-0-46",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-0-97",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-75",
+      "players": 7,
+      "elephant_player": 2,
+      "selector": 6,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        6
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-1-80",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-1-107",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-1-103",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-125",
+      "players": 6,
+      "elephant_player": 4,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-1-55",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-1-16",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-41",
+      "players": 7,
+      "elephant_player": 2,
+      "selector": 2,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-93",
+      "players": 7,
+      "elephant_player": 6,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-0-30",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-30",
+      "players": 6,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-1-50",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-134",
+      "players": 6,
+      "elephant_player": 3,
+      "selector": 5,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        5
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-12",
+      "players": 6,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-0-27",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-2-27",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-0-141",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-109",
+      "players": 7,
+      "elephant_player": 5,
+      "selector": 3,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-5-0-97",
+      "players": 5,
+      "elephant_player": 3,
+      "selector": 3,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-41",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-5-0-36",
+      "players": 5,
+      "elephant_player": 4,
+      "selector": 4,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        4
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-16",
+      "players": 6,
+      "elephant_player": 0,
+      "selector": 3,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-2-77",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-5-0-28",
+      "players": 5,
+      "elephant_player": 4,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-5-0-33",
+      "players": 5,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-1-8",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-1-82",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-10",
+      "players": 7,
+      "elephant_player": 0,
+      "selector": 3,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-1-99",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 1,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-1-56",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-124",
+      "players": 7,
+      "elephant_player": 5,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-0-92",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-1-89",
+      "players": 4,
+      "elephant_player": 2,
+      "selector": 2,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-27",
+      "players": 7,
+      "elephant_player": 4,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-2-122",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-116",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 2,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-5-0-16",
+      "players": 5,
+      "elephant_player": 4,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-1-17",
+      "players": 4,
+      "elephant_player": 1,
+      "selector": 2,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-1-60",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-4",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-100",
+      "players": 7,
+      "elephant_player": 6,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-5-0-99",
+      "players": 5,
+      "elephant_player": 2,
+      "selector": 4,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        4
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-1-122",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-1-127",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-5-0-10",
+      "players": 5,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-67",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 2,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-136",
+      "players": 6,
+      "elephant_player": 4,
+      "selector": 4,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        4
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-0-4",
+      "players": 4,
+      "elephant_player": 1,
+      "selector": 2,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-1-81",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-5-0-130",
+      "players": 5,
+      "elephant_player": 3,
+      "selector": 3,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-0-78",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-1-2",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-1-108",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-37",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-2-139",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-38",
+      "players": 6,
+      "elephant_player": 3,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-5-0-0",
+      "players": 5,
+      "elephant_player": 3,
+      "selector": 3,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-133",
+      "players": 7,
+      "elephant_player": 4,
+      "selector": 4,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        4
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-39",
+      "players": 7,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-1-66",
+      "players": 4,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-1-35",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-128",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-77",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-112",
+      "players": 6,
+      "elephant_player": 2,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-90",
+      "players": 7,
+      "elephant_player": 2,
+      "selector": 5,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        5
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-1-83",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-97",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-69",
+      "players": 7,
+      "elephant_player": 6,
+      "selector": 4,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        4
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-5-0-109",
+      "players": 5,
+      "elephant_player": 3,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-112",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-1-47",
+      "players": 4,
+      "elephant_player": 1,
+      "selector": 3,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-84",
+      "players": 6,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-1-69",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-1-104",
+      "players": 4,
+      "elephant_player": 0,
+      "selector": 2,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-38",
+      "players": 7,
+      "elephant_player": 6,
+      "selector": 4,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        4
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-7",
+      "players": 6,
+      "elephant_player": 0,
+      "selector": 3,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-0-12",
+      "players": 4,
+      "elephant_player": 1,
+      "selector": 3,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-1-6",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-1-117",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 2,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-0-75",
+      "players": 4,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-97",
+      "players": 7,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-5-0-25",
+      "players": 5,
+      "elephant_player": 4,
+      "selector": 2,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-142",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-1-140",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-140",
+      "players": 7,
+      "elephant_player": 2,
+      "selector": 3,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-111",
+      "players": 7,
+      "elephant_player": 4,
+      "selector": 3,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-1-84",
+      "players": 4,
+      "elephant_player": 0,
+      "selector": 2,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-0-89",
+      "players": 4,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-129",
+      "players": 6,
+      "elephant_player": 5,
+      "selector": 3,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-40",
+      "players": 6,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-77",
+      "players": 6,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-1-46",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-0-135",
+      "players": 4,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-1-88",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-13",
+      "players": 7,
+      "elephant_player": 6,
+      "selector": 2,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-2-26",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-0-26",
+      "players": 4,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-1-125",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-74",
+      "players": 7,
+      "elephant_player": 6,
+      "selector": 6,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        6
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-0-106",
+      "players": 4,
+      "elephant_player": 2,
+      "selector": 3,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-37",
+      "players": 6,
+      "elephant_player": 2,
+      "selector": 2,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-1-21",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 2,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-33",
+      "players": 7,
+      "elephant_player": 2,
+      "selector": 4,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        4
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-0-0",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-6-0-89",
+      "players": 6,
+      "elephant_player": 5,
+      "selector": 3,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-48",
+      "players": 7,
+      "elephant_player": 5,
+      "selector": 5,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        5
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-54",
+      "players": 7,
+      "elephant_player": 0,
+      "selector": 2,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-0-8",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-84",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 2,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-0-25",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-3-1-95",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-0-108",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-130",
+      "players": 7,
+      "elephant_player": 6,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-5-0-126",
+      "players": 5,
+      "elephant_player": 3,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-5-0-94",
+      "players": 5,
+      "elephant_player": 1,
+      "selector": 2,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-19",
+      "players": 7,
+      "elephant_player": 3,
+      "selector": 3,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-0-25",
+      "players": 4,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-2-2-92",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-7-0-42",
+      "players": 7,
+      "elephant_player": 6,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-4-0-118",
+      "players": 4,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.11",
+      "game": "balance-5-0-50",
+      "players": 5,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-82",
+      "players": 6,
+      "elephant_player": 1,
+      "selector": 2,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-1_-1",
+        "s-2_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-0-57",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        3
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s0_2"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-141",
+      "players": 7,
+      "elephant_player": 3,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        3
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-1_-1",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-0-102",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-0-103",
+      "players": 4,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s2_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-103",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_2",
+        "s2_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-0-39",
+      "players": 4,
+      "elephant_player": 2,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_2",
+        "s2_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-63",
+      "players": 7,
+      "elephant_player": 5,
+      "selector": 4,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        4,
+        5
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_-2",
+        "s0_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-1-117",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-1-96",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 2,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_1",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-61",
+      "players": 6,
+      "elephant_player": 3,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        3,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_-1",
+        "s-1_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-74",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-31",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 2,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-1-86",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 3,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        3,
+        3
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s2_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-28",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-0-109",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-2-96",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_0",
+        "s0_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-0-17",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 3,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        3,
+        3
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_2",
+        "s2_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-5-0-18",
+      "players": 5,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-2_1",
+        "s1_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-124",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-62",
+      "players": 6,
+      "elephant_player": 5,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        5
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_-1",
+        "s-1_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-1-66",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 2,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_2",
+        "s0_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-5-0-96",
+      "players": 5,
+      "elephant_player": 4,
+      "selector": 4,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        4,
+        4
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_-1",
+        "s0_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-2-109",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_1",
+        "dolphin-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-55",
+      "players": 7,
+      "elephant_player": 5,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        5
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_-1",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-0-46",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_1",
+        "s0_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-0-97",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        3
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_-1",
+        "s2_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-75",
+      "players": 7,
+      "elephant_player": 2,
+      "selector": 6,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        6
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-1-80",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-1-107",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-1-103",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s0_2"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-125",
+      "players": 6,
+      "elephant_player": 4,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        4
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-1_-1",
+        "s-1_2"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-1-55",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-1-16",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_2",
+        "s1_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-41",
+      "players": 7,
+      "elephant_player": 2,
+      "selector": 2,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-93",
+      "players": 7,
+      "elephant_player": 6,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        6,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-1_-1",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-0-30",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        3
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_1",
+        "s1_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-30",
+      "players": 6,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_-2",
+        "s-2_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-1-50",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "dolphin-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-134",
+      "players": 6,
+      "elephant_player": 3,
+      "selector": 5,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        3,
+        5
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-1_-1",
+        "s-1_2"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-12",
+      "players": 6,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-1_2",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-0-27",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        3,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_-1",
+        "s2_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-2-27",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-0-141",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-109",
+      "players": 7,
+      "elephant_player": 5,
+      "selector": 3,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        3,
+        5
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_-1",
+        "s-1_2"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-5-0-97",
+      "players": 5,
+      "elephant_player": 3,
+      "selector": 3,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        3,
+        3
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-1_2",
+        "s-1_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-41",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_0",
+        "s1_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-5-0-36",
+      "players": 5,
+      "elephant_player": 4,
+      "selector": 4,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        4
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-16",
+      "players": 6,
+      "elephant_player": 0,
+      "selector": 3,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        3,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-2_1",
+        "s1_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-2-77",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-5-0-28",
+      "players": 5,
+      "elephant_player": 4,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        4
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-2_1",
+        "s-1_2"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-5-0-33",
+      "players": 5,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-2_1",
+        "s-1_2"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-1-8",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        3
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_2",
+        "s2_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-1-82",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_2",
+        "s1_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-10",
+      "players": 7,
+      "elephant_player": 0,
+      "selector": 3,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        3,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-2_1",
+        "s0_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-1-99",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 1,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-1-56",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-124",
+      "players": 7,
+      "elephant_player": 5,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        5,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_-2",
+        "s-1_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-0-92",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_1",
+        "s1_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-1-89",
+      "players": 4,
+      "elephant_player": 2,
+      "selector": 2,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_1",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-27",
+      "players": 7,
+      "elephant_player": 4,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        4
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_-2",
+        "s0_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-2-122",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s0_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-116",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 2,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_2",
+        "s1_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-5-0-16",
+      "players": 5,
+      "elephant_player": 4,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        4,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_-1",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-1-17",
+      "players": 4,
+      "elephant_player": 1,
+      "selector": 2,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_2",
+        "s2_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-1-60",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-4",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_2",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-100",
+      "players": 7,
+      "elephant_player": 6,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        6
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-2_1",
+        "s-1_2"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-5-0-99",
+      "players": 5,
+      "elephant_player": 2,
+      "selector": 4,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        4
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-1-122",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_2",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-1-127",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_1",
+        "s1_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-5-0-10",
+      "players": 5,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_-1",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-67",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 2,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_0",
+        "s0_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-136",
+      "players": 6,
+      "elephant_player": 4,
+      "selector": 4,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        4
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-0-4",
+      "players": 4,
+      "elephant_player": 1,
+      "selector": 2,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_-1",
+        "s2_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-1-81",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-5-0-130",
+      "players": 5,
+      "elephant_player": 3,
+      "selector": 3,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        3,
+        3
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-1_2",
+        "s0_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-0-78",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-1-2",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-1-108",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-37",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-2-139",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-38",
+      "players": 6,
+      "elephant_player": 3,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        3
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_-2",
+        "s-1_2"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-5-0-0",
+      "players": 5,
+      "elephant_player": 3,
+      "selector": 3,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        3,
+        3
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-2_1",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-133",
+      "players": 7,
+      "elephant_player": 4,
+      "selector": 4,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        4
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-39",
+      "players": 7,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-1-66",
+      "players": 4,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s2_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-1-35",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s2_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-128",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_0",
+        "s0_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-77",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_2",
+        "s1_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-112",
+      "players": 6,
+      "elephant_player": 2,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_-2",
+        "s-1_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-90",
+      "players": 7,
+      "elephant_player": 2,
+      "selector": 5,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        5
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_-1",
+        "s-1_2"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-1-83",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s0_2"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-97",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-69",
+      "players": 7,
+      "elephant_player": 6,
+      "selector": 4,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        4,
+        6
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_-2",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-5-0-109",
+      "players": 5,
+      "elephant_player": 3,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        3
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-2_1",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-112",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_0",
+        "s0_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-1-47",
+      "players": 4,
+      "elephant_player": 1,
+      "selector": 3,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-84",
+      "players": 6,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_1",
+        "s-1_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-1-69",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_1",
+        "s0_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-1-104",
+      "players": 4,
+      "elephant_player": 0,
+      "selector": 2,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_1",
+        "s0_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-38",
+      "players": 7,
+      "elephant_player": 6,
+      "selector": 4,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        4,
+        6
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_-2",
+        "s-1_2"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-7",
+      "players": 6,
+      "elephant_player": 0,
+      "selector": 3,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        3,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-2_1",
+        "s-1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-0-12",
+      "players": 4,
+      "elephant_player": 1,
+      "selector": 3,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        3
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_2",
+        "s2_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-1-6",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-1-117",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 2,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-0-75",
+      "players": 4,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s2_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-97",
+      "players": 7,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_-2",
+        "s-1_2"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-5-0-25",
+      "players": 5,
+      "elephant_player": 4,
+      "selector": 2,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-142",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_2",
+        "s2_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-1-140",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-140",
+      "players": 7,
+      "elephant_player": 2,
+      "selector": 1,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-111",
+      "players": 7,
+      "elephant_player": 4,
+      "selector": 3,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-1-84",
+      "players": 4,
+      "elephant_player": 0,
+      "selector": 2,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_2",
+        "s2_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-0-89",
+      "players": 4,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_2",
+        "s2_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-129",
+      "players": 6,
+      "elephant_player": 5,
+      "selector": 3,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        3,
+        5
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_-2",
+        "s-1_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-40",
+      "players": 6,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_-2",
+        "s0_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-77",
+      "players": 6,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_-1",
+        "s-1_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-1-46",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-0-135",
+      "players": 4,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s2_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-1-88",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        0
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-13",
+      "players": 7,
+      "elephant_player": 6,
+      "selector": 2,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-2-26",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-0-26",
+      "players": 4,
+      "elephant_player": 2,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_1",
+        "s1_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-1-125",
+      "players": 4,
+      "elephant_player": 3,
+      "selector": 1,
+      "decision": "normal",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-74",
+      "players": 7,
+      "elephant_player": 6,
+      "selector": 6,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        6,
+        6
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_-1",
+        "s-1_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-0-106",
+      "players": 4,
+      "elephant_player": 2,
+      "selector": 3,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        3
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-37",
+      "players": 6,
+      "elephant_player": 2,
+      "selector": 2,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_-1",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-1-21",
+      "players": 3,
+      "elephant_player": 0,
+      "selector": 2,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s0_2"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-33",
+      "players": 7,
+      "elephant_player": 2,
+      "selector": 4,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        4
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-1_-1",
+        "s-2_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-0-0",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-6-0-89",
+      "players": 6,
+      "elephant_player": 5,
+      "selector": 3,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        3,
+        5
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-1_2",
+        "s1_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-48",
+      "players": 7,
+      "elephant_player": 5,
+      "selector": 5,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        5,
+        5
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_-2",
+        "s-2_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-54",
+      "players": 7,
+      "elephant_player": 0,
+      "selector": 2,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_-1",
+        "s0_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-0-8",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_1",
+        "s0_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-84",
+      "players": 3,
+      "elephant_player": 2,
+      "selector": 2,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        2,
+        2
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s2_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-0-25",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_0",
+        "s0_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-3-1-95",
+      "players": 3,
+      "elephant_player": 1,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s2_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-0-108",
+      "players": 2,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_0",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-130",
+      "players": 7,
+      "elephant_player": 6,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        6
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-1_-1",
+        "s-2_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-5-0-126",
+      "players": 5,
+      "elephant_player": 3,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        3
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-2_1",
+        "s1_-1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-5-0-94",
+      "players": 5,
+      "elephant_player": 1,
+      "selector": 2,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        2
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-19",
+      "players": 7,
+      "elephant_player": 3,
+      "selector": 3,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        3,
+        3
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s0_-1",
+        "s0_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-0-25",
+      "players": 4,
+      "elephant_player": 0,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_-1",
+        "s2_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-2-2-92",
+      "players": 2,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        1,
+        1
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s1_1",
+        "s1_0"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-7-0-42",
+      "players": 7,
+      "elephant_player": 6,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        6
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s-1_2",
+        "s1_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-4-0-118",
+      "players": 4,
+      "elephant_player": 0,
+      "selector": 0,
+      "decision": "apply",
+      "migration_resolution_actors": [
+        0,
+        0
+      ],
+      "extra_redistribution_applied": true,
+      "extra_systems": [
+        "s2_-1",
+        "s2_1"
+      ]
+    },
+    {
+      "application": "3.0.0-expansion.12",
+      "game": "balance-5-0-50",
+      "players": 5,
+      "elephant_player": 1,
+      "selector": 1,
+      "decision": "no-decision",
+      "migration_resolution_actors": [
+        1
+      ],
+      "extra_redistribution_applied": false,
+      "extra_systems": []
+    }
+  ]
+}

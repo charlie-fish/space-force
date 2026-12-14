@@ -1,0 +1,11 @@
+{
+  "previous_source": "a7e7a776699ad9ffb53b5a6c08a9e467aa897802",
+  "new_source": "85c4afff4940e8ca9afa2b7e26aa5b3ed75de535",
+  "only_ai_changes": [
+    "policy label"
+  ],
+  "heuristics_otherwise_identical": true,
+  "weights_search_and_information_guards_unchanged": true,
+  "migration_opt_out_never_selected_by_this_policy": true,
+  "normalised_source_sha256": "49f66212dd8936e80d7f8f461f4635bc157472c46b07aabba6618463436902a9"
+}

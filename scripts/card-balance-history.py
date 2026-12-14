@@ -9,7 +9,7 @@ import html
 import json
 import sys
 
-current = Path(sys.argv[1] if len(sys.argv) > 1 else 'catalog/expansion/cards-7')
+current = Path(sys.argv[1] if len(sys.argv) > 1 else 'catalog/expansion/cards-8')
 out = Path(sys.argv[2]) if len(sys.argv) > 2 else current
 spec = json.loads(gzip.decompress((current / 'manifest.json.gz').read_bytes()))
 current_id = spec['study_id']
@@ -175,12 +175,14 @@ if int(current_id.split('-')[-1]) == 6:
         interpretation.insert(0,f"Both revised Objectives moved closer to equal chance on their individual observed balance measures. Overall combined imbalance {direction} from {previous_history['combined_deviation_pct']:.2f}% to {latest_history['combined_deviation_pct']:.2f}%, because the other cards' relative performance also changed. The card changes were tested together; the paired uncertainty intervals remain essential.")
 if int(current_id.split('-')[-1]) >= 7:
     interpretation.insert(0,f"Wealthy: completion changed from {previous_history['wealthy_completion_pct']:.1f}% to {latest_history['wealthy_completion_pct']:.1f}%; its mean absolute relative win-share gap changed from {previous_history['wealthy_deviation_pct']:.2f}% to {latest_history['wealthy_deviation_pct']:.2f}%. Elephants’ corresponding gap changed from {previous_history['elephants_deviation_pct']:.2f}% to {latest_history['elephants_deviation_pct']:.2f}%. Lower gap means closer to equal; completion alone does not establish balance.")
+if int(current_id.split('-')[-1]) >= 8:
+    interpretation.insert(0,'Expansion.13 restores Migration opt-out, but the unchanged Ultron policy never chooses it. Its 1,440 games exactly repeat expansion.12 outcomes. This verifies the final build under that policy; it does not measure opt-out strength or add independent balance evidence. The preceding expansion.12 study contains the Wealthy/Migration comparison against expansion.11.')
 result = {'application': history[-1]['application'], 'source_cohorts': sources,
           'method': 'Mean absolute relative difference from 1/player-count, with equal weight for every card and six player counts. Combined gives Objective and Animal dispersion equal weight, as predeclared. Tribe-combination dispersion is secondary.',
           'ranking_method': 'Mean signed relative win-share difference from 1/player-count across six equally weighted counts; split tied victories equally.',
           'best_observed': best, 'interpretation': interpretation, 'history': history, 'by_count': by_count, 'fertile': fertile, 'fleet_objectives':fleet, 'wealthy':wealthy, 'rankings': rankings,
           'limitations': ['One Ultron policy, controlled deals and 5–8 appearances per Tribe/count cell; observed rankings are preliminary.',
-                          ('The current-vs-expansion.11 comparison changes Wealthy and Elephants’ Migration together, with existing-policy support for the corrected power. It does not isolate a causal effect for either card.' if int(current_id.split('-')[-1])>=7 else 'Earlier cohorts changed other cards and Lions choices; the current-vs-expansion.10 comparison changes Economical and Sprawling together, with threshold-aware existing Ultron heuristics. It does not isolate a causal effect for either card.' if int(current_id.split('-')[-1])>=6 else 'Earlier cohorts changed other cards and Lions choices; only the current-vs-expansion.8 comparison changes Fertile alone with threshold-aware existing heuristics.'),
+                          ('Expansion.13 restores Migration opt-out with unchanged Ultron decisions. All 1,440 games repeat expansion.12 outcomes and do not add independent balance evidence or measure the strategic opt-out, which this policy never chooses.' if int(current_id.split('-')[-1])>=8 else 'The current-vs-expansion.11 comparison changes Wealthy and Elephants’ Migration together, with existing-policy support for the corrected power. It does not isolate a causal effect for either card.' if int(current_id.split('-')[-1])>=7 else 'Earlier cohorts changed other cards and Lions choices; the current-vs-expansion.10 comparison changes Economical and Sprawling together, with threshold-aware existing Ultron heuristics. It does not isolate a causal effect for either card.' if int(current_id.split('-')[-1])>=6 else 'Earlier cohorts changed other cards and Lions choices; only the current-vs-expansion.8 comparison changes Fertile alone with threshold-aware existing heuristics.'),
                           'Expansion.9 had no full balance study and is not presented as another tested cohort.',
                           'Same controlled schedule across cohorts, not independent random repetitions. Combined and 144-Tribe criteria were declared before this study ran.',
                           'Raw win rate counts sole or joint victory; balance and rankings use fractional win share so equal chance is 1/player-count.']}
