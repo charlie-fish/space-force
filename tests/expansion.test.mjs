@@ -147,8 +147,8 @@ test("all Objective boundaries use the requested player-count thresholds and +3 
     for (const [objective, target, metric, upper] of [
       ["cautious", 5, "reserve", false],
       ["wealthy", 7, "credits", false],
-      ["economical", n <= 3 ? 6 : 8, "ships", true],
-      ["sprawling", n <= 3 ? 7 : 10, "ships", false],
+      ["economical", 8, "ships", true],
+      ["sprawling", 8, "ships", false],
     ]) {
       p.tribe.objective = objective;
       const set = (v) => {
@@ -555,7 +555,7 @@ test("expansion saves retain their separate rules identity and deterministic rep
   let g = createGame(3, 121, [], config);
   g = step(g, { type: "acknowledge" });
   assert.deepEqual(restoreGame(structuredClone(g)), g);
-  assert.equal(g.engine, "2.0.0-expansion.6");
+  assert.equal(g.engine, "2.0.0-expansion.7");
 });
 test("local setup exposes Base/Expansion, announces Tribes, and keeps their toggle below Players & supply", () => {
   const h = harness();

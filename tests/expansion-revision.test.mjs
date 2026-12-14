@@ -66,7 +66,7 @@ test("revised Objective thresholds apply at every player count, preserving print
     for (const [id, target] of [
       ["cautious", 5],
       ["primitive", count <= 3 ? 19 : 16],
-      ["sprawling", count <= 3 ? 7 : 10],
+      ["sprawling", 8],
       ["threatening", 3],
       ["wealthy", 7],
     ]) {

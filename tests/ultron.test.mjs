@@ -267,13 +267,13 @@ test("Ultron cannot be assigned to humans, duplicate seats or a Skynet seat", ()
     /Ultron seats/,
   );
   const g = setup();
-  assert.equal(computerStrategy(g, 0), "ultron-2-cards-5");
+  assert.equal(computerStrategy(g, 0), "ultron-2-cards-6");
   assert.equal(computerStrategy(g, 1), 6);
   g.config.harderComputerPlayers = [];
   assert.equal(computerStrategy(g, 1), 3);
   g.players[0].forfeited = true;
   g.config.ultronComputerPlayers = [1];
-  assert.equal(computerStrategy(g, 0), "ultron-2-cards-5");
+  assert.equal(computerStrategy(g, 0), "ultron-2-cards-6");
 });
 test("HAL and Skynet retain their exact expansion decisions and frozen source files", () => {
   for (const mode of ["normal", "simultaneous"]) {
@@ -650,7 +650,7 @@ test("Ultron can legally sacrifice surplus ordinary Ships for Economical while p
   const c = computerMove(g, 0).command;
   assert.equal(c.type, "resolve");
   assert.equal(c.action, "attack");
-  assert.ok(c.attack.sacrifice >= 3);
+  assert.ok(c.attack.sacrifice >= 1);
   assert.equal(c.invest, false);
   const after = applyCommand(g, 0, c);
   assert.ok(system(after, home.id).ships[0] > 0);

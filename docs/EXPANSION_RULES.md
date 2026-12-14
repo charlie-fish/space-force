@@ -1,4 +1,4 @@
-# Offline expansion playtest · 3.0.0-expansion.10
+# Offline expansion playtest · 3.0.0-expansion.11
 
 13 December 2026. Baseline: v3.0.0. This branch is an isolated playtest, not a live release or a balance claim.
 
@@ -14,11 +14,11 @@ Before home choices/assignments, shuffle the twelve-card Objective and Power Ani
 | Bright | Printed Tech values total at least 24 at 2–3 players, or 20 at 4–7. |
 | Cautious | At least 5 rockets in Reserve. |
 | Diverse | Settle at least two size-1 planets, two size-2 planets and one size-3 planet. |
-| Economical | At most 6 Ships at 2–3 players, or 8 at 4–7. |
+| Economical | At most 8 Ships on the board, at every player count. |
 | Fertile | At least 4 Settlements in each of 3 different systems. |
 | Invasive | At least 2 Settlements on opponent home planets. |
 | Primitive | Printed Tech values total at most 19 at 2–3 players, or 16 at 4–7. |
-| Sprawling | At least 7 Ships at 2–3 players, or 10 at 4–7. |
+| Sprawling | At least 8 Ships on the board, at every player count. |
 | Threatening | At least 3 Ships in opponent home systems. |
 | Ubiquitous | At least 2 Ships in each of at least 3 systems. |
 | Wealthy | At least 7 Credits. |
@@ -56,7 +56,7 @@ New games use the designer-approved, corrected Dolphin artwork: exactly three si
 
 HAL/Skynet retain their frozen Base policies. An expansion adapter passes only the existing masked public observation into decisions, handles setup, power reactions, optional substitutions and sparkly allocation, and respects normal legality. This makes the expansion playable against computers; it is not evidence that their expansion strategy is optimal or that the powers are balanced.
 
-Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-8`. Expansion saves use engine `2.0.0-expansion.6`, schema `12`, content `tribes-objectives-powers-6`. Application revision is `3.0.0-expansion.10`. New expansion configurations record `dolphinArtwork: "three-planets"` and `dolphinPlacement: "random"`; older configurations retain their recorded artwork and manual placement choices, and exactly replay their prior commands. Start a new game to use the approved artwork. Storage remains under `space-force.expansion.v3:`; exported records and portable ZIPs are labelled expansion. No Base save or online seat is imported automatically.
+Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-8`. Expansion saves use engine `2.0.0-expansion.7`, schema `12`, content `tribes-objectives-powers-7`. Application revision is `3.0.0-expansion.11`. New expansion configurations record `dolphinArtwork: "three-planets"` and `dolphinPlacement: "random"`; older configurations retain their recorded artwork and manual placement choices, and exactly replay their prior commands. Start a new game to use the approved artwork. Storage remains under `space-force.expansion.v3:`; exported records and portable ZIPs are labelled expansion. No Base save or online seat is imported automatically.
 
 ## Playtest priorities
 
@@ -142,3 +142,11 @@ Fertile now requires at least four Settlements in each of three different system
 New games use engine `2.0.0-expansion.6` and content `tribes-objectives-powers-6`. Genuine expansion.8 and expansion.9 checkpoints retain their respective three-per-three and three-per-four requirements, text, scoring and exact continuation/replay.
 
 The same predeclared 1,440-game schedule is rerun against expansion.8, the most recent completed balance cohort (expansion.9 did not have a balance sweep). Deals, seats, seeds, action modes and Lions rotations are identical. No-Fertile games serve as exact unchanged-state controls. Retain every scheduled result and compare pooled Objective, Animal and individual-Tribe dispersion across all five completed studies. Do not infer balanced optimal human play from one Ultron policy.
+
+## Eight-Ship Objectives · expansion.11
+
+Economical now requires at most eight Ships on the board, and Sprawling at least eight Ships, at every player count from two through seven. Exactly eight Ships satisfies either Objective. Count ordinary and sparkly Ships together. All other cards, including four-per-three Fertile, retain expansion.10 rules.
+
+New games use engine `2.0.0-expansion.7` and content `tribes-objectives-powers-7`. Earlier games retain their historical fleet thresholds, texts, scoring and exact replay. Ultron’s existing Economy forecast and surplus-Ship sacrifice heuristic now read the versioned Economical target; Sprawling already reads its rule target. No strategy weights, search, other powers, HAL or Skynet are changed.
+
+Repeat the same predeclared 1,440-game schedule against expansion.10, with identical deals, seeds, seats, action modes and Lions rotations. Exact unchanged-state controls exclude games containing either changed Objective. Preserve every result, historical balance cohort and offline boundary.

@@ -4,6 +4,7 @@ import {
   EXPANSION_CONTENT,
   FOURTH_EXPANSION_CONTENT,
   FIFTH_EXPANSION_CONTENT,
+  SIXTH_EXPANSION_CONTENT,
   PREVIOUS_EXPANSION_CONTENT,
   THIRD_EXPANSION_CONTENT,
 } from "./version.js";
@@ -27,7 +28,7 @@ export const OBJECTIVES: Record<ObjectiveId, { name: string; text: string }> = {
   },
   economical: {
     name: "Economical",
-    text: "At most 6 Ships with 2–3 players, or 8 with 4–7.",
+    text: "At most 8 Ships on the board.",
   },
   fertile: {
     name: "Fertile",
@@ -43,7 +44,7 @@ export const OBJECTIVES: Record<ObjectiveId, { name: string; text: string }> = {
   },
   sprawling: {
     name: "Sprawling",
-    text: "At least 7 Ships with 2–3 players, or 10 with 4–7.",
+    text: "At least 8 Ships on the board.",
   },
   threatening: {
     name: "Threatening",
@@ -133,25 +134,38 @@ export const revisedTribes = (g: Game) =>
     g.content === THIRD_EXPANSION_CONTENT ||
     g.content === FOURTH_EXPANSION_CONTENT ||
     g.content === FIFTH_EXPANSION_CONTENT ||
+    g.content === SIXTH_EXPANSION_CONTENT ||
     g.content === EXPANSION_CONTENT);
 export const thirdTribes = (g: Game) =>
   expanded(g) &&
   (g.content === THIRD_EXPANSION_CONTENT ||
     g.content === FOURTH_EXPANSION_CONTENT ||
     g.content === FIFTH_EXPANSION_CONTENT ||
+    g.content === SIXTH_EXPANSION_CONTENT ||
     g.content === EXPANSION_CONTENT);
 export const fourthTribes = (g: Game) =>
   expanded(g) &&
   (g.content === FOURTH_EXPANSION_CONTENT ||
     g.content === FIFTH_EXPANSION_CONTENT ||
+    g.content === SIXTH_EXPANSION_CONTENT ||
     g.content === EXPANSION_CONTENT);
 export const fertileRequirements = (g: Game) => ({
-  settlements: expanded(g) && g.content === EXPANSION_CONTENT ? 4 : 3,
+  settlements:
+    expanded(g) &&
+    (g.content === SIXTH_EXPANSION_CONTENT || g.content === EXPANSION_CONTENT)
+      ? 4
+      : 3,
   systems:
-    g.content === FOURTH_EXPANSION_CONTENT || g.content === EXPANSION_CONTENT
+    g.content === FOURTH_EXPANSION_CONTENT ||
+    g.content === SIXTH_EXPANSION_CONTENT ||
+    g.content === EXPANSION_CONTENT
       ? 3
       : 4,
 });
+const sixthObjectiveText: Partial<Record<ObjectiveId, string>> = {
+  economical: "At most 6 Ships with 2–3 players, or 8 with 4–7.",
+  sprawling: "At least 7 Ships with 2–3 players, or 10 with 4–7.",
+};
 const thirdObjectiveText: Partial<Record<ObjectiveId, string>> = {
   threatening: "At least 4 Ships in opponent home systems.",
 };
@@ -191,6 +205,7 @@ export const objectiveText = (g: Game, id: ObjectiveId) =>
     ? `At least ${fertileRequirements(g).settlements} Settlements in each of ${fertileRequirements(g).systems} different systems.`
     : false) ||
   (!revisedTribes(g) && oldObjectiveText[id]) ||
+  (g.content !== EXPANSION_CONTENT && sixthObjectiveText[id]) ||
   (!thirdTribes(g) && previousObjectiveText[id]) ||
   (!fourthTribes(g) && thirdObjectiveText[id]) ||
   OBJECTIVES[id].text;
@@ -267,7 +282,7 @@ export function objectiveProgress(g: Game, id = g.turn) {
     }
     case "economical":
       current = ships;
-      target = g.players.length <= 3 ? 6 : 8;
+      target = g.content === EXPANSION_CONTENT ? 8 : g.players.length <= 3 ? 6 : 8;
       met = current <= target;
       break;
     case "fertile": {
@@ -297,7 +312,12 @@ export function objectiveProgress(g: Game, id = g.turn) {
       break;
     case "sprawling":
       current = ships;
-      target = g.players.length <= (revisedTribes(g) ? 3 : 2) ? 7 : 10;
+      target =
+        g.content === EXPANSION_CONTENT
+          ? 8
+          : g.players.length <= (revisedTribes(g) ? 3 : 2)
+            ? 7
+            : 10;
       met = current >= target;
       break;
     case "threatening":

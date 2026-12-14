@@ -6,8 +6,8 @@
   "content": "event-decks-board-targets-8",
   "expansionRulesImplemented": true,
   "expansion": {
-    "engine": "2.0.0-expansion.6",
+    "engine": "2.0.0-expansion.7",
     "schema": 12,
-    "content": "tribes-objectives-powers-6"
+    "content": "tribes-objectives-powers-7"
   }
 }

@@ -1,5 +1,11 @@
 # Change log
 
+## 3.0.0-expansion.11 — eight-Ship Objectives
+
+- Set Economical to at most eight Ships and Sprawling to at least eight Ships for all player counts; both criteria include exactly eight.
+- Retain all other expansion.10 cards and every previous save/replay rule identity. Read the versioned Economical target in Ultron’s existing forecasts and surplus-Ship choices, with unchanged strategy weights and information guards.
+- Rerun the matched 1,440-game Tribe study against expansion.10, preserving all scheduled cases and historical results. Keep development and playtests offline.
+
 ## 3.0.0-expansion.10 — four Settlements in three systems
 
 - Change Fertile to at least four Settlements in each of three different systems. Preserve all other cards and every historical expansion rule identity, including exact replay of expansion.9.

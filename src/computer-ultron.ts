@@ -62,7 +62,7 @@ import type {
 } from "./types.js";
 import type { StrategyTools } from "./computer-search.js";
 
-export const ULTRON_VERSION = "ultron-2-cards-5";
+export const ULTRON_VERSION = "ultron-2-cards-6";
 const sum = (values: Record<string, number> = {}) =>
   Object.values(values).reduce((a, b) => a + b, 0);
 const rank = <T>(values: readonly T[], value: (v: T) => number) =>
@@ -161,7 +161,7 @@ function economyObjective(
         patrols,
       };
     if (objective === "economical")
-      return { met: fleet + ships <= (g.players.length <= 3 ? 6 : 8), patrols };
+      return { met: fleet + ships <= objectiveProgress(g, own).target, patrols };
     if (objective === "threatening") {
       const needed = Math.max(0, objectiveProgress(g, own).target - invasion);
       const legal = available.filter((s) => enemyHome(g, s));
@@ -527,7 +527,7 @@ function attack(g: Game, s: System, variant = 0): ActionChoices {
     const needed =
       objective === "economical"
         ? g.systems.reduce((n, s) => n + s.ships[own], 0) -
-          (g.players.length <= 3 ? 6 : 8)
+          objectiveProgress(g, own).target
         : objective === "wealthy"
           ? objectiveProgress(g, own).target - g.players[own].credits
           : 0;
