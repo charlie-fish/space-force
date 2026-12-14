@@ -18,6 +18,8 @@ import type {
   FIFTH_EXPANSION_CONTENT,
   SIXTH_EXPANSION_ENGINE,
   SIXTH_EXPANSION_CONTENT,
+  SEVENTH_EXPANSION_ENGINE,
+  SEVENTH_EXPANSION_CONTENT,
 } from "./version.js";
 
 export type ObjectiveId =
@@ -315,6 +317,7 @@ export interface Game {
     | typeof FOURTH_EXPANSION_ENGINE
     | typeof FIFTH_EXPANSION_ENGINE
     | typeof SIXTH_EXPANSION_ENGINE
+    | typeof SEVENTH_EXPANSION_ENGINE
     | typeof LEGACY_EXPANSION_ENGINE;
   content:
     | typeof GAME_CONTENT
@@ -324,6 +327,7 @@ export interface Game {
     | typeof FOURTH_EXPANSION_CONTENT
     | typeof FIFTH_EXPANSION_CONTENT
     | typeof SIXTH_EXPANSION_CONTENT
+    | typeof SEVENTH_EXPANSION_CONTENT
     | typeof LEGACY_EXPANSION_CONTENT;
   config: GameConfig;
   seed: number;

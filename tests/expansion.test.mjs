@@ -146,7 +146,7 @@ test("all Objective boundaries use the requested player-count thresholds and +3 
     }
     for (const [objective, target, metric, upper] of [
       ["cautious", 5, "reserve", false],
-      ["wealthy", 7, "credits", false],
+      ["wealthy", 6, "credits", false],
       ["economical", 8, "ships", true],
       ["sprawling", 8, "ships", false],
     ]) {
@@ -404,6 +404,8 @@ test("Elephants cannot modify any of the five excluded Events", () => {
 });
 test("Elephant opt-out preserves Migration pieces and ongoing Event choices apply to extra beneficiaries", () => {
   const g = animalGame("elephants");
+  g.engine = "2.0.0-expansion.7";
+  g.content = "tribes-objectives-powers-7";
   g.activeEvent = { id: "event.migration", owner: 1, round: 1, ignore: [0] };
   const ids = [g.players[0].home, g.players[1].home],
     planet = system(g, ids[0]).planets.find((p) => p.owners[0]);
@@ -555,7 +557,7 @@ test("expansion saves retain their separate rules identity and deterministic rep
   let g = createGame(3, 121, [], config);
   g = step(g, { type: "acknowledge" });
   assert.deepEqual(restoreGame(structuredClone(g)), g);
-  assert.equal(g.engine, "2.0.0-expansion.7");
+  assert.equal(g.engine, "2.0.0-expansion.8");
 });
 test("local setup exposes Base/Expansion, announces Tribes, and keeps their toggle below Players & supply", () => {
   const h = harness();

@@ -28,8 +28,8 @@ function position() {
 }
 test("Fertile needs four own Settlements per system in three distinct systems, summing across planets", () => {
   const {g, id, set} = position();
-  assert.equal(g.engine, "2.0.0-expansion.7");
-  assert.equal(g.content, "tribes-objectives-powers-7");
+  assert.equal(g.engine, "2.0.0-expansion.8");
+  assert.equal(g.content, "tribes-objectives-powers-8");
   assert.deepEqual(fertileRequirements(g), {settlements: 4, systems: 3});
   assert.equal(objectiveText(g, "fertile"), "At least 4 Settlements in each of 3 different systems.");
   g.phase = "finished";

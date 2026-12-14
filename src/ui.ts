@@ -14,6 +14,7 @@ import {
   rocketSupply,
   hasAnimal,
   tribeName,
+  elephantMigrationCopies,
 } from "./tribes.js";
 import { legalHomeSystems, reinforcementSystems } from "./expansion-engine.js";
 import { computerLabel } from "./computer-labels.js";
@@ -2819,7 +2820,7 @@ export function mountApp(
                           "event-migration",
                           values[planet.id][owner.id],
                           originalTotals[owner.id],
-                          `data-id="${owner.id}" data-planet="${planet.id}" ${g.activeEvent?.ignore?.includes(owner.id) ? "readonly" : ""}`,
+                          `data-id="${owner.id}" data-planet="${planet.id}" ${!elephantMigrationCopies(g) && g.activeEvent?.ignore?.includes(owner.id) ? "readonly" : ""}`,
                         ),
                       )
                       .join("")}</div></div>`,

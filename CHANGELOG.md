@@ -1,5 +1,11 @@
 # Change log
 
+## 3.0.0-expansion.12 — Wealthy and Elephants’ Migration
+
+- Set Wealthy to at least six Credits at all player counts.
+- Give Elephants an additional complete Migration, including when they selected the Event. Each resolution chooses two systems afresh and redistributes all players’ Settlements; remove Migration’s personal-immunity option. Teach Ultron to use the corrected power without other strategy tuning.
+- Preserve historical saves and replays. Repeat the matched 1,440-game study with unchanged deals, seeds, seats, turn modes and Lions rotations. Keep the expansion offline.
+
 ## 3.0.0-expansion.11 — eight-Ship Objectives
 
 - Set Economical to at most eight Ships and Sprawling to at least eight Ships for all player counts; both criteria include exactly eight.

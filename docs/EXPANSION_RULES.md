@@ -21,7 +21,7 @@ Before home choices/assignments, shuffle the twelve-card Objective and Power Ani
 | Sprawling | At least 8 Ships on the board, at every player count. |
 | Threatening | At least 3 Ships in opponent home systems. |
 | Ubiquitous | At least 2 Ships in each of at least 3 systems. |
-| Wealthy | At least 7 Credits. |
+| Wealthy | At least 6 Credits left. |
 
 Bright/Primitive use printed values, ignore Research Lab discounts, count Sabotage as zero and exclude Lions' starting Tech. In expansion two-player games, if no usable size-3 planet is on the board when the last hidden system is revealed, exchange that last system for a random unused ordinary system containing a size-3 planet. Keep the system's board position, ID, Ships and action tokens. Mirror homes, Asimov and Adams remain restricted to their specified setup roles.
 
@@ -32,7 +32,7 @@ Bright/Primitive use printed values, ignore Research Lab discounts, count Sabota
 | Ants | Start with one Settlement on your home planet and place two, one at a time, on opponent home planets of your choice. |
 | Chameleons | Spend a Reserve rocket on an unused printed action slot to perform that action instead of the selected action. Four slots, one per action, once each for the whole game. The normal action-board slot still becomes used. |
 | Dolphins | Automatically add the three-size-1-planet, one-warp Dolphin System at a random valid location bordering only your home. Dolphins cannot receive central Adams at seven players; mirrored assignments are random subject to that restriction. |
-| Elephants | After Event selection and before its effects, spend a Reserve rocket on one of two permanent card slots to apply or ignore the Event for yourself, or use normal rules without spending. |
+| Elephants | After Event selection and before its effects, spend a Reserve rocket on one of two permanent card slots to apply or ignore the Event for yourself. For Migration, instead resolve an additional complete Migration with your own two chosen systems. Or keep normal rules without spending. |
 | Hares | MOVE INTO from up to two hexes away using a face-up intermediate system. Respect asteroid edges, with normal Tech/Event movement exceptions. |
 | Lions | Choose an exclusive printed-value 6–10 starting Tech. Mark it with exactly 3 rockets from Reserve, regardless of value. Replace it randomly if it was in the market. Its immediate effect applies, it cannot be Sabotaged, and it scores a normal Tech point. |
 | Minks | After another player actually gains Explore-token Credits, optionally gain up to 3 Credits from Reserve. No reward when zero Credits were gained. |
@@ -42,7 +42,7 @@ Bright/Primitive use printed values, ignore Research Lab discounts, count Sabota
 | Storks | Start with 3 Ships at home and allocate 3 extra Ships among opponent home systems. Allocate Economy Reinforcements to any face-up systems. Investments and Insurance keep their ordinary placement rules. |
 | Tortoises | Replace five of the 40 rockets with sparkly blue rockets, all initially in Reserve. Freely choose ordinary/sparkly rockets when placing or spending them. Sparkly Ships cannot attack. Sparkly Ships/Settlements are protected only from ATTACK. |
 
-Elephants cannot alter Ragnarök, Cyber Attack, Galactic Summit, Prophecy or Technological Singularity. Opting in grants the same benefit/choice as the selecting player (including Alliance, Spacetime Rip, El Mayarah, Flexibility, Scrambler and Vorsprung); resolve multiple beneficiaries in player order. Opting out protects only the Elephant player's pieces/resources while board-wide changes still occur. Migration leaves opted-out Elephant Settlements fixed. Their chosen ongoing participation lasts until that Event is discarded.
+Elephants cannot alter Ragnarök, Cyber Attack, Galactic Summit, Prophecy or Technological Singularity. Opting in grants the same benefit/choice as the selecting player (including Alliance, Spacetime Rip, El Mayarah, Flexibility, Scrambler and Vorsprung); resolve multiple beneficiaries in player order. Opting out protects only the Elephant player's pieces/resources while board-wide changes still occur. For Migration, Elephants instead spend a slot and one Reserve rocket to resolve an additional complete Migration: they choose their own two face-up systems and redistribute all owners’ Settlements between them, conserving each owner’s combined total and respecting capacity. Resolve in player order; if the selector is Elephants, that player receives the ordinary resolution followed by their extra one. Migration has no personal Settlement immunity; declining the power leaves normal rules. Their chosen ongoing participation lasts until that Event is discarded.
 
 Tortoise protection does **not** apply to Planet Killer, Soylent Green, black-hole entry losses or Event removals. Sparkly rockets remain part of the normal conserved rocket supply and can become Credits, Reserve, investments or Tech markers. A separate colour-allocation decision after a committed transfer determines the physical rockets used; it cannot change committed counts or move rockets between untouched locations. Blue silhouettes retain the player's rocket shape and add a sparkle; fleet labels show sparkly counts. Mixed ordinary/sparkly inventories still obey Patrol. An ATTACK can target only ordinary rockets and sacrifice only ordinary Ships.
 
@@ -56,7 +56,7 @@ New games use the designer-approved, corrected Dolphin artwork: exactly three si
 
 HAL/Skynet retain their frozen Base policies. An expansion adapter passes only the existing masked public observation into decisions, handles setup, power reactions, optional substitutions and sparkly allocation, and respects normal legality. This makes the expansion playable against computers; it is not evidence that their expansion strategy is optimal or that the powers are balanced.
 
-Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-8`. Expansion saves use engine `2.0.0-expansion.7`, schema `12`, content `tribes-objectives-powers-7`. Application revision is `3.0.0-expansion.11`. New expansion configurations record `dolphinArtwork: "three-planets"` and `dolphinPlacement: "random"`; older configurations retain their recorded artwork and manual placement choices, and exactly replay their prior commands. Start a new game to use the approved artwork. Storage remains under `space-force.expansion.v3:`; exported records and portable ZIPs are labelled expansion. No Base save or online seat is imported automatically.
+Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-8`. Expansion saves use engine `2.0.0-expansion.8`, schema `12`, content `tribes-objectives-powers-8`. Application revision is `3.0.0-expansion.12`. New expansion configurations record `dolphinArtwork: "three-planets"` and `dolphinPlacement: "random"`; older configurations retain their recorded artwork and manual placement choices, and exactly replay their prior commands. Start a new game to use the approved artwork. Storage remains under `space-force.expansion.v3:`; exported records and portable ZIPs are labelled expansion. No Base save or online seat is imported automatically.
 
 ## Playtest priorities
 
@@ -150,3 +150,11 @@ Economical now requires at most eight Ships on the board, and Sprawling at least
 New games use engine `2.0.0-expansion.7` and content `tribes-objectives-powers-7`. Earlier games retain their historical fleet thresholds, texts, scoring and exact replay. Ultron’s existing Economy forecast and surplus-Ship sacrifice heuristic now read the versioned Economical target; Sprawling already reads its rule target. No strategy weights, search, other powers, HAL or Skynet are changed.
 
 Repeat the same predeclared 1,440-game schedule against expansion.10, with identical deals, seeds, seats, action modes and Lions rotations. Exact unchanged-state controls exclude games containing either changed Objective. Preserve every result, historical balance cohort and offline boundary.
+
+## Wealthy and Elephants’ Migration revision · expansion.12
+
+Wealthy now requires at least six Credits at every player count. All other Objectives retain expansion.11 rules, including the eight-Ship Economical/Sprawling thresholds and four-per-three Fertile.
+
+Elephants’ Migration use duplicates the entire Event instead of granting personal Settlement immunity. Each paid use grants one additional, independently drafted two-system redistribution of all players’ Settlements, preserving ownership totals and capacity. This is extra even if Elephants selected Migration. Other Events retain their existing apply/ignore choices. Ultron can now choose this Migration copy using its existing Event planner; no heuristic weights, search, HAL, Skynet or hidden-information access change.
+
+New games use engine `2.0.0-expansion.8` and content `tribes-objectives-powers-8`. Genuine expansion.11 checkpoints retain Wealthy at seven, their previous Migration participation and exact restore/continuation/replay. Start a new game for the correction. Repeat the same predeclared 1,440-game study with all deals, seeds, seats, turn modes and Lions rotations retained. No-Wealthy/no-Elephant games are exact unchanged-state controls. This tests both changes and the necessary power awareness together, not isolated effects or optimal human balance. Keep the expansion offline.

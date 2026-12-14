@@ -26,6 +26,7 @@ import {
   hardFeatureValue,
   hardTechValue,
   openingHomeValue,
+  hardMigration,
 } from "./computer-hard.js";
 import { createOpponentModel } from "./computer-opponents.js";
 import { publicResponse } from "./computer-response.js";
@@ -50,6 +51,7 @@ import {
   sparklyAt,
   OBJECTIVE_IDS,
   revisedTribes,
+  elephantMigrationCopies,
 } from "./tribes.js";
 import { sparklyFlow } from "./rocket-trace.js";
 import type {
@@ -62,7 +64,7 @@ import type {
 } from "./types.js";
 import type { StrategyTools } from "./computer-search.js";
 
-export const ULTRON_VERSION = "ultron-2-cards-6";
+export const ULTRON_VERSION = "ultron-2-cards-7";
 const sum = (values: Record<string, number> = {}) =>
   Object.values(values).reduce((a, b) => a + b, 0);
 const rank = <T>(values: readonly T[], value: (v: T) => number) =>
@@ -1031,8 +1033,9 @@ function decideUltron(
       ];
       let mode: "apply" | "ignore" | "normal" = "normal";
       if (
-        !selector &&
-        optionalBeneficiaries.some((e) => event.id === `event.${e}`)
+        (elephantMigrationCopies(g) && hardMigration(g) !== null) ||
+        (!selector &&
+          optionalBeneficiaries.some((e) => event.id === `event.${e}`))
       )
         mode = "apply";
       const shared = g.systems

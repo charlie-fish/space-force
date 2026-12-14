@@ -68,7 +68,7 @@ test("revised Objective thresholds apply at every player count, preserving print
       ["primitive", count <= 3 ? 19 : 16],
       ["sprawling", 8],
       ["threatening", 3],
-      ["wealthy", 7],
+      ["wealthy", 6],
     ]) {
       p.tribe.objective = id;
       assert.equal(objectiveProgress(g).target, target, `${id}/${count}`);

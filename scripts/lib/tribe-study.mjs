@@ -42,6 +42,7 @@ const sourceFiles = [
   "expansion-engine.js",
   "tribes.js",
   "events.js",
+  "migration.js",
   "version.js",
   "lion-rotation.js",
   "content.js",

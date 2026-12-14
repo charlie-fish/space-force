@@ -75,6 +75,8 @@ import {
   FIFTH_EXPANSION_CONTENT,
   SIXTH_EXPANSION_ENGINE,
   SIXTH_EXPANSION_CONTENT,
+  SEVENTH_EXPANSION_ENGINE,
+  SEVENTH_EXPANSION_CONTENT,
 } from "./version.js";
 import {
   expanded,
@@ -86,6 +88,7 @@ import {
   sparklyAt,
   OBJECTIVE_IDS,
   ANIMAL_IDS,
+  elephantMigrationCopies,
 } from "./tribes.js";
 import {
   initializeTribes,
@@ -255,7 +258,9 @@ function initializeGame(
               ? { engine: FIFTH_EXPANSION_ENGINE, content: FIFTH_EXPANSION_CONTENT }
               : historicalExpansion === SIXTH_EXPANSION_CONTENT
                 ? { engine: SIXTH_EXPANSION_ENGINE, content: SIXTH_EXPANSION_CONTENT }
-                : { engine: EXPANSION_ENGINE_VERSION, content: EXPANSION_CONTENT };
+                : historicalExpansion === SEVENTH_EXPANSION_CONTENT
+                  ? { engine: SEVENTH_EXPANSION_ENGINE, content: SEVENTH_EXPANSION_CONTENT }
+                  : { engine: EXPANSION_ENGINE_VERSION, content: EXPANSION_CONTENT };
   const g: Game = {
     schema: config.edition === "expansion" ? EXPANSION_SCHEMA : GAME_SCHEMA,
     engine:
@@ -1598,10 +1603,15 @@ export function resolveSelectedEvent(g: Game, event: string) {
     ].includes(key)
   ) {
     if (expanded(g)) {
-      g.eventFlow!.queue = order.filter(
-        (id) =>
-          id === g.activeEvent!.owner || g.activeEvent!.apply?.includes(id),
-      );
+      g.eventFlow!.queue = elephantMigrationCopies(g)
+        ? order.flatMap((id) => [
+            ...(id === g.activeEvent!.owner ? [id] : []),
+            ...(g.activeEvent!.apply?.includes(id) ? [id] : []),
+          ])
+        : order.filter(
+            (id) =>
+              id === g.activeEvent!.owner || g.activeEvent!.apply?.includes(id),
+          );
       nextEventPlayer(g);
     } else g.pending = { kind: "eventChoice", event };
     return;
@@ -3854,6 +3864,8 @@ export function assertInvariants(g: Game) {
       ? g.schema === EXPANSION_SCHEMA &&
           ((g.engine === EXPANSION_ENGINE_VERSION &&
             g.content === EXPANSION_CONTENT) ||
+            (g.engine === SEVENTH_EXPANSION_ENGINE &&
+              g.content === SEVENTH_EXPANSION_CONTENT) ||
             (g.engine === SIXTH_EXPANSION_ENGINE &&
               g.content === SIXTH_EXPANSION_CONTENT) ||
             (g.engine === FIFTH_EXPANSION_ENGINE &&
