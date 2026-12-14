@@ -6,6 +6,7 @@ import {
   FIFTH_EXPANSION_CONTENT,
   SIXTH_EXPANSION_CONTENT,
   SEVENTH_EXPANSION_CONTENT,
+  EIGHTH_EXPANSION_CONTENT,
   PREVIOUS_EXPANSION_CONTENT,
   THIRD_EXPANSION_CONTENT,
 } from "./version.js";
@@ -81,7 +82,7 @@ export const ANIMALS: Record<
   },
   elephants: {
     name: "Elephants",
-    text: "After an Event is selected, put a Reserve rocket on an empty slot to apply or ignore its effect for yourself. For Migration, instead resolve an additional Migration: choose two face-up systems and redistribute all Settlements between them, even if you selected the Event. Two uses per game. Excludes Ragnarök, Cyber Attack, Galactic Summit, Prophecy and Technological Singularity.",
+    text: "After an Event is selected, put a Reserve rocket on an empty slot to apply or ignore its effect for yourself. For Migration, either resolve an additional Migration by choosing two face-up systems and redistributing all Settlements between them, even if you selected the Event, or keep your Settlements fixed while the rest of Migration proceeds. Two uses per game. Excludes Ragnarök, Cyber Attack, Galactic Summit, Prophecy and Technological Singularity.",
     slots: 2,
   },
   hares: {
@@ -137,6 +138,7 @@ export const revisedTribes = (g: Game) =>
     g.content === FIFTH_EXPANSION_CONTENT ||
     g.content === SIXTH_EXPANSION_CONTENT ||
     g.content === SEVENTH_EXPANSION_CONTENT ||
+    g.content === EIGHTH_EXPANSION_CONTENT ||
     g.content === EXPANSION_CONTENT);
 export const thirdTribes = (g: Game) =>
   expanded(g) &&
@@ -145,6 +147,7 @@ export const thirdTribes = (g: Game) =>
     g.content === FIFTH_EXPANSION_CONTENT ||
     g.content === SIXTH_EXPANSION_CONTENT ||
     g.content === SEVENTH_EXPANSION_CONTENT ||
+    g.content === EIGHTH_EXPANSION_CONTENT ||
     g.content === EXPANSION_CONTENT);
 export const fourthTribes = (g: Game) =>
   expanded(g) &&
@@ -152,19 +155,27 @@ export const fourthTribes = (g: Game) =>
     g.content === FIFTH_EXPANSION_CONTENT ||
     g.content === SIXTH_EXPANSION_CONTENT ||
     g.content === SEVENTH_EXPANSION_CONTENT ||
+    g.content === EIGHTH_EXPANSION_CONTENT ||
     g.content === EXPANSION_CONTENT);
 const uniformFleetObjectives = (g: Game) =>
-  g.content === SEVENTH_EXPANSION_CONTENT || g.content === EXPANSION_CONTENT;
+  g.content === SEVENTH_EXPANSION_CONTENT ||
+  g.content === EIGHTH_EXPANSION_CONTENT ||
+  g.content === EXPANSION_CONTENT;
+const eighthTribes = (g: Game) =>
+  expanded(g) &&
+  (g.content === EIGHTH_EXPANSION_CONTENT || g.content === EXPANSION_CONTENT);
+/** Expansion.12 alone used the temporary duplicate-only Migration ruling. */
+export const migrationOptOutAllowed = (g: Game) =>
+  g.content !== EIGHTH_EXPANSION_CONTENT;
 /** New Migration power copies the entire Event, including for its selector. */
 export const elephantMigrationCopies = (g: Game) =>
-  expanded(g) &&
-  g.content === EXPANSION_CONTENT &&
-  g.activeEvent?.id === "event.migration";
+  eighthTribes(g) && g.activeEvent?.id === "event.migration";
 export const fertileRequirements = (g: Game) => ({
   settlements:
     expanded(g) &&
     (g.content === SIXTH_EXPANSION_CONTENT ||
       g.content === SEVENTH_EXPANSION_CONTENT ||
+      g.content === EIGHTH_EXPANSION_CONTENT ||
       g.content === EXPANSION_CONTENT)
       ? 4
       : 3,
@@ -172,6 +183,7 @@ export const fertileRequirements = (g: Game) => ({
     g.content === FOURTH_EXPANSION_CONTENT ||
     g.content === SIXTH_EXPANSION_CONTENT ||
     g.content === SEVENTH_EXPANSION_CONTENT ||
+    g.content === EIGHTH_EXPANSION_CONTENT ||
     g.content === EXPANSION_CONTENT
       ? 3
       : 4,
@@ -186,6 +198,10 @@ const seventhObjectiveText: Partial<Record<ObjectiveId, string>> = {
 const seventhAnimalText: Partial<Record<AnimalId, string>> = {
   elephants:
     "After an Event is selected, put a Reserve rocket on an empty slot to apply or ignore its effect for yourself. Two uses per game. Excludes Ragnarök, Cyber Attack, Galactic Summit, Prophecy and Technological Singularity.",
+};
+const eighthAnimalText: Partial<Record<AnimalId, string>> = {
+  elephants:
+    "After an Event is selected, put a Reserve rocket on an empty slot to apply or ignore its effect for yourself. For Migration, instead resolve an additional Migration: choose two face-up systems and redistribute all Settlements between them, even if you selected the Event. Two uses per game. Excludes Ragnarök, Cyber Attack, Galactic Summit, Prophecy and Technological Singularity.",
 };
 const thirdObjectiveText: Partial<Record<ObjectiveId, string>> = {
   threatening: "At least 4 Ships in opponent home systems.",
@@ -227,7 +243,7 @@ export const objectiveText = (g: Game, id: ObjectiveId) =>
     : false) ||
   (!revisedTribes(g) && oldObjectiveText[id]) ||
   (!uniformFleetObjectives(g) && sixthObjectiveText[id]) ||
-  (g.content !== EXPANSION_CONTENT && seventhObjectiveText[id]) ||
+  (!eighthTribes(g) && seventhObjectiveText[id]) ||
   (!thirdTribes(g) && previousObjectiveText[id]) ||
   (!fourthTribes(g) && thirdObjectiveText[id]) ||
   OBJECTIVES[id].text;
@@ -235,6 +251,7 @@ export const animalText = (g: Game, id: AnimalId) =>
   (!revisedTribes(g) && oldAnimalText[id]) ||
   (!thirdTribes(g) && previousAnimalText[id]) ||
   (!fourthTribes(g) && thirdAnimalText[id]) ||
+  (g.content === EIGHTH_EXPANSION_CONTENT && eighthAnimalText[id]) ||
   (g.content !== EXPANSION_CONTENT && seventhAnimalText[id]) ||
   ANIMALS[id].text;
 export const hasAnimal = (g: Game, id: number, animal: AnimalId) =>
@@ -364,7 +381,7 @@ export function objectiveProgress(g: Game, id = g.turn) {
     case "wealthy":
       current = p.credits;
       target =
-        g.content === EXPANSION_CONTENT
+        eighthTribes(g)
           ? 6
           : revisedTribes(g)
             ? 7

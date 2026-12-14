@@ -1,13 +1,15 @@
 /** Application releases can advance without changing saved-game rules. */
-export const RELEASE_VERSION = "3.0.0-expansion.12";
+export const RELEASE_VERSION = "3.0.0-expansion.13";
 export const ENGINE_VERSION = "1.4.0";
 export const GAME_SCHEMA = 11;
 export const GAME_CONTENT = "event-decks-board-targets-8";
 
 /** Experimental rule identity; the Base save boundary above remains frozen. */
-export const EXPANSION_ENGINE_VERSION = "2.0.0-expansion.8";
+export const EXPANSION_ENGINE_VERSION = "2.0.0-expansion.9";
 export const EXPANSION_SCHEMA = 12;
-export const EXPANSION_CONTENT = "tribes-objectives-powers-8";
+export const EXPANSION_CONTENT = "tribes-objectives-powers-9";
+export const EIGHTH_EXPANSION_ENGINE = "2.0.0-expansion.8";
+export const EIGHTH_EXPANSION_CONTENT = "tribes-objectives-powers-8";
 export const SEVENTH_EXPANSION_ENGINE = "2.0.0-expansion.7";
 export const SEVENTH_EXPANSION_CONTENT = "tribes-objectives-powers-7";
 export const SIXTH_EXPANSION_ENGINE = "2.0.0-expansion.6";

@@ -267,13 +267,13 @@ test("Ultron cannot be assigned to humans, duplicate seats or a Skynet seat", ()
     /Ultron seats/,
   );
   const g = setup();
-  assert.equal(computerStrategy(g, 0), "ultron-2-cards-7");
+  assert.equal(computerStrategy(g, 0), "ultron-2-cards-8");
   assert.equal(computerStrategy(g, 1), 6);
   g.config.harderComputerPlayers = [];
   assert.equal(computerStrategy(g, 1), 3);
   g.players[0].forfeited = true;
   g.config.ultronComputerPlayers = [1];
-  assert.equal(computerStrategy(g, 0), "ultron-2-cards-7");
+  assert.equal(computerStrategy(g, 0), "ultron-2-cards-8");
 });
 test("HAL and Skynet retain their exact expansion decisions and frozen source files", () => {
   for (const mode of ["normal", "simultaneous"]) {

@@ -11,10 +11,10 @@ import { harness } from "./ui-harness.mjs";
 
 const checkpoint = JSON.parse(readFileSync("tests/fixtures/expansion7-checkpoint.json"));
 const migration = JSON.parse(readFileSync("tests/fixtures/expansion7-elephant-migration.json"));
+const copyOnly = JSON.parse(readFileSync("tests/fixtures/expansion8-elephant-migration.json"));
 const step = (g, c) => applyCommand(g, g.turn, c);
 function currentMigration(selector = 0) {
-  let g = createGame(migration.players.length, migration.seed, [], migration.config);
-  for (const { actor, command } of migration.commands) g = applyCommand(g, actor, command);
+  let g = structuredClone(copyOnly);
   assert.equal(g.pending?.animal, "elephants");
   if (selector !== 0) {
     g.activeEvent.owner = selector;
@@ -39,8 +39,8 @@ function relocate(g, ids, owner) {
 test("Wealthy needs six Credits at every count; old saves retain seven and eight-Ship/four-per-three rules", () => {
   for (let n = 2; n <= 7; n++) {
     const g = createGame(n, 20, [], { ...checkpoint.config, computerPlayers: [], hardComputerPlayers: [], ultronComputerPlayers: [] });
-    assert.equal(g.engine, "2.0.0-expansion.8");
-    assert.equal(g.content, "tribes-objectives-powers-8");
+    assert.equal(g.engine, "2.0.0-expansion.9");
+    assert.equal(g.content, "tribes-objectives-powers-9");
     g.phase = "finished";
     const p = g.players[0];
     p.tribe.objective = "wealthy";

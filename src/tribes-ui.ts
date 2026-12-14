@@ -10,6 +10,7 @@ import {
   revisedTribes,
   thirdTribes,
   elephantMigrationCopies,
+  migrationOptOutAllowed,
 } from "./tribes.js";
 import {
   dolphinOptions,
@@ -38,7 +39,7 @@ export function tribesPanel(g: Game, viewer = g.turn) {
       const t = p.tribe!,
         progress = objectiveProgress(g, p.id),
         a = ANIMALS[t.animal];
-      return `<article class="tribe-card"><h3>${escape(p.name)} · ${tribeName(p)}</h3><p><strong>${OBJECTIVES[t.objective].name} · +3 Objective points</strong><br>${escape(objectiveText(g, t.objective))}</p><p class="objective-progress">${progress.current} / ${progress.target} · ${progress.met ? "Criterion currently met" : "Criterion not yet met"}${g.phase === "finished" ? ` · ${progress.met ? 3 : 0} Objective points` : ""}</p><p><strong>${a.name}</strong><br>${escape(animalText(g, t.animal))}</p>${p.tribe?.animal === "elephants" && g.activeEvent && (g.activeEvent.apply?.includes(p.id) || g.activeEvent.ignore?.includes(p.id)) ? `<p>Elephants: ${escape(CARD_MAP[g.activeEvent.id].title)} ${elephantMigrationCopies(g) ? "has an additional full resolution for" : g.activeEvent.ignore?.includes(p.id) ? "is ignored for" : "applies to"} ${escape(p.name)}.</p>` : ""}${a.slots ? `<p>${t.tokens}/${a.slots} slots spent for this game${t.actions.length ? ` · ${t.actions.map((a) => ACTION_LABELS[a]).join(", ")}` : ""}</p>` : ""}${t.lionTech ? `<p>Exclusive Tech: ${escape(CARD_MAP[t.lionTech].title)} · ${t.lionMarkers} ownership rockets</p>` : ""}${
+      return `<article class="tribe-card"><h3>${escape(p.name)} · ${tribeName(p)}</h3><p><strong>${OBJECTIVES[t.objective].name} · +3 Objective points</strong><br>${escape(objectiveText(g, t.objective))}</p><p class="objective-progress">${progress.current} / ${progress.target} · ${progress.met ? "Criterion currently met" : "Criterion not yet met"}${g.phase === "finished" ? ` · ${progress.met ? 3 : 0} Objective points` : ""}</p><p><strong>${a.name}</strong><br>${escape(animalText(g, t.animal))}</p>${p.tribe?.animal === "elephants" && g.activeEvent && (g.activeEvent.apply?.includes(p.id) || g.activeEvent.ignore?.includes(p.id)) ? `<p>Elephants: ${escape(CARD_MAP[g.activeEvent.id].title)} ${elephantMigrationCopies(g) ? g.activeEvent.ignore?.includes(p.id) ? "keeps Settlements fixed for" : "has an additional full resolution for" : g.activeEvent.ignore?.includes(p.id) ? "is ignored for" : "applies to"} ${escape(p.name)}.</p>` : ""}${a.slots ? `<p>${t.tokens}/${a.slots} slots spent for this game${t.actions.length ? ` · ${t.actions.map((a) => ACTION_LABELS[a]).join(", ")}` : ""}</p>` : ""}${t.lionTech ? `<p>Exclusive Tech: ${escape(CARD_MAP[t.lionTech].title)} · ${t.lionMarkers} ownership rockets</p>` : ""}${
         p.sparkly
           ? `<p class="sparkly-key">✦ Sparkly blue rockets: ${Object.entries(
               p.sparkly,
@@ -146,10 +147,10 @@ export function animalPanel(
         )}<p>${total}/3 Ships allocated</p>${button("Confirm starting Ships", "commit-animal", "", total !== 3)}`;
     }
   } else if (pending.stage === "event") {
-    const migration = elephantMigrationCopies(g);
-    body = `<p>${escape(CARD_MAP[g.activeEvent!.id].title)}: ${escape(CARD_MAP[g.activeEvent!.id].text)}</p><p>Spend one Reserve rocket on an empty card slot, or keep the normal Event rules. ${2 - p.tribe!.tokens} slots remain for this game.</p>${migration ? `<p>Resolve an additional Migration: choose your own two face-up systems and redistribute all players' Settlements between them, preserving each player's total and planet capacity. Resolve in player order. This is extra even if you selected the Event; your Settlements have no special protection.</p>` : ""}${button(migration ? "Resolve an additional Migration" : "Apply the Event to me", "animal-mode", 'data-mode="apply"', p.reserve === 0)}${migration ? "" : button("Ignore the Event for me", "animal-mode", 'data-mode="ignore"', p.reserve === 0)}${button(migration ? "Don't use Elephants" : "Use normal Event rules", "animal-mode", 'data-mode="normal"')}`;
-  }
-  else if (pending.stage === "reward") {
+    const migration = elephantMigrationCopies(g),
+      protection = migration && migrationOptOutAllowed(g);
+    body = `<p>${escape(CARD_MAP[g.activeEvent!.id].title)}: ${escape(CARD_MAP[g.activeEvent!.id].text)}</p><p>Spend one Reserve rocket on an empty card slot, or keep the normal Event rules. ${2 - p.tribe!.tokens} slots remain for this game.</p>${migration ? `<p>Resolve an additional Migration: choose your own two face-up systems and redistribute all players' Settlements between them, preserving each player's total and planet capacity. Resolve in player order. This is extra even if you selected the Event. ${protection ? "Alternatively, keep your Settlements fixed while other Settlements can still be redistributed." : "Your Settlements have no special protection."}</p>` : ""}${button(migration ? "Resolve an additional Migration" : "Apply the Event to me", "animal-mode", 'data-mode="apply"', p.reserve === 0)}${migration && !protection ? "" : button(protection ? "Keep my Settlements fixed" : "Ignore the Event for me", "animal-mode", 'data-mode="ignore"', p.reserve === 0)}${button(migration ? "Don't use Elephants" : "Use normal Event rules", "animal-mode", 'data-mode="normal"')}`;
+  } else if (pending.stage === "reward") {
     if (pending.animal === "minks")
       body = `<p>Another player gained Explore Credits. Gain up to 3 Credits from your Reserve.</p><label>Credits <input type="number" min="0" max="3" value="${choice.amount ?? Math.min(3, p.reserve)}" data-animal-amount aria-label="Minks Credits"></label>${button("Confirm Credits", "commit-animal")}${button("Decline", "skip-animal")}`;
     else {

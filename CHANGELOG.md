@@ -1,5 +1,11 @@
 # Change log
 
+## 3.0.0-expansion.13 — restore Migration opt-out
+
+- Restore Elephants’ choice to spend a slot/Reserve rocket to keep only their Settlements fixed during Migration, alongside full Event duplication or normal rules. Even an Elephant selector can still redistribute the other Settlements.
+- Keep Wealthy at six Credits and preserve every earlier save, including expansion.12’s duplicate-only rule.
+- Retain the completed expansion.12 study. Repeat its full 1,440-game schedule with the unchanged Ultron policy and verify exact outcomes; this policy does not use Migration immunity, so the rerun is a regression check of the final build. Keep the expansion offline.
+
 ## 3.0.0-expansion.12 — Wealthy and Elephants’ Migration
 
 - Set Wealthy to at least six Credits at all player counts.

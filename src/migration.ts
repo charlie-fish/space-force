@@ -1,5 +1,5 @@
 import type { Game } from "./types.js";
-import { elephantMigrationCopies } from "./tribes.js";
+import { migrationOptOutAllowed } from "./tribes.js";
 
 export const historicalMigration = (g: Game) =>
   g.revision < (g.migrationRulesFrom ?? 0);
@@ -49,7 +49,7 @@ export function migrationPlan(
         `Settlement counts must be whole numbers from 0 to ${g.config.edition === "expansion" ? 50 : 40}.`,
       );
       check(
-        elephantMigrationCopies(g) ||
+        !migrationOptOutAllowed(g) ||
           !g.activeEvent?.ignore?.includes(id) ||
           n === planet.owners[id],
         "Elephants opting out keep their Settlements in place.",

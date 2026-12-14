@@ -77,6 +77,8 @@ import {
   SIXTH_EXPANSION_CONTENT,
   SEVENTH_EXPANSION_ENGINE,
   SEVENTH_EXPANSION_CONTENT,
+  EIGHTH_EXPANSION_ENGINE,
+  EIGHTH_EXPANSION_CONTENT,
 } from "./version.js";
 import {
   expanded,
@@ -89,6 +91,7 @@ import {
   OBJECTIVE_IDS,
   ANIMAL_IDS,
   elephantMigrationCopies,
+  migrationOptOutAllowed,
 } from "./tribes.js";
 import {
   initializeTribes,
@@ -260,7 +263,9 @@ function initializeGame(
                 ? { engine: SIXTH_EXPANSION_ENGINE, content: SIXTH_EXPANSION_CONTENT }
                 : historicalExpansion === SEVENTH_EXPANSION_CONTENT
                   ? { engine: SEVENTH_EXPANSION_ENGINE, content: SEVENTH_EXPANSION_CONTENT }
-                  : { engine: EXPANSION_ENGINE_VERSION, content: EXPANSION_CONTENT };
+                  : historicalExpansion === EIGHTH_EXPANSION_CONTENT
+                    ? { engine: EIGHTH_EXPANSION_ENGINE, content: EIGHTH_EXPANSION_CONTENT }
+                    : { engine: EXPANSION_ENGINE_VERSION, content: EXPANSION_CONTENT };
   const g: Game = {
     schema: config.edition === "expansion" ? EXPANSION_SCHEMA : GAME_SCHEMA,
     engine:
@@ -1532,7 +1537,10 @@ export function resolveSelectedEvent(g: Game, event: string) {
   const key = event.slice(6),
     order = g.players
       .map((_, i) => (g.first + i) % g.players.length)
-      .filter((id) => !g.activeEvent?.ignore?.includes(id));
+      .filter(
+        (id) => !g.activeEvent?.ignore?.includes(id) ||
+          (elephantMigrationCopies(g) && migrationOptOutAllowed(g)),
+      );
   g.pending = null;
   if (key === "ragnarok" && g.events.length) {
     g.roundLimit--;
@@ -3864,6 +3872,8 @@ export function assertInvariants(g: Game) {
       ? g.schema === EXPANSION_SCHEMA &&
           ((g.engine === EXPANSION_ENGINE_VERSION &&
             g.content === EXPANSION_CONTENT) ||
+            (g.engine === EIGHTH_EXPANSION_ENGINE &&
+              g.content === EIGHTH_EXPANSION_CONTENT) ||
             (g.engine === SEVENTH_EXPANSION_ENGINE &&
               g.content === SEVENTH_EXPANSION_CONTENT) ||
             (g.engine === SIXTH_EXPANSION_ENGINE &&

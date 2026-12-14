@@ -12,6 +12,7 @@ import {
   objectiveText,
   animalText,
   elephantMigrationCopies,
+  migrationOptOutAllowed,
 } from "./tribes.js";
 import {
   player,
@@ -626,7 +627,7 @@ function handleElephantChoice(
   const p = player(g),
     mode = command.skip ? "normal" : (command.mode ?? "normal");
   check(
-    !elephantMigrationCopies(g) || mode !== "ignore",
+    !elephantMigrationCopies(g) || migrationOptOutAllowed(g) || mode !== "ignore",
     "For Migration, Elephants may resolve an additional Migration or keep the normal Event rules; their Settlements are not protected.",
   );
   if (mode !== "normal") {
@@ -641,7 +642,9 @@ function handleElephantChoice(
     log(
       g,
       elephantMigrationCopies(g)
-        ? "Elephants: resolve an additional Migration, choosing two face-up systems and redistributing all Settlements between them."
+        ? mode === "apply"
+          ? "Elephants: resolve an additional Migration, choosing two face-up systems and redistributing all Settlements between them."
+          : "Elephants: keep your Settlements fixed during Migration; all other Settlements may still be redistributed."
         : `Elephants: ${mode === "apply" ? "apply" : "ignore"} ${CARD_MAP[g.activeEvent!.id].title} for yourself.`,
     );
   }
