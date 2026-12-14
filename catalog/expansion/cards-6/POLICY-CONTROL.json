@@ -1,0 +1,13 @@
+{
+  "previous_source": "df89bf91d06ce0f0ad2baa6e4a22969bbde870bf",
+  "new_source": "b5c5c459a2c21dc67d59d54ae4bffc9a07956ab9",
+  "only_ai_changes": [
+    "version label",
+    "Economical Economy forecast reads its rule target",
+    "Economical surplus-Ship sacrifice reads its rule target"
+  ],
+  "heuristics_otherwise_identical": true,
+  "weights_search_and_information_guards_unchanged": true,
+  "sprawling_already_reads_rule_target": true,
+  "normalised_source_sha256": "e59be96025145fc604771aa6417ebf06918f773d8e40f7f12635a5cb5f00d5c0"
+}

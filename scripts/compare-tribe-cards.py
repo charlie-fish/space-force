@@ -11,7 +11,7 @@ import json
 import sys
 import numpy as np
 
-current = Path(sys.argv[1] if len(sys.argv) > 1 else 'catalog/expansion/cards-5')
+current = Path(sys.argv[1] if len(sys.argv) > 1 else 'catalog/expansion/cards-6')
 revision = int(current.name.split('-')[-1])
 previous = Path(sys.argv[2] if len(sys.argv) > 2 else (f'catalog/expansion/cards-{revision-1}' if revision >= 3 else 'catalog/expansion/ultron-2'))
 output = current
@@ -41,7 +41,7 @@ controls=[]
 if revision >= 3:
     for key in old:
         c=old[key]['c']
-        unaffected=(not any((t['objective']=='fertile') if revision == 5 else (t['animal']=='dolphins' or t['objective'] in ['fertile','threatening']) if revision == 4 else (t['animal']=='lions' or t['objective']=='threatening' or (c['count']<=3 and t['objective']=='bright')) for t in c['deal']))
+        unaffected=(not any((t['objective'] in ['economical','sprawling']) if revision == 6 else (t['objective']=='fertile') if revision == 5 else (t['animal']=='dolphins' or t['objective'] in ['fertile','threatening']) if revision == 4 else (t['animal']=='lions' or t['objective']=='threatening' or (c['count']<=3 and t['objective']=='bright')) for t in c['deal']))
         if unaffected:
             assert old[key]['commands']==new[key]['commands'], ('Unaffected control changed commands',key)
             def strip(r):
@@ -155,7 +155,7 @@ result={'games_per_cohort':1440,'matched_game_pairs':1440,'player_results_per_co
         'unaffected_control_games':{'count':len(controls),'identical_commands_and_final_states':len(controls),'game_ids':controls},
         'pooled':pooled,'by_count':balance,'cards':changes,'lions':lions,'lions_by_starting_tech':lion_performance,
         'limitations':[
-            ('Only Fertile changes relative to expansion.8, from three Settlements in three systems to four Settlements in three systems. Existing Ultron Fertile partial-progress, settlement-preference and Famine-protection heuristics read the new thresholds, with all weights, search, other cards and Lions rotations fixed. Expansion.9 restored the older three-per-four rule but had no balance sweep. The matched comparison tests the new card with a rule-aware instance of the same policy.' if revision == 5 else 'Only Fertile, Threatening and Dolphins change relative to expansion.7. Restore the approved three-planet Dolphin component and use Fertile’s current rule target in the same progress heuristic. All other heuristics, Lions costs, diversity cap and rotations remain fixed. The experiment measures the three changes together, not isolated causal effects.' if revision == 4 else 'Only Bright, Threatening and Lions marker costs change relative to expansion.6. Existing Ultron decision logic, Lions diversity cap and every predeclared rotation are retained. This measures the three changes together, not the causal effect of each card in isolation.' if revision == 3 else 'Combined designer card changes and Lions starting-Tech diversity; cannot isolate the causal effect of a particular card or of the selection cap.'),
+            ('Only Economical and Sprawling change relative to expansion.10: at most eight Ships and at least eight Ships respectively at every player count. Existing Ultron Economical forecasts and surplus-Ship choices now read the rule target; Sprawling already reads its target. All weights, search, information guards, other cards and Lions rotations are fixed. This tests the two card changes together, not an isolated causal effect of either one.' if revision == 6 else 'Only Fertile changes relative to expansion.8, from three Settlements in three systems to four Settlements in three systems. Existing Ultron Fertile partial-progress, settlement-preference and Famine-protection heuristics read the new thresholds, with all weights, search, other cards and Lions rotations fixed. Expansion.9 restored the older three-per-four rule but had no balance sweep. The matched comparison tests the new card with a rule-aware instance of the same policy.' if revision == 5 else 'Only Fertile, Threatening and Dolphins change relative to expansion.7. Restore the approved three-planet Dolphin component and use Fertile’s current rule target in the same progress heuristic. All other heuristics, Lions costs, diversity cap and rotations remain fixed. The experiment measures the three changes together, not isolated causal effects.' if revision == 4 else 'Only Bright, Threatening and Lions marker costs change relative to expansion.6. Existing Ultron decision logic, Lions diversity cap and every predeclared rotation are retained. This measures the three changes together, not the causal effect of each card in isolation.' if revision == 3 else 'Combined designer card changes and Lions starting-Tech diversity; cannot isolate the causal effect of a particular card or of the selection cap.'),
             'Controlled legal deals, seats, seeds and action modes match the prior study. Diverging decisions change subsequent seeded random draws and game histories; later Event selections need not match.',
             'Each Tribe/count cell has only 5–8 appearances. Pooled card results are more useful, but still preliminary.',
             'This measures one Ultron policy, not optimal human play. Unchanged HAL/Skynet were not opponents in this study.',
@@ -184,10 +184,10 @@ def describe_uncertainty(dimension):
     return f"{dimension}: approximate 95% paired-bootstrap interval for the change is {lo:.1f} to {hi:.1f}; it {verdict}. It does not establish balance under optimal human play."
 if revision >= 3:
     result['interpretation']=[describe_dimension('Objectives'),describe_dimension('Animals'),describe_uncertainty('Objectives'),describe_uncertainty('Animals'),f'{len(controls)} unaffected control games had exactly the same commands and final state after removing rule and artwork revision identifiers. This checks that unrelated gameplay was preserved.']
-    changed_cards=['Fertile'] if revision == 5 else ['Fertile','Threatening','Dolphins'] if revision == 4 else ['Bright','Threatening','Lions']
+    changed_cards=['Economical','Sprawling'] if revision == 6 else ['Fertile'] if revision == 5 else ['Fertile','Threatening','Dolphins'] if revision == 4 else ['Bright','Threatening','Lions']
     for name in changed_cards:
         result['interpretation'].append(name+' win shares by player count: '+ '; '.join(f"{n} players {transition(name,n)}" for n in range(2,8))+'. Shared victories are split equally.')
-    for name in (['Fertile'] if revision == 5 else ['Fertile','Threatening'] if revision == 4 else ['Bright','Threatening']):
+    for name in (['Economical','Sprawling'] if revision == 6 else ['Fertile'] if revision == 5 else ['Fertile','Threatening'] if revision == 4 else ['Bright','Threatening']):
         result['interpretation'].append(name+' Objective completion: '+ '; '.join(f"{n} players {card(name,n)['old_objective_completion_pct']:.1f}% to {card(name,n)['new_objective_completion_pct']:.1f}%" for n in range(2,8))+'.')
     for name in changed_cards:
         rows=[r for r in changes if r['name']==name]
@@ -218,7 +218,7 @@ else:
         f"Sprawling's three-player result moved from {transition('Sprawling',3)}, with Objective completion rising from 58.3% to 84.7%. Cautious reached 27.1% at six players, while Wealthy fell to 9.7%; their equal-chance reference is 16.7%. These are useful next playtest priorities.",
         "Chameleons remain weak in two-player Ultron games (27.8% win share), and Elephants remain weak at six players (6.9%). Their cards were unchanged, so these results also demonstrate matchup and policy effects."
     ]
-if revision == 5:
+if revision >= 5:
     delta=np.mean([np.mean(bootstrap_deltas[d],axis=0) for d in ['Objectives','Animals']],axis=0)
     low,high=np.quantile(delta,[.025,.975])
     before=float(np.mean([r['old_relative_deviation_pct'] for r in pooled]))
@@ -226,7 +226,8 @@ if revision == 5:
     result['overall']={'old_relative_deviation_pct':before,'new_relative_deviation_pct':after,
         'change':after-before,'relative_reduction_pct':100*(before-after)/before,
         'change_bootstrap95_low':float(low),'change_bootstrap95_high':float(high)}
-    result['interpretation'].insert(0,f"The predeclared combined measure gives Objective and Animal Power dispersion equal weight. Observed imbalance changed from {before:.2f}% to {after:.2f}%. Its approximate 95% paired-bootstrap interval for the change is {low:.2f} to {high:.2f}; lower values mean closer to equal. Check history-comparison.md for all five completed study versions and the separate 144-Tribe measure.")
+    cohorts='six' if revision==6 else 'five'
+    result['interpretation'].insert(0,f"The predeclared combined measure gives Objective and Animal Power dispersion equal weight. Observed imbalance changed from {before:.2f}% to {after:.2f}%. Its approximate 95% paired-bootstrap interval for the change is {low:.2f} to {high:.2f}; lower values mean closer to equal. Check history-comparison.md for all {cohorts} completed study versions and the separate 144-Tribe measure.")
 (output/'comparison.json').write_text(json.dumps(result,indent=2)+'\n')
 for filename,rows in [('balance-comparison.csv',balance),('card-comparison.csv',changes),('lions-starting-techs.csv',lions),('lions-tech-performance.csv',lion_performance)]:
     with (output/filename).open('w',newline='') as f:
