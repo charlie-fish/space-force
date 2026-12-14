@@ -1,0 +1,161 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { createHash } from "node:crypto";
+import { JSDOM } from "jsdom";
+import { objectiveProgress } from "../work/compiled/tribes.js";
+const root = new URL("../catalog/expansion/cards-3/", import.meta.url);
+const json = (name) => JSON.parse(readFileSync(new URL(name, root)));
+const sha = (value) =>
+  createHash("sha256").update(JSON.stringify(value)).digest("hex");
+
+test("third card revision report covers every matched game and all 864 Tribe/count cells, with raw evidence for each result", () => {
+  const summary = json("summary.json"),
+    comparison = json("comparison.json");
+  assert.equal(summary.games, 1440);
+  assert.equal(summary.application, "3.0.0-expansion.7");
+  assert.equal(summary.strategy, "ultron-2-cards-3");
+  assert.equal(summary.player_results, 5472);
+  assert.equal(summary.tribes.length, 864);
+  assert.equal(comparison.matched_game_pairs, 1440);
+  assert.equal(comparison.baseline_study, "cards-2");
+  assert.equal(comparison.current_study, "cards-3");
+  const manifest = JSON.parse(
+    gunzipSync(readFileSync(new URL("manifest.json.gz", root))),
+  );
+  const original = JSON.parse(
+    gunzipSync(readFileSync("catalog/expansion/cards-2/manifest.json.gz")),
+  );
+  const before = new Map(original.cases.map((c) => [c.id, c]));
+  const counts = new Map(),
+    lionTechs = new Map(),
+    lionPerformance = new Map(),
+    seen = new Set();
+  const corpus = gunzipSync(
+    readFileSync(new URL("games.jsonl.gz", root)),
+  ).toString();
+  for (const line of corpus.trim().split("\n")) {
+    const r = JSON.parse(line),
+      g = r.final;
+    assert.equal(g.phase, "finished");
+    assert.equal(g.content, "tribes-objectives-powers-3");
+    assert.equal(g.engine, "2.0.0-expansion.3");
+    assert.equal(sha(g), r.result.digest);
+    assert.deepEqual(r.sourceHashes, manifest.sourceHashes);
+    assert.equal(seen.has(r.c.id), false);
+    seen.add(r.c.id);
+    const { lionRotation } = r.c;
+    assert.deepEqual(r.c, before.get(r.c.id));
+    assert.equal(r.commands.length, g.revision);
+    assert.ok(
+      Math.abs(r.result.players.reduce((n, p) => n + p.winShare, 0) - 1) < 1e-9,
+    );
+    for (const p of r.result.players) {
+      assert.equal(p.objectiveMet, objectiveProgress(g, p.player).met);
+      assert.equal(p.score, g.scores[p.player].total);
+      assert.equal(p.win, g.winners.includes(p.player));
+      const k = `${p.objective}/${p.animal}/${r.c.count}`,
+        row = counts.get(k) ?? { n: 0, win: 0, share: 0 };
+      row.n++;
+      row.win += Number(p.win);
+      row.share += p.winShare;
+      counts.set(k, row);
+      if (p.animal === "lions") {
+        assert.equal(g.players[p.player].tribe.lionMarkers, 3);
+        const t = g.players[p.player].tribe.lionTech,
+          key = `${r.c.count}/${t}`;
+        lionTechs.set(key, (lionTechs.get(key) ?? 0) + 1);
+        const perf = lionPerformance.get(key) ?? { n: 0, share: 0, score: 0 };
+        perf.n++;
+        perf.share += p.winShare;
+        perf.score += p.score;
+        lionPerformance.set(key, perf);
+        assert.ok([0, 1, 2].includes(lionRotation));
+        assert.equal(g.config.ultronLionRotation, lionRotation);
+      }
+    }
+  }
+  assert.equal(seen.size, 1440);
+  assert.equal(counts.size, 864);
+  for (const row of summary.tribes) {
+    const actual = counts.get(
+      `${row.objective.toLowerCase()}/${row.animal.toLowerCase()}/${row.players}`,
+    );
+    assert.equal(actual.n, row.appearances);
+    assert.ok(
+      Math.abs(row.win_rate_pct - (100 * actual.win) / actual.n) < 1e-9,
+    );
+    assert.ok(
+      Math.abs(row.win_share_pct - (100 * actual.share) / actual.n) < 1e-9,
+    );
+  }
+  for (const n of [2, 3, 4, 5, 6, 7]) {
+    const rows = comparison.lions.filter(
+      (r) => r.players === n && r.version === "revised",
+    );
+    assert.equal(
+      rows.reduce((s, r) => s + r.selections, 0),
+      rows[0].lion_appearances,
+    );
+    for (const r of rows) {
+      assert.equal(r.selections, lionTechs.get(`${n}/${r.tech}`));
+      if (
+        ["tech.government-incentives", "tech.frontier-pioneer"].includes(r.tech)
+      )
+        assert.ok(r.selections <= Math.floor(r.lion_appearances / 3));
+    }
+  }
+  for (const row of comparison.lions_by_starting_tech.filter(
+    (r) => r.version === "revised",
+  )) {
+    const actual = lionPerformance.get(`${row.players}/${row.tech}`);
+    assert.equal(row.appearances, actual.n);
+    assert.ok(
+      Math.abs(row.win_share_pct - (100 * actual.share) / actual.n) < 1e-8,
+    );
+    assert.ok(Math.abs(row.mean_score - actual.score / actual.n) < 1e-8);
+  }
+  for (const line of readFileSync(new URL("SHA256SUMS.txt", root), "utf8")
+    .trim()
+    .split("\n")) {
+    const [hash, file] = line.split("  ");
+    assert.equal(
+      createHash("sha256")
+        .update(readFileSync(new URL(file, root)))
+        .digest("hex"),
+      hash,
+      file,
+    );
+  }
+});
+
+test("third card revision standalone report displays all Tribes and links its before/after comparison without network requests", () => {
+  let requests = 0;
+  const dom = new JSDOM(readFileSync(new URL("report.html", root), "utf8"), {
+    runScripts: "dangerously",
+    url: "file:///cards-3/report.html",
+    beforeParse(w) {
+      w.fetch = () => {
+        requests++;
+        throw Error("Offline report request");
+      };
+    },
+  });
+  try {
+    const d = dom.window.document;
+    assert.equal(d.querySelectorAll("#all tbody tr").length, 144);
+    for (let n = 2; n <= 7; n++) {
+      d.querySelector("#players").value = String(n);
+      d.querySelector("#players").dispatchEvent(new dom.window.Event("change"));
+      assert.equal(d.querySelectorAll("#heat [data-cell]").length, 144);
+    }
+    assert.ok(d.querySelector('a[href="comparison.html"]'));
+    assert.equal(requests, 0);
+    const staticHtml = readFileSync(new URL("comparison.html", root), "utf8");
+    assert.equal(/<script/i.test(staticHtml), false);
+    assert.match(staticHtml, /1,440/);
+  } finally {
+    dom.window.close();
+  }
+});
