@@ -1,0 +1,12 @@
+{
+  "previous_source": "4ee4dfcfa9b60ae52c860ee51e39272b2a30b9df",
+  "new_source": "ab0b4511c671891d4cae2aaaf1ac624d6995fc71",
+  "only_ai_changes": [
+    "version label",
+    "new Migration copy opt-in reuses existing public hardMigration planner and skips when it finds no beneficial redistribution"
+  ],
+  "heuristics_otherwise_identical": true,
+  "weights_search_and_information_guards_unchanged": true,
+  "wealthy_already_reads_rule_target": true,
+  "normalised_source_sha256": "3a0bd4c1a8f7ca11c860cecbc3e082357ba55af9fde0b5e157006ae7f38f5534"
+}
