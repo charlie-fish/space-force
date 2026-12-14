@@ -1,0 +1,109 @@
+{
+  "policy_commit": "d5e42f7d5a9ac331a8882f7e9b40391f430d1ec9",
+  "study_run": "https://github.com/charlie-fish/space-force/actions/runs/49251531996",
+  "all_1440_games_finished_and_replayed": true,
+  "all_864_tribe_count_cells_checked_against_raw_results": true,
+  "standalone_report_ui_tested_without_fetch": true,
+  "comparison_guard_update_preserved_all_198_final_state_digests": true,
+  "ordinary_engine_replay_checks": [
+    {
+      "id": "balance-2-1-40",
+      "players": 2,
+      "mode": "normal",
+      "commands": 149,
+      "digest": "e354ee6a8abc75c66a06c6fdebe2d3924c28b5db28d1a2a3192b66144c0cca69"
+    },
+    {
+      "id": "balance-2-0-27",
+      "players": 2,
+      "mode": "simultaneous",
+      "commands": 209,
+      "digest": "77053d003d6cfc913a4664760f71f2c26afdb0d207a72207ca8ee5db37f6172f"
+    },
+    {
+      "id": "balance-3-0-54",
+      "players": 3,
+      "mode": "normal",
+      "commands": 283,
+      "digest": "ea533c9a89658cefab0b264047b83d3678f890ceda4e6474e71421949c2c0f6d"
+    },
+    {
+      "id": "balance-3-1-110",
+      "players": 3,
+      "mode": "simultaneous",
+      "commands": 351,
+      "digest": "69c905f1ffabf67b0cf9792952b87e9016fffd59c56db9f2b486e7ff1fad2151"
+    },
+    {
+      "id": "balance-4-0-57",
+      "players": 4,
+      "mode": "normal",
+      "commands": 295,
+      "digest": "790787a905bcee6922767e50e985aa1df44714a0b90e41c52c6f8a5b21f7b1b6"
+    },
+    {
+      "id": "balance-4-1-6",
+      "players": 4,
+      "mode": "simultaneous",
+      "commands": 369,
+      "digest": "9f563f9d86f622ca4fe6ebe626834cc7bfeb2728bcd50960958853485ad68b16"
+    },
+    {
+      "id": "balance-5-0-112",
+      "players": 5,
+      "mode": "normal",
+      "commands": 377,
+      "digest": "f2b1e92363f687d69657892a9609412980bc09ec408bb18451d0aadc222a79d3"
+    },
+    {
+      "id": "balance-5-0-137",
+      "players": 5,
+      "mode": "simultaneous",
+      "commands": 375,
+      "digest": "86ee83d7fbbb94228ed8863804126f3ed559ab595b475bb27ab6508514badd4c"
+    },
+    {
+      "id": "balance-6-0-32",
+      "players": 6,
+      "mode": "normal",
+      "commands": 410,
+      "digest": "2fc1c1ec195b89bac65e8cbdb6cf71cdad1edaad333674e9c2dcfb44bb31ea31"
+    },
+    {
+      "id": "balance-6-0-60",
+      "players": 6,
+      "mode": "simultaneous",
+      "commands": 584,
+      "digest": "ba2f0d114060feb48a91b3f6e3adcbbb2a267002203c24ccb67863746c2b1b61"
+    },
+    {
+      "id": "balance-7-0-61",
+      "players": 7,
+      "mode": "normal",
+      "commands": 509,
+      "digest": "f9bdc89d42047487a7fde07469bb5a54ee2f9e66c56f6d4d46ce0b6051df617f"
+    },
+    {
+      "id": "balance-7-0-141",
+      "players": 7,
+      "mode": "simultaneous",
+      "commands": 715,
+      "digest": "030ebeaa22f48aecb014160d60d305e8374581718b369a0062c3d815654bdb12"
+    },
+    {
+      "id": "balance-2-2-67",
+      "players": 2,
+      "mode": "simultaneous",
+      "commands": 254,
+      "digest": "0a57ac7644595f3006b56cbbe3e603924812a0d0c5ba16d549516fa2587bab3f"
+    },
+    {
+      "id": "balance-5-0-104",
+      "players": 5,
+      "mode": "simultaneous",
+      "commands": 500,
+      "digest": "5be1f008669e09568e169d729521e12f3d0c9558bf3090bcfbc84b2b310244e2"
+    }
+  ],
+  "pdf_pages": 6
+}

@@ -43,4 +43,8 @@ For a distributed run, add `--shard 0/12` through `--shard 11/12`, then collect 
 
 The dedicated workflow runs only on expansion branches, reads repository contents, retains test artifacts and has no deployment or database access. Its manifest trigger fixes the tested policy before the campaign starts.
 
-The resulting report will provide the 144-row table across all six player counts, detailed CSVs, Objective/Animal summaries, uncertainty, mode coverage and a standalone HTML viewer.
+The completed report provides [all 144 win rates by player count](ULTRON_2_WIN_RATES.md), detailed CSVs, Objective/Animal summaries, uncertainty, mode coverage, a standalone HTML viewer and a six-page PDF in `catalog/expansion/ultron-2`. All 1,440 cases finished and replayed. Fourteen additional ordinary-engine replays, including the two recorded edge cases, reproduced 5,380 commands and the exact final-state digests. Artifact checks recompute all 864 rates from the retained final states and exercise the HTML controls without any fetch.
+
+The final 198-game strength comparison earned 43 win shares for the revised seats versus 36 in matched old counterfactuals. Its complete results and caveats appear with the win-rate tables. HAL, Skynet and the rules remain unchanged.
+
+Development records are archived separately in `catalog/expansion/ultron-2-development`; preliminary remote runs and failure fixtures are indexed there. Only the final all-revised campaign contributes to the published Tribe percentages. CI can use `--keep-going` to expose all failing cases in a sweep; any failure still fails the run, and a complete report requires all scheduled cases.

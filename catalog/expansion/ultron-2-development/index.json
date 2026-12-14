@@ -1,0 +1,38 @@
+{
+  "purpose": "Development records excluded from final all-Ultron balance rates",
+  "groups": {
+    "training": {
+      "completed_records": 48,
+      "failed_records": 1
+    },
+    "compare-a": {
+      "completed_records": 66,
+      "failed_records": 0
+    },
+    "validation": {
+      "completed_records": 18,
+      "failed_records": 0
+    },
+    "validation-final": {
+      "completed_records": 53,
+      "failed_records": 0
+    },
+    "strength": {
+      "completed_records": 132,
+      "failed_records": 0
+    },
+    "smoke": {
+      "completed_records": 7,
+      "failed_records": 1
+    },
+    "smoke-c": {
+      "completed_records": 12,
+      "failed_records": 0
+    }
+  },
+  "remote_development_runs": [
+    49244652885,
+    49249082699
+  ],
+  "final_campaign_run": 49251531996
+}

@@ -82,6 +82,8 @@ for (const c of cases) {
 corpus.end();
 await once(destination, "finish");
 const long = [],
+  modes = [],
+  pooledModes = [],
   objectives = [],
   animals = [],
   coverage = [];
@@ -123,6 +125,17 @@ for (const n of counts) {
       tribe: `${OBJECTIVES[t.objective].name} ${ANIMALS[t.animal].name}`,
       ...summarizePlayers(found, n),
     });
+    for (const action_mode of ["normal", "simultaneous"])
+      modes.push({
+        objective: OBJECTIVES[t.objective].name,
+        animal: ANIMALS[t.animal].name,
+        tribe: `${OBJECTIVES[t.objective].name} ${ANIMALS[t.animal].name}`,
+        action_mode,
+        ...summarizePlayers(
+          found.filter((p) => p.mode === action_mode),
+          n,
+        ),
+      });
   }
   for (const [id, o] of Object.entries(OBJECTIVES))
     objectives.push({
@@ -140,6 +153,28 @@ for (const n of counts) {
         n,
       ),
     });
+  for (const action_mode of ["normal", "simultaneous"]) {
+    for (const [id, o] of Object.entries(OBJECTIVES))
+      pooledModes.push({
+        dimension: "Objective",
+        name: o.name,
+        action_mode,
+        ...summarizePlayers(
+          samples.filter((p) => p.objective === id && p.mode === action_mode),
+          n,
+        ),
+      });
+    for (const [id, a] of Object.entries(ANIMALS))
+      pooledModes.push({
+        dimension: "Animal",
+        name: a.name,
+        action_mode,
+        ...summarizePlayers(
+          samples.filter((p) => p.animal === id && p.mode === action_mode),
+          n,
+        ),
+      });
+  }
 }
 assert.equal(long.length, 864);
 const matrix = TRIBES.map((t) => {
@@ -186,6 +221,8 @@ writeFileSync(join(output, "tribe-win-rates.csv"), csv(long));
 writeFileSync(join(output, "all-144-tribes.csv"), csv(matrix));
 writeFileSync(join(output, "objective-win-rates.csv"), csv(objectives));
 writeFileSync(join(output, "animal-win-rates.csv"), csv(animals));
+writeFileSync(join(output, "tribes-by-action-mode.csv"), csv(modes));
+writeFileSync(join(output, "pooled-by-action-mode.csv"), csv(pooledModes));
 writeFileSync(join(output, "games.csv"), csv(games));
 writeFileSync(
   join(output, "manifest.json.gz"),
@@ -232,7 +269,7 @@ writeFileSync(
 </style><main>
 <h1>Space Force: Ultron v Ultron</h1><p>${games.length.toLocaleString("en-GB")} completed expansion games · ${rows.length.toLocaleString("en-GB")} player results · all 144 Tribes · 2–7 players · 14 December 2026</p>
 <p class="notice"><strong>Preliminary balance evidence:</strong> each Tribe appears only 5–8 times at each player count. A high or low cell is a reason to test further, not a balance verdict. Objective and Animal summaries pool twelve combinations and give more useful initial signals. All players use the same frozen Ultron-2 policy.</p>
-<div class="links"><a href="all-144-tribes.csv" download>All 144 Tribes — spreadsheet</a><a href="tribe-win-rates.csv" download>Full results and uncertainty — CSV</a><a href="objective-win-rates.csv" download>Objectives — CSV</a><a href="animal-win-rates.csv" download>Animals — CSV</a><a href="games.csv" download>Game index — CSV</a><a href="games.jsonl.gz" download>All final boards and commands</a></div>
+<div class="links"><a href="all-144-tribes.csv" download>All 144 Tribes — spreadsheet</a><a href="tribe-win-rates.csv" download>Full results and uncertainty — CSV</a><a href="objective-win-rates.csv" download>Objectives — CSV</a><a href="animal-win-rates.csv" download>Animals — CSV</a><a href="tribes-by-action-mode.csv" download>Tribes by action mode — CSV</a><a href="pooled-by-action-mode.csv" download>Objectives/Animals by mode — CSV</a><a href="games.csv" download>Game index — CSV</a><a href="games.jsonl.gz" download>All final boards and commands</a></div>
 <h2>Coverage</h2><div class="table-wrap"><table><thead><tr><th>Players</th><th>Games</th><th>Appearances per Tribe</th><th>Normal turns</th><th>Simultaneous turns</th></tr></thead><tbody>${coverage.map((c) => `<tr><td>${c.players}</td><td>${c.games}</td><td>${c.appearances_per_tribe}</td><td>${c.normal_games}</td><td>${c.simultaneous_games}</td></tr>`).join("")}</tbody></table></div>
 <h2>Tribe matrix</h2><label>Players <select id="players">${counts.map((n) => `<option>${n}</option>`).join("")}</select></label><label>Measure <select id="measure"><option value="win_rate_pct">Win rate (sole or shared victory)</option><option value="win_share_pct">Win share (ties split equally)</option><option value="objective_completion_pct">Objective completion</option><option value="mean_score">Mean final score</option></select></label>
 <p class="small" id="reference"></p><div class="legend small"><span>Below comparison mean</span><span class="gradient" aria-hidden="true"></span><span>Above comparison mean</span></div><div class="table-wrap heat" id="heat"></div><div id="detail" class="detail" aria-live="polite">Select a cell for its sample size, uncertainty, scoring and mode coverage.</div>
@@ -254,7 +291,7 @@ function renderAll(){const filter=el('filter').value.toLowerCase(),ns=[2,3,4,5,6
 el('players').onchange=render;el('measure').onchange=render;el('filter').oninput=renderAll;render();
 </script></html>`,
 );
-const readme = `# Ultron-2 expansion balance study\n\n${games.length} completed all-Ultron games; ${rows.length} player results; 144 Tribes at each of 2–7 players. Application 3.0.0-expansion.5, strategy ultron-2, 14 December 2026.\n\nOpen report.html locally. all-144-tribes.csv is the requested 144-row table by player count. tribe-win-rates.csv has 864 rows with denominators, sole/shared wins, win share, approximate Wilson intervals, Objective success, scores and mode coverage. The Objective/Animal CSVs pool twelve combinations each. games.csv indexes every game.\n\n${summary.limitations.map((l) => "- " + l).join("\n")}\n\nThe manifest fixes the legal deals, seat-balanced schedule, independent map/Tech/Event seeds, modes and compiled source SHA-256 hashes. games.jsonl.gz is gzip-compressed JSON Lines, one complete record per game, with controlled-deal metadata, commands, the full final game state (board, players, scores and winners), and final-state digest. These are study fixtures, not ordinary importable game exports. No hidden engine information is passed to the AI.\n\nReproduce from this expansion branch:\n\n    npm ci\n    npm exec -- tsc -p tsconfig.tests.json\n    gunzip -c catalog/expansion/ultron-2/manifest.json.gz > work/tribe-manifest.json\n    node scripts/tribe-selfplay.mjs --manifest work/tribe-manifest.json --output work/reproduced --workers 2\n\nThe runner checks policy hashes, validates every command and rocket invariant, and replays each completed game. It stops and preserves a failed case rather than dropping it. Resume checks source hashes and settings before reusing completed records. The study-only history optimization is tested for exact equality with the ordinary engine, including full-game command journals/logs. Production engine and rules are unchanged.\n\nControlled dealing is implemented only in scripts/lib/tribe-study.mjs. Random in-game dealing remains unchanged. Every game has unique Objectives and Animals, exactly as a legal without-replacement deal requires.\n\nThe separate strength comparison rotates one revised Ultron through every seat against frozen Ultron-1 opponents, alongside an all-Ultron-1 counterfactual for the same deal and seed. Both policies receive the same narrow public-information corrections for Chameleon production (the power slot spends a Reserve rocket before production) and the requirement to choose Flexibility’s performed action before submitting an action payload. This correction is not counted as a strategic improvement. Comparison and development games are excluded from the balance tables.\n\nThe expansion remains offline on expansion/offline. HAL, Skynet and live v3.0.0 are unchanged.\n`;
+const readme = `# Ultron-2 expansion balance study\n\n${games.length} completed all-Ultron games; ${rows.length} player results; 144 Tribes at each of 2–7 players. Application 3.0.0-expansion.5, strategy ultron-2, 14 December 2026.\n\nOpen report.html locally. all-144-tribes.csv is the requested 144-row table by player count. tribe-win-rates.csv has 864 rows with denominators, sole/shared wins, win share, approximate Wilson intervals, Objective success, scores and mode coverage. The Objective/Animal CSVs pool twelve combinations each. games.csv indexes every game. The action-mode CSVs separate normal and simultaneous play; an unobserved mode/Tribe cell is blank, never a false zero-percent result.\n\n${summary.limitations.map((l) => "- " + l).join("\n")}\n\nThe manifest fixes the legal deals, seat-balanced schedule, independent map/Tech/Event seeds, modes and compiled source SHA-256 hashes. games.jsonl.gz is gzip-compressed JSON Lines, one complete record per game, with controlled-deal metadata, commands, the full final game state (board, players, scores and winners), and final-state digest. These are study fixtures, not ordinary importable game exports. No hidden engine information is passed to the AI.\n\nReproduce from this expansion branch:\n\n    npm ci\n    npm exec -- tsc -p tsconfig.tests.json\n    gunzip -c catalog/expansion/ultron-2/manifest.json.gz > work/tribe-manifest.json\n    node scripts/tribe-selfplay.mjs --manifest work/tribe-manifest.json --output work/reproduced --workers 2\n\nThe runner checks policy hashes, validates every command and rocket invariant, and replays each completed game. CI uses --keep-going to expose all failures in a sweep, still returns failure, and preserves every failing case; complete reports require every predeclared case to finish. It stops and preserves a failed case rather than dropping it. Resume checks source hashes and settings before reusing completed records. The study-only history optimization is tested for exact equality with the ordinary engine, including full-game command journals/logs. Production engine and rules are unchanged.\n\nControlled dealing is implemented only in scripts/lib/tribe-study.mjs. Random in-game dealing remains unchanged. Every game has unique Objectives and Animals, exactly as a legal without-replacement deal requires.\n\nThe separate strength comparison rotates one revised Ultron through every seat against frozen Ultron-1 opponents, alongside an all-Ultron-1 counterfactual for the same deal and seed. Both policies receive the same narrow public-information corrections for Chameleon production (the power slot spends a Reserve rocket before production) and the requirement to choose Flexibility’s performed action before submitting an action payload. These corrections are not counted as strategic improvements. A stale Chameleon prompt with no Reserve rocket is skipped legally by both versions. Comparison and development games are excluded from the balance tables.\n\nThe expansion remains offline on expansion/offline. HAL, Skynet and live v3.0.0 are unchanged.\n`;
 writeFileSync(join(output, "README.md"), readme);
 const checksum = (path) =>
   createHash("sha256")
@@ -271,6 +308,8 @@ writeFileSync(
     "objective-win-rates.csv",
     "animal-win-rates.csv",
     "games.csv",
+    "tribes-by-action-mode.csv",
+    "pooled-by-action-mode.csv",
     "manifest.json.gz",
     "games.jsonl.gz",
     ...(strength ? ["strength-comparison.json"] : []),
