@@ -71,6 +71,8 @@ import {
   THIRD_EXPANSION_CONTENT,
   FOURTH_EXPANSION_ENGINE,
   FOURTH_EXPANSION_CONTENT,
+  FIFTH_EXPANSION_ENGINE,
+  FIFTH_EXPANSION_CONTENT,
 } from "./version.js";
 import {
   expanded,
@@ -247,7 +249,9 @@ function initializeGame(
           ? { engine: THIRD_EXPANSION_ENGINE, content: THIRD_EXPANSION_CONTENT }
           : historicalExpansion === FOURTH_EXPANSION_CONTENT
             ? { engine: FOURTH_EXPANSION_ENGINE, content: FOURTH_EXPANSION_CONTENT }
-            : { engine: EXPANSION_ENGINE_VERSION, content: EXPANSION_CONTENT };
+            : historicalExpansion === FIFTH_EXPANSION_CONTENT
+              ? { engine: FIFTH_EXPANSION_ENGINE, content: FIFTH_EXPANSION_CONTENT }
+              : { engine: EXPANSION_ENGINE_VERSION, content: EXPANSION_CONTENT };
   const g: Game = {
     schema: config.edition === "expansion" ? EXPANSION_SCHEMA : GAME_SCHEMA,
     engine:
@@ -3846,6 +3850,8 @@ export function assertInvariants(g: Game) {
       ? g.schema === EXPANSION_SCHEMA &&
           ((g.engine === EXPANSION_ENGINE_VERSION &&
             g.content === EXPANSION_CONTENT) ||
+            (g.engine === FIFTH_EXPANSION_ENGINE &&
+              g.content === FIFTH_EXPANSION_CONTENT) ||
             (g.engine === FOURTH_EXPANSION_ENGINE &&
               g.content === FOURTH_EXPANSION_CONTENT) ||
             (g.engine === THIRD_EXPANSION_ENGINE &&

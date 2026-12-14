@@ -7,8 +7,8 @@ import { lionRotationForStart } from "../work/compiled/lion-rotation.js";
 import { RELEASE_VERSION } from "../work/compiled/version.js";
 import { ULTRON_VERSION } from "../work/compiled/computer-ultron.js";
 
-const revision = Number(process.argv[2] ?? 4);
-assert.ok([2, 3, 4].includes(revision), "Choose card revision 2, 3 or 4");
+const revision = Number(process.argv[2] ?? 5);
+assert.ok([2, 3, 4, 5].includes(revision), "Choose card revision 2, 3, 4 or 5");
 const previousStudy = revision === 2 ? "ultron-2" : `cards-${revision - 1}`;
 const baseline = readFileSync(
   `catalog/expansion/${previousStudy}/manifest.json.gz`,
@@ -34,14 +34,30 @@ const specification = {
       ? "373dac966c6b72030063198571935fe2d50b47be"
       : revision === 3
         ? "c5743b5f621892829782fd5603bc127931996d57"
-        : "3ab4f4d5a76b762d8753d37fe18408cabeaf618c",
+        : revision === 4
+          ? "3ab4f4d5a76b762d8753d37fe18408cabeaf618c"
+          : "3d76d8370d3c56f9dd3cf6dc6f7655286dd22659",
   description:
-    revision === 4
+    revision === 5
+      ? "Matched rerun of all 1,440 expansion.8 deals, seats, seeds, action modes and Lions rotations. Only Fertile changes to 4 Settlements in each of 3 systems. All other cards retain expansion.8/9 rules. Adapt only the existing Ultron Fertile thresholds in partial progress, settlement preference and Famine protection; keep all heuristic weights, search, Lions cap, HAL, Skynet and hidden-information guards fixed. Same random normal homes, random Techs and full Events. All cases predeclared, with no outcome-based selection. Expansion.9 restored the earlier Fertile rule but had no balance sweep."
+      : revision === 4
       ? "Matched rerun of all 1,440 expansion.7 deals, seats, seeds, action modes and Lions rotations. Only Fertile (3 Settlements in each of 3 systems), Threatening (3 Ships) and Dolphins (three size-one planets) change. Restore the approved three-planet Dolphin art/geometry; keep all existing Ultron heuristics and the Lions cap. Fertile progress reads the rule threshold rather than a fixed four-system value. Same random normal homes, random Techs and full Events. All cases predeclared; no outcome-based selection. Combined three-card comparison, not isolated causal effects."
       : revision === 3
         ? "Matched rerun of all 1,440 expansion.6 deals, seats, seeds, action modes and Lions rotations. Only Bright (24 at 2–3 players), Threatening (4 Ships) and Lions (3 markers for every Tech) change. Retain the existing Ultron decision policy and Lions diversity cap. Same random normal homes, random Techs and full Events. All cases predeclared; no outcome-based selection. Combined three-card comparison, not an isolated causal test of any single card."
         : "Matched rerun of all 1,440 archived Ultron-2 deals, seats, seeds and action modes. Revised designer cards; updated public Objective thresholds; capped Lions Tech rotation preassigned per count. Same random normal homes, random Techs and full Events. Combined changes, not an isolated causal test of any single card. All cases predeclared; no outcome-based selection.",
   sourceHashes: studySources,
+  ...(revision === 5
+    ? {
+        analysisPlan: {
+          rankings: "Mean signed relative win-share difference from 1/player-count across six equally weighted player counts; split tied victories equally.",
+          balance: "Mean absolute relative win-share difference from 1/player-count, weighting every card and player count equally; lower is closer to equal.",
+          overall: "Equal-weight mean of Objective and Animal Power balance measures; report both components separately.",
+          tribes: "Also report the same absolute relative measure over all 144 Tribe combinations; sparse 5–8 appearances per cell make this secondary and noisy.",
+          historical: "Compare all completed 1,440-game cohorts: ultron-2, cards-2, cards-3, cards-4 and this study. Expansion.9 had no balance sweep.",
+          controls: "Every game without Fertile must retain exactly the same commands and final state as cards-4, apart from engine/content version identifiers.",
+        },
+      }
+    : {}),
   cases,
 };
 writeFileSync(

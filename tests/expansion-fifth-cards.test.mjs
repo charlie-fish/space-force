@@ -8,7 +8,7 @@ import { ultronObjectiveValue } from "../work/compiled/computer-ultron.js";
 
 const old = JSON.parse(readFileSync("tests/fixtures/expansion4-dolphin-checkpoint.json"));
 function position() {
-  const g = createGame(old.players.length, old.seed, [], old.config);
+  const g = JSON.parse(readFileSync("tests/fixtures/expansion5-dolphin-checkpoint.json"));
   const p = g.players.find(p => p.tribe.objective === "fertile");
   assert.ok(p);
   for (const s of g.systems)
@@ -16,7 +16,7 @@ function position() {
       owners: g.players.map(() => 0), blocked: false, x: .5, y: .5, explore: null }];
   return { g, id: p.id };
 }
-test("new Fertile scoring requires three Settlements in four distinct systems, with matching text", () => {
+test("expansion.9 Fertile scoring retains three Settlements in four distinct systems, with matching text", () => {
   const { g, id } = position();
   assert.equal(g.content, "tribes-objectives-powers-5");
   assert.equal(g.engine, "2.0.0-expansion.5");

@@ -1,5 +1,11 @@
 # Change log
 
+## 3.0.0-expansion.10 — four Settlements in three systems
+
+- Change Fertile to at least four Settlements in each of three different systems. Preserve all other cards and every historical expansion rule identity, including exact replay of expansion.9.
+- Parameterise the existing Ultron Fertile heuristics by both rule thresholds without changing strategy weights, HAL, Skynet or hidden-information access.
+- Repeat the matched 1,440-game Tribe study; compare Fertile with prior requirements and rank all Objectives and Animal Powers against expectation. Retain all historical data and keep the expansion offline.
+
 ## 3.0.0-expansion.9 — restore four-system Fertile
 
 - Restore Fertile to at least three Settlements in each of four different systems for new games; retain every other expansion.8 card and Animal Power.

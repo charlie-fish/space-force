@@ -45,6 +45,7 @@ import {
 import {
   hasAnimal,
   objectiveProgress,
+  fertileRequirements,
   ordinaryShips,
   sparklyAt,
   OBJECTIVE_IDS,
@@ -61,7 +62,7 @@ import type {
 } from "./types.js";
 import type { StrategyTools } from "./computer-search.js";
 
-export const ULTRON_VERSION = "ultron-2-cards-4";
+export const ULTRON_VERSION = "ultron-2-cards-5";
 const sum = (values: Record<string, number> = {}) =>
   Object.values(values).reduce((a, b) => a + b, 0);
 const rank = <T>(values: readonly T[], value: (v: T) => number) =>
@@ -103,12 +104,15 @@ export function ultronObjectiveValue(g: Game, id = g.turn): number {
       1 - (progress.current - progress.target) / Math.max(3, progress.target),
     );
   if (o === "fertile") {
+    const requirement = fertileRequirements(g);
     const counts = g.systems
       .map((s) => s.planets.reduce((n, q) => n + q.owners[id], 0))
       .sort((a, b) => b - a);
     fraction =
-      counts.slice(0, progress.target).reduce((n, c) => n + Math.min(3, c), 0) /
-      (3 * progress.target);
+      counts
+        .slice(0, progress.target)
+        .reduce((n, c) => n + Math.min(requirement.settlements, c), 0) /
+      (requirement.settlements * progress.target);
   }
   // An unreachable partial criterion never earns imaginary terminal points.
   return weight * Math.min(0.72, fraction * (final ? 0.65 : 0.8));
@@ -328,8 +332,9 @@ function planetValue(g: Game, s: System, q: Planet) {
   )
     value += 4;
   if (objective === "fertile") {
-    const n = s.planets.reduce((n, p) => n + p.owners[own], 0);
-    if (n < 3) value += n === 2 ? 3 : 1.2;
+    const n = s.planets.reduce((n, p) => n + p.owners[own], 0),
+      threshold = fertileRequirements(g).settlements;
+    if (n < threshold) value += n === threshold - 1 ? 3 : 1.2;
   }
   return (
     value +
@@ -1069,9 +1074,12 @@ function decideUltron(
                       const planets = home.planets.filter(
                         (q) => q.owners[p.id] > 0,
                       ).length;
+                      const threshold = fertileRequirements(g).settlements;
                       return (
                         planets > Math.floor(n / 2) ||
-                        (p.tribe?.objective === "fertile" && n >= 3 && n < 6)
+                        (p.tribe?.objective === "fertile" &&
+                          n >= threshold &&
+                          n < 2 * threshold)
                       );
                     })()
                   : ships > 3;
