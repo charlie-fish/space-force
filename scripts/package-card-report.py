@@ -7,7 +7,7 @@ import json
 import shutil
 import sys
 
-root=Path(sys.argv[1] if len(sys.argv)>1 else 'catalog/expansion/cards-3')
+root=Path(sys.argv[1] if len(sys.argv)>1 else 'catalog/expansion/cards-4')
 revision=int(root.name.split('-')[-1])
 run=int(sys.argv[2]) if len(sys.argv)>2 else None
 assert run, 'Pass the GitHub study run ID as the second argument'
@@ -42,6 +42,8 @@ policy=Path(f'work/{root.name}-policy-control.json')
 if policy.exists():
     control=json.loads(policy.read_text());assert control['new_source']==build['commit']
     shutil.copyfile(policy,root/'POLICY-CONTROL.json')
+setup=Path(f'work/{root.name}-setup-audit.json')
+if setup.exists():shutil.copyfile(setup,root/'SETUP-CONTROL.json')
 (root/'baseline').mkdir(exist_ok=True)
 for name in ['summary.json','manifest.json.gz','games.jsonl.gz','README.md']:
     shutil.copyfile(baseline/name,root/'baseline'/name)

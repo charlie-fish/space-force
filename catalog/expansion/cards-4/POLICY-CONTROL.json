@@ -1,0 +1,12 @@
+{
+  "previous_source": "3ab4f4d5a76b762d8753d37fe18408cabeaf618c",
+  "new_source": "6ac1effee52399bd10da7689d570a8c1a58ec1fb",
+  "only_ai_changes": [
+    "version label",
+    "Fertile progress uses its rule target instead of four systems / twelve Settlements"
+  ],
+  "heuristics_otherwise_identical": true,
+  "old_target_preserved_in_old_games": 4,
+  "new_target": 3,
+  "normalised_source_sha256": "83be27a7d8796a61fac10f53f83fa735cf759c69e2ae9dcf7378bda76fccb2e7"
+}

@@ -11,9 +11,9 @@ import json
 import sys
 import numpy as np
 
-current = Path(sys.argv[1] if len(sys.argv) > 1 else 'catalog/expansion/cards-3')
+current = Path(sys.argv[1] if len(sys.argv) > 1 else 'catalog/expansion/cards-4')
 revision = int(current.name.split('-')[-1])
-previous = Path(sys.argv[2] if len(sys.argv) > 2 else ('catalog/expansion/cards-2' if revision == 3 else 'catalog/expansion/ultron-2'))
+previous = Path(sys.argv[2] if len(sys.argv) > 2 else (f'catalog/expansion/cards-{revision-1}' if revision >= 3 else 'catalog/expansion/ultron-2'))
 output = current
 output.mkdir(parents=True, exist_ok=True)
 
@@ -32,19 +32,23 @@ assert len(old) == len(new) == 1440 and old.keys() == new.keys()
 for key in old:
     for field in ['id', 'count', 'seed', 'actionMode', 'homeSystems', 'deal']:
         assert old[key]['c'][field] == new[key]['c'][field], (key, field)
-    if revision == 3:
+    if revision >= 3:
         assert old[key]['c'].get('lionRotation') == new[key]['c'].get('lionRotation'), key
     for field in ['engine', 'content']:
         assert old[key]['final'][field] != new[key]['final'][field]
 
 controls=[]
-if revision == 3:
+if revision >= 3:
     for key in old:
         c=old[key]['c']
-        unaffected=(not any(t['animal']=='lions' or t['objective']=='threatening' or (c['count']<=3 and t['objective']=='bright') for t in c['deal']))
+        unaffected=(not any((t['animal']=='dolphins' or t['objective'] in ['fertile','threatening']) if revision == 4 else (t['animal']=='lions' or t['objective']=='threatening' or (c['count']<=3 and t['objective']=='bright')) for t in c['deal']))
         if unaffected:
             assert old[key]['commands']==new[key]['commands'], ('Unaffected control changed commands',key)
-            strip=lambda r:{k:v for k,v in r['final'].items() if k not in ['engine','content']}
+            def strip(r):
+                state={k:v for k,v in r['final'].items() if k not in ['engine','content']}
+                if revision == 4:
+                    state['config']={k:v for k,v in state['config'].items() if k!='dolphinArtwork'}
+                return state
             assert strip(old[key])==strip(new[key]), ('Unaffected control changed board/state',key)
             controls.append(key)
 
@@ -151,7 +155,7 @@ result={'games_per_cohort':1440,'matched_game_pairs':1440,'player_results_per_co
         'unaffected_control_games':{'count':len(controls),'identical_commands_and_final_states':len(controls),'game_ids':controls},
         'pooled':pooled,'by_count':balance,'cards':changes,'lions':lions,'lions_by_starting_tech':lion_performance,
         'limitations':[
-            ('Only Bright, Threatening and Lions marker costs change relative to expansion.6. Existing Ultron decision logic, Lions diversity cap and every predeclared rotation are retained. This measures the three changes together, not the causal effect of each card in isolation.' if revision == 3 else 'Combined designer card changes and Lions starting-Tech diversity; cannot isolate the causal effect of a particular card or of the selection cap.'),
+            ('Only Fertile, Threatening and Dolphins change relative to expansion.7. Restore the approved three-planet Dolphin component and use Fertile’s current rule target in the same progress heuristic. All other heuristics, Lions costs, diversity cap and rotations remain fixed. The experiment measures the three changes together, not isolated causal effects.' if revision == 4 else 'Only Bright, Threatening and Lions marker costs change relative to expansion.6. Existing Ultron decision logic, Lions diversity cap and every predeclared rotation are retained. This measures the three changes together, not the causal effect of each card in isolation.' if revision == 3 else 'Combined designer card changes and Lions starting-Tech diversity; cannot isolate the causal effect of a particular card or of the selection cap.'),
             'Controlled legal deals, seats, seeds and action modes match the prior study. Diverging decisions change subsequent seeded random draws and game histories; later Event selections need not match.',
             'Each Tribe/count cell has only 5–8 appearances. Pooled card results are more useful, but still preliminary.',
             'This measures one Ultron policy, not optimal human play. Unchanged HAL/Skynet were not opponents in this study.',
@@ -178,19 +182,29 @@ def describe_uncertainty(dimension):
     lo,hi=value['change_bootstrap95_low'],value['change_bootstrap95_high']
     verdict='includes zero, leaving the direction uncertain' if lo<=0<=hi else 'excludes zero on this descriptive comparison'
     return f"{dimension}: approximate 95% paired-bootstrap interval for the change is {lo:.1f} to {hi:.1f}; it {verdict}. It does not establish balance under optimal human play."
-if revision == 3:
-    result['interpretation']=[describe_dimension('Objectives'),describe_dimension('Animals'),describe_uncertainty('Objectives'),describe_uncertainty('Animals'),f'{len(controls)} unaffected control games had exactly the same commands and final state after removing only rule-version identifiers. This checks that unrelated gameplay was preserved.']
-    for name in ['Bright','Threatening','Lions']:
+if revision >= 3:
+    result['interpretation']=[describe_dimension('Objectives'),describe_dimension('Animals'),describe_uncertainty('Objectives'),describe_uncertainty('Animals'),f'{len(controls)} unaffected control games had exactly the same commands and final state after removing rule and artwork revision identifiers. This checks that unrelated gameplay was preserved.']
+    changed_cards=['Fertile','Threatening','Dolphins'] if revision == 4 else ['Bright','Threatening','Lions']
+    for name in changed_cards:
         result['interpretation'].append(name+' win shares by player count: '+ '; '.join(f"{n} players {transition(name,n)}" for n in range(2,8))+'. Shared victories are split equally.')
-    for name in ['Bright','Threatening']:
+    for name in (['Fertile','Threatening'] if revision == 4 else ['Bright','Threatening']):
         result['interpretation'].append(name+' Objective completion: '+ '; '.join(f"{n} players {card(name,n)['old_objective_completion_pct']:.1f}% to {card(name,n)['new_objective_completion_pct']:.1f}%" for n in range(2,8))+'.')
-    for name in ['Bright','Threatening','Lions']:
+    for name in changed_cards:
         rows=[r for r in changes if r['name']==name]
         above=[str(r['players']) for r in rows if r['new_win_share_pct']>100/r['players']+1e-9]
         below=[str(r['players']) for r in rows if r['new_win_share_pct']<100/r['players']-1e-9]
         equal=[str(r['players']) for r in rows if abs(r['new_win_share_pct']-100/r['players'])<=1e-9]
         result['interpretation'].append(f"{name}: new win share is above equal chance at player counts {', '.join(above) or 'none'}, below at {', '.join(below) or 'none'}, and equal at {', '.join(equal) or 'none'}. These observed gaps are playtest signals, not proof that the card itself is too strong or weak.")
-    result['interpretation'].append('Animal Power dispersion is effectively unchanged overall despite the lower Lions results. Threatening is below equal chance at every count from two through six, particularly five players, and above equal chance at seven. Bright now sits close to equal chance at two players; its threshold was unchanged at four or more, so changes there reflect interactions and game-path differences.')
+    if revision == 3:
+        result['interpretation'].append('Animal Power dispersion is effectively unchanged overall despite the lower Lions results. Threatening is below equal chance at every count from two through six, particularly five players, and above equal chance at seven. Bright now sits close to equal chance at two players; its threshold was unchanged at four or more, so changes there reflect interactions and game-path differences.')
+    if revision == 4:
+        fertile=[card('Fertile',n) for n in range(2,8)]
+        result['interpretation'].append(f"Fertile is the clearest priority for further playtesting: its new completion rate ranges from {min(r['new_objective_completion_pct'] for r in fertile):.1f}% to {max(r['new_objective_completion_pct'] for r in fertile):.1f}%, and its win share is above equal chance at every player count. The three-system requirement may now be too easy for this Ultron policy; human testing is still needed.")
+        for name in ['Threatening','Dolphins']:
+            rows=[card(name,n) for n in range(2,8)]
+            closer=[str(r['players']) for r in rows if abs(r['new_win_share_pct']-100/r['players'])<abs(r['old_win_share_pct']-100/r['players'])-1e-9]
+            farther=[str(r['players']) for r in rows if abs(r['new_win_share_pct']-100/r['players'])>abs(r['old_win_share_pct']-100/r['players'])+1e-9]
+            result['interpretation'].append(f"{name}: the pooled card win share moved closer to equal at player counts {', '.join(closer) or 'none'}, and farther from equal at {', '.join(farther) or 'none'}. This compares each count with its own equal-chance benchmark; a higher win share is not automatically better balance.")
     result['interpretation'].append('The Lions starting-Tech cap and rotation assignments are identical in both cohorts. Government Incentives and Frontier Pioneer remain capped; the selection table audits their actual frequencies. No other Animal or Objective was retuned for this experiment.')
 else:
     result['interpretation']=[

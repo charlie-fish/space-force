@@ -1,0 +1,10 @@
+{
+  "cases": 1440,
+  "controls_unchanged": true,
+  "dolphin_setups": 456,
+  "lion_techs": {
+    "tech.banking": 158,
+    "tech.government-incentives": 152,
+    "tech.frontier-pioneer": 146
+  }
+}
