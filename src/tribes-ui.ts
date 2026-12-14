@@ -8,6 +8,7 @@ import {
   objectiveText,
   animalText,
   revisedTribes,
+  currentTribes,
 } from "./tribes.js";
 import {
   dolphinOptions,
@@ -116,7 +117,7 @@ export function animalPanel(
         )
         .join("")}</div>`;
     if (pending.animal === "lions")
-      body = `<p>Choose an exclusive starting Tech. Its immediate effect applies.</p><div class="feature-options lion-techs">${lionTechOptions(
+      body = `<p>Choose an exclusive starting Tech. Its immediate effect applies.${currentTribes(g) ? " Mark it with 3 rockets from your Reserve." : ""}</p><div class="feature-options lion-techs">${lionTechOptions(
         g,
       )
         .sort((a, b) => Number(CARD_MAP[a].cost) - Number(CARD_MAP[b].cost))

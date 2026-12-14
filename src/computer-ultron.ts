@@ -61,7 +61,7 @@ import type {
 } from "./types.js";
 import type { StrategyTools } from "./computer-search.js";
 
-export const ULTRON_VERSION = "ultron-2-cards-2";
+export const ULTRON_VERSION = "ultron-2-cards-3";
 const sum = (values: Record<string, number> = {}) =>
   Object.values(values).reduce((a, b) => a + b, 0);
 const rank = <T>(values: readonly T[], value: (v: T) => number) =>

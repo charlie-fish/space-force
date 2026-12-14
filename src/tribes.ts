@@ -1,6 +1,6 @@
 import { CARD_MAP } from "./content.js";
 import type { AnimalId, Game, ObjectiveId, Player } from "./types.js";
-import { EXPANSION_CONTENT } from "./version.js";
+import { EXPANSION_CONTENT, PREVIOUS_EXPANSION_CONTENT } from "./version.js";
 
 export const OBJECTIVES: Record<ObjectiveId, { name: string; text: string }> = {
   amicable: {
@@ -9,7 +9,7 @@ export const OBJECTIVES: Record<ObjectiveId, { name: string; text: string }> = {
   },
   bright: {
     name: "Bright",
-    text: "Printed Tech values total at least 25 with 2–3 players, or 20 with 4–7. Sabotage is 0; exclude Lions' starting Tech.",
+    text: "Printed Tech values total at least 24 with 2–3 players, or 20 with 4–7. Sabotage is 0; exclude Lions' starting Tech.",
   },
   cautious: {
     name: "Cautious",
@@ -41,7 +41,7 @@ export const OBJECTIVES: Record<ObjectiveId, { name: string; text: string }> = {
   },
   threatening: {
     name: "Threatening",
-    text: "At least 3 Ships in opponent home systems.",
+    text: "At least 4 Ships in opponent home systems.",
   },
   ubiquitous: {
     name: "Ubiquitous",
@@ -83,7 +83,7 @@ export const ANIMALS: Record<
   },
   lions: {
     name: "Lions",
-    text: "Choose an exclusive starting Tech worth 6–10. Its immediate effect applies. Reserve markers: 1 at value 6, 2 at 7–8, 3 at 9–10. Replace it randomly if it was in the starting Tech display. It cannot be Sabotaged and scores one Tech point; its value is excluded from Bright/Primitive.",
+    text: "Choose an exclusive starting Tech worth 6–10 and mark it with 3 rockets from your Reserve. Its immediate effect applies. It cannot be Sabotaged and scores one Tech point; its value is excluded from Bright/Primitive.",
     slots: 0,
   },
   minks: {
@@ -122,7 +122,19 @@ export const ANIMAL_IDS = Object.keys(ANIMALS) as AnimalId[];
 export const expanded = (g: Game) => g.config.edition === "expansion";
 /** Existing expansion records retain their original cards and rocket supply. */
 export const revisedTribes = (g: Game) =>
+  expanded(g) &&
+  (g.content === PREVIOUS_EXPANSION_CONTENT || g.content === EXPANSION_CONTENT);
+export const currentTribes = (g: Game) =>
   expanded(g) && g.content === EXPANSION_CONTENT;
+const previousObjectiveText: Partial<Record<ObjectiveId, string>> = {
+  bright:
+    "Printed Tech values total at least 25 with 2–3 players, or 20 with 4–7. Sabotage is 0; exclude Lions' starting Tech.",
+  threatening: "At least 3 Ships in opponent home systems.",
+};
+const previousAnimalText: Partial<Record<AnimalId, string>> = {
+  lions:
+    "Choose an exclusive starting Tech worth 6–10. Its immediate effect applies. Reserve markers: 1 at value 6, 2 at 7–8, 3 at 9–10. Replace it randomly if it was in the starting Tech display. It cannot be Sabotaged and scores one Tech point; its value is excluded from Bright/Primitive.",
+};
 const oldObjectiveText: Partial<Record<ObjectiveId, string>> = {
   cautious: "At least 6 rockets remain in your Reserve.",
   primitive:
@@ -142,9 +154,13 @@ const oldAnimalText: Partial<Record<AnimalId, string>> = {
     "Place starting Ships and Economy Reinforcements in any face-up systems, even without your Settlement.",
 };
 export const objectiveText = (g: Game, id: ObjectiveId) =>
-  (!revisedTribes(g) && oldObjectiveText[id]) || OBJECTIVES[id].text;
+  (!revisedTribes(g) && oldObjectiveText[id]) ||
+  (!currentTribes(g) && previousObjectiveText[id]) ||
+  OBJECTIVES[id].text;
 export const animalText = (g: Game, id: AnimalId) =>
-  (!revisedTribes(g) && oldAnimalText[id]) || ANIMALS[id].text;
+  (!revisedTribes(g) && oldAnimalText[id]) ||
+  (!currentTribes(g) && previousAnimalText[id]) ||
+  ANIMALS[id].text;
 export const hasAnimal = (g: Game, id: number, animal: AnimalId) =>
   expanded(g) && g.players[id]?.tribe?.animal === animal;
 export const rocketSupply = (p: Player, g: Game) =>
@@ -194,7 +210,7 @@ export function objectiveProgress(g: Game, id = g.turn) {
       break;
     case "bright":
       current = printedTechValue(p);
-      target = g.players.length <= 3 ? 25 : 20;
+      target = g.players.length <= 3 ? (currentTribes(g) ? 24 : 25) : 20;
       met = current >= target;
       break;
     case "cautious":
@@ -246,7 +262,11 @@ export function objectiveProgress(g: Game, id = g.turn) {
       current = g.systems
         .filter((s) => enemyHomes.has(s.id))
         .reduce((n, s) => n + s.ships[id], 0);
-      target = !revisedTribes(g) && g.players.length === 2 ? 2 : 3;
+      target = currentTribes(g)
+        ? 4
+        : !revisedTribes(g) && g.players.length === 2
+          ? 2
+          : 3;
       met = current >= target;
       break;
     case "ubiquitous":

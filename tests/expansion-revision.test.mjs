@@ -67,7 +67,7 @@ test("revised Objective thresholds apply at every player count, preserving print
       ["cautious", 5],
       ["primitive", count <= 3 ? 19 : 16],
       ["sprawling", count <= 3 ? 7 : 10],
-      ["threatening", 3],
+      ["threatening", 4],
       ["wealthy", 7],
     ]) {
       p.tribe.objective = id;
@@ -110,7 +110,7 @@ test("Lions pay the revised ownership cost at every eligible printed value", () 
     seen.add(cost);
     assert.equal(
       next.players[0].tribe.lionMarkers,
-      cost === 6 ? 1 : cost <= 8 ? 2 : 3,
+      3,
       tech,
     );
     assert.equal(next.players[0].tribe.lionTech, tech);

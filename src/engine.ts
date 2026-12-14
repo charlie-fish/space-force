@@ -65,6 +65,8 @@ import {
   EXPANSION_CONTENT,
   LEGACY_EXPANSION_ENGINE,
   LEGACY_EXPANSION_CONTENT,
+  PREVIOUS_EXPANSION_ENGINE,
+  PREVIOUS_EXPANSION_CONTENT,
 } from "./version.js";
 import {
   expanded,
@@ -199,7 +201,7 @@ function initializeGame(
   historicalEventCount?: 8 | 10,
   preserveDolphinArtwork = false,
   preserveDolphinPlacement = false,
-  legacyExpansion = false,
+  historicalExpansion?: Game["content"],
 ): Game {
   const eventCount = historicalEventCount ?? (count <= 3 ? 10 : 8);
   requireRule(
@@ -229,20 +231,23 @@ function initializeGame(
         ["simpler", "foresight-test", "full"].includes(config.events)),
     "Choose a supported test setup.",
   );
+  const expansionIdentity: Pick<Game, "engine" | "content"> =
+    historicalExpansion === LEGACY_EXPANSION_CONTENT
+      ? { engine: LEGACY_EXPANSION_ENGINE, content: LEGACY_EXPANSION_CONTENT }
+      : historicalExpansion === PREVIOUS_EXPANSION_CONTENT
+        ? {
+            engine: PREVIOUS_EXPANSION_ENGINE,
+            content: PREVIOUS_EXPANSION_CONTENT,
+          }
+        : { engine: EXPANSION_ENGINE_VERSION, content: EXPANSION_CONTENT };
   const g: Game = {
     schema: config.edition === "expansion" ? EXPANSION_SCHEMA : GAME_SCHEMA,
     engine:
       config.edition === "expansion"
-        ? legacyExpansion
-          ? LEGACY_EXPANSION_ENGINE
-          : EXPANSION_ENGINE_VERSION
+        ? expansionIdentity.engine
         : ENGINE_VERSION,
     content:
-      config.edition === "expansion"
-        ? legacyExpansion
-          ? LEGACY_EXPANSION_CONTENT
-          : EXPANSION_CONTENT
-        : GAME_CONTENT,
+      config.edition === "expansion" ? expansionIdentity.content : GAME_CONTENT,
     config: {
       ...clone(config),
       events: config.events ?? "simpler",
@@ -3767,7 +3772,7 @@ export function replayGame(
     | "migrationRulesFrom"
     | "simultaneousFlowFrom"
   > &
-    Partial<Pick<Game, "initialEventCards">>,
+    Partial<Pick<Game, "initialEventCards" | "content">>,
 ): Game {
   let game = initializeGame(
     record.players.length,
@@ -3779,9 +3784,12 @@ export function replayGame(
       record.config.dolphinArtwork !== "two-planets",
     record.config.edition === "expansion" &&
       record.config.dolphinPlacement !== "random",
-    record.config.edition === "expansion" &&
-      (record as Partial<Game>).content !== EXPANSION_CONTENT &&
-      record.config.dolphinArtwork !== "two-planets",
+    record.config.edition === "expansion"
+      ? (record.content ??
+          (record.config.dolphinArtwork === "two-planets"
+            ? EXPANSION_CONTENT
+            : LEGACY_EXPANSION_CONTENT))
+      : undefined,
   );
   game.legacyRulesUntil = integer(
     record.legacyRulesUntil,
@@ -3828,6 +3836,8 @@ export function assertInvariants(g: Game) {
       ? g.schema === EXPANSION_SCHEMA &&
           ((g.engine === EXPANSION_ENGINE_VERSION &&
             g.content === EXPANSION_CONTENT) ||
+            (g.engine === PREVIOUS_EXPANSION_ENGINE &&
+              g.content === PREVIOUS_EXPANSION_CONTENT) ||
             (g.engine === LEGACY_EXPANSION_ENGINE &&
               g.content === LEGACY_EXPANSION_CONTENT))
       : g.schema === GAME_SCHEMA &&

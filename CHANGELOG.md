@@ -1,5 +1,12 @@
 # Change log
 
+## 3.0.0-expansion.7 — Bright, Threatening and Lions
+
+- Lower Bright to printed Tech value 24 at 2–3 players; keep 20 at 4–7. Require four Ships in opponent home systems for Threatening.
+- Mark every Lions starting Tech with three Reserve rockets; retain its exclusivity, Sabotage protection, immediate effect, one Tech point and exclusion from Bright/Primitive.
+- Preserve earlier expansion rules, exact saves and replay. Keep the existing Ultron policy, Lions selection cap and study rotations; leave HAL, Skynet and the frozen live game unchanged.
+- Repeat the predeclared 1,440-game Tribe study against expansion.6 and retain all results separately, with downloadable comparisons and offline playtests.
+
 ## 3.0.0-expansion.6 — revised Tribe cards
 
 - Apply the designer’s revised Cautious, Primitive, Sprawling, Threatening and Wealthy criteria, Lion marker costs, 45-rocket Rat supply and six-Ship Stork opening with three additional Ships restricted to opponent homes.

@@ -1,4 +1,4 @@
-# Offline expansion playtest · 3.0.0-expansion.6
+# Offline expansion playtest · 3.0.0-expansion.7
 
 13 December 2026. Baseline: v3.0.0. This branch is an isolated playtest, not a live release or a balance claim.
 
@@ -11,7 +11,7 @@ Before home choices/assignments, shuffle the twelve-card Objective and Power Ani
 | Objective | Endgame criterion |
 | --- | --- |
 | Amicable | At least 11 shared planets containing your own and another player's Settlement. |
-| Bright | Printed Tech values total at least 25 at 2–3 players, or 20 at 4–7. |
+| Bright | Printed Tech values total at least 24 at 2–3 players, or 20 at 4–7. |
 | Cautious | At least 5 rockets in Reserve. |
 | Diverse | Settle at least two size-1 planets, two size-2 planets and one size-3 planet. |
 | Economical | At most 6 Ships at 2–3 players, or 8 at 4–7. |
@@ -19,7 +19,7 @@ Before home choices/assignments, shuffle the twelve-card Objective and Power Ani
 | Invasive | At least 2 Settlements on opponent home planets. |
 | Primitive | Printed Tech values total at most 19 at 2–3 players, or 16 at 4–7. |
 | Sprawling | At least 7 Ships at 2–3 players, or 10 at 4–7. |
-| Threatening | At least 3 Ships in opponent home systems. |
+| Threatening | At least 4 Ships in opponent home systems. |
 | Ubiquitous | At least 2 Ships in each of at least 3 systems. |
 | Wealthy | At least 7 Credits. |
 
@@ -34,7 +34,7 @@ Bright/Primitive use printed values, ignore Research Lab discounts, count Sabota
 | Dolphins | Automatically add the two-size-1-planet, one-warp Dolphin System at a random valid location bordering only your home. Dolphins cannot receive central Adams at seven players; mirrored assignments are random subject to that restriction. |
 | Elephants | After Event selection and before its effects, spend a Reserve rocket on one of two permanent card slots to apply or ignore the Event for yourself, or use normal rules without spending. |
 | Hares | MOVE INTO from up to two hexes away using a face-up intermediate system. Respect asteroid edges, with normal Tech/Event movement exceptions. |
-| Lions | Choose an exclusive printed-value 6–10 starting Tech. Mark it with 1 rocket at value 6, 2 at 7–8, or 3 at 9–10. Replace it randomly if it was in the market. Its immediate effect applies, it cannot be Sabotaged, and it scores a normal Tech point. |
+| Lions | Choose an exclusive printed-value 6–10 starting Tech. Mark it with exactly 3 rockets from Reserve, regardless of value. Replace it randomly if it was in the market. Its immediate effect applies, it cannot be Sabotaged, and it scores a normal Tech point. |
 | Minks | After another player actually gains Explore-token Credits, optionally gain up to 3 Credits from Reserve. No reward when zero Credits were gained. |
 | Newts | Spend a Reserve rocket on one of two permanent card slots to make a different face-up system the active system for an action. Every Newt action is last in simultaneous resolution, even without using a slot and after other players' ATTACKs. |
 | Pangolins | After an opponent completes an ATTACK against you, optionally add one Settlement from Reserve in the active system, if capacity allows. This direct reward does not activate SETTLE hooks; a newly encountered Explore token still applies. |
@@ -56,7 +56,7 @@ New games use the designer-approved, corrected Dolphin artwork: exactly two size
 
 HAL/Skynet retain their frozen Base policies. An expansion adapter passes only the existing masked public observation into decisions, handles setup, power reactions, optional substitutions and sparkly allocation, and respects normal legality. This makes the expansion playable against computers; it is not evidence that their expansion strategy is optimal or that the powers are balanced.
 
-Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-8`. Expansion saves use engine `2.0.0-expansion.2`, schema `12`, content `tribes-objectives-powers-2`. Application revision is `3.0.0-expansion.6`. New expansion configurations record `dolphinArtwork: "two-planets"` and `dolphinPlacement: "random"`; older configurations retain their recorded artwork and manual placement choices, and exactly replay their prior commands. Start a new game to use the approved artwork. Storage remains under `space-force.expansion.v3:`; exported records and portable ZIPs are labelled expansion. No Base save or online seat is imported automatically.
+Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-8`. Expansion saves use engine `2.0.0-expansion.3`, schema `12`, content `tribes-objectives-powers-3`. Application revision is `3.0.0-expansion.7`. New expansion configurations record `dolphinArtwork: "two-planets"` and `dolphinPlacement: "random"`; older configurations retain their recorded artwork and manual placement choices, and exactly replay their prior commands. Start a new game to use the approved artwork. Storage remains under `space-force.expansion.v3:`; exported records and portable ZIPs are labelled expansion. No Base save or online seat is imported automatically.
 
 ## Playtest priorities
 
@@ -108,3 +108,12 @@ Ultron Lions’ public starting-Tech rotation caps Government Incentives and its
 Older expansion records keep engine `2.0.0-expansion.1`, content `tribes-objectives-powers-1`, their original Objective thresholds, 50 Rat rockets, Lion marker costs, Stork setup and Dolphin geometry. They are not silently rebalanced. Base identities and policies remain frozen. Start a new game to test the revised cards.
 
 Balance evidence is recorded separately from the previous Ultron-2 corpus, with the same 1,440 deals, seats, seeds and action modes. The comparison measures the combined effect of the requested card changes and Lions selection cap; it cannot attribute a change exclusively to one of them.
+
+
+## Bright, Threatening and Lions revision · expansion.7
+
+New games use Bright at printed Tech value 24 for 2–3 players (20 remains the 4–7-player threshold), Threatening at four Ships summed across opponent home systems, and three Reserve rockets on any Lions starting Tech worth 6–10. Lions still receive immediate effects; their Tech remains exclusive, protected from Sabotage and worth one normal Tech point, with its printed value excluded from Bright/Primitive. The existing market replacement rule remains in force.
+
+The previous Lions selection cap and every predeclared study rotation are retained. No other card or controller strategy is retuned. Earlier expansion saves retain their own rule identity, including expansion.6's 25-point Bright, three-Ship Threatening and variable Lions marker costs. A genuine expansion.6 checkpoint verifies exact restore, continuation and replay alongside the earlier expansion.1 fixture.
+
+The matched 1,440-game rerun is compared against expansion.6, with the same public Tribe deals, seats, seeds, action modes and Lions rotations. It measures the combined effect of these three card revisions, not the causal effect of each in isolation. Results remain offline and separate from live v3.0.0.

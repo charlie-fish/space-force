@@ -7,6 +7,7 @@ import {
   expanded,
   hasAnimal,
   revisedTribes,
+  currentTribes,
   tribeName,
   objectiveText,
   animalText,
@@ -464,17 +465,19 @@ export function handleAnimalCommand(
         "Choose a legal starting Tech worth 6–10.",
       );
       const cost = Number(CARD_MAP[tech].cost),
-        markers = revisedTribes(g)
-          ? cost === 6
-            ? 1
-            : cost <= 8
-              ? 2
-              : 3
-          : cost <= 7
-            ? 1
-            : cost <= 9
-              ? 2
-              : 3;
+        markers = currentTribes(g)
+          ? 3
+          : revisedTribes(g)
+            ? cost === 6
+              ? 1
+              : cost <= 8
+                ? 2
+                : 3
+            : cost <= 7
+              ? 1
+              : cost <= 9
+                ? 2
+                : 3;
       check(
         p.reserve >= markers,
         "Not enough Reserve for the Lions' ownership markers.",

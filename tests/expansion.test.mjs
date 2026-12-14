@@ -202,7 +202,7 @@ test("Diverse, Fertile, Amicable, Invasive, Threatening and Ubiquitous count pla
   ];
   p.tribe.objective = "invasive";
   assert.equal(objectiveProgress(g, 0).met, true);
-  opponent.ships[0] = 3;
+  opponent.ships[0] = 4;
   p.tribe.objective = "threatening";
   assert.equal(objectiveProgress(g, 0).met, true);
   g.systems.slice(0, 3).forEach((s) => (s.ships[0] = 2));
@@ -555,7 +555,7 @@ test("expansion saves retain their separate rules identity and deterministic rep
   let g = createGame(3, 121, [], config);
   g = step(g, { type: "acknowledge" });
   assert.deepEqual(restoreGame(structuredClone(g)), g);
-  assert.equal(g.engine, "2.0.0-expansion.2");
+  assert.equal(g.engine, "2.0.0-expansion.3");
 });
 test("local setup exposes Base/Expansion, announces Tribes, and keeps their toggle below Players & supply", () => {
   const h = harness();
