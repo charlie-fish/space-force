@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { createGame } from "./helpers.mjs";
+import { RELEASE_VERSION } from "../work/compiled/version.js";
 import {
   expansionStorage,
   EXPANSION_NAMESPACE,
@@ -138,7 +139,7 @@ test("offline expansion works without storage and exports a separately labelled 
     assert.match(filename, /^space-force-expansion-/);
     assert.equal(record.edition, "offline-expansion");
     assert.equal(record.baseline, "3.0.0");
-    assert.match(record.application, /3\.0\.0-expansion\.8/);
+    assert.ok(record.application.endsWith(RELEASE_VERSION));
     assert.equal(record.game.engine, "1.4.0");
     assert.equal(record.game.schema, 11);
     assert.equal(record.game.content, "event-decks-board-targets-8");

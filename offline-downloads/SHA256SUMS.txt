@@ -2,6 +2,7 @@
 4c2712ee222cafd7915b50969470383b8213de261ae39cc87cd16f3e4e7fc542  Space-Force-Expansion-3.0.0-expansion.6.zip
 9bcce923e5dc073269abf6528d617073bcc9eaa6c76d21845c6cbba6d3859c34  Space-Force-Expansion-3.0.0-expansion.7.zip
 5e8a4b4429916d5d5ebbc7d386e9f779d7278f870dcced5810536b77ecaea743  Space-Force-Expansion-3.0.0-expansion.8.zip
+4b0c7450c3773397b9ab54acd111b7c7fcb6d7b5ed8a622b8b3c49fa541e96b8  Space-Force-Expansion-3.0.0-expansion.9.zip
 62f8b6c35eaf8ae0d74ed8adbe72e477d6a181ff5edb0c6daec616c571b12225  Space-Force-Tribe-Cards-2-Report.zip
 989a950bcbf2589d7b7ee25189c3bc8acbfaa3da77afdb2595e1c62cb9bc12ed  Space-Force-Tribe-Cards-3-Report.zip
 03e8e0b4506d0ec3fa85606dbe621fd6afdf2b1854c3e82d99cb0d92ace93164  Space-Force-Tribe-Cards-4-Report.zip
