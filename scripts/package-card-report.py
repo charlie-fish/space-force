@@ -7,7 +7,7 @@ import json
 import shutil
 import sys
 
-root=Path(sys.argv[1] if len(sys.argv)>1 else 'catalog/expansion/cards-4')
+root=Path(sys.argv[1] if len(sys.argv)>1 else 'catalog/expansion/cards-5')
 revision=int(root.name.split('-')[-1])
 run=int(sys.argv[2]) if len(sys.argv)>2 else None
 assert run, 'Pass the GitHub study run ID as the second argument'
@@ -47,17 +47,28 @@ if setup.exists():shutil.copyfile(setup,root/'SETUP-CONTROL.json')
 (root/'baseline').mkdir(exist_ok=True)
 for name in ['summary.json','manifest.json.gz','games.jsonl.gz','README.md']:
     shutil.copyfile(baseline/name,root/'baseline'/name)
+if revision == 5:
+    for study in ['ultron-2','cards-2','cards-3']:
+        destination=root/'historical'/study
+        destination.mkdir(parents=True,exist_ok=True)
+        for name in ['summary.json','manifest.json.gz','games.jsonl.gz','README.md']:
+            shutil.copyfile(Path('catalog/expansion')/study/name,destination/name)
 (root/'analysis-scripts').mkdir(exist_ok=True)
-for name in ['compare-tribe-cards.py','plot-tribe-report.py','create-card-study.mjs']:
+for name in ['compare-tribe-cards.py','plot-tribe-report.py','create-card-study.mjs']+(['card-balance-history.py'] if revision==5 else []):
     shutil.copyfile(Path('scripts')/name,root/'analysis-scripts'/name)
 
 readme=(root/'README.md').read_text()
 readme=readme.split('The separate strength comparison rotates')[0].split('\n## Card revision comparison')[0].rstrip()
 readme+=f'''\n\n## Card revision comparison\n\nOpen comparison.html for the matched before/after analysis, or comparison.md for plain text. card-comparison.csv and balance-comparison.csv record every pooled card/player-count result and the dispersion measure; lions-starting-techs.csv audits the Tech selection caps. report.html and balance-heatmaps.pdf show the new 144-Tribe results. all-144-tribes.csv is the spreadsheet version.\n\n{spec['description']}\n\nEach Tribe/count cell still has only 5–8 appearances; use the pooled results as preliminary evidence. Mean relative absolute deviation from equal win share is lower when pooled card balance is closer to equal. Approximate paired bootstrap intervals resample whole games within player count and action mode and are not adjusted for multiple comparisons.\n\nThe baseline/ folder preserves {baseline.name}'s 1,440-game corpus, manifest and summary. The top-level corpus contains the 1,440 new games, not a mixture of cohorts. No scheduled game is discarded. Full new command replay was required by the study runner. No human game records, live services or production data were used.\n\nThe source is frozen at commit {build['commit']} on expansion/offline. Compiled source hashes are in manifest.json.gz and every game record. Reproduce the study from that commit, then run the retained reporting scripts from the reporting commit. SHA256SUMS.txt covers all included data and reports. No expansion merge or live deployment has occurred.\n'''
 (root/'README.md').write_text(readme)
+if revision == 5:
+    with (root/'README.md').open('a') as f:
+        f.write('''\n## All versions and card rankings\n\nOpen history-comparison.html for all five completed balance cohorts, the three tested Fertile requirements, and both twelve-card rankings. card-rankings.csv includes signed performance relative to equal chance and all six player-count win rates, fractional win shares and sample sizes. fertile-history.csv includes actual win rates, fractional shares, success counts and completion rates. balance-history.csv compares Objectives, Animals, their predeclared equal-weight combined measure and all 144 Tribe combinations. Lower deviation is closer to equal.\n\nThe historical/ folder includes the older three raw cohorts; baseline/ is expansion.8. Together with the current top-level corpus these preserve all 7,200 completed games used in the five-version comparison. Expansion.9 had no full balance study. Reproduce the history analysis directly inside the extracted report with `python analysis-scripts/card-balance-history.py . reproduced`. The script reads the retained baseline and historical folders automatically. No newer rule is applied to older game outcomes.\n''')
 page=(root/'report.html').read_text()
 if 'href="comparison.html"' not in page:
     page=page.replace('<div class="links">','<div class="links"><a href="comparison.html">Before/after card balance</a><a href="comparison.md" download>Comparison — plain text</a>',1)
+if revision == 5 and 'href="history-comparison.html"' not in page:
+    page=page.replace('<div class="links">','<div class="links"><a href="history-comparison.html">All versions and card rankings</a><a href="card-rankings.csv" download>Rankings CSV</a><a href="fertile-history.csv" download>Fertile history CSV</a>',1)
 (root/'report.html').write_text(page)
 rows=[f'# All 144 Tribes — card revision {revision}','',
       'Win rate includes sole and shared victories. Appearances per cell remain 5–8; the report contains uncertainty and fractional win shares.','',

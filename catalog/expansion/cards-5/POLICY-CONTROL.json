@@ -1,0 +1,13 @@
+{
+  "previous_source": "3d76d8370d3c56f9dd3cf6dc6f7655286dd22659",
+  "new_source": "c744626351289af1709c1457bca2da4fbc5141aa",
+  "only_ai_changes": [
+    "version label",
+    "Fertile partial progress reads both rule thresholds",
+    "Fertile settlement preference reads per-system threshold",
+    "Fertile Famine protection reads per-system threshold"
+  ],
+  "heuristics_otherwise_identical": true,
+  "weights_search_and_information_guards_unchanged": true,
+  "normalised_source_sha256": "947855f01b62c5ffe93d4da9b703833a4d302b44623120c4416642f2aa31b844"
+}
