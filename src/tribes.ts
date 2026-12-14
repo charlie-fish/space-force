@@ -1,5 +1,6 @@
 import { CARD_MAP } from "./content.js";
 import type { AnimalId, Game, ObjectiveId, Player } from "./types.js";
+import { EXPANSION_CONTENT } from "./version.js";
 
 export const OBJECTIVES: Record<ObjectiveId, { name: string; text: string }> = {
   amicable: {
@@ -12,7 +13,7 @@ export const OBJECTIVES: Record<ObjectiveId, { name: string; text: string }> = {
   },
   cautious: {
     name: "Cautious",
-    text: "At least 6 rockets remain in your Reserve.",
+    text: "At least 5 rockets remain in your Reserve.",
   },
   diverse: {
     name: "Diverse",
@@ -32,15 +33,15 @@ export const OBJECTIVES: Record<ObjectiveId, { name: string; text: string }> = {
   },
   primitive: {
     name: "Primitive",
-    text: "Printed Tech values total at most 20 with 2–3 players, or 16 with 4–7. Sabotage is 0; exclude Lions' starting Tech.",
+    text: "Printed Tech values total at most 19 with 2–3 players, or 16 with 4–7. Sabotage is 0; exclude Lions' starting Tech.",
   },
   sprawling: {
     name: "Sprawling",
-    text: "At least 7 Ships with 2 players, or 10 with 3–7.",
+    text: "At least 7 Ships with 2–3 players, or 10 with 4–7.",
   },
   threatening: {
     name: "Threatening",
-    text: "At least 2 Ships in opponent home systems with 2 players, or 3 with 3–7.",
+    text: "At least 3 Ships in opponent home systems.",
   },
   ubiquitous: {
     name: "Ubiquitous",
@@ -48,7 +49,7 @@ export const OBJECTIVES: Record<ObjectiveId, { name: string; text: string }> = {
   },
   wealthy: {
     name: "Wealthy",
-    text: "At least 10 Credits with 2 players, or 6 with 3–7.",
+    text: "At least 7 Credits.",
   },
 };
 export const ANIMALS: Record<
@@ -67,7 +68,7 @@ export const ANIMALS: Record<
   },
   dolphins: {
     name: "Dolphins",
-    text: "Add the Dolphin System bordering only your outer home: three size-1 planets and a warp gate.",
+    text: "Add the Dolphin System bordering only your outer home: a sun, two size-1 planets and a warp gate.",
     slots: 0,
   },
   elephants: {
@@ -82,7 +83,7 @@ export const ANIMALS: Record<
   },
   lions: {
     name: "Lions",
-    text: "Choose an exclusive starting Tech worth 6–10. Its immediate effect applies. Reserve markers: 1 at value 6–7, 2 at 8–9, 3 at 10. It cannot be Sabotaged and scores one Tech point; its value is excluded from Bright/Primitive.",
+    text: "Choose an exclusive starting Tech worth 6–10. Its immediate effect applies. Reserve markers: 1 at value 6, 2 at 7–8, 3 at 9–10. Replace it randomly if it was in the starting Tech display. It cannot be Sabotaged and scores one Tech point; its value is excluded from Bright/Primitive.",
     slots: 0,
   },
   minks: {
@@ -102,12 +103,12 @@ export const ANIMALS: Record<
   },
   rats: {
     name: "Rats",
-    text: "Use 50 rockets and start with 4 Ships at home instead of 3.",
+    text: "Use 45 rockets and start with 4 Ships at home instead of 3.",
     slots: 0,
   },
   storks: {
     name: "Storks",
-    text: "Place starting Ships and Economy Reinforcements in any face-up systems, even without your Settlement.",
+    text: "Start with 3 Ships at home and place 3 more in your choice of opponent home systems. Place Economy Reinforcements in any face-up systems, even without your Settlement.",
     slots: 0,
   },
   tortoises: {
@@ -119,10 +120,35 @@ export const ANIMALS: Record<
 export const OBJECTIVE_IDS = Object.keys(OBJECTIVES) as ObjectiveId[];
 export const ANIMAL_IDS = Object.keys(ANIMALS) as AnimalId[];
 export const expanded = (g: Game) => g.config.edition === "expansion";
+/** Existing expansion records retain their original cards and rocket supply. */
+export const revisedTribes = (g: Game) =>
+  expanded(g) && g.content === EXPANSION_CONTENT;
+const oldObjectiveText: Partial<Record<ObjectiveId, string>> = {
+  cautious: "At least 6 rockets remain in your Reserve.",
+  primitive:
+    "Printed Tech values total at most 20 with 2–3 players, or 16 with 4–7. Sabotage is 0; exclude Lions' starting Tech.",
+  sprawling: "At least 7 Ships with 2 players, or 10 with 3–7.",
+  threatening:
+    "At least 2 Ships in opponent home systems with 2 players, or 3 with 3–7.",
+  wealthy: "At least 10 Credits with 2 players, or 6 with 3–7.",
+};
+const oldAnimalText: Partial<Record<AnimalId, string>> = {
+  dolphins:
+    "Add the Dolphin System bordering only your outer home: three size-1 planets and a warp gate.",
+  lions:
+    "Choose an exclusive starting Tech worth 6–10. Its immediate effect applies. Reserve markers: 1 at value 6–7, 2 at 8–9, 3 at 10. It cannot be Sabotaged and scores one Tech point; its value is excluded from Bright/Primitive.",
+  rats: "Use 50 rockets and start with 4 Ships at home instead of 3.",
+  storks:
+    "Place starting Ships and Economy Reinforcements in any face-up systems, even without your Settlement.",
+};
+export const objectiveText = (g: Game, id: ObjectiveId) =>
+  (!revisedTribes(g) && oldObjectiveText[id]) || OBJECTIVES[id].text;
+export const animalText = (g: Game, id: AnimalId) =>
+  (!revisedTribes(g) && oldAnimalText[id]) || ANIMALS[id].text;
 export const hasAnimal = (g: Game, id: number, animal: AnimalId) =>
   expanded(g) && g.players[id]?.tribe?.animal === animal;
-export const rocketSupply = (p: Player) =>
-  p.tribe?.animal === "rats" ? 50 : 40;
+export const rocketSupply = (p: Player, g: Game) =>
+  p.tribe?.animal === "rats" ? (revisedTribes(g) ? 45 : 50) : 40;
 export const tribeName = (p: Player) =>
   p.tribe
     ? `${OBJECTIVES[p.tribe.objective].name} ${ANIMALS[p.tribe.animal].name}`
@@ -143,7 +169,7 @@ export function printedTechValue(p: Player) {
     0,
   );
 }
-export function objectiveProgress(g: Game, id: number) {
+export function objectiveProgress(g: Game, id = g.turn) {
   const p = g.players[id],
     objective = p.tribe?.objective;
   if (!objective)
@@ -173,7 +199,7 @@ export function objectiveProgress(g: Game, id: number) {
       break;
     case "cautious":
       current = p.reserve;
-      target = 6;
+      target = revisedTribes(g) ? 5 : 6;
       met = current >= target;
       break;
     case "diverse": {
@@ -208,19 +234,19 @@ export function objectiveProgress(g: Game, id: number) {
       break;
     case "primitive":
       current = printedTechValue(p);
-      target = g.players.length <= 3 ? 20 : 16;
+      target = g.players.length <= 3 ? (revisedTribes(g) ? 19 : 20) : 16;
       met = current <= target;
       break;
     case "sprawling":
       current = ships;
-      target = g.players.length === 2 ? 7 : 10;
+      target = g.players.length <= (revisedTribes(g) ? 3 : 2) ? 7 : 10;
       met = current >= target;
       break;
     case "threatening":
       current = g.systems
         .filter((s) => enemyHomes.has(s.id))
         .reduce((n, s) => n + s.ships[id], 0);
-      target = g.players.length === 2 ? 2 : 3;
+      target = !revisedTribes(g) && g.players.length === 2 ? 2 : 3;
       met = current >= target;
       break;
     case "ubiquitous":
@@ -230,9 +256,9 @@ export function objectiveProgress(g: Game, id: number) {
       break;
     case "wealthy":
       current = p.credits;
-      target = g.players.length === 2 ? 10 : 6;
+      target = revisedTribes(g) ? 7 : g.players.length === 2 ? 10 : 6;
       met = current >= target;
       break;
   }
-  return { met, current, target, label: OBJECTIVES[objective].text };
+  return { met, current, target, label: objectiveText(g, objective) };
 }

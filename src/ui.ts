@@ -1,4 +1,5 @@
 import { adjustSparklyDraft } from "./sparkly-draft.js";
+import { assignLionRotation } from "./lion-rotation.js";
 import {
   tribesPanel,
   tribeIntro,
@@ -902,6 +903,7 @@ export function mountApp(
           }
         : {}),
     });
+    assignLionRotation(game, storage);
     selected = null;
     draft = freshDraft();
     view = "board";
@@ -2300,16 +2302,23 @@ export function mountApp(
     }</span></div>`;
     let controls = "";
     if (g.phase === "homes")
-      controls = button(
-        "Choose this home",
-        "choose-home",
-        "",
-        !s.revealed ||
-          !s.planets.some((p) => p.home) ||
-          g.players.some((p) => p.home === s.id) ||
-          (expanded(g) && !legalHomeSystems(g).some((t) => t.id === s.id)),
-        "primary",
-      );
+      controls =
+        (hasAnimal(g, g.turn, "dolphins") &&
+        g.players.length === 7 &&
+        s.q === 0 &&
+        s.r === 0
+          ? "<p>Dolphins must choose a home system on the edge of the board. The central Adams system has no space for the Dolphin System to border only your home.</p>"
+          : "") +
+        button(
+          "Choose this home",
+          "choose-home",
+          "",
+          !s.revealed ||
+            !s.planets.some((p) => p.home) ||
+            g.players.some((p) => p.home === s.id) ||
+            (expanded(g) && !legalHomeSystems(g).some((t) => t.id === s.id)),
+          "primary",
+        );
     else if (g.phase === "plan")
       controls = `<p>${canPlan(g, s) ? "Select any system to change your mind, then confirm with Place chip here." : escape(planReason(g, s))}</p>${button("Place chip here", "place-chip", "", !canPlan(g, s), "primary")}`;
     else if (
@@ -2572,7 +2581,7 @@ export function mountApp(
   function actionsView(g: Game) {
     const p = player(g, remote?.snapshot.playerId ?? g.turn);
     const live = scoreGame(g).find((s) => s.player === p.id)!;
-    return `<section class="actions-view"><div class="section-heading"><span class="eyebrow">Your action board</span><h2>${escape(p.name)}’s Actions</h2><p>Four action slots. You can do each action once per round.</p></div><div class="personal-board"><div class="supply reserve"><h3>Reserve</h3>${rocket(p.style, 68)}<strong>${p.reserve}</strong><span>Uncommitted rockets</span>${sparklyAt(p, "reserve") ? `<span class="sparkly-key">✦ ${sparklyAt(p, "reserve")} sparkly blue</span>` : ""}</div><div class="action-board">${(Object.keys(ACTION_LABELS) as Action[]).map((action) => `<div class="action-slot ${p.used.includes(action) ? "used" : ""}"><div class="receiving-slot">${p.used.includes(action) ? `<svg class="poker-chip" aria-hidden="true" viewBox="-29 -29 58 60">${chipFace(p.slotOwners?.[action] ?? p.style, 0, 0, 26)}</svg>` : '<span class="empty-chip"></span>'}</div><strong>${ACTION_LABELS[action]}</strong><small>${p.investedActions.includes(action) ? `${rocket(p.style, 18).repeat(investmentAmount(g))} Invested this round` : p.blockedAction === action ? "Blocked by Politics" : p.used.includes(action) ? "Used this round" : "Available"}</small></div>`).join("")}</div><div class="supply credits"><h3>Credits</h3>${rocket(p.style, 68)}<strong>${p.credits}</strong><span>Spend on Tech</span>${sparklyAt(p, "credits") ? `<span class="sparkly-key">✦ ${sparklyAt(p, "credits")} sparkly blue</span>` : ""}</div></div><div class="resource-breakdown"><span><strong>${p.invested}</strong> Invested${p.freeInvestments.length ? ` (${p.freeInvestments.length} from free actions)` : ""}</span><span><strong>${g.systems.reduce((n, s) => n + s.ships[p.id], 0)}</strong> Ships</span><span><strong>${g.systems.reduce((n, s) => n + s.planets.reduce((a, planet) => a + planet.owners[p.id], 0), 0)}</strong> Settlements</span><span><strong>${p.techs.length + Math.max(0, (p.tribe?.lionMarkers ?? 1) - 1)}</strong> Tech markers</span>${p.tribe?.tokens ? `<span><strong>${p.tribe.tokens}</strong> Power Animal markers</span>` : ""}<span><strong>${rocketSupply(p)}</strong> Rockets total</span></div><p class="score-preview">Current position: ${live.planets} settled planets + ${live.systems} patrolled systems + ${live.techs} Techs = <strong>${live.total} points</strong></p><p class="muted">Resolve chips on the Board. Select a stack, assign an unused slot, then act or Invest.</p>${button("Return to Board", "to-board", "", false, "secondary")}</section>`;
+    return `<section class="actions-view"><div class="section-heading"><span class="eyebrow">Your action board</span><h2>${escape(p.name)}’s Actions</h2><p>Four action slots. You can do each action once per round.</p></div><div class="personal-board"><div class="supply reserve"><h3>Reserve</h3>${rocket(p.style, 68)}<strong>${p.reserve}</strong><span>Uncommitted rockets</span>${sparklyAt(p, "reserve") ? `<span class="sparkly-key">✦ ${sparklyAt(p, "reserve")} sparkly blue</span>` : ""}</div><div class="action-board">${(Object.keys(ACTION_LABELS) as Action[]).map((action) => `<div class="action-slot ${p.used.includes(action) ? "used" : ""}"><div class="receiving-slot">${p.used.includes(action) ? `<svg class="poker-chip" aria-hidden="true" viewBox="-29 -29 58 60">${chipFace(p.slotOwners?.[action] ?? p.style, 0, 0, 26)}</svg>` : '<span class="empty-chip"></span>'}</div><strong>${ACTION_LABELS[action]}</strong><small>${p.investedActions.includes(action) ? `${rocket(p.style, 18).repeat(investmentAmount(g))} Invested this round` : p.blockedAction === action ? "Blocked by Politics" : p.used.includes(action) ? "Used this round" : "Available"}</small></div>`).join("")}</div><div class="supply credits"><h3>Credits</h3>${rocket(p.style, 68)}<strong>${p.credits}</strong><span>Spend on Tech</span>${sparklyAt(p, "credits") ? `<span class="sparkly-key">✦ ${sparklyAt(p, "credits")} sparkly blue</span>` : ""}</div></div><div class="resource-breakdown"><span><strong>${p.invested}</strong> Invested${p.freeInvestments.length ? ` (${p.freeInvestments.length} from free actions)` : ""}</span><span><strong>${g.systems.reduce((n, s) => n + s.ships[p.id], 0)}</strong> Ships</span><span><strong>${g.systems.reduce((n, s) => n + s.planets.reduce((a, planet) => a + planet.owners[p.id], 0), 0)}</strong> Settlements</span><span><strong>${p.techs.length + Math.max(0, (p.tribe?.lionMarkers ?? 1) - 1)}</strong> Tech markers</span>${p.tribe?.tokens ? `<span><strong>${p.tribe.tokens}</strong> Power Animal markers</span>` : ""}<span><strong>${rocketSupply(p, g)}</strong> Rockets total</span></div><p class="score-preview">Current position: ${live.planets} settled planets + ${live.systems} patrolled systems + ${live.techs} Techs = <strong>${live.total} points</strong></p><p class="muted">Resolve chips on the Board. Select a stack, assign an unused slot, then act or Invest.</p>${button("Return to Board", "to-board", "", false, "secondary")}</section>`;
   }
   function purchaseButtons(g: Game, id: string) {
     const lion = g.players.find((p) => p.tribe?.lionTech === id);

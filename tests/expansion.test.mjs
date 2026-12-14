@@ -123,8 +123,8 @@ test("all 12 public Objectives and Power Animals are dealt without replacement b
       assert.equal(g.phase, "plan");
       assertInvariants(g);
       assert.equal(
-        g.players.find((p) => p.tribe.animal === "rats")?.reserve ?? 43,
-        43,
+        g.players.find((p) => p.tribe.animal === "rats")?.reserve ?? 38,
+        38,
       );
     }
 });
@@ -145,10 +145,10 @@ test("all Objective boundaries use the requested player-count thresholds and +3 
       for (const q of s.planets) q.owners[0] = 0;
     }
     for (const [objective, target, metric, upper] of [
-      ["cautious", 6, "reserve", false],
-      ["wealthy", n === 2 ? 10 : 6, "credits", false],
+      ["cautious", 5, "reserve", false],
+      ["wealthy", 7, "credits", false],
       ["economical", n <= 3 ? 6 : 8, "ships", true],
-      ["sprawling", n === 2 ? 7 : 10, "ships", false],
+      ["sprawling", n <= 3 ? 7 : 10, "ships", false],
     ]) {
       p.tribe.objective = objective;
       const set = (v) => {
@@ -219,7 +219,7 @@ test("Bright and Primitive exclude Lions starting Tech, use printed costs and va
   p.tribe.objective = "primitive";
   assert.equal(objectiveProgress(g, 0).met, true);
 });
-test("Ants have one home Settlement and two opponent-home Settlements; Rats have 50 rockets and 4 starting Ships", () => {
+test("Ants have one home Settlement and two opponent-home Settlements; Rats have 45 rockets and 4 starting Ships", () => {
   for (const animal of ["ants", "rats"]) {
     const g = animalGame(animal),
       p = g.players[0],
@@ -240,7 +240,7 @@ test("Ants have one home Settlement and two opponent-home Settlements; Rats have
     assertInvariants(g);
   }
 });
-test("Dolphins have a separate connected three-planet warp system and never take Adams in seven-player games", () => {
+test("Dolphins have a separate connected two-planet warp system and never take Adams in seven-player games", () => {
   for (const homeSystems of ["normal", "symmetrical"]) {
     let g = createGame(7, 0, [], { ...config, homeSystems });
     g = automatic(g);
@@ -248,7 +248,7 @@ test("Dolphins have a separate connected three-planet warp system and never take
     assert.ok(p);
     assert.notEqual(system(g, p.home).template, "system.adams");
     const s = g.systems.find((s) => s.role === "dolphin");
-    assert.equal(s.planets.length, 3);
+    assert.equal(s.planets.length, 2);
     assert.ok(s.planets.every((p) => p.capacity === 1));
     assert.equal(ART.systems[s.template].fixedWarps.length, 1);
     assert.equal(boardConnected(g), true);
@@ -555,7 +555,7 @@ test("expansion saves retain their separate rules identity and deterministic rep
   let g = createGame(3, 121, [], config);
   g = step(g, { type: "acknowledge" });
   assert.deepEqual(restoreGame(structuredClone(g)), g);
-  assert.equal(g.engine, "2.0.0-expansion.1");
+  assert.equal(g.engine, "2.0.0-expansion.2");
 });
 test("local setup exposes Base/Expansion, announces Tribes, and keeps their toggle below Players & supply", () => {
   const h = harness();

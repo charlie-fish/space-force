@@ -12,6 +12,7 @@ import {
   ANIMAL_IDS,
   objectiveProgress,
   printedTechValue,
+  rocketSupply,
 } from "../../work/compiled/tribes.js";
 import {
   computerDecisionOwner,
@@ -42,6 +43,9 @@ const sourceFiles = [
   "tribes.js",
   "events.js",
   "version.js",
+  "lion-rotation.js",
+  "content.js",
+  "art-data.json",
 ];
 export const studySources = Object.fromEntries(
   sourceFiles.map((name) => [
@@ -145,6 +149,9 @@ export function createStudyGame(c) {
     homeSystems: c.homeSystems ?? "normal",
     computerPlayers: ids,
     ultronComputerPlayers: ids,
+    ...(c.lionRotation !== undefined
+      ? { ultronLionRotation: c.lionRotation }
+      : {}),
   });
   g.players.forEach((p, i) => {
     const t = c.deal[i];
@@ -152,7 +159,7 @@ export function createStudyGame(c) {
       OBJECTIVE_IDS.includes(t.objective) && ANIMAL_IDS.includes(t.animal),
     );
     p.tribe = { ...t, tokens: 0, actions: [] };
-    p.reserve = t.animal === "rats" ? 50 : 40;
+    p.reserve = rocketSupply(p, g);
     delete p.sparkly;
     if (t.animal === "tortoises") p.sparkly = { reserve: 5 };
   });

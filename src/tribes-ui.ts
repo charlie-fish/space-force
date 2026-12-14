@@ -5,11 +5,14 @@ import {
   expanded,
   objectiveProgress,
   tribeName,
+  objectiveText,
+  animalText,
+  revisedTribes,
 } from "./tribes.js";
 import {
   dolphinOptions,
   lionTechOptions,
-  reinforcementSystems,
+  storkSetupSystems,
 } from "./expansion-engine.js";
 import { settlementSpace, nameOf, system } from "./engine.js";
 import { escape } from "./html.js";
@@ -33,7 +36,7 @@ export function tribesPanel(g: Game, viewer = g.turn) {
       const t = p.tribe!,
         progress = objectiveProgress(g, p.id),
         a = ANIMALS[t.animal];
-      return `<article class="tribe-card"><h3>${escape(p.name)} · ${tribeName(p)}</h3><p><strong>${OBJECTIVES[t.objective].name} · +3 Objective points</strong><br>${escape(OBJECTIVES[t.objective].text)}</p><p class="objective-progress">${progress.current} / ${progress.target} · ${progress.met ? "Criterion currently met" : "Criterion not yet met"}${g.phase === "finished" ? ` · ${progress.met ? 3 : 0} Objective points` : ""}</p><p><strong>${a.name}</strong><br>${escape(a.text)}</p>${p.tribe?.animal === "elephants" && g.activeEvent && (g.activeEvent.apply?.includes(p.id) || g.activeEvent.ignore?.includes(p.id)) ? `<p>Elephants: ${escape(CARD_MAP[g.activeEvent.id].title)} ${g.activeEvent.ignore?.includes(p.id) ? "is ignored for" : "applies to"} ${escape(p.name)}.</p>` : ""}${a.slots ? `<p>${t.tokens}/${a.slots} slots spent for this game${t.actions.length ? ` · ${t.actions.map((a) => ACTION_LABELS[a]).join(", ")}` : ""}</p>` : ""}${t.lionTech ? `<p>Exclusive Tech: ${escape(CARD_MAP[t.lionTech].title)} · ${t.lionMarkers} ownership rockets</p>` : ""}${
+      return `<article class="tribe-card"><h3>${escape(p.name)} · ${tribeName(p)}</h3><p><strong>${OBJECTIVES[t.objective].name} · +3 Objective points</strong><br>${escape(objectiveText(g, t.objective))}</p><p class="objective-progress">${progress.current} / ${progress.target} · ${progress.met ? "Criterion currently met" : "Criterion not yet met"}${g.phase === "finished" ? ` · ${progress.met ? 3 : 0} Objective points` : ""}</p><p><strong>${a.name}</strong><br>${escape(animalText(g, t.animal))}</p>${p.tribe?.animal === "elephants" && g.activeEvent && (g.activeEvent.apply?.includes(p.id) || g.activeEvent.ignore?.includes(p.id)) ? `<p>Elephants: ${escape(CARD_MAP[g.activeEvent.id].title)} ${g.activeEvent.ignore?.includes(p.id) ? "is ignored for" : "applies to"} ${escape(p.name)}.</p>` : ""}${a.slots ? `<p>${t.tokens}/${a.slots} slots spent for this game${t.actions.length ? ` · ${t.actions.map((a) => ACTION_LABELS[a]).join(", ")}` : ""}</p>` : ""}${t.lionTech ? `<p>Exclusive Tech: ${escape(CARD_MAP[t.lionTech].title)} · ${t.lionMarkers} ownership rockets</p>` : ""}${
         p.sparkly
           ? `<p class="sparkly-key">✦ Sparkly blue rockets: ${Object.entries(
               p.sparkly,
@@ -53,9 +56,9 @@ export function tribeIntro(g: Game) {
     const t = g.players[id].tribe!;
     const power =
       t.animal === "dolphins" && g.config.dolphinPlacement === "random"
-        ? "The Dolphin System is automatically placed in a random valid location bordering only your home. It has three size-1 planets and a warp gate."
-        : ANIMALS[t.animal].text;
-    return `<p><strong>Endgame objective:</strong> ${escape(OBJECTIVES[t.objective].text)} +3 points if met when the game ends.</p><p><strong>Power:</strong> ${escape(power)}</p>`;
+        ? `The Dolphin System is automatically placed in a random valid location bordering only your home. It has ${g.config.dolphinArtwork === "two-planets" ? "two" : "three"} size-1 planets and a warp gate.`
+        : animalText(g, t.animal);
+    return `<p><strong>Endgame objective:</strong> ${escape(objectiveText(g, t.objective))} +3 points if met when the game ends.</p><p><strong>Power:</strong> ${escape(power)}</p>`;
   };
   return `<div class="modal-scrim"><section class="modal tribe-intro" role="dialog" aria-modal="true" aria-label="Your Tribe"><h2>${escape(own.name)} · ${escape(p.title)}</h2><p>These cards are public for the whole game.</p>${description(own.id)}<h3>Other Tribes</h3>${g.players
     .filter((q) => q.id !== own.id)
@@ -128,11 +131,10 @@ export function animalPanel(
           "",
         )}</div>${choice.tech ? `<p>${escape(CARD_MAP[choice.tech].text)}</p>` : ""}${button("Claim starting Tech", "commit-animal", "", !choice.tech)}`;
     if (pending.animal === "storks") {
-      choice.ships ??= { [p.home!]: 3 };
+      const options = storkSetupSystems(g);
+      choice.ships ??= { [options[0].id]: 3 };
       const total = Object.values(choice.ships).reduce((a, b) => a + b, 0);
-      body = `<p>Allocate exactly 3 starting Ships among any face-up systems.</p>${reinforcementSystems(
-        g,
-      )
+      body = `<p>${revisedTribes(g) ? "You have 3 Ships at home. Allocate exactly 3 additional Ships among opponent home systems." : "Allocate exactly 3 starting Ships among any face-up systems."}</p>${options
         .map(
           (s) =>
             `<label class="quantity-row">${escape(nameOf(s))}<input type="number" min="0" max="3" value="${choice.ships![s.id] ?? 0}" data-animal-ships="${s.id}" aria-label="Starting Ships in ${escape(nameOf(s))}"></label>`,

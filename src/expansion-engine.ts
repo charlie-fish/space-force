@@ -6,7 +6,10 @@ import {
   OBJECTIVE_IDS,
   expanded,
   hasAnimal,
+  revisedTribes,
   tribeName,
+  objectiveText,
+  animalText,
 } from "./tribes.js";
 import {
   player,
@@ -49,7 +52,7 @@ export function initializeTribes(g: Game) {
       tokens: 0,
       actions: [],
     };
-    if (animals[i] === "rats") p.reserve += 10;
+    if (animals[i] === "rats") p.reserve += revisedTribes(g) ? 5 : 10;
     if (animals[i] === "tortoises") p.sparkly = { reserve: 5 };
   });
   g.expansion = { stage: "intro", queue: order(g), returns: [] };
@@ -70,13 +73,13 @@ export function nextTribeIntro(g: Game) {
       kind: "ack",
       title: tribeName(p),
       messages: [
-        `${OBJECTIVES[p.tribe!.objective].name}: ${OBJECTIVES[p.tribe!.objective].text} +3 points if met when the game ends.`,
-        `${ANIMALS[p.tribe!.animal].name}: ${ANIMALS[p.tribe!.animal].text}`,
+        `${OBJECTIVES[p.tribe!.objective].name}: ${objectiveText(g, p.tribe!.objective)} +3 points if met when the game ends.`,
+        `${ANIMALS[p.tribe!.animal].name}: ${animalText(g, p.tribe!.animal)}`,
         ...g.players
           .filter((q) => q.id !== next)
           .map(
             (q) =>
-              `${q.name}: ${tribeName(q)} — ${OBJECTIVES[q.tribe!.objective].text} ${ANIMALS[q.tribe!.animal].text}`,
+              `${q.name}: ${tribeName(q)} — ${objectiveText(g, q.tribe!.objective)} ${animalText(g, q.tribe!.animal)}`,
           ),
       ],
       after: { kind: "tribeIntro" },
@@ -161,9 +164,11 @@ function placeDolphinSystem(g: Game, cell: { q: number; r: number }) {
   const p = player(g);
   const art =
       ART.systems[
-        g.config.dolphinArtwork === "current"
-          ? "system.dolphin-v2"
-          : "system.dolphin"
+        g.config.dolphinArtwork === "two-planets"
+          ? "system.dolphin-v3"
+          : g.config.dolphinArtwork === "current"
+            ? "system.dolphin-v2"
+            : "system.dolphin"
       ],
     id = `dolphin-${p.id}`;
   g.systems.push({
@@ -193,7 +198,7 @@ function placeDolphinSystem(g: Game, cell: { q: number; r: number }) {
   });
   log(
     g,
-    "Dolphins: added the Dolphin System with three size-1 planets and a warp.",
+    `Dolphins: added the Dolphin System with ${art.planets.length === 2 ? "two" : "three"} size-1 planets and a warp.`,
   );
 }
 export function nextTribeSetup(g: Game) {
@@ -239,6 +244,13 @@ export function reinforcementSystems(g: Game, id = g.turn) {
       ? s.revealed
       : s.id === player(g, id).home || s.planets.some((p) => p.owners[id] > 0),
   );
+}
+export function storkSetupSystems(g: Game, id = g.turn) {
+  return revisedTribes(g)
+    ? g.systems.filter((s) =>
+        g.players.some((p) => p.id !== id && p.home === s.id),
+      )
+    : reinforcementSystems(g, id);
 }
 export function ensureSizeThree(g: Game, target: System) {
   if (
@@ -421,13 +433,22 @@ export function handleAnimalCommand(
       );
       for (const [id, n] of entries) {
         check(
-          Number.isInteger(n) && n >= 0 && system(g, id).revealed,
-          "Storks need face-up systems.",
+          Number.isInteger(n) &&
+            n >= 0 &&
+            (n === 0 || storkSetupSystems(g).some((s) => s.id === id)),
+          revisedTribes(g)
+            ? "Place the three additional Stork Ships in opponent home systems."
+            : "Storks need face-up systems.",
         );
         system(g, id).ships[p.id] += n;
         p.reserve -= n;
       }
-      log(g, "Storks: placed three starting Ships in face-up systems.");
+      log(
+        g,
+        revisedTribes(g)
+          ? "Storks: placed three additional Ships in opponent home systems, alongside three Ships at home."
+          : "Storks: placed three starting Ships in face-up systems.",
+      );
       nextTribeSetup(g);
     } else if (pending.animal === "dolphins") {
       check(
@@ -443,7 +464,17 @@ export function handleAnimalCommand(
         "Choose a legal starting Tech worth 6–10.",
       );
       const cost = Number(CARD_MAP[tech].cost),
-        markers = cost <= 7 ? 1 : cost <= 9 ? 2 : 3;
+        markers = revisedTribes(g)
+          ? cost === 6
+            ? 1
+            : cost <= 8
+              ? 2
+              : 3
+          : cost <= 7
+            ? 1
+            : cost <= 9
+              ? 2
+              : 3;
       check(
         p.reserve >= markers,
         "Not enough Reserve for the Lions' ownership markers.",

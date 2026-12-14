@@ -40,12 +40,15 @@ import {
   legalHomeSystems,
   lionTechOptions,
   reinforcementSystems,
+  storkSetupSystems,
 } from "./expansion-engine.js";
 import {
   hasAnimal,
   objectiveProgress,
   ordinaryShips,
   sparklyAt,
+  OBJECTIVE_IDS,
+  revisedTribes,
 } from "./tribes.js";
 import { sparklyFlow } from "./rocket-trace.js";
 import type {
@@ -58,7 +61,7 @@ import type {
 } from "./types.js";
 import type { StrategyTools } from "./computer-search.js";
 
-export const ULTRON_VERSION = "ultron-2";
+export const ULTRON_VERSION = "ultron-2-cards-2";
 const sum = (values: Record<string, number> = {}) =>
   Object.values(values).reduce((a, b) => a + b, 0);
 const rank = <T>(values: readonly T[], value: (v: T) => number) =>
@@ -148,13 +151,13 @@ function economyObjective(
       return { met: false, patrols };
     if (objective === "sprawling")
       return {
-        met: fleet + ships >= (g.players.length === 2 ? 7 : 10),
+        met: fleet + ships >= objectiveProgress(g, own).target,
         patrols,
       };
     if (objective === "economical")
       return { met: fleet + ships <= (g.players.length <= 3 ? 6 : 8), patrols };
     if (objective === "threatening") {
-      const needed = Math.max(0, (g.players.length === 2 ? 2 : 3) - invasion);
+      const needed = Math.max(0, objectiveProgress(g, own).target - invasion);
       const legal = available.filter((s) => enemyHome(g, s));
       const newHomes = Math.min(
         needed,
@@ -209,22 +212,9 @@ function economyObjective(
           : objective === "cautious"
             ? p.reserve + cost - Number(!!tech)
             : printed + extra;
-      const target =
-        objective === "wealthy"
-          ? g.players.length === 2
-            ? 10
-            : 6
-          : objective === "cautious"
-            ? 6
-            : objective === "bright"
-              ? g.players.length <= 3
-                ? 25
-                : 20
-              : g.players.length <= 3
-                ? 20
-                : 16;
+      const target = objectiveProgress(g, own).target;
       if (objective === "cautious" && hasTech(g, own, "flexible-economy"))
-        current += Math.min(Math.max(0, 6 - current), liquid - cost);
+        current += Math.min(Math.max(0, target - current), liquid - cost);
       let met =
         objective === "primitive" ? current <= target : current >= target;
       const fraction =
@@ -532,7 +522,7 @@ function attack(g: Game, s: System, variant = 0): ActionChoices {
         ? g.systems.reduce((n, s) => n + s.ships[own], 0) -
           (g.players.length <= 3 ? 6 : 8)
         : objective === "wealthy"
-          ? (g.players.length === 2 ? 10 : 6) - g.players[own].credits
+          ? objectiveProgress(g, own).target - g.players[own].credits
           : 0;
     // Excess sacrifices are an ordinary legal choice: exchange surplus Ships
     // for Credits, including when no opposing pieces need to be destroyed.
@@ -554,10 +544,7 @@ function choices(
   const output = Math.min(g.players[g.turn].reserve, production(g, s));
   const wealthy =
     g.players[g.turn].tribe?.objective === "wealthy"
-      ? Math.max(
-          0,
-          (g.players.length === 2 ? 10 : 6) - g.players[g.turn].credits,
-        )
+      ? Math.max(0, objectiveProgress(g).target - g.players[g.turn].credits)
       : 0;
   return {
     credits:
@@ -652,6 +639,7 @@ function greedyAllocation(
   g: Game,
   amount: number,
   creditsAllowed: boolean,
+  destinations?: System[],
 ): Extract<Command, { type: "allocate" }> {
   const work = clone(g),
     p = work.players[g.turn],
@@ -662,9 +650,8 @@ function greedyAllocation(
   if (creditsAllowed) p.invested = 0;
   for (let i = 0; i < amount; i++) {
     const options: { system?: string; value: number }[] = [];
-    for (const s of creditsAllowed
-      ? availableSystems(work)
-      : reinforcementSystems(work)) {
+    for (const s of destinations ??
+      (creditsAllowed ? availableSystems(work) : reinforcementSystems(work))) {
       const trial = copyPosition(work),
         q = trial.players[own];
       if (!creditsAllowed && !q.reserve) continue;
@@ -736,13 +723,7 @@ function allocation(
     const current = g.systems
       .filter((s) => !threatening || enemyHome(g, s))
       .reduce((n, s) => n + s.ships[own], 0);
-    const target = threatening
-      ? g.players.length === 2
-        ? 2
-        : 3
-      : g.players.length === 2
-        ? 7
-        : 10;
+    const target = objectiveProgress(g).target;
     const targets = rank(
       available.filter((s) => !threatening || enemyHome(g, s)),
       (s) => Number(!s.ships[own]),
@@ -937,7 +918,7 @@ function decideUltron(
   if (pending?.kind === "bid" && isFinalRound(g)) {
     const old = baseline();
     if (old.type === "bid" && p.tribe?.objective === "wealthy") {
-      const target = g.players.length === 2 ? 10 : 6;
+      const target = objectiveProgress(g).target;
       const canRecover =
         g.revealedEvents.includes("event.capital-injection") &&
         p.reserve >= target - p.credits + old.amount;
@@ -991,17 +972,32 @@ function decideUltron(
         "tech.filibuster": 6,
         "tech.patrol": 4,
       };
+      const choices = rank(
+        lionTechOptions(g),
+        (t) => hardTechValue(g, t, preferences[t] ?? 2) + (preferences[t] ?? 0),
+      );
+      if (!revisedTribes(g)) return { type: "animal", tech: choices[0] };
+      const government = "tech.government-incentives",
+        second = choices.find((t) => t !== government)!,
+        rotation =
+          g.config.ultronLionRotation ??
+          OBJECTIVE_IDS.indexOf(p.tribe!.objective) % 3,
+        tech =
+          rotation === 0 && choices.includes(government)
+            ? government
+            : rotation === 1
+              ? second
+              : choices.find((t) => t !== government && t !== second)!;
       return {
         type: "animal",
-        tech: rank(
-          lionTechOptions(g),
-          (t) =>
-            hardTechValue(g, t, preferences[t] ?? 2) + (preferences[t] ?? 0),
-        )[0],
+        tech,
       };
     }
     if (pending.stage === "setup" && pending.animal === "storks")
-      return { type: "animal", ships: allocation(g, 3, false).ships };
+      return {
+        type: "animal",
+        ships: greedyAllocation(g, 3, false, storkSetupSystems(g)).ships,
+      };
     if (pending.stage === "event") {
       const event = g.activeEvent!,
         selector = event.owner === p.id;
@@ -1087,7 +1083,9 @@ function decideUltron(
         Math.max(
           0,
           p.reserve -
-            (isFinalRound(g) && p.tribe?.objective === "cautious" ? 6 : 0),
+            (isFinalRound(g) && p.tribe?.objective === "cautious"
+              ? objectiveProgress(g).target
+              : 0),
         ),
       );
       if (!limit || isFinalRound(g)) return { type: "animal", amount: limit };
@@ -1129,7 +1127,7 @@ function decideUltron(
         !(
           isFinalRound(g) &&
           p.tribe?.objective === "cautious" &&
-          p.reserve === 6 &&
+          p.reserve === objectiveProgress(g).target &&
           q.owners[p.id]
         )
         ? { type: "animal", planet: q.id }
@@ -1190,11 +1188,14 @@ function decideUltron(
     if (
       isFinalRound(g) &&
       p.tribe?.objective === "cautious" &&
-      p.reserve < 6 &&
+      p.reserve < objectiveProgress(g).target &&
       p.credits &&
       hasTech(g, p.id, "flexible-economy")
     ) {
-      const count = Math.min(6 - p.reserve, p.credits),
+      const count = Math.min(
+          objectiveProgress(g).target - p.reserve,
+          p.credits,
+        ),
         trial = clone(g);
       trial.players[p.id].reserve += count;
       trial.players[p.id].credits -= count;
@@ -1221,7 +1222,7 @@ function decideUltron(
         hasTech(g, p.id, "flexible-economy")
       ) {
         recover = Math.min(
-          Math.max(0, 6 - end.players[p.id].reserve),
+          Math.max(0, objectiveProgress(g).target - end.players[p.id].reserve),
           end.players[p.id].credits,
         );
         end.players[p.id].credits -= recover;

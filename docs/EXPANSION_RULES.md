@@ -1,4 +1,4 @@
-# Offline expansion playtest · 3.0.0-expansion.5
+# Offline expansion playtest · 3.0.0-expansion.6
 
 13 December 2026. Baseline: v3.0.0. This branch is an isolated playtest, not a live release or a balance claim.
 
@@ -12,16 +12,16 @@ Before home choices/assignments, shuffle the twelve-card Objective and Power Ani
 | --- | --- |
 | Amicable | At least 11 shared planets containing your own and another player's Settlement. |
 | Bright | Printed Tech values total at least 25 at 2–3 players, or 20 at 4–7. |
-| Cautious | At least 6 rockets in Reserve. |
+| Cautious | At least 5 rockets in Reserve. |
 | Diverse | Settle at least two size-1 planets, two size-2 planets and one size-3 planet. |
 | Economical | At most 6 Ships at 2–3 players, or 8 at 4–7. |
 | Fertile | At least 3 Settlements in each of at least 4 systems. |
 | Invasive | At least 2 Settlements on opponent home planets. |
-| Primitive | Printed Tech values total at most 20 at 2–3 players, or 16 at 4–7. |
-| Sprawling | At least 7 Ships at 2 players, or 10 at 3–7. |
-| Threatening | At least 2 Ships in opponent home systems at 2 players, or 3 at 3–7. |
+| Primitive | Printed Tech values total at most 19 at 2–3 players, or 16 at 4–7. |
+| Sprawling | At least 7 Ships at 2–3 players, or 10 at 4–7. |
+| Threatening | At least 3 Ships in opponent home systems. |
 | Ubiquitous | At least 2 Ships in each of at least 3 systems. |
-| Wealthy | At least 10 Credits at 2 players, or 6 at 3–7. |
+| Wealthy | At least 7 Credits. |
 
 Bright/Primitive use printed values, ignore Research Lab discounts, count Sabotage as zero and exclude Lions' starting Tech. In expansion two-player games, if no usable size-3 planet is on the board when the last hidden system is revealed, exchange that last system for a random unused ordinary system containing a size-3 planet. Keep the system's board position, ID, Ships and action tokens. Mirror homes, Asimov and Adams remain restricted to their specified setup roles.
 
@@ -31,15 +31,15 @@ Bright/Primitive use printed values, ignore Research Lab discounts, count Sabota
 | --- | --- |
 | Ants | Start with one Settlement on your home planet and place two, one at a time, on opponent home planets of your choice. |
 | Chameleons | Spend a Reserve rocket on an unused printed action slot to perform that action instead of the selected action. Four slots, one per action, once each for the whole game. The normal action-board slot still becomes used. |
-| Dolphins | Automatically add the three-size-1-planet, one-warp Dolphin System at a random valid location bordering only your home. Dolphins cannot receive central Adams at seven players; mirrored assignments are random subject to that restriction. |
+| Dolphins | Automatically add the two-size-1-planet, one-warp Dolphin System at a random valid location bordering only your home. Dolphins cannot receive central Adams at seven players; mirrored assignments are random subject to that restriction. |
 | Elephants | After Event selection and before its effects, spend a Reserve rocket on one of two permanent card slots to apply or ignore the Event for yourself, or use normal rules without spending. |
 | Hares | MOVE INTO from up to two hexes away using a face-up intermediate system. Respect asteroid edges, with normal Tech/Event movement exceptions. |
-| Lions | Choose an exclusive printed-value 6–10 starting Tech. Mark it with 1 rocket at value 6–7, 2 at 8–9, or 3 at 10. Replace it randomly if it was in the market. Its immediate effect applies, it cannot be Sabotaged, and it scores a normal Tech point. |
+| Lions | Choose an exclusive printed-value 6–10 starting Tech. Mark it with 1 rocket at value 6, 2 at 7–8, or 3 at 9–10. Replace it randomly if it was in the market. Its immediate effect applies, it cannot be Sabotaged, and it scores a normal Tech point. |
 | Minks | After another player actually gains Explore-token Credits, optionally gain up to 3 Credits from Reserve. No reward when zero Credits were gained. |
 | Newts | Spend a Reserve rocket on one of two permanent card slots to make a different face-up system the active system for an action. Every Newt action is last in simultaneous resolution, even without using a slot and after other players' ATTACKs. |
 | Pangolins | After an opponent completes an ATTACK against you, optionally add one Settlement from Reserve in the active system, if capacity allows. This direct reward does not activate SETTLE hooks; a newly encountered Explore token still applies. |
-| Rats | 50 rockets instead of 40; start with 4 Ships instead of 3. |
-| Storks | Allocate 3 starting Ships, and Economy Reinforcements, to any face-up systems. Investments and Insurance keep their ordinary placement rules. |
+| Rats | 45 rockets instead of 40; start with 4 Ships instead of 3. |
+| Storks | Start with 3 Ships at home and allocate 3 extra Ships among opponent home systems. Allocate Economy Reinforcements to any face-up systems. Investments and Insurance keep their ordinary placement rules. |
 | Tortoises | Replace five of the 40 rockets with sparkly blue rockets, all initially in Reserve. Freely choose ordinary/sparkly rockets when placing or spending them. Sparkly Ships cannot attack. Sparkly Ships/Settlements are protected only from ATTACK. |
 
 Elephants cannot alter Ragnarök, Cyber Attack, Galactic Summit, Prophecy or Technological Singularity. Opting in grants the same benefit/choice as the selecting player (including Alliance, Spacetime Rip, El Mayarah, Flexibility, Scrambler and Vorsprung); resolve multiple beneficiaries in player order. Opting out protects only the Elephant player's pieces/resources while board-wide changes still occur. Migration leaves opted-out Elephant Settlements fixed. Their chosen ongoing participation lasts until that Event is discarded.
@@ -52,11 +52,11 @@ Lions receive immediate acquisition effects during setup, before PLAN. A startin
 
 ## Assets, computers and compatibility
 
-New games use the designer-approved, corrected Dolphin artwork: exactly three size-one planets, one sun and one warp, without a home planet, black hole or asteroid belt. The WebP is optimised for browser use; the three socket anchors are measured from the printed grey circles. The action chip diameter matches the sun. Ordinary planet selection, capacity, settling, full-planet production, warp movement and Tech targeting apply. Objective/Animal rules use text panels; final card artwork has not been supplied.
+New games use the designer-approved, corrected Dolphin artwork: exactly two size-one planets, one sun and one warp, without a home planet, black hole or asteroid belt. The WebP is optimised for browser use; the two socket anchors are measured from the printed grey circles. The action chip diameter matches the sun. Ordinary planet selection, capacity, settling, full-planet production, warp movement and Tech targeting apply. Objective/Animal rules use text panels; final card artwork has not been supplied.
 
 HAL/Skynet retain their frozen Base policies. An expansion adapter passes only the existing masked public observation into decisions, handles setup, power reactions, optional substitutions and sparkly allocation, and respects normal legality. This makes the expansion playable against computers; it is not evidence that their expansion strategy is optimal or that the powers are balanced.
 
-Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-8`. Expansion saves use engine `2.0.0-expansion.1`, schema `12`, content `tribes-objectives-powers-1`. Application revision is `3.0.0-expansion.5`. New expansion configurations record `dolphinArtwork: "current"` and `dolphinPlacement: "random"`; older configurations retain their recorded artwork and manual placement choices, and exactly replay their prior commands. Start a new game to use the approved artwork. Storage remains under `space-force.expansion.v3:`; exported records and portable ZIPs are labelled expansion. No Base save or online seat is imported automatically.
+Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-8`. Expansion saves use engine `2.0.0-expansion.2`, schema `12`, content `tribes-objectives-powers-2`. Application revision is `3.0.0-expansion.6`. New expansion configurations record `dolphinArtwork: "two-planets"` and `dolphinPlacement: "random"`; older configurations retain their recorded artwork and manual placement choices, and exactly replay their prior commands. Start a new game to use the approved artwork. Storage remains under `space-force.expansion.v3:`; exported records and portable ZIPs are labelled expansion. No Base save or online seat is imported automatically.
 
 ## Playtest priorities
 
@@ -73,7 +73,7 @@ Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-
 - Fifteen synthetic development games finished across every player count and both action modes, with both home layouts and one all-Skynet case. The summary is in `catalog/expansion/playtest-3.0.0-expansion.1.json`; rerun `node scripts/expansion-smoke.mjs` after test compilation to generate complete local records. These are completion checks, not a controlled balance comparison. Separate final-code full-game tests cover two-player normal, seven-player simultaneous, and five-player simultaneous play.
 - Production build and portable ZIP checks enforce the offline connection policy, embedded script/CSS and self-hosted art. Actual phone/browser visual playtesting and balance review remain designer playtest tasks.
 
-Dolphin art update checks cover socket alignment against measured source pixels, the printed sun’s chip centre/diameter, twelve visible stacked tokens, three ordinary settlements/full production, warp entry, Planet Killer targeting and exact legacy save/replay.
+Dolphin art update checks cover socket alignment against measured source pixels, the printed sun’s chip centre/diameter, twelve visible stacked tokens, two ordinary settlements/full production, warp entry, Planet Killer targeting and exact legacy save/replay.
 
 
 ## Setup and computer update · expansion.3
@@ -97,3 +97,14 @@ The historical Ultron-1 24-pair comparison and all 48 complete game records are 
 The Status Box and page header show the Tribe of the player whose name appears there. The labels remain visible on narrow screens. Base-game badges retain their original presentation.
 
 Tortoise colour choices show only locations whose blue-rocket count can change. Fixed assignments remain included in the five-rocket total and final commitment. Editing a location balances against Reserve where the committed transfers allow it; editing Reserve balances movable locations. If Reserve is fixed, the other adjustable locations balance each other. Every draft follows the chronological transfer graph, including ATTACK protection; counts and game rules remain unchanged. Inputs update in place without losing focus.
+
+
+## Revised Tribe cards · expansion.6
+
+New games use the designer’s revised Cautious, Primitive, Sprawling, Threatening and Wealthy thresholds and revised Dolphin, Lion, Rat and Stork powers listed above. The two-planet Dolphin art retains normal capacity sockets, a chip-sized sun and its warp. Selecting central Adams as Dolphins explains that an edge home is required; mirrored assignment remains automatically restricted.
+
+Ultron Lions’ public starting-Tech rotation caps Government Incentives and its next-ranked alternative (currently Frontier Pioneer) at one third each. Remaining starts use the next legal alternative. The local counter advances only when a new game actually has Ultron Lions, uses the expansion’s isolated storage and saves the choice with that game. Neither preferred group exceeds floor(starts / 3), including partial cycles. With blocked storage the same cap holds within the browser session. The controlled study records its own predeclared, capped rotations per player count. No hidden map/deck/RNG information is used.
+
+Older expansion records keep engine `2.0.0-expansion.1`, content `tribes-objectives-powers-1`, their original Objective thresholds, 50 Rat rockets, Lion marker costs, Stork setup and Dolphin geometry. They are not silently rebalanced. Base identities and policies remain frozen. Start a new game to test the revised cards.
+
+Balance evidence is recorded separately from the previous Ultron-2 corpus, with the same 1,440 deals, seats, seeds and action modes. The comparison measures the combined effect of the requested card changes and Lions selection cap; it cannot attribute a change exclusively to one of them.

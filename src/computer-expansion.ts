@@ -15,6 +15,7 @@ import {
   legalHomeSystems,
   lionTechOptions,
   reinforcementSystems,
+  storkSetupSystems,
 } from "./expansion-engine.js";
 import {
   attackCost,
@@ -94,13 +95,11 @@ export function expansionComputerCommand(g: Game): Command {
       if (animal === "dolphins")
         return { type: "animal", ...dolphinOptions(g)[0] };
       if (animal === "storks") {
-        const destination = g.systems
-          .filter((s) => s.revealed)
-          .sort(
-            (a, b) =>
-              b.planets.filter((q) => !q.home).length -
-              a.planets.filter((q) => !q.home).length,
-          )[0];
+        const destination = storkSetupSystems(g).sort(
+          (a, b) =>
+            b.planets.filter((q) => !q.home).length -
+            a.planets.filter((q) => !q.home).length,
+        )[0];
         return { type: "animal", ships: { [destination.id]: 3 } };
       }
       if (animal === "lions") {

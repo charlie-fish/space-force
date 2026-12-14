@@ -6,6 +6,8 @@ import type {
   EXPANSION_ENGINE_VERSION,
   EXPANSION_SCHEMA,
   EXPANSION_CONTENT,
+  LEGACY_EXPANSION_ENGINE,
+  LEGACY_EXPANSION_CONTENT,
 } from "./version.js";
 
 export type ObjectiveId =
@@ -295,8 +297,14 @@ export interface Score {
 }
 export interface Game {
   schema: typeof GAME_SCHEMA | typeof EXPANSION_SCHEMA;
-  engine: typeof ENGINE_VERSION | typeof EXPANSION_ENGINE_VERSION;
-  content: typeof GAME_CONTENT | typeof EXPANSION_CONTENT;
+  engine:
+    | typeof ENGINE_VERSION
+    | typeof EXPANSION_ENGINE_VERSION
+    | typeof LEGACY_EXPANSION_ENGINE;
+  content:
+    | typeof GAME_CONTENT
+    | typeof EXPANSION_CONTENT
+    | typeof LEGACY_EXPANSION_CONTENT;
   config: GameConfig;
   seed: number;
   rng: number;
@@ -411,7 +419,7 @@ export interface GameConfig {
   /** Missing retains the frozen base-game setup and random sequence. */
   edition?: "base" | "expansion";
   /** New artwork geometry; absence in saved records preserves the original Dolphin map. */
-  dolphinArtwork?: "current";
+  dolphinArtwork?: "current" | "two-planets";
   /** New games place Dolphins automatically; absent in historical replays. */
   dolphinPlacement?: "random";
   /** Optional seat controllers; absent on existing, entirely human games. */
@@ -419,6 +427,8 @@ export interface GameConfig {
   /** Absent keeps the original strategy-3 controller for existing computer games. */
   harderComputerPlayers?: number[];
   ultronComputerPlayers?: number[];
+  /** Public, saved starting-Tech rotation; independent of hidden game information. */
+  ultronLionRotation?: 0 | 1 | 2;
   actionMode?: "normal" | "simultaneous";
   /** Absent preserves the original random homes and player choice. */
   homeSystems?: "normal" | "symmetrical";

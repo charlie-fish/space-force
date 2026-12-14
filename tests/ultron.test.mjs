@@ -211,7 +211,7 @@ test("new Dolphins are automatically placed at seeded random valid locations, wi
         const p = g.players.find((p) => p.tribe.animal === "dolphins"),
           s = g.systems.find((s) => s.id === `dolphin-${p.id}`);
         assert.ok(s);
-        assert.equal(s.planets.length, 3);
+        assert.equal(s.planets.length, 2);
         assert.ok(s.planets.every((q) => q.capacity === 1 && !q.home));
         const before = {
           ...g,
@@ -267,13 +267,13 @@ test("Ultron cannot be assigned to humans, duplicate seats or a Skynet seat", ()
     /Ultron seats/,
   );
   const g = setup();
-  assert.equal(computerStrategy(g, 0), "ultron-2");
+  assert.equal(computerStrategy(g, 0), "ultron-2-cards-2");
   assert.equal(computerStrategy(g, 1), 6);
   g.config.harderComputerPlayers = [];
   assert.equal(computerStrategy(g, 1), 3);
   g.players[0].forfeited = true;
   g.config.ultronComputerPlayers = [1];
-  assert.equal(computerStrategy(g, 0), "ultron-2");
+  assert.equal(computerStrategy(g, 0), "ultron-2-cards-2");
 });
 test("HAL and Skynet retain their exact expansion decisions and frozen source files", () => {
   for (const mode of ["normal", "simultaneous"]) {
@@ -361,8 +361,8 @@ test("Ultron preserves a Wealthy scoring bonus instead of spending it on one Tec
   g.turn = 0;
   g.pending = null;
   g.context = null;
-  p.reserve += p.credits - 6;
-  p.credits = 6;
+  p.reserve += p.credits - 7;
+  p.credits = 7;
   p.techs = [];
   g.market = ["tech.research-lab"];
   const c = computerMove(g, 0).command;
@@ -610,7 +610,7 @@ test("Ultron can return Credits through Flexible Economy to complete Cautious be
   p.techs = ["tech.flexible-economy"];
   g.market = ["tech.flexible-economy"];
   const c = computerMove(g, 0).command;
-  assert.deepEqual(c, { type: "returnCredits", count: 3 });
+  assert.deepEqual(c, { type: "returnCredits", count: 2 });
 });
 
 test("Ultron keeps enough Credits for Wealthy when making its last sealed bid", () => {
@@ -661,9 +661,9 @@ test("Ultron scores unmet Objectives as zero at the actual endgame boundary", ()
   const g = setup();
   g.phase = "endgame";
   objective(g, "cautious");
-  g.players[0].reserve = 5;
+  g.players[0].reserve = 4;
   assert.equal(ultronObjectiveValue(g, 0), 0);
-  g.players[0].reserve = 6;
+  g.players[0].reserve = 5;
   assert.equal(ultronObjectiveValue(g, 0), 12);
 });
 
@@ -847,6 +847,7 @@ test("two-player Ultron Lions can choose an ongoing starting engine instead of o
     const m = computerMove(g);
     g = applyCommand(g, m.owner, m.command);
   }
+  g.config.ultronLionRotation = 0;
   const c = computerMove(g, 0).command;
   assert.deepEqual(c, { type: "animal", tech: "tech.government-incentives" });
   const next = applyCommand(g, 0, c);

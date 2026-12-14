@@ -63,10 +63,13 @@ import {
   EXPANSION_ENGINE_VERSION,
   EXPANSION_SCHEMA,
   EXPANSION_CONTENT,
+  LEGACY_EXPANSION_ENGINE,
+  LEGACY_EXPANSION_CONTENT,
 } from "./version.js";
 import {
   expanded,
   hasAnimal,
+  revisedTribes,
   rocketSupply,
   objectiveProgress,
   ordinaryShips,
@@ -196,6 +199,7 @@ function initializeGame(
   historicalEventCount?: 8 | 10,
   preserveDolphinArtwork = false,
   preserveDolphinPlacement = false,
+  legacyExpansion = false,
 ): Game {
   const eventCount = historicalEventCount ?? (count <= 3 ? 10 : 8);
   requireRule(
@@ -217,6 +221,8 @@ function initializeGame(
         ["base", "expansion"].includes(config.edition)) &&
       (config.actionMode === undefined ||
         ["normal", "simultaneous"].includes(config.actionMode)) &&
+      (config.ultronLionRotation === undefined ||
+        [0, 1, 2].includes(config.ultronLionRotation)) &&
       (config.homeSystems === undefined ||
         ["normal", "symmetrical"].includes(config.homeSystems)) &&
       (config.events === undefined ||
@@ -227,14 +233,21 @@ function initializeGame(
     schema: config.edition === "expansion" ? EXPANSION_SCHEMA : GAME_SCHEMA,
     engine:
       config.edition === "expansion"
-        ? EXPANSION_ENGINE_VERSION
+        ? legacyExpansion
+          ? LEGACY_EXPANSION_ENGINE
+          : EXPANSION_ENGINE_VERSION
         : ENGINE_VERSION,
-    content: config.edition === "expansion" ? EXPANSION_CONTENT : GAME_CONTENT,
+    content:
+      config.edition === "expansion"
+        ? legacyExpansion
+          ? LEGACY_EXPANSION_CONTENT
+          : EXPANSION_CONTENT
+        : GAME_CONTENT,
     config: {
       ...clone(config),
       events: config.events ?? "simpler",
       ...(config.edition === "expansion" && !preserveDolphinArtwork
-        ? { dolphinArtwork: "current" as const }
+        ? { dolphinArtwork: "two-planets" as const }
         : {}),
       ...(config.edition === "expansion" && !preserveDolphinPlacement
         ? { dolphinPlacement: "random" as const }
@@ -473,11 +486,12 @@ function initializeGame(
 export function placeStartingPieces(g: Game, p: Player, s: System) {
   p.home = s.id;
   const settlements = hasAnimal(g, p.id, "ants") ? 1 : 3;
-  const ships = hasAnimal(g, p.id, "storks")
-    ? 0
-    : hasAnimal(g, p.id, "rats")
-      ? 4
-      : 3;
+  const ships =
+    hasAnimal(g, p.id, "storks") && !revisedTribes(g)
+      ? 0
+      : hasAnimal(g, p.id, "rats")
+        ? 4
+        : 3;
   s.planets.find((planet) => planet.home)!.owners[p.id] = settlements;
   s.ships[p.id] = ships;
   p.reserve -= settlements + ships;
@@ -3126,6 +3140,15 @@ export function applyCommand(
     const s = system(g, command.system);
     const home = s.planets.find((p) => p.home);
     requireRule(
+      !(
+        hasAnimal(g, actor, "dolphins") &&
+        g.players.length === 7 &&
+        s.q === 0 &&
+        s.r === 0
+      ),
+      "Dolphins must choose a home system on the edge of the board. The central Adams system has no space for the Dolphin System to border only your home.",
+    );
+    requireRule(
       s.revealed &&
         home &&
         !g.players.some((p) => p.home === s.id) &&
@@ -3753,9 +3776,12 @@ export function replayGame(
     record.config,
     record.initialEventCards,
     record.config.edition === "expansion" &&
-      record.config.dolphinArtwork !== "current",
+      record.config.dolphinArtwork !== "two-planets",
     record.config.edition === "expansion" &&
       record.config.dolphinPlacement !== "random",
+    record.config.edition === "expansion" &&
+      (record as Partial<Game>).content !== EXPANSION_CONTENT &&
+      record.config.dolphinArtwork !== "two-planets",
   );
   game.legacyRulesUntil = integer(
     record.legacyRulesUntil,
@@ -3800,8 +3826,10 @@ export function assertInvariants(g: Game) {
   requireRule(
     expanded(g)
       ? g.schema === EXPANSION_SCHEMA &&
-          g.engine === EXPANSION_ENGINE_VERSION &&
-          g.content === EXPANSION_CONTENT
+          ((g.engine === EXPANSION_ENGINE_VERSION &&
+            g.content === EXPANSION_CONTENT) ||
+            (g.engine === LEGACY_EXPANSION_ENGINE &&
+              g.content === LEGACY_EXPANSION_CONTENT))
       : g.schema === GAME_SCHEMA &&
           g.engine === ENGINE_VERSION &&
           g.content === GAME_CONTENT,
@@ -4158,8 +4186,8 @@ export function assertInvariants(g: Game) {
         p.techs.length +
         (p.tribe?.tokens ?? 0) +
         Math.max(0, (p.tribe?.lionMarkers ?? 1) - 1) ===
-        rocketSupply(p),
-      `Rocket supply does not total ${rocketSupply(p)} for ${p.name}.`,
+        rocketSupply(p, g),
+      `Rocket supply does not total ${rocketSupply(p, g)} for ${p.name}.`,
     );
     requireRule(
       new Set(p.used).size === p.used.length && p.used.length <= 4,

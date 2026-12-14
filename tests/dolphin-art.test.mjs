@@ -24,7 +24,7 @@ import {
 import { restoreGame } from "../work/compiled/persistence.js";
 import { harness } from "./ui-harness.mjs";
 import old from "./fixtures/expansion1-dolphin-checkpoint.json" with { type: "json" };
-const art = ART.systems["system.dolphin-v2"];
+const art = ART.systems["system.dolphin-v3"];
 function setup() {
   let g = createGame(3, 0, [], {
     edition: "expansion",
@@ -58,7 +58,7 @@ function actions() {
   return g;
 }
 
-test("approved Dolphin art has exactly three size-one planets, a sun and one warp, with no home, belt or black hole", () => {
+test("approved Dolphin art has exactly two size-one planets, a sun and one warp, with no home, belt or black hole", () => {
   const file = new URL(`../public${art.image.slice(1)}`, import.meta.url);
   assert.equal(
     statSync(file).size,
@@ -66,7 +66,7 @@ test("approved Dolphin art has exactly three size-one planets, a sun and one war
       JSON.parse(readFileSync("src/art-data.json")).systems[art.id].bytes,
   );
   assert.equal(readFileSync(file).subarray(0, 4).toString(), "RIFF");
-  assert.equal(art.planets.length, 3);
+  assert.equal(art.planets.length, 2);
   assert.equal(art.homePlanetIndex, null);
   assert.ok(
     art.planets.every(
@@ -76,15 +76,14 @@ test("approved Dolphin art has exactly three size-one planets, a sun and one war
   assert.equal(art.fixedWarps.length, 1);
   assert.deepEqual(art.blockedEdges, []);
   assert.deepEqual(art.fixedBlackHoles, []);
-  // Independently measured grey socket centres on the approved 1167x1347 image.
+  // Independently measured grey socket centres on the approved 1167x1348 image.
   const measured = [
-    [318.624, 422.287],
-    [858.964, 474.973],
-    [239.267, 779.996],
+    [318.5, 422.5],
+    [860, 475.5],
   ];
   art.planets.forEach((p, i) => {
     assert.ok(Math.abs(p.settlementSlots[0].x * 1167 - measured[i][0]) < 0.01);
-    assert.ok(Math.abs(p.settlementSlots[0].y * 1347 - measured[i][1]) < 0.01);
+    assert.ok(Math.abs(p.settlementSlots[0].y * 1348 - measured[i][1]) < 0.01);
   });
 });
 test("fresh games use the approved tile while both Dolphin assets stay out of the ordinary home and hidden pools", () => {
@@ -103,12 +102,12 @@ test("fresh games use the approved tile while both Dolphin assets stay out of th
       !expansion.systems.some((s) => s.template.startsWith("system.dolphin")),
     );
     assert.equal(base.config.dolphinArtwork, undefined);
-    assert.equal(expansion.config.dolphinArtwork, "current");
+    assert.equal(expansion.config.dolphinArtwork, "two-planets");
   }
   const g = setup(),
     s = dolphin(g);
   assert.equal(s.template, art.id);
-  assert.equal(s.planets.length, 3);
+  assert.equal(s.planets.length, 2);
   assert.ok(s.planets.every((p) => !p.home && p.capacity === 1));
   assert.equal(warp(s), true);
   assert.deepEqual(edges(s), []);
@@ -157,11 +156,11 @@ test("planning and the 12-token stack use the printed sun centre and diameter wi
     h.close();
   }
 });
-test("Dolphin settlements snap to the three grey sockets and use normal capacity and production rules", () => {
+test("Dolphin settlements snap to the two grey sockets and use normal capacity and production rules", () => {
   let g = actions(),
     s = dolphin(g);
-  s.ships[0] = 3;
-  g.players[0].reserve -= 3;
+  s.ships[0] = 2;
+  g.players[0].reserve -= 2;
   const h = harness();
   try {
     h.app.setGame(g);
@@ -177,7 +176,7 @@ test("Dolphin settlements snap to the three grey sockets and use normal capacity
         (p) => p.owners[0] === 1 && settlementSpace(g, p, 0) === 0,
       ),
     );
-    assert.equal(production(g, s, 0), 6);
+    assert.equal(production(g, s, 0), 4);
     assert.equal(s.ships[0], 0);
     for (const [i, p] of s.planets.entries()) {
       const rocket = h.root.querySelector(

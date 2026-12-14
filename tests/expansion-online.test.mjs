@@ -41,7 +41,7 @@ for (const format of ["live", "async"])
         let room = await db.store.get(id),
           g = room.game;
         assert.equal(g.config.edition, "expansion");
-        assert.equal(g.engine, "2.0.0-expansion.1");
+        assert.equal(g.engine, "2.0.0-expansion.2");
         for (const seat of seats) {
           const snapshot = await api.get(id, seat);
           assert.ok(snapshot.game.players.every((p) => p.tribe));
