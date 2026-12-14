@@ -555,7 +555,7 @@ test("expansion saves retain their separate rules identity and deterministic rep
   let g = createGame(3, 121, [], config);
   g = step(g, { type: "acknowledge" });
   assert.deepEqual(restoreGame(structuredClone(g)), g);
-  assert.equal(g.engine, "2.0.0-expansion.4");
+  assert.equal(g.engine, "2.0.0-expansion.5");
 });
 test("local setup exposes Base/Expansion, announces Tribes, and keeps their toggle below Players & supply", () => {
   const h = harness();

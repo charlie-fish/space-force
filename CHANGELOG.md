@@ -1,5 +1,11 @@
 # Change log
 
+## 3.0.0-expansion.9 — restore four-system Fertile
+
+- Restore Fertile to at least three Settlements in each of four different systems for new games; retain every other expansion.8 card and Animal Power.
+- Preserve expansion.8 text, scoring, saves and replay under its historical rule identity. Ultron follows the versioned Fertile target through its existing heuristic.
+- Rank all 144 Tribes using the unchanged expansion.8 results, relative to equal-chance win share with equal weight for all six player counts. Do not treat these historical rankings as results for the revised Fertile rule.
+
 ## 3.0.0-expansion.8 — Fertile, Threatening and Dolphins
 
 - Require three Settlements in each of three systems for Fertile and three Ships in opponent homes for Threatening.

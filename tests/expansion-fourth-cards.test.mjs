@@ -22,7 +22,9 @@ import { ultronObjectiveValue } from "../work/compiled/computer-ultron.js";
 const old = JSON.parse(
   readFileSync("tests/fixtures/expansion3-dolphin-checkpoint.json"),
 );
-function setup() {
+function setup(historical = false) {
+  if (historical)
+    return JSON.parse(readFileSync("tests/fixtures/expansion4-dolphin-checkpoint.json"));
   let g = createGame(old.players.length, old.seed, [], old.config);
   while (g.phase === "homes") {
     const m = computerMove(g);
@@ -36,8 +38,8 @@ function setObjective(g, id) {
   if (other) other.tribe.objective = p.tribe.objective;
   p.tribe.objective = id;
 }
-test("Fertile requires three settlements in each of three distinct systems, rather than nine anywhere", () => {
-  const g = setup();
+test("expansion.8 Fertile retains three settlements in each of three distinct systems, rather than nine anywhere", () => {
+  const g = setup(true);
   setObjective(g, "fertile");
   for (const s of g.systems) {
     s.planets = [
@@ -68,8 +70,8 @@ test("Fertile requires three settlements in each of three distinct systems, rath
   g.phase = "finished";
   assert.equal(scoreGame(g)[0].objective, 3);
 });
-test("Ultron Fertile progress uses the current three-system target while retaining the old four-system target", () => {
-  const g = setup();
+test("Ultron retains expansion.8's three-system Fertile progress and expansion.7's four-system target", () => {
+  const g = setup(true);
   setObjective(g, "fertile");
   g.round = g.roundLimit;
   g.phase = "actions";

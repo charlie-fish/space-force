@@ -1,4 +1,4 @@
-# Offline expansion playtest · 3.0.0-expansion.8
+# Offline expansion playtest · 3.0.0-expansion.9
 
 13 December 2026. Baseline: v3.0.0. This branch is an isolated playtest, not a live release or a balance claim.
 
@@ -15,7 +15,7 @@ Before home choices/assignments, shuffle the twelve-card Objective and Power Ani
 | Cautious | At least 5 rockets in Reserve. |
 | Diverse | Settle at least two size-1 planets, two size-2 planets and one size-3 planet. |
 | Economical | At most 6 Ships at 2–3 players, or 8 at 4–7. |
-| Fertile | At least 3 Settlements in each of at least 3 systems. |
+| Fertile | At least 3 Settlements in each of 4 different systems. |
 | Invasive | At least 2 Settlements on opponent home planets. |
 | Primitive | Printed Tech values total at most 19 at 2–3 players, or 16 at 4–7. |
 | Sprawling | At least 7 Ships at 2–3 players, or 10 at 4–7. |
@@ -56,7 +56,7 @@ New games use the designer-approved, corrected Dolphin artwork: exactly three si
 
 HAL/Skynet retain their frozen Base policies. An expansion adapter passes only the existing masked public observation into decisions, handles setup, power reactions, optional substitutions and sparkly allocation, and respects normal legality. This makes the expansion playable against computers; it is not evidence that their expansion strategy is optimal or that the powers are balanced.
 
-Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-8`. Expansion saves use engine `2.0.0-expansion.4`, schema `12`, content `tribes-objectives-powers-4`. Application revision is `3.0.0-expansion.8`. New expansion configurations record `dolphinArtwork: "three-planets"` and `dolphinPlacement: "random"`; older configurations retain their recorded artwork and manual placement choices, and exactly replay their prior commands. Start a new game to use the approved artwork. Storage remains under `space-force.expansion.v3:`; exported records and portable ZIPs are labelled expansion. No Base save or online seat is imported automatically.
+Base saves keep engine `1.4.0`, schema `11`, content `event-decks-board-targets-8`. Expansion saves use engine `2.0.0-expansion.5`, schema `12`, content `tribes-objectives-powers-5`. Application revision is `3.0.0-expansion.9`. New expansion configurations record `dolphinArtwork: "three-planets"` and `dolphinPlacement: "random"`; older configurations retain their recorded artwork and manual placement choices, and exactly replay their prior commands. Start a new game to use the approved artwork. Storage remains under `space-force.expansion.v3:`; exported records and portable ZIPs are labelled expansion. No Base save or online seat is imported automatically.
 
 ## Playtest priorities
 
@@ -128,3 +128,9 @@ Lions still spend three rockets on any starting Tech. Bright remains 24 at 2–3
 Earlier saved games keep their recorded rules and Dolphin geometry, including expansion.7's two-planet system, four-system Fertile and four-Ship Threatening. A genuine expansion.7 checkpoint verifies exact restore, continuation and replay. New games use engine `2.0.0-expansion.4`, content `tribes-objectives-powers-4`; the base-game identity remains frozen.
 
 The predeclared 1,440-game schedule is rerun against expansion.7 using identical Tribe deals, seats, seeds, turn modes and Lions rotations. This tests the three changes together; it cannot isolate each card's causal effect. No expansion integration or live deployment is authorised.
+
+## Fertile restored to four systems · expansion.9
+
+New games require at least three Settlements in each of four different systems for Fertile. Ultron already reads the versioned rule target, so its existing heuristic follows the restored target without any additional strategy change. All other cards, including three-Ship Threatening and the three-planet Dolphin System, retain expansion.8 rules.
+
+Existing expansion.8 saves retain three-system Fertile, their original text, scoring, continuation and exact command replay. Engine `2.0.0-expansion.5` and content `tribes-objectives-powers-5` identify new games. The expansion.8 study and its rankings remain historical evidence under its three-system Fertile rules; no results have been rescored or rerun.

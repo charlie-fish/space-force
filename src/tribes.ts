@@ -2,6 +2,7 @@ import { CARD_MAP } from "./content.js";
 import type { AnimalId, Game, ObjectiveId, Player } from "./types.js";
 import {
   EXPANSION_CONTENT,
+  FOURTH_EXPANSION_CONTENT,
   PREVIOUS_EXPANSION_CONTENT,
   THIRD_EXPANSION_CONTENT,
 } from "./version.js";
@@ -29,7 +30,7 @@ export const OBJECTIVES: Record<ObjectiveId, { name: string; text: string }> = {
   },
   fertile: {
     name: "Fertile",
-    text: "At least 3 Settlements in each of 3 different systems.",
+    text: "At least 3 Settlements in each of 4 different systems.",
   },
   invasive: {
     name: "Invasive",
@@ -129,12 +130,16 @@ export const revisedTribes = (g: Game) =>
   expanded(g) &&
   (g.content === PREVIOUS_EXPANSION_CONTENT ||
     g.content === THIRD_EXPANSION_CONTENT ||
+    g.content === FOURTH_EXPANSION_CONTENT ||
     g.content === EXPANSION_CONTENT);
 export const thirdTribes = (g: Game) =>
   expanded(g) &&
-  (g.content === THIRD_EXPANSION_CONTENT || g.content === EXPANSION_CONTENT);
+  (g.content === THIRD_EXPANSION_CONTENT ||
+    g.content === FOURTH_EXPANSION_CONTENT ||
+    g.content === EXPANSION_CONTENT);
 export const fourthTribes = (g: Game) =>
-  expanded(g) && g.content === EXPANSION_CONTENT;
+  expanded(g) &&
+  (g.content === FOURTH_EXPANSION_CONTENT || g.content === EXPANSION_CONTENT);
 const thirdObjectiveText: Partial<Record<ObjectiveId, string>> = {
   fertile: "At least 3 Settlements in each of 4 different systems.",
   threatening: "At least 4 Ships in opponent home systems.",
@@ -171,6 +176,9 @@ const oldAnimalText: Partial<Record<AnimalId, string>> = {
     "Place starting Ships and Economy Reinforcements in any face-up systems, even without your Settlement.",
 };
 export const objectiveText = (g: Game, id: ObjectiveId) =>
+  (expanded(g) && g.content === FOURTH_EXPANSION_CONTENT && id === "fertile"
+    ? "At least 3 Settlements in each of 3 different systems."
+    : false) ||
   (!revisedTribes(g) && oldObjectiveText[id]) ||
   (!thirdTribes(g) && previousObjectiveText[id]) ||
   (!fourthTribes(g) && thirdObjectiveText[id]) ||
@@ -255,7 +263,7 @@ export function objectiveProgress(g: Game, id = g.turn) {
       current = g.systems.filter(
         (s) => s.planets.reduce((n, q) => n + q.owners[id], 0) >= 3,
       ).length;
-      target = fourthTribes(g) ? 3 : 4;
+      target = g.content === FOURTH_EXPANSION_CONTENT ? 3 : 4;
       met = current >= target;
       break;
     case "invasive":

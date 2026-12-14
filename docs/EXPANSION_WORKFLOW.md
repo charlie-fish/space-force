@@ -16,7 +16,7 @@ The designer has supplied the expansion rules. Revision `3.0.0-expansion.1` impl
 
 ## Prepared workspace
 
-The offline branch starts at v3.0.0 commit `aef6da914564705a8c617152296016ab3a330b04` and now uses application identity `3.0.0-expansion.8`. Its main entry mounts local setup directly, without constructing an online client or community controls. Browser-storage keys are prefixed with `space-force.expansion.v3:`. Exports use `space-force-expansion-` filenames and include edition/baseline fields. A Content Security Policy blocks connections and native form submission, including when served from local HTTP.
+The offline branch starts at v3.0.0 commit `aef6da914564705a8c617152296016ab3a330b04` and now uses application identity `3.0.0-expansion.9`. Its main entry mounts local setup directly, without constructing an online client or community controls. Browser-storage keys are prefixed with `space-force.expansion.v3:`. Exports use `space-force-expansion-` filenames and include edition/baseline fields. A Content Security Policy blocks connections and native form submission, including when served from local HTTP.
 
 Run `npm ci`, then `npm run package:expansion` with Node.js 24 and Python 3. ZIP/checksum files appear in `work/expansion/`. The ZIP contains the complete offline client/art, START-HERE instructions and EXPANSION-BUILD.json with the baseline, source revision and dirty-build flag. The branch's `Offline expansion playtest` Actions workflow tests and packages each push, retaining downloadable artifacts for 90 days; it contains no deployment step. Preserve any build/results needed longer in the local playtest archive.
 
