@@ -40,6 +40,7 @@ if (!isMainThread) {
   });
 } else {
   const args = process.argv.slice(2);
+  const keepGoing = args.includes("--keep-going");
   const option = (name, fallback) => {
     const index = args.indexOf(name);
     return index < 0 ? fallback : args[index + 1];
@@ -97,7 +98,7 @@ if (!isMainThread) {
         new Promise((done, reject) => {
           const worker = new Worker(new URL(import.meta.url));
           const next = () => {
-            const c = failed ? null : queue.shift();
+            const c = failed && !keepGoing ? null : queue.shift();
             if (!c) {
               worker.terminate().then(done, reject);
               return;

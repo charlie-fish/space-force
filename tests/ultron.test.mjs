@@ -852,3 +852,25 @@ test("two-player Ultron Lions can choose an ongoing starting engine instead of o
   const next = applyCommand(g, 0, c);
   assert.equal(next.players[0].tribe.lionTech, "tech.government-incentives");
 });
+
+test("Ultron skips a Chameleon choice when its Reserve runs out after the wave was revealed", () => {
+  const r=JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/ultron-chameleon-empty.json.gz',import.meta.url))));
+  assert.throws(()=>applyCommand(r.game,r.move.owner,r.move.command),/unused Chameleon/);
+  const corrected=ultronInputGuard(computerObservation(r.game,r.move.owner),r.move.command);
+  assert.deepEqual(corrected,{type:'simPower',skip:true});
+  assertInvariants(applyCommand(r.game,r.move.owner,corrected));
+  const g = animalSetup("chameleons");
+  g.players[0].reserve = 0;
+  assert.deepEqual(
+    ultronInputGuard(g, { type: "simPower", action: "produce" }),
+    { type: "simPower", skip: true },
+  );
+  g.players[0].reserve = 1;
+  g.players[0].tribe.actions = ["produce"];
+  assert.deepEqual(
+    ultronInputGuard(g, { type: "simPower", action: "produce" }),
+    { type: "simPower", skip: true },
+  );
+  const c = { type: "simPower", action: "settle" };
+  assert.equal(ultronInputGuard(g, c), c);
+});

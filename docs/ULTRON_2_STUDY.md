@@ -2,7 +2,7 @@
 
 Ultron-2 extends the expansion computer's final-round planning. It compares public Objective thresholds alongside remaining action slots, Investment allocation and Tech purchases. Its search retains public tactical response estimates, can plan a complete set of two-Ship garrisons, and can decline an endgame conversion when it would lose more Objective points than it gains. HAL, Skynet, game rules and the live v3.0.0 checkout are unchanged.
 
-Development used Ultron-1 self-play and matched comparisons with the previous policy. This exposed last-Reserve Chameleon production and simultaneous Flexibility input-order errors. The revised policy fixes those inputs. Both policies receive identical public-information input guards in the strength comparison, so a previous-version invalid command is not counted as a strategic win.
+Development used Ultron-1 self-play and matched comparisons with the previous policy. This exposed last-Reserve Chameleon production and simultaneous Flexibility input-order errors. A larger preliminary run also exposed Patrol targets that became illegal after an attack was reduced to the ordinary Ships available. The revised policy fixes those inputs. It also extends Animal decisions to two-player games, budgets Minks’ Credits toward visible Tech purchases, and avoids Elephant opt-ins without a current benefit. Both policies receive identical public-information input guards in the strength comparison, so a previous-version invalid command is not counted as a strategic win.
 
 ## Frozen balance campaign
 
@@ -39,6 +39,8 @@ npm exec -- tsc -p tsconfig.tests.json
 node scripts/tribe-selfplay.mjs --manifest catalog/expansion/ultron-2-manifest.json.gz --output work/tribe-results --workers 2
 ```
 
-For a distributed run, add `--shard 0/12` through `--shard 11/12`, then collect the results before generating the report. The dedicated workflow runs only on expansion branches, reads repository contents, retains test artifacts and has no deployment or database access. Its manifest trigger fixes the tested policy before the campaign starts.
+For a distributed run, add `--shard 0/12` through `--shard 11/12`, then collect the results before generating the report. The final strength campaign uses six fresh boards per player count, covers every Animal, and rotates all seats: 162 revised-seat games plus 36 all-previous-version counterfactuals. Normal and simultaneous turns each occupy half of its boards. All 198 comparison records remain separate from the 1,440 all-revised balance games.
+
+The dedicated workflow runs only on expansion branches, reads repository contents, retains test artifacts and has no deployment or database access. Its manifest trigger fixes the tested policy before the campaign starts.
 
 The resulting report will provide the 144-row table across all six player counts, detailed CSVs, Objective/Animal summaries, uncertainty, mode coverage and a standalone HTML viewer.

@@ -28,7 +28,7 @@ jobs:
       - run: npm ci
       - run: npm exec -- tsc -p tsconfig.tests.json
       - name: Play and replay assigned offline games
-        run: node scripts/tribe-selfplay.mjs --manifest catalog/expansion/ultron-2-manifest.json.gz --output work/tribe-results --workers 2 --shard ${{ matrix.shard }}/12
+        run: node scripts/tribe-selfplay.mjs --manifest catalog/expansion/ultron-2-manifest.json.gz --output work/tribe-results --workers 2 --shard ${{ matrix.shard }}/12 --keep-going
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -52,7 +52,7 @@ jobs:
       - run: npm ci
       - run: npm exec -- tsc -p tsconfig.tests.json
       - name: Compare revised and previous Ultron in every seat
-        run: node scripts/tribe-selfplay.mjs --manifest catalog/expansion/ultron-2-strength-manifest.json.gz --output work/tribe-strength --workers 2 --shard ${{ matrix.shard }}/6
+        run: node scripts/tribe-selfplay.mjs --manifest catalog/expansion/ultron-2-strength-manifest.json.gz --output work/tribe-strength --workers 2 --shard ${{ matrix.shard }}/6 --keep-going
       - uses: actions/upload-artifact@v4
         if: always()
         with:

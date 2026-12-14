@@ -1354,6 +1354,14 @@ function simPowerChoice(g: Game) {
  * marker before production, and recheck Patrol after ordinary-Ship limits. */
 export function ultronInputGuard(g: Game, command: Command): Command {
   if (
+    command.type === "simPower" &&
+    !command.skip &&
+    (!command.action ||
+      !g.players[g.turn].reserve ||
+      g.players[g.turn].tribe?.actions.includes(command.action))
+  )
+    return { type: "simPower", skip: true };
+  if (
     command.type === "resolve" &&
     g.simultaneous?.stage === "resolve" &&
     g.simultaneous.frames[g.turn]?.chooseAction

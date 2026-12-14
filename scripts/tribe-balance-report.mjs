@@ -4,8 +4,10 @@ import {
   writeFileSync,
   mkdirSync,
   createWriteStream,
+  existsSync,
+  copyFileSync,
 } from "node:fs";
-import { resolve, join } from "node:path";
+import { resolve, join, dirname } from "node:path";
 import { createHash } from "node:crypto";
 import { gunzipSync, gzipSync, createGzip } from "node:zlib";
 import { once } from "node:events";
@@ -198,6 +200,15 @@ if (strength)
     join(output, "strength-comparison.json"),
     JSON.stringify(strength, null, 2) + "\n",
   );
+const strengthFiles = [];
+if (strengthPath)
+  for (const name of ["strength-games.jsonl.gz", "strength-manifest.json.gz"]) {
+    const source = join(dirname(resolve(strengthPath)), name);
+    if (existsSync(source)) {
+      copyFileSync(source, join(output, name));
+      strengthFiles.push(name);
+    }
+  }
 const escape = (s) =>
   String(s)
     .replaceAll("&", "&amp;")
@@ -263,6 +274,7 @@ writeFileSync(
     "manifest.json.gz",
     "games.jsonl.gz",
     ...(strength ? ["strength-comparison.json"] : []),
+    ...strengthFiles,
   ]
     .map((path) => `${checksum(path)}  ${path}`)
     .join("\n") + "\n",
