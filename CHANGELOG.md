@@ -1,5 +1,12 @@
 # Change log
 
+## 4.0.0 — expansion and Computer (Ultron)
+
+- Publish the reviewed variable-player-power expansion in Pass-and-play, Live Online and Asynchronous Online; retain Base as a selectable edition. Restore Wealthy to at least seven Credits for new games, with every previous Base/Expansion save rule preserved.
+- Offer Ultron alongside HAL and Skynet in every seat selector. Keep the frozen HAL/Skynet policies and masked information boundary. Normalise Chameleon substitutions in the expansion adapter so Recession validates the performed action and preserves the original slot.
+- Carry public Tribes, sparkly rockets, setup/reactions, Newts-last simultaneous actions and Objective scoring through authoritative online play and private game records. Keep local Base/Expansion autosaves separate.
+- Persist Lions diversity rotations atomically with successful room starts through an additive counter-table migration; retries and concurrent starts preserve the cap. Update portable downloads and integration documentation.
+
 ## 3.0.0
 
 - Save the complete current base game as the pre-expansion major checkpoint, with tagged local/static/Worker downloads and checksums. Preserve the v2.6.2 rules, computer policies, exact geometry, commands, saved-game schema and replay compatibility; advance the application identity only.

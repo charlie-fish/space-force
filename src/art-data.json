@@ -10,6 +10,76 @@
     "pointyHexAspectRatio": 0.8658008658008658
   },
   "systems": {
+    "system.dolphin": {
+      "id": "system.dolphin",
+      "name": "Dolphin",
+      "image": "/art/systems/dolphin.svg",
+      "width": 400,
+      "height": 462,
+      "sun": {
+        "x": 0.5,
+        "y": 0.5,
+        "radiusX": 0.073,
+        "radiusY": 0.064
+      },
+      "planets": [
+        {
+          "capacity": 1,
+          "x": 0.3,
+          "y": 0.25,
+          "radiusX": 0.078,
+          "radiusY": 0.067,
+          "home": false,
+          "settlementSlots": [
+            {
+              "x": 0.3,
+              "y": 0.25
+            }
+          ]
+        },
+        {
+          "capacity": 1,
+          "x": 0.77,
+          "y": 0.57,
+          "radiusX": 0.078,
+          "radiusY": 0.067,
+          "home": false,
+          "settlementSlots": [
+            {
+              "x": 0.77,
+              "y": 0.57
+            }
+          ]
+        },
+        {
+          "capacity": 1,
+          "x": 0.28,
+          "y": 0.75,
+          "radiusX": 0.078,
+          "radiusY": 0.067,
+          "home": false,
+          "settlementSlots": [
+            {
+              "x": 0.28,
+              "y": 0.75
+            }
+          ]
+        }
+      ],
+      "homePlanetIndex": null,
+      "blockedEdges": [],
+      "fixedBlackHoles": [],
+      "fixedWarps": [
+        {
+          "x": 0.73,
+          "y": 0.19,
+          "radiusX": 0.075,
+          "radiusY": 0.06
+        }
+      ],
+      "source": "Temporary vector component from supplied expansion rules; replaceable artwork",
+      "bytes": 1257
+    },
     "system.banks": {
       "id": "system.banks",
       "name": "Banks",
@@ -1905,6 +1975,132 @@
         "sha256": "aff66e754ff110ae88cd241ec7a9d36a6becd57c212c4ffd6ace36dd85cc4ff2",
         "description": "Designer-requested Mirror artwork, final spacing revision; shared by all Mirror instances."
       }
+    },
+    "system.dolphin-v2": {
+      "id": "system.dolphin-v2",
+      "name": "Dolphin",
+      "image": "/art/systems/dolphin-v2.webp",
+      "width": 800,
+      "height": 924,
+      "bytes": 178798,
+      "sun": {
+        "x": 0.495287,
+        "y": 0.467706,
+        "radiusX": 0.141388,
+        "radiusY": 0.122494
+      },
+      "planets": [
+        {
+          "capacity": 1,
+          "x": 0.273028,
+          "y": 0.313502,
+          "radiusX": 0.068552,
+          "radiusY": 0.059391,
+          "home": false,
+          "settlementSlots": [
+            {
+              "x": 0.273028,
+              "y": 0.313502
+            }
+          ]
+        },
+        {
+          "capacity": 1,
+          "x": 0.736044,
+          "y": 0.352616,
+          "radiusX": 0.068552,
+          "radiusY": 0.059391,
+          "home": false,
+          "settlementSlots": [
+            {
+              "x": 0.736044,
+              "y": 0.352616
+            }
+          ]
+        },
+        {
+          "capacity": 1,
+          "x": 0.205028,
+          "y": 0.579062,
+          "radiusX": 0.068552,
+          "radiusY": 0.059391,
+          "home": false,
+          "settlementSlots": [
+            {
+              "x": 0.205028,
+              "y": 0.579062
+            }
+          ]
+        }
+      ],
+      "homePlanetIndex": null,
+      "blockedEdges": [],
+      "fixedBlackHoles": [],
+      "fixedWarps": [
+        {
+          "x": 0.51928,
+          "y": 0.202673,
+          "radiusX": 0.145673,
+          "radiusY": 0.109131
+        }
+      ],
+      "source": "Designer-approved corrected Dolphin artwork: three size-1 planets, one sun, one warp; no home planet or asteroids. Capacity marker centres measured on the approved image."
+    },
+    "system.dolphin-v3": {
+      "id": "system.dolphin-v3",
+      "name": "Dolphin",
+      "image": "/art/systems/dolphin-v3.webp",
+      "width": 1167,
+      "height": 1348,
+      "bytes": 276538,
+      "sun": {
+        "x": 0.4952870608397601,
+        "y": 0.4681008902077151,
+        "radiusX": 0.1405312767780634,
+        "radiusY": 0.12166172106824925
+      },
+      "planets": [
+        {
+          "capacity": 1,
+          "x": 0.27292202227934875,
+          "y": 0.3134272997032641,
+          "radiusX": 0.06341045415595545,
+          "radiusY": 0.05489614243323442,
+          "home": false,
+          "settlementSlots": [
+            {
+              "x": 0.27292202227934875,
+              "y": 0.3134272997032641
+            }
+          ]
+        },
+        {
+          "capacity": 1,
+          "x": 0.7369323050556984,
+          "y": 0.35274480712166173,
+          "radiusX": 0.06341045415595545,
+          "radiusY": 0.05489614243323442,
+          "home": false,
+          "settlementSlots": [
+            {
+              "x": 0.7369323050556984,
+              "y": 0.35274480712166173
+            }
+          ]
+        }
+      ],
+      "homePlanetIndex": null,
+      "blockedEdges": [],
+      "fixedBlackHoles": [],
+      "fixedWarps": [
+        {
+          "x": 0.5184233076263924,
+          "y": 0.20252225519287834,
+          "radiusX": 0.14481576692373607,
+          "radiusY": 0.10756676557863501
+        }
+      ],
+      "source": "Revised Dolphin: two size-one planets, one sun and one warp. Generated by editing the approved base-asset tile to remove only its lower-left planet. Capacity sockets and sun calibrated on the new image."
     }
   },
   "cards": {
@@ -1991,7 +2187,7 @@
       "name": "Soylent Green",
       "kind": "tech",
       "cost": 10,
-      "text": "During SETTLE, if all planets in the active system are full, you may replace opponents’ Settlements with your own. Removed Settlements become their owners’ Credits.",
+      "text": "During SETTLE, if all planets in the active system are full, you may replace opponents\u2019 Settlements with your own. Removed Settlements become their owners\u2019 Credits.",
       "image": "/art/tech/soylent-green.webp",
       "width": 240,
       "height": 388,
@@ -2036,7 +2232,7 @@
       "name": "Arcologies",
       "kind": "tech",
       "cost": 5,
-      "text": "You may SETTLE one extra space above a planet’s printed capacity. The extra space is shared across Arcologies owners. The planet is full at printed capacity or one above it.",
+      "text": "You may SETTLE one extra space above a planet\u2019s printed capacity. The extra space is shared across Arcologies owners. The planet is full at printed capacity or one above it.",
       "image": "/art/tech/arcologies.webp",
       "width": 240,
       "height": 388,
@@ -2325,7 +2521,7 @@
       "name": "Sabotage",
       "kind": "tech",
       "cost": "X",
-      "text": "Choose a Credit value X and remove another player’s non-Sabotage Tech worth up to X. You must pay at least the target’s full printed price (cannot be discounted by Research lab). Return its ownership rocket to its owner’s Reserve. Sabotage cannot be bought in the last round.",
+      "text": "Choose a Credit value X and remove another player\u2019s non-Sabotage Tech worth up to X. You must pay at least the target\u2019s full printed price (cannot be discounted by Research lab). Return its ownership rocket to its owner\u2019s Reserve. Sabotage cannot be bought in the last round.",
       "image": "/art/tech/sabotage.webp",
       "width": 240,
       "height": 388,
@@ -2371,7 +2567,7 @@
       "name": "Cyber Attack",
       "kind": "event",
       "cost": null,
-      "text": "During ACTIONS this round, players may resolve any player’s action token on top of a stack, placing it on their own board and acting or Investing as their own.",
+      "text": "During ACTIONS this round, players may resolve any player\u2019s action token on top of a stack, placing it on their own board and acting or Investing as their own.",
       "image": "/art/events/cyber-attack.webp",
       "width": 240,
       "height": 388,
@@ -2413,7 +2609,7 @@
     },
     "event.ragnarok": {
       "id": "event.ragnarok",
-      "name": "Ragnarök",
+      "name": "Ragnar\u00f6k",
       "kind": "event",
       "cost": null,
       "text": "Immediately repeat the Event step: discard the Events, draw 2 more, and hold another auction. If the Event deck is empty, there is no effect.",
@@ -2568,7 +2764,7 @@
       "name": "Spacetime Rip",
       "kind": "event",
       "cost": null,
-      "text": "This round, all systems are adjacent for the selecting player’s MOVE INTO actions.",
+      "text": "This round, all systems are adjacent for the selecting player\u2019s MOVE INTO actions.",
       "image": "/art/events/spacetime-rip-8881793471.webp",
       "width": 733,
       "height": 1182,
@@ -2788,7 +2984,7 @@
       "name": "Earth First",
       "kind": "event",
       "cost": null,
-      "text": "This round, every player’s first PLAN token must be placed in their home system.",
+      "text": "This round, every player\u2019s first PLAN token must be placed in their home system.",
       "image": "/art/events/earth-first.webp",
       "width": 240,
       "height": 388,

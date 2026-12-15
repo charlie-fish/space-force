@@ -25,6 +25,7 @@ export function restoreGame(value: unknown): Game {
     value = { ...original, migrationRulesFrom: original.revision };
   if (
     original.engine !== ENGINE_VERSION &&
+    original.config?.edition !== "expansion" &&
     original.config?.actionMode === "simultaneous" &&
     original.simultaneousFlowFrom === undefined
   )

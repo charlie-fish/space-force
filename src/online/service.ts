@@ -11,7 +11,12 @@ import {
   revealsHiddenInformation,
 } from "../intent.js";
 import type { Command, Game } from "../types.js";
-import { computerStrategy, computerActor, computerMove } from "../computer.js";
+import { lionRotationForStart } from "../lion-rotation.js";
+import {
+  computerStrategy,
+  computerActor,
+  computerMove,
+} from "../computer-expansion.js";
 import {
   actionView,
   attackWaitingFor,
@@ -100,10 +105,10 @@ function settings(value: unknown): RoomSettings {
     v.computerDifficulties === undefined ||
       (Array.isArray(v.computerDifficulties) &&
         v.computerDifficulties.length === (v.computers ?? 0) &&
-        v.computerDifficulties.every(
-          (difficulty) => difficulty === "easier" || difficulty === "harder",
+        v.computerDifficulties.every((difficulty) =>
+          ["easier", "harder", "ultron"].includes(difficulty),
         )),
-    "Choose easier or harder for each computer seat.",
+    "Choose HAL, Skynet or Ultron for each computer seat.",
   );
   requireApi(
     v.format === "live" || v.format === "async",
@@ -139,7 +144,12 @@ function settings(value: unknown): RoomSettings {
     Number.isInteger(v.graceHours) && v.graceHours! >= 1 && v.graceHours! <= 72,
     "Grace periods must be 1–72 hours.",
   );
+  requireApi(
+    v.edition === undefined || ["base", "expansion"].includes(v.edition),
+    "Choose Base game or Expansion.",
+  );
   return {
+    ...(v.edition === "expansion" ? { edition: v.edition } : {}),
     ...(v.computers ? { computers: v.computers } : {}),
     ...(v.computers && v.computerDifficulties
       ? { computerDifficulties: v.computerDifficulties.slice() }
@@ -221,6 +231,10 @@ function optionalForfeit(g: Game): Command | null {
   const p = g.pending;
   if (!p) return null;
   if (p.kind === "ack") return { type: "acknowledge" };
+  if (p.kind === "sparkly")
+    return { type: "sparkly", placements: { ...g.players[p.owner].sparkly } };
+  if (p.kind === "animal" && ["reward", "action", "event"].includes(p.stage))
+    return { type: "animal", skip: true };
   if (p.kind === "reserve") return { type: "finishReserve" };
   if (p.kind === "rapid") return { type: "rapid", skip: true };
   if (p.kind === "feature" && p.optional)
@@ -673,6 +687,9 @@ export class OnlineService {
                 canDeclareDependency: false,
                 chooseAction:
                   owner !== undefined && Boolean(s.frames[owner]?.chooseAction),
+                ...(owner !== undefined && s.frames[owner]?.choosePower
+                  ? { choosePower: true }
+                  : {}),
                 attackWaitingFor:
                   self === null ? [] : attackWaitingFor(game, self),
               };
@@ -950,6 +967,7 @@ export class OnlineService {
       const member = memberOf(room, who),
         previous = room.version,
         now = this.now();
+      let lionStart: { previous: number } | undefined;
       requireApi(
         !member.computer,
         "Computer seats are controlled by the server.",
@@ -979,6 +997,7 @@ export class OnlineService {
           actionMode:
             requested?.actionMode ?? room.settings.actionMode ?? "normal",
           homeSystems: requested?.homeSystems ?? room.settings.homeSystems,
+          edition: requested?.edition ?? room.settings.edition,
         });
         requireApi(
           next.capacity >=
@@ -1056,6 +1075,18 @@ export class OnlineService {
                     .filter((m) => m.computer)
                     .map((m) => m.playerId!),
                   ...(room.members.some(
+                    (m) => m.computer && m.computerDifficulty === "ultron",
+                  )
+                    ? {
+                        ultronComputerPlayers: room.members
+                          .filter(
+                            (m) =>
+                              m.computer && m.computerDifficulty === "ultron",
+                          )
+                          .map((m) => m.playerId!),
+                      }
+                    : {}),
+                  ...(room.members.some(
                     (m) => m.computer && m.computerDifficulty === "harder",
                   )
                     ? {
@@ -1071,6 +1102,14 @@ export class OnlineService {
               : {}),
           },
         );
+        if (
+          room.game.config.edition === "expansion" &&
+          room.game.players.some((p) => p.tribe?.animal === "lions" &&
+            room.game!.config.ultronComputerPlayers?.includes(p.id))
+        ) {
+          lionStart = { previous: await this.store.ultronLionStarts() };
+          room.game.config.ultronLionRotation = lionRotationForStart(lionStart.previous);
+        }
         if (this.application) room.application = this.application;
         room.status = "playing";
         syncClocks(room, now);
@@ -1081,7 +1120,7 @@ export class OnlineService {
         });
       } else throw new ApiError(404, "Unknown lobby action.");
       room.updatedAt = now;
-      if (await this.store.save(room, previous, id()))
+      if (await this.store.save(room, previous, id(), undefined, undefined, undefined, lionStart))
         return action === "leave"
           ? { left: true }
           : this.state(await this.advanceComputers(room), who);
