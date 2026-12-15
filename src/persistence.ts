@@ -11,7 +11,7 @@ import {
   applyCurrentSimultaneousRules,
 } from "./engine.js";
 import type { Command, Game, GameConfig } from "./types.js";
-import { ENGINE_VERSION, GAME_SCHEMA, GAME_CONTENT } from "./version.js";
+import { ENGINE_VERSION, GAME_SCHEMA, LEGACY_BASE_ENGINE, LEGACY_BASE_CONTENT } from "./version.js";
 
 /** Replay compatible older records, accepting only the newly added pauses. */
 export function restoreGame(value: unknown): Game {
@@ -25,6 +25,7 @@ export function restoreGame(value: unknown): Game {
     value = { ...original, migrationRulesFrom: original.revision };
   if (
     original.engine !== ENGINE_VERSION &&
+    original.engine !== LEGACY_BASE_ENGINE &&
     original.config?.edition !== "expansion" &&
     original.config?.actionMode === "simultaneous" &&
     original.simultaneousFlowFrom === undefined
@@ -49,7 +50,7 @@ export function restoreGame(value: unknown): Game {
     )
   ) {
     // Additive online-mode fields preserve normal-turn saves and their committed history.
-    const compatible: Game = { ...(value as Game), engine: ENGINE_VERSION };
+    const compatible: Game = { ...(value as Game), engine: LEGACY_BASE_ENGINE };
     if (
       compatible.config.actionMode === "simultaneous" &&
       compatible.simultaneousAttackOrderFrom === undefined
@@ -69,8 +70,8 @@ export function restoreGame(value: unknown): Game {
     const compatible: Game = {
       ...(value as Game),
       schema: GAME_SCHEMA,
-      engine: ENGINE_VERSION,
-      content: GAME_CONTENT,
+      engine: LEGACY_BASE_ENGINE,
+      content: LEGACY_BASE_CONTENT,
       initialEventCards:
         stored.players.length <= 3 ||
         (stored.config?.eventBatch && stored.config.eventBatch !== "standard")
@@ -102,7 +103,7 @@ export function restoreGame(value: unknown): Game {
       !stored.config
     )
       throw Error("Invalid legacy save.");
-    let game = createGame(
+    let game = createLegacyGame(
       stored.players.length,
       stored.seed,
       stored.players.map((p) => p.name),
@@ -130,7 +131,7 @@ export function restoreGame(value: unknown): Game {
       !stored.config
     )
       throw Error("Invalid legacy save.");
-    let game = createGame(
+    let game = createLegacyGame(
       stored.players.length,
       stored.seed,
       stored.players.map((p) => p.name),
@@ -190,7 +191,7 @@ export function restoreGame(value: unknown): Game {
       !Array.isArray(stored.players)
     )
       throw Error("Invalid legacy save.");
-    let game = createGame(
+    let game = createLegacyGame(
       stored.players.length,
       stored.seed,
       stored.players.map((p) => p.name),
@@ -253,4 +254,12 @@ export function restoreGame(value: unknown): Game {
   }
   assertInvariants(value as Game);
   return value as Game;
+}
+
+/** Old migration paths retain the pre-correction Event identity. */
+function createLegacyGame(...args: Parameters<typeof createGame>): Game {
+  const game = createGame(...args);
+  game.engine = LEGACY_BASE_ENGINE;
+  game.content = LEGACY_BASE_CONTENT;
+  return game;
 }

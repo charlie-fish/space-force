@@ -96,6 +96,7 @@ test("the server blocks early ATTACK commands and starts all attackers' async cl
     // An ongoing v1.2 room could already have running clocks for its attackers.
     const legacy = await r.db.store.get(r.id);
     legacy.game.engine = "1.2.0";
+    legacy.game.content = "event-decks-board-targets-8";
     delete legacy.game.simultaneousAttackOrderFrom;
     for (const owner of [0, 4])
       legacy.clocks[r.seats[owner]] = {
@@ -216,6 +217,7 @@ test("live and asynchronous rooms default to simultaneous; saved rooms without t
       delete record.settings.actionMode;
       delete record.game.config.actionMode;
       record.game.engine = "1.1.0";
+      record.game.content = "event-decks-board-targets-8";
       await r.db.store.save(record, record.version, crypto.randomUUID());
       const recovered = await r.api.get(r.id, r.seats[0]);
       assert.equal(recovered.game.config.actionMode, undefined);

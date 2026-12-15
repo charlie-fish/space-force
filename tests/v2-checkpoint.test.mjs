@@ -5,10 +5,13 @@ import checkpoint from "./fixtures/v1.4-major-checkpoint.json" with { type: "jso
 import { createGame, replayGame } from "../work/compiled/engine.js";
 import { restoreGame } from "../work/compiled/persistence.js";
 import { publicRequestGuard } from "../work/compiled/static-http.js";
+import { LEGACY_BASE_ENGINE, LEGACY_BASE_CONTENT } from "../work/compiled/version.js";
 
 for (const record of checkpoint.records) {
   test(`v2 preserves the captured v1.4 ${record.count}-player ${record.config.actionMode} game exactly`, () => {
     const game = createGame(record.count, record.seed, [], record.config);
+    game.engine = LEGACY_BASE_ENGINE;
+    game.content = LEGACY_BASE_CONTENT;
     assert.equal(
       createHash("sha256").update(JSON.stringify(game)).digest("hex"),
       record.sha256,

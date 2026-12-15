@@ -13,6 +13,7 @@ import {
 import {
   RELEASE_VERSION,
   ENGINE_VERSION,
+  LEGACY_BASE_ENGINE,
   GAME_SCHEMA,
   GAME_CONTENT,
 } from "../work/compiled/version.js";
@@ -49,19 +50,19 @@ test("application identity advances while the saved-game rules/content stay comp
     readFileSync(new URL("../package.json", import.meta.url), "utf8"),
   );
   const g = createGame(7);
-  assert.equal(RELEASE_VERSION, "4.0.0");
+  assert.equal(RELEASE_VERSION, "4.1.0");
   assert.equal(pkg.version, RELEASE_VERSION);
-  assert.equal(ENGINE_VERSION, "1.4.0");
+  assert.equal(ENGINE_VERSION, "1.5.0");
   assert.equal(g.engine, ENGINE_VERSION);
   assert.equal(g.schema, GAME_SCHEMA);
   assert.equal(g.content, GAME_CONTENT);
   assert.equal(g.schema, oldAuction.schema);
-  assert.equal(g.content, oldAuction.content);
+  assert.notEqual(g.content, oldAuction.content);
 });
 
 test("a genuine 0.22 sealed-auction checkpoint resumes with all pieces, private bids and pending decisions preserved", () => {
   const g = restoreGame(freeze(structuredClone(oldAuction)));
-  assert.equal(g.engine, ENGINE_VERSION);
+  assert.equal(g.engine, LEGACY_BASE_ENGINE);
   assert.deepEqual(unchangedState(g), unchangedState(oldAuction));
   assert.equal(g.pending.kind, "bid");
   assert.equal(g.auction.bids[0], 0);

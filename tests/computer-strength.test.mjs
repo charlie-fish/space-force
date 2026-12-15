@@ -1,3 +1,4 @@
+import { LEGACY_BASE_ENGINE, LEGACY_BASE_CONTENT } from "../work/compiled/version.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -28,7 +29,7 @@ test("the stronger opponent wins a majority of seat-swapped fresh-map games agai
   for (const mode of ["normal", "simultaneous"])
     for (const seed of seeds)
       for (const seat of [0, 1]) {
-        let g = createGame(2, seed, [], {
+        let g = historicalGame(2, seed, [], {
           techPreset: ["random", "family", "cunning", "economic"][
             seeds.indexOf(seed)
           ],
@@ -83,7 +84,7 @@ test("strategy 3 beats the frozen strategy 2 across all seat-swapped development
   for (const actionMode of ["normal", "simultaneous"])
     for (const seed of [113, 227, 349])
       for (const seat of [0, 1]) {
-        let g = createGame(2, seed, [], {
+        let g = historicalGame(2, seed, [], {
           techPreset: "random",
           events: "full",
           scenario: "standard",
@@ -202,3 +203,11 @@ test("an attack finishes a rival patrol and small settlement instead of spending
   assert.ok(next.systems[0].ships[0] > 0, "Keep our own patrol");
   assert.equal(next.systems[0].ships[1], 0);
 });
+
+// The frozen comparison policies predate the selectable opponent-home rule.
+function historicalGame(...args) {
+  const game = createGame(...args);
+  game.engine = LEGACY_BASE_ENGINE;
+  game.content = LEGACY_BASE_CONTENT;
+  return game;
+}

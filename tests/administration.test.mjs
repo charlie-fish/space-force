@@ -414,7 +414,7 @@ test("game history exposes true stored boards/settings and final versus provisio
     await api.store.insert(ended, "another-private-hash", ended.host);
     const results = await (
       await api.ask(
-        "/api/admin/games?status=finished&players=2&format=live&release=1.4.0&from=2026-12-09&to=2026-12-09",
+        "/api/admin/games?status=finished&players=2&format=live&release=1.5.0&from=2026-12-09&to=2026-12-09",
       )
     ).json();
     assert.equal(results.items.length, 1);

@@ -149,8 +149,9 @@ test("Stealth Invasion board choices preview available Ships and double-click co
   );
   assert.equal(
     h.root.querySelector(".board-system-choice").dataset.choiceSystem,
-    b.id,
+    a.id,
   );
+  assert.ok(h.root.querySelector(`[data-choice-system="${b.id}"]`).classList.contains("selected"));
   h.input(`[data-number="event-ships"][data-id="${b.id}"]`, "2");
   mouse(h, tile(a.id));
   assert.equal(

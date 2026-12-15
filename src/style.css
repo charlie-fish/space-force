@@ -2307,8 +2307,9 @@ svg.poker-chip {
     padding: 12px;
   }
   .status-overview {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     gap: 7px 10px;
     border-right: 0;
     border-bottom: 1px solid #b8a28b66;
@@ -2326,7 +2327,7 @@ svg.poker-chip {
     float: none;
     grid-column: 2;
     grid-row: 2;
-    align-self: start;
+    align-self: flex-start;
     margin: 0 !important;
   }
   .status-overview .turn-bar > span {
@@ -2363,6 +2364,19 @@ svg.poker-chip {
   .status-box .resource-pills > span {
     min-width: 50px;
     padding: 0.3rem 0.4rem;
+  }
+  .status-overview > *,
+  .status-overview .turn-bar > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .status-overview .turn-bar {
+    width: 100%;
+  }
+  .status-overview .turn-instruction,
+  .status-overview .tribes,
+  .status-overview .active-event-summary {
+    overflow-wrap: anywhere;
   }
   .economy-stages {
     display: block;
@@ -3272,4 +3286,15 @@ svg.poker-chip {
   flex-wrap: wrap;
   min-width: 0;
   max-width: 100%;
+}
+
+.sparkly-choice .quantity-stepper button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.sparkly-choice .quantity-label {
+  display: block;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }

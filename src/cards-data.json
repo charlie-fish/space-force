@@ -692,7 +692,7 @@
       "title": "Multicultural Tension",
       "type": "event",
       "cost": null,
-      "text": "Immediately, the player who selected this Event may add 1 Settlement from their Reserve onto the home planet of the player to their left, if there is capacity.",
+      "text": "Immediately, the player who selected this Event may add 1 Settlement from their Reserve onto an opponent’s home planet, if there is capacity.",
       "timing": "immediate_selector",
       "restrictions": [],
       "simultaneousAllowed": true,

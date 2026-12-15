@@ -11,6 +11,7 @@ import {
   revealsHiddenInformation,
 } from "../intent.js";
 import type { Command, Game } from "../types.js";
+import { computerName } from "../computer-labels.js";
 import { lionRotationForStart } from "../lion-rotation.js";
 import {
   computerStrategy,
@@ -507,13 +508,14 @@ export class OnlineService {
           },
       ),
     ];
+    const counters = { easier: 0, harder: 0, ultron: 0 };
     room.members.forEach((m, i) => {
       m.style = i;
       if (m.computer) {
         m.ready = true;
-        m.name = `Computer ${i - humans.length + 1}`;
         m.computerDifficulty =
           room.settings.computerDifficulties?.[i - humans.length] ?? "easier";
+        m.name = computerName(m.computerDifficulty, ++counters[m.computerDifficulty]);
       }
     });
   }

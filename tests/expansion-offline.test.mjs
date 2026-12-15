@@ -140,9 +140,9 @@ test("offline expansion works without storage and exports a separately labelled 
     assert.equal(record.edition, "offline-expansion");
     assert.equal(record.baseline, "3.0.0");
     assert.ok(record.application.endsWith(RELEASE_VERSION));
-    assert.equal(record.game.engine, "1.4.0");
+    assert.equal(record.game.engine, "1.5.0");
     assert.equal(record.game.schema, 11);
-    assert.equal(record.game.content, "event-decks-board-targets-8");
+    assert.equal(record.game.content, "opponent-homes-event-choices-9");
   } finally {
     URL.createObjectURL = original;
     h.close();

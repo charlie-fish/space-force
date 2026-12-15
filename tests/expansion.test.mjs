@@ -128,9 +128,9 @@ test("all 12 public Objectives and Power Animals are dealt without replacement b
       );
     }
 });
-test("the frozen Base game retains its original identity and has no expansion fields", () => {
+test("Base games keep their separate rules identity and have no expansion fields", () => {
   const g = createGame(3, 51);
-  assert.equal(g.engine, "1.4.0");
+  assert.equal(g.engine, "1.5.0");
   assert.equal(g.schema, 11);
   assert.equal(g.expansion, undefined);
   assert.ok(g.players.every((p) => !p.tribe && !p.sparkly));
@@ -557,7 +557,7 @@ test("expansion saves retain their separate rules identity and deterministic rep
   let g = createGame(3, 121, [], config);
   g = step(g, { type: "acknowledge" });
   assert.deepEqual(restoreGame(structuredClone(g)), g);
-  assert.equal(g.engine, "2.0.0");
+  assert.equal(g.engine, "2.1.0");
 });
 test("local setup exposes Base/Expansion, announces Tribes, and keeps their toggle below Players & supply", () => {
   const h = harness();

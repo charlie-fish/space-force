@@ -26,8 +26,8 @@ test("published expansion Wealthy scores at seven Credits at every player count;
     const g=createGame(n,44,[],config);
     g.phase="finished";
     g.players[0].tribe.objective="wealthy";
-    assert.equal(g.engine,"2.0.0");
-    assert.equal(g.content,"tribes-objectives-powers-10");
+    assert.equal(g.engine,"2.1.0");
+    assert.equal(g.content,"tribes-objectives-powers-11");
     assert.equal(objectiveText(g,"wealthy"),"At least 7 Credits.");
     for(const credits of [5,6,7,8]) {
       g.players[0].credits=credits;
@@ -124,7 +124,7 @@ test("server starts persist Ultron and public Tribes, while Lions choices keep t
       rotations.push(room.game.config.ultronLionRotation);
       for(const preferred of [0,1])assert.ok(rotations.filter(x=>x===preferred).length<=Math.floor(rotations.length/3));
       assert.equal(await db.store.ultronLionStarts(),i+1);
-      assert.equal(computerStrategy(room.game,1),"ultron-2-live-1");
+      assert.equal(computerStrategy(room.game,1),"ultron-2-live-2");
       assert.ok(started.game.players.every(p=>p.tribe));
       for(const secret of ["seed","rng","events","exploreBag","commands","simultaneous"])assert.equal(secret in started.game,false,secret);
       assert.ok(started.game.systems.filter(s=>!s.revealed).every(s=>s.template===null&&s.planets.length===0));

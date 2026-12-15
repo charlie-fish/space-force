@@ -1,3 +1,4 @@
+import { revisedEventChoices, multiculturalTargets } from "../work/compiled/events.js";
 import { CARD_MAP } from "../work/compiled/content.js";
 import {
   applyCommand,
@@ -127,6 +128,8 @@ export function botCommand(g) {
     };
   if (pending?.kind === "eventChoice") {
     const key = pending.event.slice(6);
+    if (key === "multicultural-tension" && revisedEventChoices(g))
+      return { type: "eventChoice", system: multiculturalTargets(g)[0].system };
     if (key === "politics") return { type: "eventChoice", action: "attack" };
     if (key === "famine") {
       const home = system(g, p.home),

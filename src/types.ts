@@ -1,6 +1,10 @@
 import type { SparklyTrace } from "./rocket-trace.js";
 import type {
   ENGINE_VERSION,
+  LEGACY_BASE_ENGINE,
+  LEGACY_BASE_CONTENT,
+  TENTH_EXPANSION_ENGINE,
+  TENTH_EXPANSION_CONTENT,
   GAME_SCHEMA,
   GAME_CONTENT,
   EXPANSION_ENGINE_VERSION,
@@ -315,6 +319,8 @@ export interface Game {
   schema: typeof GAME_SCHEMA | typeof EXPANSION_SCHEMA;
   engine:
     | typeof ENGINE_VERSION
+    | typeof LEGACY_BASE_ENGINE
+    | typeof TENTH_EXPANSION_ENGINE
     | typeof EXPANSION_ENGINE_VERSION
     | typeof PREVIOUS_EXPANSION_ENGINE
     | typeof THIRD_EXPANSION_ENGINE
@@ -327,6 +333,8 @@ export interface Game {
     | typeof LEGACY_EXPANSION_ENGINE;
   content:
     | typeof GAME_CONTENT
+    | typeof LEGACY_BASE_CONTENT
+    | typeof TENTH_EXPANSION_CONTENT
     | typeof EXPANSION_CONTENT
     | typeof PREVIOUS_EXPANSION_CONTENT
     | typeof THIRD_EXPANSION_CONTENT

@@ -402,7 +402,7 @@ test("empty attacks default to Invest and the Invest checkbox directly precedes 
   h.close();
 });
 
-test("selected Tech planet, system and edge move to the first chooser position with scroll reset", () => {
+test("selected Tech planet, system and edge retain their chooser position and scroll", () => {
   for (const id of ["genesis", "artificial-warp", "kessler-syndrome"]) {
     const h = harness(),
       g = fixture();
@@ -412,6 +412,7 @@ test("selected Tech planet, system and edge move to the first chooser position w
     const buttons = h.root.querySelectorAll(".feature-options button"),
       last = buttons[buttons.length - 1],
       data = { ...last.dataset };
+    const order = [...buttons].map(el => [el.dataset.systemId,el.dataset.planet,el.dataset.edge]);
     h.root.querySelector(".feature-options").scrollLeft = 300;
     if (data.planet)
       h.click(
@@ -422,10 +423,11 @@ test("selected Tech planet, system and edge move to the first chooser position w
         `#galaxy .edge-target[data-system="${data.systemId}"][data-edge="${data.edge}"]`,
       );
     else h.click(`#galaxy [data-system="${data.systemId}"][role="button"]`);
-    const first = h.root.querySelector(".feature-options button");
-    assert.equal(first.getAttribute("aria-pressed"), "true");
-    assert.equal(first.dataset.systemId, data.systemId);
-    assert.equal(h.root.querySelector(".feature-options").scrollLeft, 0);
+    const after = [...h.root.querySelectorAll(".feature-options button")];
+    assert.deepEqual(after.map(el => [el.dataset.systemId,el.dataset.planet,el.dataset.edge]), order);
+    assert.equal(after.at(-1).getAttribute("aria-pressed"), "true");
+    assert.equal(after.at(-1).dataset.systemId, data.systemId);
+    assert.equal(h.root.querySelector(".feature-options").scrollLeft, 300);
     h.close();
   }
 });

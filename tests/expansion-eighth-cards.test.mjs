@@ -39,8 +39,8 @@ function relocate(g, ids, owner) {
 test("Wealthy needs seven Credits at every count; old saves retain seven and eight-Ship/four-per-three rules", () => {
   for (let n = 2; n <= 7; n++) {
     const g = createGame(n, 20, [], { ...checkpoint.config, computerPlayers: [], hardComputerPlayers: [], ultronComputerPlayers: [] });
-    assert.equal(g.engine, "2.0.0");
-    assert.equal(g.content, "tribes-objectives-powers-10");
+    assert.equal(g.engine, "2.1.0");
+    assert.equal(g.content, "tribes-objectives-powers-11");
     g.phase = "finished";
     const p = g.players[0];
     p.tribe.objective = "wealthy";

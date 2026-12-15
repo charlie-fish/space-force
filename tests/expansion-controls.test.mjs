@@ -62,6 +62,31 @@ function productionChoice() {
 }
 const selector = (z) => `[data-sparkly-zone="${z}"]`;
 const total = (values) => Object.values(values).reduce((a, b) => a + b, 0);
+test("sparkly plus/minus buttons link movable locations to Reserve and stop at their bounds", () => {
+  const h = harness();
+  try {
+    const { g, zone, fixed } = productionChoice();
+    h.app.setGame(g);
+    const target = () => h.root.querySelector(selector(zone));
+    const plus = () => target().closest(".quantity-row").querySelector('[data-delta="1"]');
+    const minus = () => target().closest(".quantity-row").querySelector('[data-delta="-1"]');
+    const reserve = Number(h.root.querySelector(selector("reserve")).value), value = Number(target().value);
+    assert.equal(h.root.querySelector(selector(fixed)), null);
+    plus().click();
+    assert.equal(Number(target().value), value + 1);
+    assert.equal(Number(h.root.querySelector(selector("reserve")).value), reserve - 1);
+    minus().click();
+    assert.equal(Number(target().value), value);
+    assert.equal(Number(h.root.querySelector(selector("reserve")).value), reserve);
+    for (let i = 0; i < 8; i++) plus().click();
+    assert.equal(Number(target().value), Number(target().max));
+    assert.equal(plus().disabled, true);
+    for (let i = 0; i < 8; i++) minus().click();
+    assert.equal(Number(target().value), Number(target().min));
+    assert.equal(minus().disabled, true);
+    assert.equal(h.app.getGame(), g);
+  } finally { h.close(); }
+});
 test("the Status Box and page header show the displayed player’s Tribe, and update on a turn change", () => {
   const h = harness();
   try {

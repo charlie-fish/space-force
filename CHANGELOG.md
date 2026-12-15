@@ -1,5 +1,11 @@
 # Change log
 
+## 4.1.0 — mobile controls and Event choices
+
+- Fix the mobile Status Box flow when Tribe and other optional sections are present. Keep board-selected target lists and their scroll positions stable. Add linked plus/minus controls for sparkly rockets and controller-specific default computer names in local/live/asynchronous lobbies.
+- Correct Multicultural Tension to allow any opponent home planet. Prevent Elephant selectors from paying for their own normal Event benefit, including a second Migration, while retaining opt-out and non-selector duplication. Preserve prior saved rule identities. Document every current Elephant Event option.
+- Record a reproducible 600-game Base comparison of HAL, Skynet and Ultron under the requested normal/random settings, including final boards, commands, fingerprints and exact replay checks.
+
 ## 4.0.0 — expansion and Computer (Ultron)
 
 - Publish the reviewed variable-player-power expansion in Pass-and-play, Live Online and Asynchronous Online; retain Base as a selectable edition. Restore Wealthy to at least seven Credits for new games, with every previous Base/Expansion save rule preserved.

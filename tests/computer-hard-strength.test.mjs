@@ -1,3 +1,4 @@
+import { LEGACY_BASE_ENGINE, LEGACY_BASE_CONTENT } from "../work/compiled/version.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createGame, applyCommand, replayGame } from "./helpers.mjs";
@@ -15,7 +16,7 @@ test("Computer (Skynet) exceeds the easier opponent's equal-seat win share acros
     for (const actionMode of ["normal", "simultaneous"])
       for (const seed of [173, 281, 397])
         for (let seat = 0; seat < count; seat++) {
-          let g = createGame(count, seed, [], {
+          let g = historicalGame(count, seed, [], {
             techPreset: "random",
             events: "full",
             scenario: "standard",
@@ -46,3 +47,11 @@ test("Computer (Skynet) exceeds the easier opponent's equal-seat win share acros
       assert.ok(margin > 0, `Two-player cumulative margin ${margin}`);
   }
 });
+
+// The frozen comparison policies predate the selectable opponent-home rule.
+function historicalGame(...args) {
+  const game = createGame(...args);
+  game.engine = LEGACY_BASE_ENGINE;
+  game.content = LEGACY_BASE_CONTENT;
+  return game;
+}
