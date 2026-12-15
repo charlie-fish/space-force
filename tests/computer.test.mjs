@@ -1,3 +1,4 @@
+import { humanTestCommand } from "./computer-driver.mjs";
 import { computerMove } from "../work/compiled/computer-expansion.js";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -311,9 +312,7 @@ for (const format of ["live", "async"])
             owner = decisionOwners(record.game).find(
               (id) => id === snap.playerId || record.game.players[id].forfeited,
             );
-          const command = chooseComputerCommand(
-            computerObservation(record.game, owner),
-          );
+          const command = humanTestCommand(record.game, owner);
           const result = await t.api.command(t.room, t.who, {
             id: crypto.randomUUID(),
             revision: snap.game.revision,
