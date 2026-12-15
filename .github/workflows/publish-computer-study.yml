@@ -1,0 +1,57 @@
+name: Publish verified computer study
+
+on:
+  push:
+    branches: ['reports/computer-study-v4.1.1']
+    paths: ['study-publication/**', '.github/workflows/publish-computer-study.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the archive and all completed games
+        working-directory: study-publication
+        run: |
+          sha256sum --check STUDY_SHA256SUMS.txt
+          python - <<'PY'
+          from zipfile import ZipFile
+          from hashlib import sha256
+          from gzip import decompress
+          import json
+          with ZipFile('space-force-v4.1.1-computer-study.zip') as archive:
+              assert archive.testzip() is None
+              for line in archive.read('SHA256SUMS.txt').decode().splitlines():
+                  digest, name = line.split('  ', 1)
+                  assert sha256(archive.read(name)).hexdigest() == digest, name
+              release = json.loads(archive.read('release.json'))
+              assert release['release'] == 'v4.1.1'
+              assert release['sourceCommit'] == 'db9df32d9497e1a19b9a1a93aa8db6fd7d50bef8'
+              summary = json.loads(archive.read('summary.json'))
+              assert summary['completed'] == 600 and len(summary['rows']) == 18
+              assert summary['finalBuildValidation']['importedWithoutChanges'] == 600
+              assert summary['finalBuildValidation']['rulesAndComputerFingerprintsUnchanged']
+              records = [json.loads(line) for line in decompress(archive.read('games.ndjson.gz')).splitlines()]
+              assert len(records) == 600 and len({r['scenario']['id'] for r in records}) == 600
+              assert all(r['game']['phase'] == 'finished' for r in records)
+              for count in range(2, 8):
+                  assert sum(r['scenario']['players'] == count for r in records) == 100
+          print('Verified 600 completed games, 18 summary rows and all checksums.')
+          PY
+      - name: Attach study to the existing checked release
+        working-directory: study-publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          test "$(gh api "repos/$GH_REPO/commits/v4.1.1" --jq .sha)" = db9df32d9497e1a19b9a1a93aa8db6fd7d50bef8
+          gh release view v4.1.1 > /dev/null
+          gh release upload v4.1.1 space-force-v4.1.1-computer-study.zip STUDY_SHA256SUMS.txt --clobber
