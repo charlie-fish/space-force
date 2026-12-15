@@ -20,6 +20,7 @@ import {
 import { settlementSpace, nameOf, system } from "./engine.js";
 import { escape } from "./html.js";
 import { sparklyZoneName } from "./sparkly.js";
+import { elephantEventModes, revisedEventChoices } from "./events.js";
 import type { Action, ActionChoices, Command, Game } from "./types.js";
 export interface ExpansionDraft {
   power?: ActionChoices["power"];
@@ -87,7 +88,7 @@ export function animalPanel(
       .filter(([, v]) => v.min < v.max)
       .map(
         ([z, v]) =>
-          `<label class="quantity-row"><span>${escape(sparklyZoneName(g, z))}</span><input type="number" min="${v.min}" max="${v.max}" value="${draft.sparkly![z] ?? 0}" data-sparkly-zone="${z}" aria-label="Sparkly ${escape(sparklyZoneName(g, z))}"></label>`,
+          `<div class="quantity-row"><label class="quantity-label" for="sparkly-${z}">${escape(sparklyZoneName(g, z))}</label><span class="quantity-stepper">${button("−", "step-number", `data-delta="-1" aria-label="Decrease sparkly ${escape(sparklyZoneName(g, z))}"`, (draft.sparkly![z] ?? 0) <= v.min)}<input id="sparkly-${z}" inputmode="numeric" type="number" min="${v.min}" max="${v.max}" value="${draft.sparkly![z] ?? 0}" data-sparkly-zone="${z}" aria-label="Sparkly ${escape(sparklyZoneName(g, z))}">${button("+", "step-number", `data-delta="1" aria-label="Increase sparkly ${escape(sparklyZoneName(g, z))}"`, (draft.sparkly![z] ?? 0) >= v.max)}</span></div>`,
       )
       .join(
         "",
@@ -104,10 +105,10 @@ export function animalPanel(
         .flatMap((s) =>
           s.planets.map((q, i) => ({ s, q, i })).filter(({ q }) => q.home),
         );
-      body = `<p>Place your two remaining starting Settlements, one at a time, on opponent home planets.</p><div class="feature-options">${options.map(({ s, q, i }) => button(`${illustrate(s, i)}${escape(nameOf(s))}`, "animal-target", `data-system-id="${s.id}" data-planet="${q.id}" aria-pressed="${choice.planet === q.id}"`)).join("")}</div>${button("Place one Settlement", "commit-animal", "", !choice.planet)}`;
+      body = `<p>Place your two remaining starting Settlements, one at a time, on opponent home planets.</p><div class="feature-options" data-preserve-scroll="animal-targets-${g.revision}">${options.map(({ s, q, i }) => button(`${illustrate(s, i)}${escape(nameOf(s))}`, "animal-target", `data-system-id="${s.id}" data-planet="${q.id}" aria-pressed="${choice.planet === q.id}"`)).join("")}</div>${button("Place one Settlement", "commit-animal", "", !choice.planet)}`;
     }
     if (pending.animal === "dolphins")
-      body = `<p>Choose where to add your Dolphin System. It must border only your home.</p><div class="feature-options">${dolphinOptions(
+      body = `<p>Choose where to add your Dolphin System. It must border only your home.</p><div class="feature-options" data-preserve-scroll="animal-targets-${g.revision}">${dolphinOptions(
         g,
       )
         .map((o) =>
@@ -148,14 +149,15 @@ export function animalPanel(
     }
   } else if (pending.stage === "event") {
     const migration = elephantMigrationCopies(g),
-      protection = migration && migrationOptOutAllowed(g);
-    body = `<p>${escape(CARD_MAP[g.activeEvent!.id].title)}: ${escape(CARD_MAP[g.activeEvent!.id].text)}</p><p>Spend one Reserve rocket on an empty card slot, or keep the normal Event rules. ${2 - p.tribe!.tokens} slots remain for this game.</p>${migration ? `<p>Resolve an additional Migration: choose your own two face-up systems and redistribute all players' Settlements between them, preserving each player's total and planet capacity. Resolve in player order. This is extra even if you selected the Event. ${protection ? "Alternatively, keep your Settlements fixed while other Settlements can still be redistributed." : "Your Settlements have no special protection."}</p>` : ""}${button(migration ? "Resolve an additional Migration" : "Apply the Event to me", "animal-mode", 'data-mode="apply"', p.reserve === 0)}${migration && !protection ? "" : button(protection ? "Keep my Settlements fixed" : "Ignore the Event for me", "animal-mode", 'data-mode="ignore"', p.reserve === 0)}${button(migration ? "Don't use Elephants" : "Use normal Event rules", "animal-mode", 'data-mode="normal"')}`;
+      protection = migration && migrationOptOutAllowed(g),
+      canApply = elephantEventModes(g).includes("apply");
+    body = `<p>${escape(CARD_MAP[g.activeEvent!.id].title)}: ${escape(CARD_MAP[g.activeEvent!.id].text)}</p><p>Spend one Reserve rocket on an empty card slot, or keep the normal Event rules. ${2 - p.tribe!.tokens} slots remain for this game.</p>${!canApply ? "<p>You selected this Event, so its normal effect already applies to you. You may still opt out.</p>" : ""}${migration && canApply ? `<p>Resolve an additional Migration: choose your own two face-up systems and redistribute all players' Settlements between them, preserving each player's total and planet capacity. Resolve in player order. ${revisedEventChoices(g) ? "This is available when another player selected the Event." : "This is extra even if you selected the Event."} ${protection ? "Alternatively, keep your Settlements fixed while other Settlements can still be redistributed." : "Your Settlements have no special protection."}</p>` : ""}${canApply ? button(migration ? "Resolve an additional Migration" : "Apply the Event to me", "animal-mode", 'data-mode="apply"', p.reserve === 0) : ""}${migration && protection && !canApply ? "<p>Your Settlements stay on their current planets while the normal Migration redistributes the other players’ Settlements.</p>" : ""}${migration && !protection ? "" : button(protection ? "Keep my Settlements fixed" : "Ignore the Event for me", "animal-mode", 'data-mode="ignore"', p.reserve === 0)}${button(migration ? "Don't use Elephants" : "Use normal Event rules", "animal-mode", 'data-mode="normal"')}`;
   } else if (pending.stage === "reward") {
     if (pending.animal === "minks")
       body = `<p>Another player gained Explore Credits. Gain up to 3 Credits from your Reserve.</p><label>Credits <input type="number" min="0" max="3" value="${choice.amount ?? Math.min(3, p.reserve)}" data-animal-amount aria-label="Minks Credits"></label>${button("Confirm Credits", "commit-animal")}${button("Decline", "skip-animal")}`;
     else {
       const s = system(g, pending.system!);
-      body = `<p>After the opponent’s ATTACK, add one Settlement from Reserve in ${escape(nameOf(s))}, if capacity allows.</p><div class="feature-options">${s.planets.map((q, i) => button(illustrate(s, i), "animal-target", `data-system-id="${s.id}" data-planet="${q.id}" aria-pressed="${choice.planet === q.id}"`, settlementSpace(g, q, p.id) <= 0)).join("")}</div>${button("Place Settlement", "commit-animal", "", !choice.planet || p.reserve === 0)}${button("Decline", "skip-animal")}`;
+      body = `<p>After the opponent’s ATTACK, add one Settlement from Reserve in ${escape(nameOf(s))}, if capacity allows.</p><div class="feature-options" data-preserve-scroll="animal-targets-${g.revision}">${s.planets.map((q, i) => button(illustrate(s, i), "animal-target", `data-system-id="${s.id}" data-planet="${q.id}" aria-pressed="${choice.planet === q.id}"`, settlementSpace(g, q, p.id) <= 0)).join("")}</div>${button("Place Settlement", "commit-animal", "", !choice.planet || p.reserve === 0)}${button("Decline", "skip-animal")}`;
     }
   } else if (pending.stage === "action") {
     if (pending.animal === "chameleons")
@@ -168,7 +170,7 @@ export function animalPanel(
         )
         .join("")}`;
     else
-      body = `<p>Redirect this free action to a different face-up system?</p><div class="feature-options">${g.systems
+      body = `<p>Redirect this free action to a different face-up system?</p><div class="feature-options" data-preserve-scroll="animal-targets-${g.revision}">${g.systems
         .filter((s) => s.revealed && s.id !== pending.system)
         .map((s) =>
           button(

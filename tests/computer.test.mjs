@@ -1,8 +1,8 @@
+import { computerMove } from "../work/compiled/computer-expansion.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { sqliteStore } from "../server/sqlite.mjs";
 import {
-  computerMove,
   computerObservation,
   chooseComputerCommand,
   computerDecisionOwner,
@@ -448,7 +448,7 @@ test("local setup saves controller choices and a resumed computer turn advances 
   try {
     assert.equal(h.root.querySelector('[data-controller="1"]').value, "human");
     h.input('[data-controller="1"]', "computer");
-    assert.equal(h.root.querySelector('[data-name="1"]').value, "Computer 2");
+    assert.equal(h.root.querySelector('[data-name="1"]').value, "HAL 1");
     h.root
       .querySelector("#setup-form")
       .dispatchEvent(

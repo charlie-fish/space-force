@@ -1,3 +1,4 @@
+import { LEGACY_BASE_ENGINE, LEGACY_BASE_CONTENT } from "../work/compiled/version.js";
 import { setup, botCommand, step } from "./helpers.mjs";
 import {
   boardConnected,
@@ -69,6 +70,8 @@ export function completePosition(count, batch) {
     events: "full",
     eventBatch: batch,
   });
+  g.engine = LEGACY_BASE_ENGINE;
+  g.content = LEGACY_BASE_CONTENT;
   g.migrationRulesFrom = Number.MAX_SAFE_INTEGER;
   for (let n = 0; n < 1800 && g.phase !== "finished"; n++)
     g = step(g, botCommand(g));

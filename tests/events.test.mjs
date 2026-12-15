@@ -763,7 +763,7 @@ test("Multicultural Tension respects Arcologies and a Prophecy gift after recove
   planet.exploreFaceUp = true;
   tech(g, 0, "flexible-economy");
   credits(g, 0, g.players[0].reserve);
-  g = step(g, { type: "eventChoice" });
+  g = step(g, { type: "eventChoice", system: home.id });
   assert.equal(g.pending.kind, "reserve");
   g = step(g, { type: "returnCredits", count: 1 });
   g = step(g, { type: "completeReserve" });
@@ -786,7 +786,7 @@ test("Multicultural Tension respects Arcologies and a Prophecy gift after recove
     1,
     hp.capacity - hp.owners[1],
   );
-  a = step(a, { type: "eventChoice" });
+  a = step(a, { type: "eventChoice", system: target.id });
   assert.equal(
     system(a, target.id)
       .planets.find((p) => p.id === hp.id)

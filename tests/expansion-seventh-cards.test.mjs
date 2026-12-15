@@ -12,8 +12,8 @@ test("Economical and Sprawling both use eight Ships at every count, including th
   for(let n=2;n<=7;n++) {
     const g=createGame(n,20,[],config), p=g.players[0];
     for(const s of g.systems) s.ships[0]=0;
-    assert.equal(g.engine,"2.0.0");
-    assert.equal(g.content,"tribes-objectives-powers-10");
+    assert.equal(g.engine,"2.1.0");
+    assert.equal(g.content,"tribes-objectives-powers-11");
     assert.deepEqual(fertileRequirements(g),{settlements:4,systems:3});
     g.phase="finished";
     for(const objective of ["economical","sprawling"]) {

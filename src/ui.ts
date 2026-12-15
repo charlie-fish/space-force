@@ -17,13 +17,15 @@ import {
   migrationOptOutAllowed,
 } from "./tribes.js";
 import { legalHomeSystems, reinforcementSystems } from "./expansion-engine.js";
-import { computerLabel } from "./computer-labels.js";
+import { computerLabel, computerName } from "./computer-labels.js";
 import { CommunityControls } from "./community-controls.js";
 import {
   EVENT_BATCHES,
   ONE_OFF_EVENTS,
   earthFirstOverridesDisruptor,
   eventApplies,
+  multiculturalTargets,
+  revisedEventChoices,
 } from "./events.js";
 import {
   ACTION_LABELS,
@@ -381,6 +383,7 @@ export function mountApp(
   } | null = null;
   let displayedFinishedGame: Game | null = null;
   let names = Array.from({ length: 7 }, (_, i) => `Player ${i + 1}`);
+  const customNames = new Set<number>();
   let mapCode = "";
   let zoom = 1,
     panX = 0,
@@ -2268,9 +2271,8 @@ export function mountApp(
         o.system === selected &&
         (!o.planet || o.planet === selectedPlanet) &&
         (o.edge === undefined || o.edge === selectedEdge);
-      return `<section class="console"><div class="eyebrow">${escape(CARD_MAP[tech].title)}</div><h2>Choose ${tech === "tech.kessler-syndrome" ? "a system edge" : options.some((o) => o.planet) ? "a planet" : "a system"}</h2><p>Click or tap a board target to select it here, then commit. Double-click or double-tap the target to confirm.</p>${tech === "tech.disruptor" && eventIs(g, "earth-first") ? `<p class="earth-first-warning">Earth First overrides Disruptor in an opponent home system.${selected && earthFirstOverridesDisruptor(g, g.turn, selected) ? " This selected system will not be blocked." : ""}</p>` : ""}<div class="feature-options">${options
+      return `<section class="console"><div class="eyebrow">${escape(CARD_MAP[tech].title)}</div><h2>Choose ${tech === "tech.kessler-syndrome" ? "a system edge" : options.some((o) => o.planet) ? "a planet" : "a system"}</h2><p>Click or tap a board target to select it here, then commit. Double-click or double-tap the target to confirm.</p>${tech === "tech.disruptor" && eventIs(g, "earth-first") ? `<p class="earth-first-warning">Earth First overrides Disruptor in an opponent home system.${selected && earthFirstOverridesDisruptor(g, g.turn, selected) ? " This selected system will not be blocked." : ""}</p>` : ""}<div class="feature-options" data-preserve-scroll="tech-targets-${g.revision}">${options
         .slice()
-        .sort((a, b) => Number(match(b)) - Number(match(a)))
         .map((o) => {
           const target = system(g, o.system),
             index = target.planets.findIndex((p) => p.id === o.planet);
@@ -2657,9 +2659,8 @@ export function mountApp(
     return `<div class="event-pair">${g.revealedEvents.map((id) => `<article class="event-card"><button data-action="card" data-card="${id}" aria-label="View ${attrs(CARD_MAP[id].title)}"><img src="${ART.cards[id].image}" width="240" height="388" loading="lazy" alt="${attrs(CARD_MAP[id].title)}"/></button><h3>${escape(CARD_MAP[id].title)}</h3><p>${escape(CARD_MAP[id].text)}</p>${choose ? button(`Select ${escape(CARD_MAP[id].title)}`, "select-event", `data-event="${id}"`, false, "primary") : ""}</article>`).join("")}</div>`;
   }
   function eventSystemChoices(g: Game, systems: System[]) {
-    return `<div class="feature-options">${systems
+    return `<div class="feature-options" data-preserve-scroll="event-targets-${g.revision}">${systems
       .slice()
-      .sort((a, b) => Number(b.id === selected) - Number(a.id === selected))
       .map((s) =>
         button(
           `${systemIllustration(g, s)}<span>${escape(nameOf(s))}</span>`,
@@ -2702,8 +2703,7 @@ export function mountApp(
         total = sumOwners(Object.values(allocations));
       controls = `<p>${total} / 3 Ships selected · ${p.reserve} Reserve available.</p><p>Select a legal system on the board to highlight it here. Double-click or double-tap confirms the current allocation.</p>${g.systems
         .filter((s) => s.revealed && (key !== "turtling" || s.id === p.home))
-        .sort((a, b) => Number(b.id === selected) - Number(a.id === selected))
-        .map(
+          .map(
           (s) =>
             `<div class="board-system-choice ${selected === s.id ? "selected" : ""}" data-choice-system="${s.id}">${numberControl(
               `Ships in ${escape(nameOf(s))}`,
@@ -2746,9 +2746,17 @@ export function mountApp(
       controls = `<div class="feature-options">${options.map((tech) => button(`<span>${escape(CARD_MAP[tech].title)} · value ${CARD_MAP[tech].cost}</span>`, "select-event-tech", `data-tech="${tech}" aria-pressed="${draft.eventTech === tech}"`, false, draft.eventTech === tech ? "selected" : "secondary")).join("") || "<p>No eligible Tech is available. You need a Reserve rocket for its ownership marker.</p>"}</div>${vorsprungCommitControls(g)}<p>This free claim does not use your ordinary Tech purchase. You can also select a card in the Techs view; double-click a card there to select and commit.</p>${button("View Techs", "to-techs", "", false, "secondary")}`;
       ready = false;
     } else if (key === "multicultural-tension") {
-      const home = system(g, player(g, (p.id + 1) % g.players.length).home!),
-        planet = home.planets.find((p) => p.home)!;
-      controls = `<p>${escape(nameOf(home))} · ${escape(player(g, (p.id + 1) % g.players.length).name)}’s home planet</p>${planetIllustration(home, home.planets.indexOf(planet))}<p>${settlementSpace(g, planet)} spaces available for your Settlement.</p>`;
+      const targets = multiculturalTargets(g);
+      if (revisedEventChoices(g)) {
+        controls = `<p>Choose any opponent's home planet. Select it here or on the board; double-click or double-tap to confirm.</p><div class="feature-options" data-preserve-scroll="event-targets-${g.revision}">${targets.map((o) => {
+          const home = system(g, o.system), planet = home.planets.find(q => q.id === o.planet)!, space = settlementSpace(g, planet);
+          return button(`${planetIllustration(home, home.planets.indexOf(planet))}<span>${escape(nameOf(home))} · ${space} spaces available</span>`, "event-system", `data-system-id="${home.id}" aria-pressed="${selected === home.id}"`, space <= 0, `secondary planet-target ${selected === home.id ? "selected" : ""}`);
+        }).join("")}</div>`;
+        ready = targets.some(o => o.system === selected && settlementSpace(g, system(g, o.system).planets.find(q => q.id === o.planet)!) > 0);
+      } else {
+        const home = system(g, targets[0].system), planet = home.planets.find(q => q.home)!;
+        controls = `<p>${escape(nameOf(home))} · home planet to your left (saved rules)</p>${planetIllustration(home, home.planets.indexOf(planet))}<p>${settlementSpace(g, planet)} spaces available for your Settlement.</p>`;
+      }
     } else if (key === "famine") {
       const home = system(g, p.home!),
         needed = Math.ceil(
@@ -3218,8 +3226,6 @@ export function mountApp(
         el.scrollLeft = saved.left;
       }
     }
-    const options = root.querySelector<HTMLElement>(".feature-options");
-    if (options) options.scrollLeft = 0;
     updateTypography();
     if (game?.phase === "finished" && displayedFinishedGame !== game) {
       displayedFinishedGame = game;
@@ -3392,6 +3398,9 @@ export function mountApp(
               )));
         return legal ? choice("commit-event-effect", target.planet!) : null;
       }
+      if (event === "event.multicultural-tension" && revisedEventChoices(g))
+        return multiculturalTargets(g).some(o => o.system === s.id && (!target.planet || target.planet === o.planet) && settlementSpace(g, s.planets.find(q => q.id === o.planet)!) > 0)
+          ? choice("commit-event-effect") : null;
       if (event === "event.stealth-invasion")
         return s.revealed ? choice("commit-event-effect") : null;
       if (event === "event.turtling")
@@ -3483,6 +3492,14 @@ export function mountApp(
   }
   function selectBoardLocation(hit: BoardTarget, gesture?: BoardGesture) {
     if (!game) return;
+    // An enabled Newt redirect is a destination choice; retain its source stack.
+    const redirect = root.querySelector<HTMLSelectElement>('[data-power="system"]');
+    if (draft.power?.system && redirect &&
+        [...redirect.options].some(o => o.value === hit.system)) {
+      redirect.value = hit.system;
+      input({ target: redirect } as unknown as Event);
+      return;
+    }
     placementTap = null;
     const previousSystem = selected;
     if (game.pending?.kind === "orient" && game.pending.system === hit.system) {
@@ -4268,6 +4285,7 @@ export function mountApp(
     if (modal && !modal.contains(el)) return;
     if (el.dataset.name !== undefined) {
       names[Number(el.dataset.name)] = el.value;
+      customNames.add(Number(el.dataset.name));
       return;
     }
     if (el.dataset.controller !== undefined) {
@@ -4279,9 +4297,13 @@ export function mountApp(
       else harderComputerSeats.delete(id);
       if (el.value === "ultron") ultronComputerSeats.add(id);
       else ultronComputerSeats.delete(id);
-      if (/^(Player|Computer) \d+$/.test(names[id]))
-        names[id] =
-          `${computerSeats.has(id) ? "Computer" : "Player"} ${id + 1}`;
+      const counters = { easier: 0, harder: 0, ultron: 0 };
+      names.forEach((_, seat) => {
+        const difficulty = ultronComputerSeats.has(seat) ? "ultron" : harderComputerSeats.has(seat) ? "harder" : "easier";
+        const number = computerSeats.has(seat) ? ++counters[difficulty] : seat + 1;
+        if (!customNames.has(seat)) names[seat] = computerSeats.has(seat)
+          ? computerName(difficulty, number) : `Player ${number}`;
+      });
       render();
       return;
     }
@@ -4335,6 +4357,9 @@ export function mountApp(
         .querySelectorAll<HTMLInputElement>("[data-sparkly-zone]")
         .forEach((input) => {
           input.value = String(draft.sparkly![input.dataset.sparklyZone!] ?? 0);
+          input.closest(".quantity-row")?.querySelectorAll<HTMLButtonElement>('[data-action="step-number"]').forEach(button => {
+            button.disabled = Number(button.dataset.delta) < 0 ? Number(input.value) <= Number(input.min) : Number(input.value) >= Number(input.max);
+          });
         });
       return;
     }

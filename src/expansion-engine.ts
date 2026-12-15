@@ -1,4 +1,5 @@
 import { ART, CARD_MAP, DIRECTIONS, IMPLEMENTED_TECHS } from "./content.js";
+import { elephantEventModes } from "./events.js";
 import {
   ANIMALS,
   ANIMAL_IDS,
@@ -626,6 +627,8 @@ function handleElephantChoice(
 ) {
   const p = player(g),
     mode = command.skip ? "normal" : (command.mode ?? "normal");
+  check(elephantEventModes(g).includes(mode),
+    "The Event already applies to its selecting player. Use the normal effect or opt out.");
   check(
     !elephantMigrationCopies(g) || migrationOptOutAllowed(g) || mode !== "ignore",
     "For Migration, Elephants may resolve an additional Migration or keep the normal Event rules; their Settlements are not protected.",

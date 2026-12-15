@@ -50,15 +50,16 @@ test("restored Migration opt-out fixes only Elephant Settlements and preserves t
   }
 });
 
-test("restoring opt-out retains both the additional Migration and the free normal-rules choice", () => {
+test("Migration keeps duplication for non-selectors and the free normal-rules choice for everyone", () => {
   for (const selector of [0,1]) for (const mode of ["apply","normal"]) {
     let g = position(selector);
-    assert.equal(g.engine,"2.0.0");
-    assert.equal(g.content,"tribes-objectives-powers-10");
+    assert.equal(g.engine,"2.1.0");
+    assert.equal(g.content,"tribes-objectives-powers-11");
     const credits = g.players[1].credits;
     g.players[1].reserve += credits-7;
     g.players[1].credits = 7;
     assert.equal(objectiveProgress(g,1).met,true);
+    if (selector === 0 && mode === "apply") { assert.throws(() => step(g,{type:"animal",mode}),/selecting player/); continue; }
     g = step(g,{type:"animal",mode});
     let resolutions = 0;
     while (g.pending?.kind === "eventChoice") {
@@ -73,7 +74,7 @@ test("restoring opt-out retains both the additional Migration and the free norma
 });
 
 test("Migration shows duplicate, opt-out and normal choices, and renders protected quantities read-only", () => {
-  const h = harness(),g=position();
+  const h = harness(),g=position(1);
   g.config.computerPlayers=[];
   h.app.setGame(g);
   for (const mode of ["apply","ignore","normal"]) assert.ok(h.root.querySelector(`[data-action="animal-mode"][data-mode="${mode}"]`));

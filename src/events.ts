@@ -1,4 +1,25 @@
 import type { Action, Game, System } from "./types.js";
+import { GAME_CONTENT, EXPANSION_CONTENT } from "./version.js";
+
+/** Earlier game records keep their original Event choices and exact replay. */
+export const revisedEventChoices = (g: Game) =>
+  g.content === GAME_CONTENT || g.content === EXPANSION_CONTENT;
+
+export function multiculturalTargets(g: Game, owner = g.turn) {
+  const opponents = revisedEventChoices(g)
+    ? g.players.filter((p) => p.id !== owner)
+    : [g.players[(owner + 1) % g.players.length]];
+  return opponents.flatMap((p) => {
+    const home = g.systems.find((s) => s.id === p.home);
+    return home ? home.planets.filter((q) => q.home).map((q) => ({ system: home.id, planet: q.id })) : [];
+  });
+}
+
+export function elephantEventModes(g: Game, owner = g.turn): ("normal" | "apply" | "ignore")[] {
+  return revisedEventChoices(g) && g.activeEvent?.owner === owner
+    ? ["normal", "ignore"]
+    : ["normal", "apply", "ignore"];
+}
 
 // Fixed, disjoint pools. Deck order still uses the game's seeded shuffle.
 export const EVENT_BATCHES = {

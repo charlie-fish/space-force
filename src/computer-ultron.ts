@@ -1,6 +1,7 @@
 import { computerActor } from "./computer.js";
 import { CARD_MAP } from "./content.js";
 import { printedTechValue } from "./tribes.js";
+import { elephantEventModes } from "./events.js";
 import {
   attackCost,
   attackTargetAllowed,
@@ -64,7 +65,7 @@ import type {
 } from "./types.js";
 import type { StrategyTools } from "./computer-search.js";
 
-export const ULTRON_VERSION = "ultron-2-live-1";
+export const ULTRON_VERSION = "ultron-2-live-2";
 const sum = (values: Record<string, number> = {}) =>
   Object.values(values).reduce((a, b) => a + b, 0);
 const rank = <T>(values: readonly T[], value: (v: T) => number) =>
@@ -1032,11 +1033,11 @@ function decideUltron(
         "turtling",
       ];
       let mode: "apply" | "ignore" | "normal" = "normal";
-      if (
+      if (elephantEventModes(g).includes("apply") && (
         (elephantMigrationCopies(g) && hardMigration(g) !== null) ||
         (!selector &&
           optionalBeneficiaries.some((e) => event.id === `event.${e}`))
-      )
+      ))
         mode = "apply";
       const shared = g.systems
         .flatMap((s) => s.planets)

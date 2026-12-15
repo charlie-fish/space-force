@@ -1,7 +1,7 @@
+import { computerMove } from "../work/compiled/computer-expansion.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  computerMove,
   computerDifficulty,
   computerStrategy,
   computerDecisionOwner,

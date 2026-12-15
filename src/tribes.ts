@@ -2,6 +2,7 @@ import { CARD_MAP } from "./content.js";
 import type { AnimalId, Game, ObjectiveId, Player } from "./types.js";
 import {
   EXPANSION_CONTENT,
+  TENTH_EXPANSION_CONTENT,
   FOURTH_EXPANSION_CONTENT,
   FIFTH_EXPANSION_CONTENT,
   SIXTH_EXPANSION_CONTENT,
@@ -83,7 +84,7 @@ export const ANIMALS: Record<
   },
   elephants: {
     name: "Elephants",
-    text: "After an Event is selected, put a Reserve rocket on an empty slot to apply or ignore its effect for yourself. For Migration, either resolve an additional Migration by choosing two face-up systems and redistributing all Settlements between them, even if you selected the Event, or keep your Settlements fixed while the rest of Migration proceeds. Two uses per game. Excludes Ragnarök, Cyber Attack, Galactic Summit, Prophecy and Technological Singularity.",
+    text: "After an Event is selected, put a Reserve rocket on an empty slot to apply or ignore its effect for yourself. For Migration, either resolve an additional Migration by choosing two face-up systems and redistributing all Settlements between them when another player selected the Event, or keep your Settlements fixed while the rest of Migration proceeds. Two uses per game. Excludes Ragnarök, Cyber Attack, Galactic Summit, Prophecy and Technological Singularity.",
     slots: 2,
   },
   hares: {
@@ -130,6 +131,7 @@ export const ANIMALS: Record<
 export const OBJECTIVE_IDS = Object.keys(OBJECTIVES) as ObjectiveId[];
 export const ANIMAL_IDS = Object.keys(ANIMALS) as AnimalId[];
 export const expanded = (g: Game) => g.config.edition === "expansion";
+const publishedTribes = (g: Game) => g.content === EXPANSION_CONTENT || g.content === TENTH_EXPANSION_CONTENT;
 /** Existing expansion records retain their original cards and rocket supply. */
 export const revisedTribes = (g: Game) =>
   expanded(g) &&
@@ -141,7 +143,7 @@ export const revisedTribes = (g: Game) =>
     g.content === SEVENTH_EXPANSION_CONTENT ||
     g.content === EIGHTH_EXPANSION_CONTENT ||
     g.content === NINTH_EXPANSION_CONTENT ||
-    g.content === EXPANSION_CONTENT);
+    publishedTribes(g));
 export const thirdTribes = (g: Game) =>
   expanded(g) &&
   (g.content === THIRD_EXPANSION_CONTENT ||
@@ -151,7 +153,7 @@ export const thirdTribes = (g: Game) =>
     g.content === SEVENTH_EXPANSION_CONTENT ||
     g.content === EIGHTH_EXPANSION_CONTENT ||
     g.content === NINTH_EXPANSION_CONTENT ||
-    g.content === EXPANSION_CONTENT);
+    publishedTribes(g));
 export const fourthTribes = (g: Game) =>
   expanded(g) &&
   (g.content === FOURTH_EXPANSION_CONTENT ||
@@ -160,22 +162,22 @@ export const fourthTribes = (g: Game) =>
     g.content === SEVENTH_EXPANSION_CONTENT ||
     g.content === EIGHTH_EXPANSION_CONTENT ||
     g.content === NINTH_EXPANSION_CONTENT ||
-    g.content === EXPANSION_CONTENT);
+    publishedTribes(g));
 const uniformFleetObjectives = (g: Game) =>
   g.content === SEVENTH_EXPANSION_CONTENT ||
   g.content === EIGHTH_EXPANSION_CONTENT ||
   g.content === NINTH_EXPANSION_CONTENT ||
-  g.content === EXPANSION_CONTENT;
+  publishedTribes(g);
 const eighthTribes = (g: Game) =>
   expanded(g) &&
   (g.content === EIGHTH_EXPANSION_CONTENT ||
-    g.content === NINTH_EXPANSION_CONTENT || g.content === EXPANSION_CONTENT);
+    g.content === NINTH_EXPANSION_CONTENT || publishedTribes(g));
 const sixCreditWealthy = (g: Game) =>
   g.content === EIGHTH_EXPANSION_CONTENT || g.content === NINTH_EXPANSION_CONTENT;
 /** Expansion.12 alone used the temporary duplicate-only Migration ruling. */
 export const migrationOptOutAllowed = (g: Game) =>
   g.content !== EIGHTH_EXPANSION_CONTENT;
-/** New Migration power copies the entire Event, including for its selector. */
+/** Migration copies the whole Event; selector eligibility is versioned separately. */
 export const elephantMigrationCopies = (g: Game) =>
   eighthTribes(g) && g.activeEvent?.id === "event.migration";
 export const fertileRequirements = (g: Game) => ({
@@ -185,7 +187,7 @@ export const fertileRequirements = (g: Game) => ({
       g.content === SEVENTH_EXPANSION_CONTENT ||
       g.content === EIGHTH_EXPANSION_CONTENT ||
       g.content === NINTH_EXPANSION_CONTENT ||
-      g.content === EXPANSION_CONTENT)
+      publishedTribes(g))
       ? 4
       : 3,
   systems:
@@ -194,7 +196,7 @@ export const fertileRequirements = (g: Game) => ({
     g.content === SEVENTH_EXPANSION_CONTENT ||
     g.content === EIGHTH_EXPANSION_CONTENT ||
     g.content === NINTH_EXPANSION_CONTENT ||
-    g.content === EXPANSION_CONTENT
+    publishedTribes(g)
       ? 3
       : 4,
 });
@@ -259,11 +261,13 @@ export const objectiveText = (g: Game, id: ObjectiveId) =>
   (!fourthTribes(g) && thirdObjectiveText[id]) ||
   OBJECTIVES[id].text;
 export const animalText = (g: Game, id: AnimalId) =>
+  (id === "elephants" && [NINTH_EXPANSION_CONTENT, TENTH_EXPANSION_CONTENT].includes(g.content) &&
+    ANIMALS.elephants.text.replace("when another player selected the Event", "even if you selected the Event")) ||
   (!revisedTribes(g) && oldAnimalText[id]) ||
   (!thirdTribes(g) && previousAnimalText[id]) ||
   (!fourthTribes(g) && thirdAnimalText[id]) ||
   (g.content === EIGHTH_EXPANSION_CONTENT && eighthAnimalText[id]) ||
-  (g.content !== EXPANSION_CONTENT &&
+  (!publishedTribes(g) &&
     g.content !== NINTH_EXPANSION_CONTENT && seventhAnimalText[id]) ||
   ANIMALS[id].text;
 export const hasAnimal = (g: Game, id: number, animal: AnimalId) =>

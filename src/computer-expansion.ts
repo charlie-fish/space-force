@@ -1,4 +1,5 @@
 import { ultronCommand, ULTRON_VERSION } from "./computer-ultron.js";
+import { elephantEventModes, multiculturalTargets, revisedEventChoices } from "./events.js";
 import { sparklyFlow } from "./rocket-trace.js";
 import {
   computerMove as baseMove,
@@ -34,12 +35,30 @@ export {
 
 /** Expansion decisions share the existing public-observation boundary. */
 export function expansionComputerCommand(g: Game): Command {
-  const command = chooseExpansionCommand(g);
+  const command = currentEventCommand(g, chooseExpansionCommand(g));
   // The engine validates the performed action before applying Event restrictions.
   // Preserve the original action slot when Chameleons substitute another action.
   return command.type === "resolve" && command.power?.action
     ? { ...command, slot: command.slot ?? command.action, action: command.power.action }
     : command;
+}
+/** Adapt public Event targets without changing the frozen HAL/Skynet policies. */
+function currentEventCommand(g: Game, command: Command): Command {
+  if (!revisedEventChoices(g)) return command;
+  if (g.pending?.kind === "animal" && g.pending.stage === "event" &&
+      command.type === "animal" && command.mode === "apply" &&
+      !elephantEventModes(g).includes("apply"))
+    return { type: "animal", mode: "normal" };
+  if (g.pending?.kind !== "eventChoice" || g.pending.event !== "event.multicultural-tension")
+    return command;
+  if (!g.players[g.turn].reserve) return { type: "eventChoice", skip: true };
+  const options = multiculturalTargets(g)
+    .map(o => ({ ...o, planetState: system(g, o.system).planets.find(q => q.id === o.planet)! }))
+    .filter(o => settlementSpace(g, o.planetState) > 0)
+    .sort((a, b) => Number(a.planetState.owners[g.turn] > 0) - Number(b.planetState.owners[g.turn] > 0)
+      || settlementSpace(g, b.planetState) - settlementSpace(g, a.planetState));
+  return options.length ? { type: "eventChoice", system: options[0].system }
+    : { type: "eventChoice", skip: true };
 }
 function chooseExpansionCommand(g: Game): Command {
   const p = g.players[g.turn],
@@ -302,7 +321,7 @@ export function computerStrategy(g: Game, owner = g.turn) {
     ? ULTRON_VERSION
     : baseStrategy(g, owner);
 }
-export function computerMove(game: Game, owner = computerDecisionOwner(game)) {
+function chooseMove(game: Game, owner = computerDecisionOwner(game)) {
   if (
     owner !== null &&
     game.config.ultronComputerPlayers?.includes(computerActor(game, owner))
@@ -321,4 +340,11 @@ export function computerMove(game: Game, owner = computerDecisionOwner(game)) {
         owner,
         command: expansionComputerCommand(computerObservation(game, owner)),
       };
+}
+export function computerMove(game: Game, owner = computerDecisionOwner(game)) {
+  const move = chooseMove(game, owner);
+  if (!move || !revisedEventChoices(game) ||
+      (game.pending?.kind !== "eventChoice" && game.pending?.kind !== "animal"))
+    return move;
+  return { ...move, command: currentEventCommand(computerObservation(game, move.owner), move.command) };
 }

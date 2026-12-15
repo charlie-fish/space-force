@@ -1,13 +1,17 @@
 /** Application releases can advance without changing saved-game rules. */
-export const RELEASE_VERSION = "4.0.0";
-export const ENGINE_VERSION = "1.4.0";
+export const RELEASE_VERSION = "4.1.0";
+export const ENGINE_VERSION = "1.5.0";
 export const GAME_SCHEMA = 11;
-export const GAME_CONTENT = "event-decks-board-targets-8";
+export const GAME_CONTENT = "opponent-homes-event-choices-9";
+export const LEGACY_BASE_ENGINE = "1.4.0";
+export const LEGACY_BASE_CONTENT = "event-decks-board-targets-8";
 
 /** Published expansion rules; previous playtest identities stay replayable. */
-export const EXPANSION_ENGINE_VERSION = "2.0.0";
+export const EXPANSION_ENGINE_VERSION = "2.1.0";
 export const EXPANSION_SCHEMA = 12;
-export const EXPANSION_CONTENT = "tribes-objectives-powers-10";
+export const EXPANSION_CONTENT = "tribes-objectives-powers-11";
+export const TENTH_EXPANSION_ENGINE = "2.0.0";
+export const TENTH_EXPANSION_CONTENT = "tribes-objectives-powers-10";
 export const NINTH_EXPANSION_ENGINE = "2.0.0-expansion.9";
 export const NINTH_EXPANSION_CONTENT = "tribes-objectives-powers-9";
 export const EIGHTH_EXPANSION_ENGINE = "2.0.0-expansion.8";

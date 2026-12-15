@@ -195,3 +195,7 @@ The rocket STL handoff is closed; the current seven rocket appearances are appro
 The Event selector may choose exactly two different face-up systems and redistribute all Settlements across those systems. Preserve each player’s combined total, planet capacities (including the single shared Arcologies space), and all other components. This relocation is not a SETTLE or MOVE INTO action and does not resolve Explore tokens. The effect is optional. Earlier one-system Migration commands remain historical during replay; unresolved choices adopt the new effect.
 
 The eight accompanying replacements (Rapid Advance, Insurance, Multicultural Tension, Spacetime Rip, Vorsprung, Hive Mind, El Mayarah, Alliance) are graphical updates only; their implemented effects are unchanged. The nine original PNGs were subsequently received in `Updated card graphics.zip` and imported for v1.3.0 with pixel-identical lossless compression.
+
+### Multicultural Tension correction · v4.1.0
+
+The updated card permits a Settlement on **any opponent's home planet**. New games offer all opponent home systems and check the selected planet's capacity, Reserve and Explore effects. Own homes and non-home systems are invalid targets. The earlier next-player-only implementation is retained solely for replaying older saved rules.

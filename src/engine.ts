@@ -10,6 +10,8 @@ import {
   investmentAmount,
   shipDamage,
   attackTargetAllowed,
+  multiculturalTargets,
+  revisedEventChoices,
 } from "./events.js";
 export {
   eventIs,
@@ -58,6 +60,10 @@ import {
 } from "./geometry.js";
 import {
   ENGINE_VERSION,
+  LEGACY_BASE_ENGINE,
+  LEGACY_BASE_CONTENT,
+  TENTH_EXPANSION_ENGINE,
+  TENTH_EXPANSION_CONTENT,
   GAME_SCHEMA,
   GAME_CONTENT,
   EXPANSION_ENGINE_VERSION,
@@ -248,7 +254,9 @@ function initializeGame(
     "Choose a supported test setup.",
   );
   const expansionIdentity: Pick<Game, "engine" | "content"> =
-    historicalExpansion === LEGACY_EXPANSION_CONTENT
+    historicalExpansion === TENTH_EXPANSION_CONTENT
+      ? { engine: TENTH_EXPANSION_ENGINE, content: TENTH_EXPANSION_CONTENT }
+      : historicalExpansion === LEGACY_EXPANSION_CONTENT
       ? { engine: LEGACY_EXPANSION_ENGINE, content: LEGACY_EXPANSION_CONTENT }
       : historicalExpansion === PREVIOUS_EXPANSION_CONTENT
         ? {
@@ -275,9 +283,9 @@ function initializeGame(
     engine:
       config.edition === "expansion"
         ? expansionIdentity.engine
-        : ENGINE_VERSION,
+        : historicalExpansion && historicalExpansion !== GAME_CONTENT ? LEGACY_BASE_ENGINE : ENGINE_VERSION,
     content:
-      config.edition === "expansion" ? expansionIdentity.content : GAME_CONTENT,
+      config.edition === "expansion" ? expansionIdentity.content : historicalExpansion && historicalExpansion !== GAME_CONTENT ? LEGACY_BASE_CONTENT : GAME_CONTENT,
     config: {
       ...clone(config),
       events: config.events ?? "simpler",
@@ -1741,7 +1749,12 @@ function chooseEventEffect(g: Game, choice: EventChoices) {
     buy(g, choice.tech, false, undefined, undefined, true);
     return;
   } else if (key === "multicultural-tension") {
-    const s = system(g, player(g, (p.id + 1) % g.players.length).home!),
+    const options = multiculturalTargets(g),
+      target = revisedEventChoices(g)
+        ? options.find((o) => o.system === choice.system)
+        : options[0];
+    requireRule(target, "Choose an opponent's home system for Multicultural Tension.");
+    const s = system(g, target!.system),
       planet = s.planets.find((planet) => planet.home)!;
     if (settlementSpace(g, planet) > 0) {
       if (p.reserve) {
@@ -1766,7 +1779,9 @@ function chooseEventEffect(g: Game, choice: EventChoices) {
       });
       return;
     }
-    log(g, `${label}: no capacity remains on the home planet to your left.`);
+    log(g, revisedEventChoices(g)
+      ? `${label}: no capacity remains on the selected opponent home planet.`
+      : `${label}: no capacity remains on the home planet to your left.`);
   } else if (key === "galactic-summit") {
     const target = system(g, choice.system!);
     requireRule(
@@ -3829,7 +3844,7 @@ export function replayGame(
             : record.config.dolphinArtwork === "two-planets"
               ? THIRD_EXPANSION_CONTENT
               : LEGACY_EXPANSION_CONTENT))
-      : undefined,
+      : record.content ?? LEGACY_BASE_CONTENT,
   );
   game.legacyRulesUntil = integer(
     record.legacyRulesUntil,
@@ -3876,6 +3891,7 @@ export function assertInvariants(g: Game) {
       ? g.schema === EXPANSION_SCHEMA &&
           ((g.engine === EXPANSION_ENGINE_VERSION &&
             g.content === EXPANSION_CONTENT) ||
+            (g.engine === TENTH_EXPANSION_ENGINE && g.content === TENTH_EXPANSION_CONTENT) ||
             (g.engine === NINTH_EXPANSION_ENGINE &&
               g.content === NINTH_EXPANSION_CONTENT) ||
             (g.engine === EIGHTH_EXPANSION_ENGINE &&
@@ -3895,8 +3911,8 @@ export function assertInvariants(g: Game) {
             (g.engine === LEGACY_EXPANSION_ENGINE &&
               g.content === LEGACY_EXPANSION_CONTENT))
       : g.schema === GAME_SCHEMA &&
-          g.engine === ENGINE_VERSION &&
-          g.content === GAME_CONTENT,
+          ((g.engine === ENGINE_VERSION && g.content === GAME_CONTENT) ||
+           (g.engine === LEGACY_BASE_ENGINE && g.content === LEGACY_BASE_CONTENT)),
     "Unsupported saved-game version.",
   );
   requireRule(
