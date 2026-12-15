@@ -258,20 +258,21 @@ for (const format of ["live", "async"])
         db.close();
       }
     });
-test("local seats expose both exact labels and save the selected harder controller", () => {
+for (const selected of ["harder", "ultron"])
+test(`local seats expose all three opponent labels and save the ${selected} controller`, () => {
   const h = harness();
   try {
     const choices = [
       ...h.root.querySelector('[data-controller="1"]').options,
     ].map((o) => o.textContent);
-    assert.deepEqual(choices, ["Human", "Computer (HAL)", "Computer (Skynet)"]);
-    h.input('[data-controller="1"]', "harder");
+    assert.deepEqual(choices, ["Human", "Computer (HAL)", "Computer (Skynet)", "Computer (Ultron)"]);
+    h.input('[data-controller="1"]', selected);
     h.root
       .querySelector("#setup-form")
       .dispatchEvent(
         new h.window.Event("submit", { bubbles: true, cancelable: true }),
       );
-    assert.deepEqual(h.app.getGame().config.harderComputerPlayers, [1]);
+    assert.deepEqual(h.app.getGame().config[selected === "harder" ? "harderComputerPlayers" : "ultronComputerPlayers"], [1]);
     assert.deepEqual(h.app.getGame().config.computerPlayers, [1]);
   } finally {
     h.close();
@@ -398,13 +399,13 @@ test("only a waiting-room host can change difficulties, and invalid lists leave 
       api.lobbyAction(host.room.id, host.you, "settings", {
         settings: { ...settings, computerDifficulties: ["unknown"] },
       }),
-      /Choose easier or harder/,
+      /Choose HAL, Skynet or Ultron/,
     );
     await assert.rejects(
       api.lobbyAction(host.room.id, host.you, "settings", {
         settings: { ...settings, computerDifficulties: ["easier", "harder"] },
       }),
-      /Choose easier or harder/,
+      /Choose HAL, Skynet or Ultron/,
     );
     assert.deepEqual(
       (await api.get(host.room.id, host.you)).room.settings

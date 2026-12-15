@@ -1,0 +1,9 @@
+{
+  "src/computer.ts": "ea5fb70eb319e3222fc87416226105e50b462dd16b23efc6f8bd5e7e148a8a51",
+  "src/computer-search.ts": "722572c7ae9363c39b0984f4fa5631374bae5f399a27e551e76a0d8e7a098692",
+  "src/computer-hard.ts": "a309742ee483ba571a28175752745c41c88af9742ee036dcf5dc05859954fec6",
+  "src/computer-opponents.ts": "028604055ade3661bb2c1ec5b27605aa3b3296358a5b430d99b2d8b4a9c8ea46",
+  "src/computer-response.ts": "783837d4e3e17c3484175e9a5e23cc367847d59cd4a004e3466ca0685baef980",
+  "src/computer-territory.ts": "6872e37aadab8a49b056b5b239624c909904ba8537ee6bde1b94142e738111d0",
+  "src/computer-closing.ts": "019e6ee82f12822fbf06154eca9dee91bd19d3d0422fae2ddbac3dfd7c6280df"
+}

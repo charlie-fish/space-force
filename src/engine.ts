@@ -1,5 +1,8 @@
+import { traceRockets } from "./rocket-trace.js";
+import { chooseSparkly, reconcileSparkly, rocketZones } from "./sparkly.js";
 import {
   EVENT_BATCHES,
+  eventApplies,
   earthFirstOverridesDisruptor,
   eventIs,
   planReason,
@@ -53,7 +56,59 @@ import {
   WARP_WIDTH,
   WARP_HEIGHT,
 } from "./geometry.js";
-import { ENGINE_VERSION, GAME_SCHEMA, GAME_CONTENT } from "./version.js";
+import {
+  ENGINE_VERSION,
+  GAME_SCHEMA,
+  GAME_CONTENT,
+  EXPANSION_ENGINE_VERSION,
+  EXPANSION_SCHEMA,
+  EXPANSION_CONTENT,
+  LEGACY_EXPANSION_ENGINE,
+  LEGACY_EXPANSION_CONTENT,
+  PREVIOUS_EXPANSION_ENGINE,
+  PREVIOUS_EXPANSION_CONTENT,
+  THIRD_EXPANSION_ENGINE,
+  THIRD_EXPANSION_CONTENT,
+  FOURTH_EXPANSION_ENGINE,
+  FOURTH_EXPANSION_CONTENT,
+  FIFTH_EXPANSION_ENGINE,
+  FIFTH_EXPANSION_CONTENT,
+  SIXTH_EXPANSION_ENGINE,
+  SIXTH_EXPANSION_CONTENT,
+  SEVENTH_EXPANSION_ENGINE,
+  SEVENTH_EXPANSION_CONTENT,
+  EIGHTH_EXPANSION_ENGINE,
+  EIGHTH_EXPANSION_CONTENT,
+  NINTH_EXPANSION_ENGINE,
+  NINTH_EXPANSION_CONTENT,
+} from "./version.js";
+import {
+  expanded,
+  hasAnimal,
+  revisedTribes,
+  rocketSupply,
+  objectiveProgress,
+  ordinaryShips,
+  sparklyAt,
+  OBJECTIVE_IDS,
+  ANIMAL_IDS,
+  elephantMigrationCopies,
+  migrationOptOutAllowed,
+} from "./tribes.js";
+import {
+  initializeTribes,
+  nextTribeIntro,
+  beginTribeSetup,
+  nextTribeSetup,
+  handleAnimalCommand,
+  legalHomeSystems,
+  reinforcementSystems,
+  ensureSizeThree,
+  adjustAnimalAction,
+  beginAnimalReward,
+  startElephantDecisions,
+  nextScrambler,
+} from "./expansion-engine.js";
 import { historicalMigration, migrationPlan } from "./migration.js";
 import {
   ACTION_ORDER,
@@ -67,6 +122,7 @@ import {
   nextSimultaneousInsurance,
   simultaneousMode,
   simultaneousOwners,
+  simultaneousFrameOwner,
   startSimultaneousWave,
   upgradeSimultaneous,
 } from "./simultaneous.js";
@@ -75,6 +131,7 @@ const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 function requireRule(test: unknown, message: string): asserts test {
   if (!test) throw new Error(message);
 }
+const rocketLimit = (g: Game) => (expanded(g) ? 50 : 40);
 function integer(value: number, max = 1000) {
   requireRule(
     Number.isInteger(value) && value >= 0 && value <= max,
@@ -114,22 +171,23 @@ export const system = (g: Game, id: string): System => {
   return s;
 };
 export const hasTech = (g: Game, id: number, tech: string) =>
-  !eventIs(g, "luddite-decree") && player(g, id).techs.includes(`tech.${tech}`);
+  !eventApplies(g, "luddite-decree", id) &&
+  player(g, id).techs.includes(`tech.${tech}`);
 const sum = (numbers: number[]) => numbers.reduce((a, b) => a + b, 0);
-const log = (g: Game, text: string, id: number | null = g.turn) => {
+export const log = (g: Game, text: string, id: number | null = g.turn) => {
   g.log.push({ revision: g.revision + 1, round: g.round, player: id, text });
 };
 export const nameOf = (s: System) =>
   s.revealed ? (s.name ?? ART.systems[s.template].name) : "Unexplored system";
 
-function random(g: Game) {
+export function random(g: Game) {
   g.rng = (g.rng + 0x6d2b79f5) >>> 0;
   let t = g.rng;
   t = Math.imul(t ^ (t >>> 15), t | 1);
   t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
-function shuffle<T>(g: Game, values: T[]): T[] {
+export function shuffle<T>(g: Game, values: T[]): T[] {
   const result = values.slice();
   for (let i = result.length - 1; i > 0; i--) {
     const j = Math.floor(random(g) * (i + 1));
@@ -157,6 +215,9 @@ function initializeGame(
   names: string[],
   config: GameConfig,
   historicalEventCount?: 8 | 10,
+  preserveDolphinArtwork = false,
+  preserveDolphinPlacement = false,
+  historicalExpansion?: Game["content"],
 ): Game {
   const eventCount = historicalEventCount ?? (count <= 3 ? 10 : 8);
   requireRule(
@@ -174,19 +235,59 @@ function initializeGame(
   requireRule(
     Object.prototype.hasOwnProperty.call(TECH_PRESETS, config.techPreset) &&
       ["standard", "five-tech-chain"].includes(config.scenario) &&
+      (config.edition === undefined ||
+        ["base", "expansion"].includes(config.edition)) &&
       (config.actionMode === undefined ||
         ["normal", "simultaneous"].includes(config.actionMode)) &&
+      (config.ultronLionRotation === undefined ||
+        [0, 1, 2].includes(config.ultronLionRotation)) &&
       (config.homeSystems === undefined ||
         ["normal", "symmetrical"].includes(config.homeSystems)) &&
       (config.events === undefined ||
         ["simpler", "foresight-test", "full"].includes(config.events)),
     "Choose a supported test setup.",
   );
+  const expansionIdentity: Pick<Game, "engine" | "content"> =
+    historicalExpansion === LEGACY_EXPANSION_CONTENT
+      ? { engine: LEGACY_EXPANSION_ENGINE, content: LEGACY_EXPANSION_CONTENT }
+      : historicalExpansion === PREVIOUS_EXPANSION_CONTENT
+        ? {
+            engine: PREVIOUS_EXPANSION_ENGINE,
+            content: PREVIOUS_EXPANSION_CONTENT,
+          }
+        : historicalExpansion === THIRD_EXPANSION_CONTENT
+          ? { engine: THIRD_EXPANSION_ENGINE, content: THIRD_EXPANSION_CONTENT }
+          : historicalExpansion === FOURTH_EXPANSION_CONTENT
+            ? { engine: FOURTH_EXPANSION_ENGINE, content: FOURTH_EXPANSION_CONTENT }
+            : historicalExpansion === FIFTH_EXPANSION_CONTENT
+              ? { engine: FIFTH_EXPANSION_ENGINE, content: FIFTH_EXPANSION_CONTENT }
+              : historicalExpansion === SIXTH_EXPANSION_CONTENT
+                ? { engine: SIXTH_EXPANSION_ENGINE, content: SIXTH_EXPANSION_CONTENT }
+                : historicalExpansion === SEVENTH_EXPANSION_CONTENT
+                  ? { engine: SEVENTH_EXPANSION_ENGINE, content: SEVENTH_EXPANSION_CONTENT }
+                  : historicalExpansion === EIGHTH_EXPANSION_CONTENT
+                    ? { engine: EIGHTH_EXPANSION_ENGINE, content: EIGHTH_EXPANSION_CONTENT }
+                    : historicalExpansion === NINTH_EXPANSION_CONTENT
+                      ? { engine: NINTH_EXPANSION_ENGINE, content: NINTH_EXPANSION_CONTENT }
+                      : { engine: EXPANSION_ENGINE_VERSION, content: EXPANSION_CONTENT };
   const g: Game = {
-    schema: GAME_SCHEMA,
-    engine: ENGINE_VERSION,
-    content: GAME_CONTENT,
-    config: { ...clone(config), events: config.events ?? "simpler" },
+    schema: config.edition === "expansion" ? EXPANSION_SCHEMA : GAME_SCHEMA,
+    engine:
+      config.edition === "expansion"
+        ? expansionIdentity.engine
+        : ENGINE_VERSION,
+    content:
+      config.edition === "expansion" ? expansionIdentity.content : GAME_CONTENT,
+    config: {
+      ...clone(config),
+      events: config.events ?? "simpler",
+      ...(config.edition === "expansion" && !preserveDolphinArtwork
+        ? { dolphinArtwork: "three-planets" as const }
+        : {}),
+      ...(config.edition === "expansion" && !preserveDolphinPlacement
+        ? { dolphinPlacement: "random" as const }
+        : {}),
+    },
     seed: seed >>> 0,
     rng: seed >>> 0,
     revision: 0,
@@ -264,7 +365,12 @@ function initializeGame(
   const hidden = shuffle(
     g,
     Object.values(ART.systems)
-      .filter((t) => t.homePlanetIndex === null && t.id !== "system.asimov")
+      .filter(
+        (t) =>
+          t.homePlanetIndex === null &&
+          t.id !== "system.asimov" &&
+          !t.id.startsWith("system.dolphin"),
+      )
       .map((t) => t.id),
   );
   const layout = LAYOUTS.find((l) => l.players === count)!;
@@ -395,14 +501,15 @@ function initializeGame(
     `Local ${TECH_PRESETS[config.techPreset].label} game created. ${g.config.events === "full" ? "Full Events and sealed bidding enabled." : g.config.events !== "simpler" ? "Nonstandard Foresight Tech test: Events count rounds and permit owner peeks; effects and auctions are disabled." : "Simpler Events count rounds; their effects and auction are disabled."}${config.scenario === "five-tech-chain" ? " Designer test scenario: each player starts with the five R01 Techs; their ownership markers come from Reserve." : ""}`,
     null,
   );
-  if (config.homeSystems === "symmetrical") {
+  if (expanded(g)) initializeTribes(g);
+  else if (config.homeSystems === "symmetrical") {
     const assignments = shuffle(
       g,
       g.systems.filter((s) => s.planets.some((p) => p.home)),
     );
     for (const p of g.players) {
       const home = assignments[p.id];
-      placeStartingPieces(p, home);
+      placeStartingPieces(g, p, home);
       log(g, `Assigned ${nameOf(home)} as home.`, p.id);
     }
     g.phase = "plan";
@@ -411,11 +518,18 @@ function initializeGame(
   return g;
 }
 
-function placeStartingPieces(p: Player, s: System) {
+export function placeStartingPieces(g: Game, p: Player, s: System) {
   p.home = s.id;
-  s.planets.find((planet) => planet.home)!.owners[p.id] = 3;
-  s.ships[p.id] = 3;
-  p.reserve -= 6;
+  const settlements = hasAnimal(g, p.id, "ants") ? 1 : 3;
+  const ships =
+    hasAnimal(g, p.id, "storks") && !revisedTribes(g)
+      ? 0
+      : hasAnimal(g, p.id, "rats")
+        ? 4
+        : 3;
+  s.planets.find((planet) => planet.home)!.owners[p.id] = settlements;
+  s.ships[p.id] = ships;
+  p.reserve -= settlements + ships;
 }
 
 export function edges(s: System): number[] {
@@ -444,12 +558,32 @@ export function canMove(
   to: System,
 ): boolean {
   if (from.id === to.id || !from.revealed) return false;
-  if (!eventIs(g, "gravitational-lensing") && warp(from) && warp(to))
+  if (!eventApplies(g, "gravitational-lensing", id) && warp(from) && warp(to))
     return true;
   const e = edgeBetween(from, to);
-  if (e < 0) return eventIs(g, "spacetime-rip", id);
+  if (e < 0) {
+    if (eventIs(g, "spacetime-rip", id)) return true;
+    if (!hasAnimal(g, id, "hares")) return false;
+    const open = (a: System, b: System) => {
+      const edge = edgeBetween(a, b);
+      return (
+        edge >= 0 &&
+        (eventApplies(g, "gravitational-lensing", id) ||
+          hasTech(g, id, "agility") ||
+          (!edges(a).includes(edge) && !edges(b).includes((edge + 3) % 6)))
+      );
+    };
+    return g.systems.some(
+      (mid) =>
+        mid.revealed &&
+        mid.id !== from.id &&
+        mid.id !== to.id &&
+        open(from, mid) &&
+        open(mid, to),
+    );
+  }
   return (
-    eventIs(g, "gravitational-lensing") ||
+    eventApplies(g, "gravitational-lensing", id) ||
     hasTech(g, id, "agility") ||
     (!edges(from).includes(e) && !edges(to).includes((e + 3) % 6))
   );
@@ -552,6 +686,10 @@ export function purchaseReason(
   free = false,
 ): string | null {
   const p = player(g, id);
+  if (
+    g.players.some((other) => other.id !== id && other.tribe?.lionTech === tech)
+  )
+    return "This Tech is exclusive to the Lions.";
   if (!g.market.includes(tech) || !IMPLEMENTED_TECHS.includes(tech))
     return "This Tech is outside the prototype preset.";
   if (p.techs.includes(tech)) return "You already own this Tech.";
@@ -629,7 +767,7 @@ export function sabotageTargets(g: Game, id = g.turn) {
     p.id === id
       ? []
       : p.techs
-          .filter((t) => t !== "tech.sabotage")
+          .filter((t) => t !== "tech.sabotage" && t !== p.tribe?.lionTech)
           .map((tech) => ({ player: p.id, tech })),
   );
 }
@@ -704,12 +842,17 @@ function finishPlanning(g: Game) {
   } else finishPlanEffects(g);
 }
 function finishPlanEffects(g: Game) {
-  if (eventIs(g, "scrambler")) {
+  if (expanded(g) && eventIs(g, "scrambler")) {
+    g.expansion!.scramblers = g.players
+      .map((_, i) => (g.first + i) % g.players.length)
+      .filter((id) => !player(g, id).forfeited && eventIs(g, "scrambler", id));
+    nextScrambler(g);
+  } else if (eventIs(g, "scrambler")) {
     g.turn = g.activeEvent!.owner;
     g.pending = { kind: "scrambler" };
   } else startActions(g);
 }
-function startActions(g: Game) {
+export function startActions(g: Game) {
   g.phase = "actions";
   advanceActions(g, (g.first + g.players.length - 1) % g.players.length);
 }
@@ -763,7 +906,7 @@ const legacyRules = (g: Game) => g.revision < g.legacyRulesUntil;
 const historicalTechRules = (g: Game) => g.revision < g.confirmedTechRulesFrom;
 const reserveChecksApply = (g: Game, owner: number) =>
   owner === g.turn || g.revision < g.activeReserveChecksFrom;
-function pauseReserve(
+export function pauseReserve(
   g: Game,
   owner: number,
   label: string,
@@ -806,10 +949,10 @@ function useRecoveredReserve(
   let placements: Record<string, number> = {};
   if (effect.kind === "reinforce") {
     placements = command.ships ?? { [p.home!]: amount };
-    const legal = new Set(availableSystems(g, p.id).map((s) => s.id));
+    const legal = new Set(reinforcementSystems(g, p.id).map((s) => s.id));
     let selected = 0;
     for (const [id, n] of Object.entries(placements)) {
-      integer(n, 40);
+      integer(n, rocketLimit(g));
       requireRule(
         !n || legal.has(id),
         "Place Ships at home or where you have a Settlement.",
@@ -845,7 +988,7 @@ function useRecoveredReserve(
     }
   }
   if (effect.kind === "production") {
-    const credits = integer(command.credits ?? effect.credits, 40);
+    const credits = integer(command.credits ?? effect.credits, rocketLimit(g));
     requireRule(
       credits <= pending.remaining,
       "Allocate only the unfinished production.",
@@ -854,8 +997,11 @@ function useRecoveredReserve(
     effect.credits = credits - earned;
     p.credits += earned;
     system(g, effect.system).ships[p.id] += amount - earned;
-  } else if (effect.kind === "credits") p.credits += amount;
-  else if (effect.kind === "ships")
+  } else if (effect.kind === "credits") {
+    p.credits += amount;
+    if (pending.after.kind === "exploreReward" && amount > 0)
+      pending.after.gained = true;
+  } else if (effect.kind === "ships")
     system(g, effect.system).ships[p.id] += amount;
   else if (effect.kind === "settlement")
     system(g, effect.system).planets.find(
@@ -947,7 +1093,7 @@ export function applyActiveReserveRules(g: Game) {
 function reserveWarning(label: string, wanted: number, available: number) {
   return `${label} needed ${wanted} rocket${wanted === 1 ? "" : "s"}, but only ${available} ${available === 1 ? "was" : "were"} available in Reserve. The effect could not be completed in full.`;
 }
-function notice(
+export function notice(
   g: Game,
   title: string,
   messages: string[],
@@ -984,13 +1130,20 @@ function actionBody(g: Game) {
     free: Boolean(c.source),
   };
 }
-function startAction(
+export function startAction(
   g: Game,
   kind: Action,
   active: string,
   source?: string,
   choices?: ActionChoices,
+  bypassAnimal = false,
 ) {
+  if (
+    !bypassAnimal &&
+    expanded(g) &&
+    adjustAnimalAction(g, kind, active, source, choices)
+  )
+    return;
   // Keep interrupted actions as plain data so nested choices survive autosave.
   const parent = source ? (g.context ?? undefined) : undefined;
   const slot = !source ? g.context?.slot : undefined;
@@ -1063,7 +1216,7 @@ function runBeforeHooks(g: Game) {
     );
   else runBeforeHooks(g);
 }
-function runAfterHooks(g: Game) {
+export function runAfterHooks(g: Game) {
   g.pending = null;
   const c = g.context!;
   if (
@@ -1102,6 +1255,23 @@ function runAfterHooks(g: Game) {
     }
     return;
   }
+  const pangolin =
+    !c.pangolinsDone && c.kind === "attack"
+      ? c.attacked?.find(
+          (id) => hasAnimal(g, id, "pangolins") && !player(g, id).forfeited,
+        )
+      : undefined;
+  if (pangolin !== undefined) {
+    c.pangolinsDone = true;
+    beginAnimalReward(g, {
+      kind: "animalReward",
+      animal: "pangolins",
+      owner: pangolin,
+      system: c.system,
+      after: { kind: "afterHooks" },
+    });
+    return;
+  }
   if (c.parent) {
     g.context = c.parent;
     if (g.context.stage === "before") runBeforeHooks(g);
@@ -1110,7 +1280,7 @@ function runAfterHooks(g: Game) {
   else if (g.phase === "endgame") nextEndgame(g);
   else advanceActions(g, c.actor);
 }
-function finishAction(g: Game, messages: string[] = []) {
+export function finishAction(g: Game, messages: string[] = []) {
   const c = g.context;
   requireRule(c, "No action is being resolved.");
   c.stage = "after";
@@ -1173,7 +1343,7 @@ function resolveActionBody(g: Game, choices: ActionChoices) {
     const available = p.reserve,
       wanted = production(g, s),
       total = Math.min(available, wanted),
-      credits = integer(choices.credits ?? 0, 40);
+      credits = integer(choices.credits ?? 0, rocketLimit(g));
     requireRule(credits <= total, "Production allocation exceeds output.");
     p.reserve -= total;
     p.credits += credits;
@@ -1266,14 +1436,18 @@ function investRocket(
   return false;
 }
 
-function finishEvent(g: Game) {
+export function finishEvent(g: Game) {
   g.pending = null;
   g.context = null;
+  if (expanded(g) && g.eventFlow?.queue.length) {
+    nextEventPlayer(g);
+    return;
+  }
   g.eventFlow = null;
   g.phase = "tech";
   g.turn = g.first;
 }
-function nextEventPlayer(g: Game) {
+export function nextEventPlayer(g: Game) {
   if (g.eventFlow?.queue.length) {
     g.turn = g.eventFlow.queue.shift()!;
     g.pending = { kind: "eventChoice", event: g.eventFlow.event };
@@ -1360,8 +1534,18 @@ function selectEvent(g: Game, event: string) {
     g,
     `Selected ${CARD_MAP[event].title}. Discarded ${CARD_MAP[g.revealedEvents.find((id) => id !== event)!].title}.`,
   );
+  if (startElephantDecisions(g, event)) return;
+  resolveSelectedEvent(g, event);
+}
+export function resolveSelectedEvent(g: Game, event: string) {
   const key = event.slice(6),
-    order = g.players.map((_, i) => (g.first + i) % g.players.length);
+    order = g.players
+      .map((_, i) => (g.first + i) % g.players.length)
+      .filter(
+        (id) => !g.activeEvent?.ignore?.includes(id) ||
+          (elephantMigrationCopies(g) && migrationOptOutAllowed(g)),
+      );
+  g.pending = null;
   if (key === "ragnarok" && g.events.length) {
     g.roundLimit--;
     log(
@@ -1373,13 +1557,13 @@ function selectEvent(g: Game, event: string) {
     return;
   }
   if (key === "communist-decree" || key === "turtling") {
-    for (const p of g.players) {
+    for (const p of g.players.filter((p) => order.includes(p.id))) {
       p.reserve += p.credits;
       p.credits = 0;
     }
     log(g, `${CARD_MAP[event].title}: all Credits returned to Reserve.`, null);
     if (key === "communist-decree") {
-      g.eventFlow.rewards = order.map((owner) => ({
+      g.eventFlow!.rewards = order.map((owner) => ({
         owner,
         kind: "credits",
         amount: 3,
@@ -1389,14 +1573,18 @@ function selectEvent(g: Game, event: string) {
     }
   }
   if (["politics", "turtling", "famine"].includes(key)) {
-    g.eventFlow.queue = order;
+    g.eventFlow!.queue = order;
     nextEventPlayer(g);
     return;
   }
   if (key === "technological-singularity") {
     const extra = shuffle(
       g,
-      IMPLEMENTED_TECHS.filter((id) => !g.market.includes(id)),
+      IMPLEMENTED_TECHS.filter(
+        (id) =>
+          !g.market.includes(id) &&
+          !g.players.some((p) => p.tribe?.lionTech === id),
+      ),
     ).slice(0, 4);
     g.market.push(...extra);
     notice(
@@ -1426,7 +1614,18 @@ function selectEvent(g: Game, event: string) {
       "alliance",
     ].includes(key)
   ) {
-    g.pending = { kind: "eventChoice", event };
+    if (expanded(g)) {
+      g.eventFlow!.queue = elephantMigrationCopies(g)
+        ? order.flatMap((id) => [
+            ...(id === g.activeEvent!.owner ? [id] : []),
+            ...(g.activeEvent!.apply?.includes(id) ? [id] : []),
+          ])
+        : order.filter(
+            (id) =>
+              id === g.activeEvent!.owner || g.activeEvent!.apply?.includes(id),
+          );
+      nextEventPlayer(g);
+    } else g.pending = { kind: "eventChoice", event };
     return;
   }
   notice(
@@ -1477,7 +1676,7 @@ function chooseEventEffect(g: Game, choice: EventChoices) {
     for (const [id, n] of Object.entries(selected)) {
       const planet = home.planets.find((planet) => planet.id === id);
       requireRule(
-        planet && integer(n, 40) <= planet.owners[p.id],
+        planet && integer(n, rocketLimit(g)) <= planet.owners[p.id],
         "Select your own Settlements in your home system.",
       );
       planet.owners[p.id] -= n;
@@ -1629,7 +1828,9 @@ function chooseEventEffect(g: Game, choice: EventChoices) {
   } else if (key === "alliance") {
     const other = integer(choice.player ?? -1, g.players.length - 1);
     requireRule(other !== p.id, "Choose another player.");
-    g.activeEvent!.ally = other;
+    if (expanded(g)) (g.activeEvent!.allies ??= {})[p.id] = other;
+    if (!expanded(g) || p.id === g.activeEvent!.owner)
+      g.activeEvent!.ally = other;
     log(
       g,
       `${label}: ${player(g, other).name} cannot attack ${p.name} until this Event is discarded.`,
@@ -1735,8 +1936,13 @@ function skipEmptyAllocation(g: Game) {
     g.turn = next;
   }
 }
-function finishTechTurn(g: Game) {
+export function finishTechTurn(g: Game) {
   g.pending = null;
+  if (g.phase === "homes" && g.expansion?.setupTech) {
+    delete g.expansion.setupTech;
+    nextTribeSetup(g);
+    return;
+  }
   if (g.phase === "event") {
     finishEvent(g);
     return;
@@ -1778,8 +1984,28 @@ function nextRound(g: Game) {
     null,
   );
 }
-function resumeContinuation(g: Game, after: Continuation) {
-  if (after.kind === "eventRewards") grantEventRewards(g);
+export function resumeContinuation(g: Game, after: Continuation) {
+  if (after.kind === "tribeIntro") nextTribeIntro(g);
+  else if (after.kind === "tribeSetup") nextTribeSetup(g);
+  else if (after.kind === "animalReward") beginAnimalReward(g, after);
+  else if (after.kind === "animalReturn") {
+    g.turn = after.turn;
+    g.context = after.context;
+    resumeContinuation(g, after.after);
+  } else if (after.kind === "exploreReward") {
+    const mink = g.players.find(
+      (p) =>
+        p.id !== after.owner && hasAnimal(g, p.id, "minks") && !p.forfeited,
+    );
+    if (after.gained && mink)
+      beginAnimalReward(g, {
+        kind: "animalReward",
+        animal: "minks",
+        owner: mink.id,
+        after: after.after,
+      });
+    else resumeContinuation(g, after.after);
+  } else if (after.kind === "eventRewards") grantEventRewards(g);
   else if (after.kind === "productionDone") finishAction(g);
   else if (after.kind === "insuranceNext")
     advanceActions(g, after.after, after.remaining);
@@ -1811,13 +2037,18 @@ export function scoreGame(g: Game): Score[] {
       ),
     );
     const systems = g.systems.filter((s) => s.ships[p.id] > 0).length;
+    const objective =
+      expanded(g) && g.phase === "finished" && objectiveProgress(g, p.id).met
+        ? 3
+        : 0;
     return {
       player: p.id,
       planets,
       systems,
       techs: p.techs.length,
       credits: p.credits,
-      total: planets + systems + p.techs.length,
+      total: planets + systems + p.techs.length + objective,
+      ...(expanded(g) ? { objective } : {}),
     };
   });
 }
@@ -1873,7 +2104,7 @@ function checkCarried(
     let passengers = 0;
     for (const [raw, amount] of Object.entries(owners)) {
       const id = integer(Number(raw), g.players.length - 1);
-      integer(amount, 40);
+      integer(amount, rocketLimit(g));
       requireRule(
         !amount || id !== g.turn,
         "Gravity Drive carries opponents, not your own Ships.",
@@ -1906,14 +2137,14 @@ export function movementLosses(
   for (const owners of Object.values(carried))
     for (const [raw, amount] of Object.entries(owners)) {
       const id = integer(Number(raw), g.players.length - 1);
-      passengers[id] += integer(amount, 40);
+      passengers[id] += integer(amount, rocketLimit(g));
     }
   const total = Math.min(incoming + sum(passengers), blackHoles(target));
   const lost = Array(g.players.length).fill(0) as number[];
   if (requested) {
     for (const [raw, amount] of Object.entries(requested)) {
       const id = integer(Number(raw), g.players.length - 1);
-      lost[id] = integer(amount, 40);
+      lost[id] = integer(amount, rocketLimit(g));
       requireRule(
         lost[id] <= passengers[id],
         "You cannot lose more passenger Ships than are being carried.",
@@ -1943,7 +2174,7 @@ function moveShips(
 ) {
   let incoming = 0;
   for (const [id, raw] of Object.entries(sources)) {
-    const n = integer(raw, 40),
+    const n = integer(raw, rocketLimit(g)),
       from = system(g, id);
     requireRule(
       n <= from.ships[g.turn],
@@ -1995,7 +2226,7 @@ function beginMove(
 ) {
   let incoming = 0;
   for (const [id, raw] of Object.entries(sources)) {
-    const n = integer(raw, 40);
+    const n = integer(raw, rocketLimit(g));
     const from = system(g, id);
     requireRule(
       n <= from.ships[g.turn] && (!n || canMove(g, g.turn, from, target)),
@@ -2008,6 +2239,7 @@ function beginMove(
     moveShips(g, target, sources, undefined, carried, passengerLosses);
     return;
   }
+  ensureSizeThree(g, target);
   const candidates = g.systems.filter(
     (s) => s.ships[g.turn] > 0 && canMove(g, g.turn, s, target),
   );
@@ -2044,6 +2276,10 @@ function beginMove(
 }
 
 function continueSettlement(g: Game, s: System, resume: SettlementResume) {
+  if (resume === "animal") {
+    resumeContinuation(g, g.expansion!.returns.pop()!);
+    return;
+  }
   if (resume === "rapid") {
     runAfterHooks(g);
     return;
@@ -2081,7 +2317,7 @@ function replacementPlacements(
       let count = 0;
       for (const [raw, amount] of Object.entries(targets)) {
         const owner = integer(Number(raw), g.players.length - 1);
-        integer(amount, 40);
+        integer(amount, rocketLimit(g));
         const fixed = sum(
           reserved
             .filter((p) => p.planet === id)
@@ -2152,7 +2388,7 @@ function beginSettlementBatch(
   let total = 0;
   const queue = Object.entries(placements)
     .map(([id, raw]) => {
-      const count = integer(raw, 40),
+      const count = integer(raw, rocketLimit(g)),
         planet = s.planets.find((p) => p.id === id);
       requireRule(
         planet && count <= settlementSpace(g, planet),
@@ -2246,7 +2482,7 @@ function place(
   }
   continueSettlement(g, s, resume);
 }
-function settlePlanet(
+export function settlePlanet(
   g: Game,
   s: System,
   planet: Planet,
@@ -2254,7 +2490,7 @@ function settlePlanet(
   from: "ships" | "reserve",
   resume: SettlementResume,
 ) {
-  integer(count, 40);
+  integer(count, rocketLimit(g));
   requireRule(
     count > 0 &&
       (count <= settlementSpace(g, planet) ||
@@ -2285,6 +2521,7 @@ function settlePlanet(
       return;
     }
     const messages: string[] = [];
+    let gainedCredits = false;
     if (effect === "blackHole") {
       s.extraHoles++;
       messages.push(
@@ -2294,6 +2531,7 @@ function settlePlanet(
       const wanted = Number(effect.slice(-1)),
         available = player(g).reserve,
         amount = Math.min(available, wanted);
+      gainedCredits = amount > 0;
       player(g).reserve -= amount;
       player(g).credits += amount;
       messages.push(
@@ -2308,14 +2546,28 @@ function settlePlanet(
           wanted,
           wanted - amount,
           { kind: "credits" },
-          {
-            kind: "place",
-            system: s.id,
-            planet: planet.id,
-            count,
-            from,
-            resume,
-          },
+          expanded(g)
+            ? {
+                kind: "exploreReward",
+                owner: g.turn,
+                gained: amount > 0,
+                after: {
+                  kind: "place",
+                  system: s.id,
+                  planet: planet.id,
+                  count,
+                  from,
+                  resume,
+                },
+              }
+            : {
+                kind: "place",
+                system: s.id,
+                planet: planet.id,
+                count,
+                from,
+                resume,
+              },
           messages,
         )
       ) {
@@ -2328,32 +2580,46 @@ function settlePlanet(
         messages.push(reserveWarning("Explore Credits", wanted, available));
     }
     messages.forEach((m) => log(g, `Explore token revealed: ${m}`));
-    notice(g, "Explore result", messages, {
+    const after: Continuation = {
       kind: "place",
       system: s.id,
       planet: planet.id,
       count,
       from,
       resume,
-    });
+    };
+    notice(
+      g,
+      "Explore result",
+      messages,
+      expanded(g) && effect !== "blackHole"
+        ? { kind: "exploreReward", owner: g.turn, gained: gainedCredits, after }
+        : after,
+    );
     return;
   }
   place(g, s, planet, count, from, resume);
 }
 
 function attack(g: Game, s: System, payload: AttackPayload) {
-  const n = integer(payload.sacrifice, 40);
-  requireRule(n <= s.ships[g.turn], "Not enough Ships to sacrifice.");
+  const n = integer(payload.sacrifice, rocketLimit(g));
+  requireRule(
+    n <= ordinaryShips(g, g.turn, s.id),
+    "Sparkly Ships cannot attack; choose ordinary Ships to sacrifice.",
+  );
   let ships = 0,
     settlements = 0;
   for (const [id, raw] of Object.entries(payload.ships)) {
     const target = integer(Number(id), g.players.length - 1);
-    const amount = integer(raw, 40);
+    const amount = integer(raw, rocketLimit(g));
     requireRule(
       !amount || attackTargetAllowed(g, g.turn, target, "ships"),
       "You cannot attack your own Ships.",
     );
-    requireRule(amount <= s.ships[target], "Too many target Ships.");
+    requireRule(
+      amount <= ordinaryShips(g, target, s.id),
+      "Sparkly Ships are protected from ATTACK.",
+    );
     ships += amount;
   }
   for (const [pid, targets] of Object.entries(payload.settlements)) {
@@ -2361,7 +2627,7 @@ function attack(g: Game, s: System, payload: AttackPayload) {
     requireRule(planet, "Unknown target planet.");
     for (const [id, raw] of Object.entries(targets)) {
       const target = integer(Number(id), g.players.length - 1);
-      const amount = integer(raw, 40);
+      const amount = integer(raw, rocketLimit(g));
       requireRule(
         !amount ||
           (attackTargetAllowed(g, g.turn, target, "settlements") &&
@@ -2369,8 +2635,10 @@ function attack(g: Game, s: System, payload: AttackPayload) {
         "You cannot attack Settlements on a planet you share.",
       );
       requireRule(
-        amount <= planet.owners[target],
-        "Too many target Settlements.",
+        amount <=
+          planet.owners[target] -
+            sparklyAt(player(g, target), `settlements:${planet.id}`),
+        "Sparkly Settlements are protected from ATTACK.",
       );
       requireRule(
         !amount ||
@@ -2386,6 +2654,17 @@ function attack(g: Game, s: System, payload: AttackPayload) {
       ? "These targets exceed the destruction allowed by Death Sun and the sacrificed Ships."
       : "Each sacrificed Ship destroys two Ships OR one Settlement.",
   );
+  if (expanded(g) && g.context)
+    g.context.attacked = g.players
+      .filter(
+        (p) =>
+          p.id !== g.turn &&
+          ((payload.ships[String(p.id)] ?? 0) > 0 ||
+            Object.values(payload.settlements).some(
+              (targets) => (targets[String(p.id)] ?? 0) > 0,
+            )),
+      )
+      .map((p) => p.id);
   s.ships[g.turn] -= n;
   player(g).credits += n;
   for (const [id, amount] of Object.entries(payload.ships)) {
@@ -2433,7 +2712,11 @@ export function featureOptions(
   for (const s of g.systems) {
     if (tech === "tech.disruptor") {
       if (
-        !g.disruptions.some((d) => d.round === g.round + 1 && d.system === s.id)
+        !g.disruptions.some(
+          (d) =>
+            d.round === (g.phase === "homes" ? g.round : g.round + 1) &&
+            d.system === s.id,
+        )
       )
         options.push({ system: s.id });
       continue;
@@ -2529,7 +2812,12 @@ function buy(
       g,
       "Disruptor has no effect in the last round; its ownership still scores 1 point.",
     );
-  const options = eventIs(g, "luddite-decree") ? [] : featureOptions(g, tech);
+  acquireTechEffect(g, tech);
+}
+export function acquireTechEffect(g: Game, tech: string) {
+  const options = !hasTech(g, g.turn, tech.slice(5))
+    ? []
+    : featureOptions(g, tech);
   if (tech === "tech.genesis" && options.length)
     g.pending = { kind: "genesis" };
   else if (
@@ -2586,7 +2874,11 @@ function chooseFeature(
     return;
   }
   if (tech === "tech.disruptor")
-    g.disruptions.push({ owner: g.turn, system: s.id, round: g.round + 1 });
+    g.disruptions.push({
+      owner: g.turn,
+      system: s.id,
+      round: g.phase === "homes" ? g.round : g.round + 1,
+    });
   if (tech === "tech.artificial-warp") {
     s.extraWarp = true;
     g.features.warp = true;
@@ -2766,6 +3058,11 @@ export function applyCommand(
       simultaneousOwners(state).includes(actor) ||
       (command.type === "simDependency" &&
         canDeclareDependency(state, actor)) ||
+      (command.type === "simPower" &&
+        state.simultaneous?.stage === "resolve" &&
+        Boolean(state.simultaneous.frames[actor]) &&
+        !state.simultaneous.frames[actor].started &&
+        !state.simultaneous.frames[actor].done) ||
       command.type === "returnCredits" ||
       (command.type === "bid" &&
         state.pending?.kind === "bid" &&
@@ -2774,22 +3071,34 @@ export function applyCommand(
     "It is not this player’s turn.",
   );
   command = clone(command);
-  const g = clone(state);
+  const rawGame = clone(state);
+  const inventory = expanded(rawGame) ? traceRockets(rawGame, command) : null;
+  const g = inventory?.game ?? rawGame;
   const focused =
     command.type !== "forfeit" &&
+    state.pending?.kind !== "sparkly" &&
     state.simultaneous?.stage === "resolve" &&
     simultaneousOwners(state).includes(actor)
-      ? actor
+      ? simultaneousFrameOwner(state, actor)
       : null;
   const wave = state.simultaneous?.wave;
   if (focused !== null) {
-    const view = actionView(g, focused);
+    const view = actionView(g, actor);
     g.turn = view.turn;
     g.pending = view.pending;
     g.context = view.context;
   }
   const p = player(g, actor);
-  if (handleSimultaneousCommand(g, actor, command, simultaneousHooks)) {
+  if (g.pending?.kind === "sparkly" && command.type === "forfeit")
+    chooseSparkly(g, { ...g.players[g.pending.owner].sparkly });
+  requireRule(
+    state.pending?.kind !== "sparkly" ||
+      command.type === "sparkly" ||
+      command.type === "forfeit",
+    "Choose your sparkly rockets first.",
+  );
+  if (command.type === "sparkly") chooseSparkly(g, command.placements);
+  else if (handleSimultaneousCommand(g, actor, command, simultaneousHooks)) {
     /* Shared reveal/selection protocol. */
   } else if (command.type === "forfeit") forfeitPlayer(g, command.player);
   else if (command.type === "bid") {
@@ -2800,14 +3109,16 @@ export function applyCommand(
         g.auction.bids[actor] === null,
       "No sealed bid is due from this player.",
     );
-    const amount = integer(command.amount, 40);
+    const amount = integer(command.amount, rocketLimit(g));
     requireRule(amount <= p.credits, "A bid cannot exceed your Credits.");
     g.auction.bids[actor] = amount;
     log(g, "Sealed bid committed.", actor);
     settleBids(g, actor);
   } else if (command.type === "selectEvent") selectEvent(g, command.event);
   else if (command.type === "eventChoice") chooseEventEffect(g, command);
-  else if (command.type === "scramble") {
+  else if (command.type === "animal") {
+    handleAnimalCommand(g, command);
+  } else if (command.type === "scramble") {
     requireRule(
       g.pending?.kind === "scrambler" && eventIs(g, "scrambler", actor),
       "No Scrambler decision is pending.",
@@ -2819,7 +3130,8 @@ export function applyCommand(
       log(g, `Scrambler: flipped the stack in ${nameOf(target)}.`);
     } else log(g, "Scrambler: declined to flip a stack.");
     g.pending = null;
-    startActions(g);
+    if (expanded(g)) nextScrambler(g);
+    else startActions(g);
   } else if (command.type === "completeReserve") {
     requireRule(
       g.pending?.kind === "reserve",
@@ -2831,7 +3143,8 @@ export function applyCommand(
       pending.remaining,
     );
     if (pending.effect.kind === "reinforce")
-      for (const n of Object.values(command.ships ?? {})) integer(n, 40);
+      for (const n of Object.values(command.ships ?? {}))
+        integer(n, rocketLimit(g));
     if (pending.effect.kind === "production")
       integer(command.credits ?? pending.effect.credits, pending.remaining);
     const selected =
@@ -2851,7 +3164,7 @@ export function applyCommand(
       hasTech(g, actor, "flexible-economy"),
       "Flexible Economy is required to return Credits.",
     );
-    const n = integer(command.count, 40);
+    const n = integer(command.count, rocketLimit(g));
     requireRule(
       n > 0 &&
         n <=
@@ -2870,14 +3183,29 @@ export function applyCommand(
     const s = system(g, command.system);
     const home = s.planets.find((p) => p.home);
     requireRule(
-      s.revealed && home && !g.players.some((p) => p.home === s.id),
+      !(
+        hasAnimal(g, actor, "dolphins") &&
+        g.players.length === 7 &&
+        s.q === 0 &&
+        s.r === 0
+      ),
+      "Dolphins must choose a home system on the edge of the board. The central Adams system has no space for the Dolphin System to border only your home.",
+    );
+    requireRule(
+      s.revealed &&
+        home &&
+        !g.players.some((p) => p.home === s.id) &&
+        (!expanded(g) || legalHomeSystems(g, actor).some((t) => t.id === s.id)),
       "Choose an unclaimed home system.",
     );
-    placeStartingPieces(p, s);
+    placeStartingPieces(g, p, s);
     log(g, `Chose ${nameOf(s)} as home.`);
     if (g.players.every((p) => p.home)) {
-      g.phase = "plan";
-      g.turn = g.first;
+      if (expanded(g)) beginTribeSetup(g);
+      else {
+        g.phase = "plan";
+        g.turn = g.first;
+      }
     } else {
       do {
         g.turn = (g.turn + 1) % g.players.length;
@@ -3026,6 +3354,10 @@ export function applyCommand(
     const reserved =
       simultaneous?.stage === "resolve" ? simultaneous.choices[actor] : null;
     requireRule(
+      !simultaneous?.frames[actor]?.choosePower,
+      "Choose whether to use your Chameleon power first.",
+    );
+    requireRule(
       !simultaneous?.frames[actor]?.chooseAction,
       "Choose the performed action for Flexibility first.",
     );
@@ -3037,7 +3369,13 @@ export function applyCommand(
     );
     const slot = command.slot ?? command.action;
     requireRule(
-      command.action === slot || eventIs(g, "flexibility", actor),
+      command.action === slot ||
+        eventIs(g, "flexibility", actor) ||
+        Boolean(reserved?.power) ||
+        Boolean(
+          hasAnimal(g, actor, "chameleons") &&
+            command.power?.action === command.action,
+        ),
       "Only the Flexibility selector may use a different action from the chosen slot.",
     );
     requireRule(
@@ -3068,7 +3406,14 @@ export function applyCommand(
     if (command.invest) {
       if (!investRocket(g, slot, false, false, { kind: "actionDone", actor }))
         advanceActions(g, actor);
-    } else startAction(g, command.action, s.id, undefined, command);
+    } else
+      startAction(
+        g,
+        command.action,
+        s.id,
+        undefined,
+        reserved?.power ? { ...command, power: reserved.power } : command,
+      );
   } else if (command.type === "act") {
     requireRule(
       g.pending?.kind === "action" && g.context,
@@ -3168,11 +3513,11 @@ export function applyCommand(
     const pending = g.pending,
       s = system(g, pending.system),
       queue = g.context?.settlementQueue ?? [];
-    const kept = integer(command.ships, 40);
+    const kept = integer(command.ships, rocketLimit(g));
     let allocated = 0;
     const extra = Object.entries(command.settlements)
       .map(([id, raw]) => {
-        const count = integer(raw, 40),
+        const count = integer(raw, rocketLimit(g)),
           p = s.planets.find((p) => p.id === id),
           reserved = sum(
             queue
@@ -3347,15 +3692,20 @@ export function applyCommand(
     );
     const available = p.reserve;
     const amount = g.phase === "investments" ? p.invested : reinforceCount(g);
-    const credits = integer(command.credits, 40);
+    const credits = integer(command.credits, rocketLimit(g));
     requireRule(
       g.phase === "investments" || credits === 0,
       "Reinforcements must be Ships.",
     );
-    const legal = new Set(availableSystems(g).map((s) => s.id));
+    const legal = new Set(
+      (g.phase === "reinforce"
+        ? reinforcementSystems(g)
+        : availableSystems(g)
+      ).map((s) => s.id),
+    );
     let shipTotal = 0;
     for (const [id, raw] of Object.entries(command.ships)) {
-      const n = integer(raw, 40);
+      const n = integer(raw, rocketLimit(g));
       requireRule(
         !n || legal.has(id),
         "Place Ships at home or where you have a Settlement.",
@@ -3419,6 +3769,8 @@ export function applyCommand(
     frame.version++;
   }
   advanceSimultaneous(g, simultaneousHooks);
+  inventory?.finish?.();
+  if (expanded(g)) reconcileSparkly(state, rawGame, command, inventory?.flow);
   g.commands.push({ actor, command: clone(command) });
   g.revision++;
   applyCurrentSimultaneousRules(g);
@@ -3433,7 +3785,7 @@ export function applyCommand(
       revision: g.revision,
     });
   assertInvariants(g);
-  return g;
+  return rawGame;
 }
 
 export function sinceLastDecision(g: Game, viewer = g.turn) {
@@ -3458,7 +3810,7 @@ export function replayGame(
     | "migrationRulesFrom"
     | "simultaneousFlowFrom"
   > &
-    Partial<Pick<Game, "initialEventCards">>,
+    Partial<Pick<Game, "initialEventCards" | "content">>,
 ): Game {
   let game = initializeGame(
     record.players.length,
@@ -3466,6 +3818,18 @@ export function replayGame(
     record.players.map((p) => p.name),
     record.config,
     record.initialEventCards,
+    record.config.edition === "expansion" &&
+      record.config.dolphinArtwork !== "three-planets",
+    record.config.edition === "expansion" &&
+      record.config.dolphinPlacement !== "random",
+    record.config.edition === "expansion"
+      ? (record.content ??
+          (record.config.dolphinArtwork === "three-planets"
+            ? FOURTH_EXPANSION_CONTENT
+            : record.config.dolphinArtwork === "two-planets"
+              ? THIRD_EXPANSION_CONTENT
+              : LEGACY_EXPANSION_CONTENT))
+      : undefined,
   );
   game.legacyRulesUntil = integer(
     record.legacyRulesUntil,
@@ -3508,9 +3872,31 @@ export function replayGame(
 export function assertInvariants(g: Game) {
   assertSimultaneous(g);
   requireRule(
-    g.schema === GAME_SCHEMA &&
-      g.engine === ENGINE_VERSION &&
-      g.content === GAME_CONTENT,
+    expanded(g)
+      ? g.schema === EXPANSION_SCHEMA &&
+          ((g.engine === EXPANSION_ENGINE_VERSION &&
+            g.content === EXPANSION_CONTENT) ||
+            (g.engine === NINTH_EXPANSION_ENGINE &&
+              g.content === NINTH_EXPANSION_CONTENT) ||
+            (g.engine === EIGHTH_EXPANSION_ENGINE &&
+              g.content === EIGHTH_EXPANSION_CONTENT) ||
+            (g.engine === SEVENTH_EXPANSION_ENGINE &&
+              g.content === SEVENTH_EXPANSION_CONTENT) ||
+            (g.engine === SIXTH_EXPANSION_ENGINE &&
+              g.content === SIXTH_EXPANSION_CONTENT) ||
+            (g.engine === FIFTH_EXPANSION_ENGINE &&
+              g.content === FIFTH_EXPANSION_CONTENT) ||
+            (g.engine === FOURTH_EXPANSION_ENGINE &&
+              g.content === FOURTH_EXPANSION_CONTENT) ||
+            (g.engine === THIRD_EXPANSION_ENGINE &&
+              g.content === THIRD_EXPANSION_CONTENT) ||
+            (g.engine === PREVIOUS_EXPANSION_ENGINE &&
+              g.content === PREVIOUS_EXPANSION_CONTENT) ||
+            (g.engine === LEGACY_EXPANSION_ENGINE &&
+              g.content === LEGACY_EXPANSION_CONTENT))
+      : g.schema === GAME_SCHEMA &&
+          g.engine === ENGINE_VERSION &&
+          g.content === GAME_CONTENT,
     "Unsupported saved-game version.",
   );
   requireRule(
@@ -3540,6 +3926,8 @@ export function assertInvariants(g: Game) {
     g.config &&
       Object.prototype.hasOwnProperty.call(TECH_PRESETS, g.config.techPreset) &&
       ["standard", "five-tech-chain"].includes(g.config.scenario) &&
+      (g.config.edition === undefined ||
+        ["base", "expansion"].includes(g.config.edition)) &&
       (g.config.actionMode === undefined ||
         ["normal", "simultaneous"].includes(g.config.actionMode)) &&
       (g.config.homeSystems === undefined ||
@@ -3563,6 +3951,18 @@ export function assertInvariants(g: Game) {
           (id) => Number.isInteger(id) && id >= 0 && id < g.players.length,
         ),
       "Choose valid, distinct computer-controlled seats.",
+    );
+  if (g.config.ultronComputerPlayers !== undefined)
+    requireRule(
+      Array.isArray(g.config.ultronComputerPlayers) &&
+        new Set(g.config.ultronComputerPlayers).size ===
+          g.config.ultronComputerPlayers.length &&
+        g.config.ultronComputerPlayers.every(
+          (id) =>
+            g.config.computerPlayers?.includes(id) &&
+            !g.config.harderComputerPlayers?.includes(id),
+        ),
+      "Ultron seats must be distinct computer-controlled seats, separate from Skynet.",
     );
   if (g.config.harderComputerPlayers !== undefined)
     requireRule(
@@ -3631,7 +4031,7 @@ export function assertInvariants(g: Game) {
     depth = 0;
   while (context) {
     requireRule(
-      ++depth <= 8 &&
+      ++depth <= (expanded(g) ? 32 : 8) &&
         context.actor === g.turn &&
         ["move", "settle", "produce", "attack"].includes(context.kind) &&
         (context.source === undefined ||
@@ -3685,11 +4085,13 @@ export function assertInvariants(g: Game) {
       g.config.events === "full" &&
         a.bids.length === g.players.length &&
         a.bids.every(
-          (n) => n === null || (Number.isInteger(n) && n >= 0 && n <= 40),
+          (n) =>
+            n === null ||
+            (Number.isInteger(n) && n >= 0 && n <= rocketLimit(g)),
         ) &&
         Number.isInteger(a.paid) &&
         a.paid >= 0 &&
-        a.paid <= 40,
+        a.paid <= rocketLimit(g),
       "Invalid sealed auction.",
     );
     if (a.winner !== null)
@@ -3757,7 +4159,7 @@ export function assertInvariants(g: Game) {
         hasTech(g, recovery.owner, "flexible-economy") &&
         Number.isInteger(recovery.total) &&
         recovery.total > 0 &&
-        recovery.total <= 40 &&
+        recovery.total <= rocketLimit(g) &&
         Number.isInteger(recovery.remaining) &&
         recovery.remaining > 0 &&
         recovery.remaining <= recovery.total,
@@ -3787,16 +4189,24 @@ export function assertInvariants(g: Game) {
     "Invalid saved command history.",
   );
   requireRule(
-    g.systems.length === (g.players.length >= 6 ? 13 : g.players.length * 2),
+    g.systems.length ===
+      (g.players.length >= 6 ? 13 : g.players.length * 2) +
+        (expanded(g)
+          ? g.systems.filter((s) => s.role === "dolphin").length
+          : 0),
     "Invalid board size.",
   );
-  if (g.config.homeSystems === "symmetrical") {
+  if (
+    g.config.homeSystems === "symmetrical" &&
+    g.expansion?.stage !== "intro"
+  ) {
     const homes = g.systems.filter((s) => s.role === "home");
     requireRule(
-      g.phase !== "homes" &&
+      (g.phase !== "homes" || expanded(g)) &&
         homes.length === Math.min(g.players.length, 6) &&
         homes.every(
-          (s, i) => s.template === "system.mirror" && s.name === `Mirror ${i + 1}`,
+          (s, i) =>
+            s.template === "system.mirror" && s.name === `Mirror ${i + 1}`,
         ) &&
         new Set(g.players.map((p) => p.home)).size === g.players.length &&
         g.players.every((p) =>
@@ -3805,6 +4215,16 @@ export function assertInvariants(g: Game) {
           ),
         ),
       "Symmetrical homes must have distinct automatic assignments.",
+    );
+  }
+  if (expanded(g)) {
+    requireRule(
+      Boolean(g.expansion) &&
+        new Set(g.players.map((p) => p.tribe?.objective)).size ===
+          g.players.length &&
+        new Set(g.players.map((p) => p.tribe?.animal)).size ===
+          g.players.length,
+      "Expansion cards must be dealt without replacement.",
     );
   }
   for (const [index, p] of g.players.entries()) {
@@ -3826,8 +4246,12 @@ export function assertInvariants(g: Game) {
       "A rocket quantity is invalid.",
     );
     requireRule(
-      sum(quantities) + p.techs.length === 40,
-      `Rocket supply does not total forty for ${p.name}.`,
+      sum(quantities) +
+        p.techs.length +
+        (p.tribe?.tokens ?? 0) +
+        Math.max(0, (p.tribe?.lionMarkers ?? 1) - 1) ===
+        rocketSupply(p, g),
+      `Rocket supply does not total ${rocketSupply(p, g)} for ${p.name}.`,
     );
     requireRule(
       new Set(p.used).size === p.used.length && p.used.length <= 4,
@@ -3842,6 +4266,60 @@ export function assertInvariants(g: Game) {
       g.config.events !== "simpler" || !p.techs.includes("tech.foresight"),
       "Foresight ownership is excluded with simpler Events.",
     );
+    requireRule(
+      !hasAnimal(g, p.id, "tortoises") || Boolean(p.sparkly),
+      "Tortoises must retain five tracked sparkly rockets.",
+    );
+    if (p.sparkly) {
+      const zones = rocketZones(g, p);
+      requireRule(
+        hasAnimal(g, p.id, "tortoises") &&
+          sum(Object.values(p.sparkly)) === 5 &&
+          Object.entries(p.sparkly).every(
+            ([z, n]) => Number.isInteger(n) && n >= 0 && n <= (zones[z] ?? 0),
+          ),
+        "Invalid sparkly rocket inventory.",
+      );
+    }
+    if (p.tribe?.lionTech)
+      requireRule(
+        p.techs.includes(p.tribe.lionTech) &&
+          !g.market.includes(p.tribe.lionTech) &&
+          g.players.every(
+            (other) =>
+              other.id === p.id || !other.techs.includes(p.tribe!.lionTech!),
+          ),
+        "The Lions starting Tech must remain exclusive.",
+      );
+    if (p.tribe) {
+      requireRule(
+        expanded(g) &&
+          OBJECTIVE_IDS.includes(p.tribe.objective) &&
+          ANIMAL_IDS.includes(p.tribe.animal) &&
+          Number.isInteger(p.tribe.tokens) &&
+          p.tribe.tokens >= 0 &&
+          p.tribe.tokens <= 4 &&
+          new Set(p.tribe.actions).size === p.tribe.actions.length,
+        "Invalid Power Animal card inventory.",
+      );
+    }
+    if (p.tribe) {
+      const t = p.tribe,
+        slots =
+          t.animal === "chameleons"
+            ? 4
+            : ["newts", "elephants"].includes(t.animal)
+              ? 2
+              : 0;
+      requireRule(
+        t.tokens <= slots &&
+          (t.animal === "chameleons"
+            ? t.tokens === t.actions.length &&
+              t.actions.every((a) => ACTION_ORDER.includes(a))
+            : t.actions.length === 0),
+        "Invalid Power Animal slot use.",
+      );
+    }
     integer(p.unplaced, 4);
     integer(p.stalledRound, 6);
     requireRule(

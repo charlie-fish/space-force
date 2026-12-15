@@ -14,6 +14,7 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
     "0001_word_codes",
     "0002_legacy_code_aliases",
     "0003_administration",
+    "0004_computer_openings",
   ])
     database.exec(
       readFileSync(
@@ -516,6 +517,26 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
         .get(aiRoom, aiCreated.room.members[1].id).n,
       0,
     );
+    for (const format of ["live", "async"]) {
+      const token=Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("base64url");
+      const createdResponse=await request("/api/rooms",{name:"Human",secret:token,settings:{...settings,format,capacity:3,edition:"expansion",computers:2,computerDifficulties:["ultron","ultron"]}});
+      assert.equal(createdResponse.status,201);
+      const created=await createdResponse.json(),roomId=created.room.id;
+      assert.equal(created.room.settings.edition,"expansion");
+      assert.ok(created.room.members.filter(m=>m.computer).every(m=>m.computerDifficulty==="ultron"));
+      await request(`/api/rooms/${roomId}/ready`,{ready:true,settings:created.room.settings},token);
+      const ready=await (await request(`/api/rooms/${roomId}`,null,token)).json();
+      const startedResponse=await request(`/api/rooms/${roomId}/start`,{version:ready.room.version},token);
+      assert.equal(startedResponse.status,200);
+      const started=await startedResponse.json();
+      assert.equal(started.game.engine,"2.0.0");
+      assert.ok(started.game.players.every(p=>p.tribe));
+      assert.deepEqual(started.game.config.ultronComputerPlayers,[1,2]);
+      assert.equal(started.game.events,undefined);assert.equal(started.game.seed,undefined);
+      assert.ok(started.game.systems.filter(s=>!s.revealed).every(s=>s.template===null));
+      const stored=JSON.parse(database.prepare("SELECT data FROM sf_rooms WHERE id=?").get(roomId).data);
+      assert.equal(stored.game.config.edition,"expansion");
+    }
   } finally {
     database.close();
   }

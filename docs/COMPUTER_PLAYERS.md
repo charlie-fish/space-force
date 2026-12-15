@@ -57,3 +57,11 @@ The frozen previous opponents are test-only and are not shipped to browsers. His
 ## Saved metadata
 
 Local games record `computerPlayers` and, when needed, `harderComputerPlayers` in the setup. Missing harder metadata means HAL, preserving old saves. Persisted `easier` and `harder` values remain unchanged; HAL and Skynet are their display names. Online settings store the per-computer `computerDifficulties` list; the roster displays each level, the host must apply changes before human readiness, and private audit entries record the strategy that actually made a decision. Computer seats still receive no private recovery credentials. These additive controller fields do not change board rules or require a database migration.
+
+## Computer (Ultron) · v4.0.0
+
+Select Ultron as a third opponent in Pass-and-play, Live Online or Asynchronous Online, with either edition and either home layout. Ultron is optimised for expansion Objectives, Animal reactions and endgame planning. In Base games it uses Skynet's existing policy. Its masked observation excludes hidden tiles, Explore outcomes, Event order without Foresight, the seed/RNG and opponents' sealed decisions.
+
+The published policy reads Wealthy's seven-Credit target. It uses corrected Elephants Migration duplication; the current policy does not select Migration opt-out. Newts act last, Chameleon substitutions respect action slots and Event restrictions, and Tortoise placements preserve physical blue rockets. Local and server-held Lions rotations cap the two preferred starting-Tech groups; server rotations are committed with game starts so retries/concurrent rooms preserve the cap.
+
+Local/online games persist `ultronComputerPlayers` separately from HAL/Skynet metadata. Private records identify the actual `ultron-2-live-1` strategy. Older saves/controllers keep their original identities. Historical self-play rankings describe the tested Ultron policy and are not calibrated promises against human players.

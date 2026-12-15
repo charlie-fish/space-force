@@ -19,6 +19,7 @@ export const PUBLIC_PRESETS = [
 export type PublicPreset = (typeof PUBLIC_PRESETS)[number];
 export type PlayFormat = "live" | "async";
 export interface RoomSettings {
+  edition?: "base" | "expansion";
   /** Zero/absent preserves existing human-only rooms. */
   computers?: number;
   /** In computer-seat order; absent retains easier computers in saved rooms. */
@@ -144,6 +145,7 @@ export interface OnlineSnapshot {
     started: boolean;
     canDeclareDependency: boolean;
     chooseAction: boolean;
+    choosePower?: boolean;
     attackWaitingFor: number[];
   };
 }
@@ -163,6 +165,7 @@ export type CommandReply =
   | { snapshot: OnlineSnapshot; accepted: string }
   | ConfirmationReply;
 export const roomConfig = (settings: RoomSettings): GameConfig => ({
+  ...(settings.edition === "expansion" ? { edition: settings.edition } : {}),
   actionMode: settings.actionMode ?? "normal",
   ...(settings.homeSystems === "symmetrical"
     ? { homeSystems: settings.homeSystems }
@@ -173,6 +176,10 @@ export const roomConfig = (settings: RoomSettings): GameConfig => ({
   eventBatch: "standard",
 });
 export const viewPlayer = (p: Player): Player => ({
+  ...(p.tribe
+    ? { tribe: { ...p.tribe, actions: p.tribe.actions.slice() } }
+    : {}),
+  ...(p.sparkly ? { sparkly: { ...p.sparkly } } : {}),
   id: p.id,
   name: p.name,
   style: p.style,

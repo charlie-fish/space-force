@@ -1,6 +1,6 @@
 import type { Game, ComputerDifficulty } from "../types.js";
 import { restoreGame } from "../persistence.js";
-import { ENGINE_VERSION } from "../version.js";
+import { ENGINE_VERSION, EXPANSION_ENGINE_VERSION } from "../version.js";
 import type { RoomSettings } from "./protocol.js";
 import { wordCode } from "./codes.js";
 
@@ -156,7 +156,13 @@ export class RoomStore {
       room.pause.requestId = `legacy:${room.id}:${room.version}`;
       room.pause.requester = room.pause.votes[0];
     }
-    if (room.game && room.game.engine !== ENGINE_VERSION)
+    if (
+      room.game &&
+      room.game.engine !==
+        (room.game.config.edition === "expansion"
+          ? EXPANSION_ENGINE_VERSION
+          : ENGINE_VERSION)
+    )
       room.game = restoreGame(room.game);
     return room;
   }
@@ -201,6 +207,7 @@ export class RoomStore {
     receipt?: { member: string; id: string; digest: string },
     credential?: { hash: string; member: string },
     presence?: { member: string; value: Presence },
+    lionStart?: { previous: number },
   ): Promise<boolean> {
     if (room.game && room.startedAt === undefined)
       room.startedAt = room.updatedAt;
@@ -223,6 +230,14 @@ export class RoomStore {
         ],
       },
     ];
+    if (lionStart) {
+      queries[0].sql += " AND (SELECT starts FROM sf_computer_openings WHERE name='ultron-lions')=?";
+      queries[0].params.push(lionStart.previous);
+      queries.push({
+        sql: "UPDATE sf_computer_openings SET starts=starts+1 WHERE name='ultron-lions' AND starts=? AND EXISTS(SELECT 1 FROM sf_rooms WHERE id=? AND revision=? AND mutation_id=?)",
+        params: [lionStart.previous, room.id, next, mutation],
+      });
+    }
     if (receipt)
       queries.push({
         sql: "INSERT INTO sf_receipts(room_id,member_id,command_id,digest,game_revision) SELECT id,?,?,?,? FROM sf_rooms WHERE id=? AND revision=? AND mutation_id=?",
@@ -257,6 +272,11 @@ export class RoomStore {
       });
     const result = await this.db.batch(queries);
     return result[0].changes === 1;
+  }
+  async ultronLionStarts(): Promise<number> {
+    await this.db.query("INSERT OR IGNORE INTO sf_computer_openings(name,starts) VALUES('ultron-lions',0)");
+    const row = (await this.db.query("SELECT starts FROM sf_computer_openings WHERE name='ultron-lions'")).results[0];
+    return Number(row.starts);
   }
   async receipt(
     room: string,

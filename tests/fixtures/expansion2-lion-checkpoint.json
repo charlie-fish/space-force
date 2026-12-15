@@ -1,0 +1,811 @@
+{
+  "schema": 12,
+  "engine": "2.0.0-expansion.2",
+  "content": "tribes-objectives-powers-2",
+  "config": {
+    "edition": "expansion",
+    "techPreset": "random",
+    "scenario": "standard",
+    "events": "full",
+    "computerPlayers": [
+      0,
+      1,
+      2
+    ],
+    "ultronComputerPlayers": [
+      0,
+      1,
+      2
+    ],
+    "dolphinArtwork": "two-planets",
+    "dolphinPlacement": "random"
+  },
+  "seed": 1,
+  "rng": 3775861421,
+  "revision": 7,
+  "round": 1,
+  "phase": "plan",
+  "turn": 0,
+  "first": 0,
+  "players": [
+    {
+      "id": 0,
+      "name": "Player 1",
+      "style": 0,
+      "reserve": 33,
+      "credits": 0,
+      "invested": 0,
+      "techs": [
+        "tech.frontier-pioneer"
+      ],
+      "used": [],
+      "investedActions": [],
+      "home": "s0_0",
+      "unplaced": 4,
+      "stalledRound": 0,
+      "freeInvestments": [],
+      "tribe": {
+        "objective": "diverse",
+        "animal": "lions",
+        "tokens": 0,
+        "actions": [],
+        "lionTech": "tech.frontier-pioneer",
+        "lionMarkers": 1
+      }
+    },
+    {
+      "id": 1,
+      "name": "Player 2",
+      "style": 1,
+      "reserve": 34,
+      "credits": 0,
+      "invested": 0,
+      "techs": [],
+      "used": [],
+      "investedActions": [],
+      "home": "s0_2",
+      "unplaced": 4,
+      "stalledRound": 0,
+      "freeInvestments": [],
+      "tribe": {
+        "objective": "invasive",
+        "animal": "minks",
+        "tokens": 0,
+        "actions": []
+      }
+    },
+    {
+      "id": 2,
+      "name": "Player 3",
+      "style": 2,
+      "reserve": 38,
+      "credits": 0,
+      "invested": 0,
+      "techs": [],
+      "used": [],
+      "investedActions": [],
+      "home": "s2_0",
+      "unplaced": 4,
+      "stalledRound": 0,
+      "freeInvestments": [],
+      "tribe": {
+        "objective": "economical",
+        "animal": "rats",
+        "tokens": 0,
+        "actions": []
+      }
+    }
+  ],
+  "systems": [
+    {
+      "id": "s0_0",
+      "template": "system.clarke",
+      "q": 0,
+      "r": 0,
+      "role": "home",
+      "revealed": true,
+      "rotation": 0,
+      "planets": [
+        {
+          "id": "s0_0.p0",
+          "capacity": 6,
+          "home": true,
+          "x": 0.599508,
+          "y": 0.742714,
+          "owners": [
+            3,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_0.p1",
+          "capacity": 3,
+          "home": false,
+          "x": 0.292453,
+          "y": 0.250028,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_0.p2",
+          "capacity": 3,
+          "home": false,
+          "x": 0.177555,
+          "y": 0.477825,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_0.p3",
+          "capacity": 3,
+          "home": false,
+          "x": 0.827324,
+          "y": 0.525292,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_0.p4",
+          "capacity": 3,
+          "home": false,
+          "x": 0.2459,
+          "y": 0.721149,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        }
+      ],
+      "ships": [
+        3,
+        0,
+        0
+      ],
+      "tokens": [],
+      "extraHoles": 0,
+      "extraWarp": false,
+      "extraEdges": []
+    },
+    {
+      "id": "s0_2",
+      "template": "system.attwood",
+      "q": 0,
+      "r": 2,
+      "role": "home",
+      "revealed": true,
+      "rotation": 0,
+      "planets": [
+        {
+          "id": "s0_2.p0",
+          "capacity": 6,
+          "home": true,
+          "x": 0.743866,
+          "y": 0.616885,
+          "owners": [
+            0,
+            3,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_2.p1",
+          "capacity": 2,
+          "home": false,
+          "x": 0.766647,
+          "y": 0.311455,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_2.p2",
+          "capacity": 2,
+          "home": false,
+          "x": 0.180271,
+          "y": 0.433991,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_2.p3",
+          "capacity": 2,
+          "home": false,
+          "x": 0.364504,
+          "y": 0.6592,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        }
+      ],
+      "ships": [
+        0,
+        3,
+        0
+      ],
+      "tokens": [],
+      "extraHoles": 0,
+      "extraWarp": false,
+      "extraEdges": []
+    },
+    {
+      "id": "s2_0",
+      "template": "system.simak",
+      "q": 2,
+      "r": 0,
+      "role": "home",
+      "revealed": true,
+      "rotation": 0,
+      "planets": [
+        {
+          "id": "s2_0.p0",
+          "capacity": 6,
+          "home": true,
+          "x": 0.768298,
+          "y": 0.607239,
+          "owners": [
+            0,
+            0,
+            3
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s2_0.p1",
+          "capacity": 2,
+          "home": false,
+          "x": 0.73165,
+          "y": 0.292319,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s2_0.p2",
+          "capacity": 2,
+          "home": false,
+          "x": 0.174988,
+          "y": 0.480413,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s2_0.p3",
+          "capacity": 2,
+          "home": false,
+          "x": 0.355259,
+          "y": 0.73325,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        }
+      ],
+      "ships": [
+        0,
+        0,
+        4
+      ],
+      "tokens": [],
+      "extraHoles": 0,
+      "extraWarp": false,
+      "extraEdges": []
+    },
+    {
+      "id": "s0_1",
+      "template": "system.heinlein",
+      "q": 0,
+      "r": 1,
+      "role": "hidden",
+      "revealed": false,
+      "rotation": 0,
+      "planets": [
+        {
+          "id": "s0_1.p0",
+          "capacity": 2,
+          "home": false,
+          "x": 0.777799,
+          "y": 0.269868,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_1.p1",
+          "capacity": 2,
+          "home": false,
+          "x": 0.752046,
+          "y": 0.533894,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_1.p2",
+          "capacity": 2,
+          "home": false,
+          "x": 0.234014,
+          "y": 0.685759,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_1.p3",
+          "capacity": 1,
+          "home": false,
+          "x": 0.211232,
+          "y": 0.353564,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_1.p4",
+          "capacity": 1,
+          "home": false,
+          "x": 0.516306,
+          "y": 0.695271,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s0_1.p5",
+          "capacity": 1,
+          "home": false,
+          "x": 0.716388,
+          "y": 0.755653,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        }
+      ],
+      "ships": [
+        0,
+        0,
+        0
+      ],
+      "tokens": [],
+      "extraHoles": 0,
+      "extraWarp": false,
+      "extraEdges": []
+    },
+    {
+      "id": "s1_0",
+      "template": "system.le-guin",
+      "q": 1,
+      "r": 0,
+      "role": "hidden",
+      "revealed": false,
+      "rotation": 0,
+      "planets": [
+        {
+          "id": "s1_0.p0",
+          "capacity": 2,
+          "home": false,
+          "x": 0.744782,
+          "y": 0.314148,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s1_0.p1",
+          "capacity": 2,
+          "home": false,
+          "x": 0.815107,
+          "y": 0.651519,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s1_0.p2",
+          "capacity": 1,
+          "home": false,
+          "x": 0.258446,
+          "y": 0.293446,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s1_0.p3",
+          "capacity": 1,
+          "home": false,
+          "x": 0.253494,
+          "y": 0.666207,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        }
+      ],
+      "ships": [
+        0,
+        0,
+        0
+      ],
+      "tokens": [],
+      "extraHoles": 0,
+      "extraWarp": false,
+      "extraEdges": []
+    },
+    {
+      "id": "s1_1",
+      "template": "system.lem",
+      "q": 1,
+      "r": 1,
+      "role": "hidden",
+      "revealed": false,
+      "rotation": 0,
+      "planets": [
+        {
+          "id": "s1_1.p0",
+          "capacity": 2,
+          "home": false,
+          "x": 0.247955,
+          "y": 0.41337,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s1_1.p1",
+          "capacity": 2,
+          "home": false,
+          "x": 0.749149,
+          "y": 0.629954,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s1_1.p2",
+          "capacity": 1,
+          "home": false,
+          "x": 0.259841,
+          "y": 0.210612,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s1_1.p3",
+          "capacity": 1,
+          "home": false,
+          "x": 0.242012,
+          "y": 0.629954,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        },
+        {
+          "id": "s1_1.p4",
+          "capacity": 1,
+          "home": false,
+          "x": 0.290547,
+          "y": 0.79907,
+          "owners": [
+            0,
+            0,
+            0
+          ],
+          "explore": null,
+          "blocked": false
+        }
+      ],
+      "ships": [
+        0,
+        0,
+        0
+      ],
+      "tokens": [],
+      "extraHoles": 0,
+      "extraWarp": false,
+      "extraEdges": []
+    }
+  ],
+  "exploreBag": [
+    "blackHole",
+    "otherSettlement",
+    "credit3",
+    "otherShips",
+    "otherShips",
+    "otherSettlement",
+    "otherSettlement",
+    "credit2",
+    "credit1",
+    "credit2",
+    "otherSettlement",
+    "credit2",
+    "credit2",
+    "credit1",
+    "blackHole",
+    "otherShips"
+  ],
+  "events": [
+    "event.flexibility",
+    "event.luddite-decree",
+    "event.multicultural-tension",
+    "event.black-cloud",
+    "event.ammo-shortage",
+    "event.vorsprung",
+    "event.capital-injection",
+    "event.cyber-attack",
+    "event.hive-mind",
+    "event.consolidation"
+  ],
+  "revealedEvents": [],
+  "eventHistory": [],
+  "initialEventCards": 10,
+  "roundLimit": 6,
+  "activeEvent": null,
+  "auction": null,
+  "eventSelections": [],
+  "eventFlow": null,
+  "market": [
+    "tech.kessler-syndrome",
+    "tech.patents",
+    "tech.disruptor",
+    "tech.filibuster",
+    "tech.population-explosion",
+    "tech.rapid-advance",
+    "tech.foresight",
+    "tech.banking",
+    "tech.sabotage",
+    "tech.flexible-economy"
+  ],
+  "finalEconomy": false,
+  "pending": null,
+  "context": null,
+  "features": {
+    "blackHole": false,
+    "warp": false,
+    "asteroid": false,
+    "planet": false
+  },
+  "disruptions": [],
+  "log": [
+    {
+      "revision": 1,
+      "round": 1,
+      "player": null,
+      "text": "Local Random game created. Full Events and sealed bidding enabled."
+    },
+    {
+      "revision": 1,
+      "round": 1,
+      "player": null,
+      "text": "Expansion: dealt one public Objective and one Power Animal to each player, without replacement."
+    },
+    {
+      "revision": 4,
+      "round": 1,
+      "player": 0,
+      "text": "Chose Clarke as home."
+    },
+    {
+      "revision": 5,
+      "round": 1,
+      "player": 1,
+      "text": "Chose Attwood as home."
+    },
+    {
+      "revision": 6,
+      "round": 1,
+      "player": 2,
+      "text": "Chose Simak as home."
+    },
+    {
+      "revision": 7,
+      "round": 1,
+      "player": 0,
+      "text": "Lions: claimed exclusive Frontier Pioneer, marked with 1 rocket(s)."
+    },
+    {
+      "revision": 7,
+      "round": 1,
+      "player": null,
+      "text": "Tribe setup complete. Begin PLAN."
+    }
+  ],
+  "commands": [
+    {
+      "actor": 0,
+      "command": {
+        "type": "acknowledge"
+      }
+    },
+    {
+      "actor": 1,
+      "command": {
+        "type": "acknowledge"
+      }
+    },
+    {
+      "actor": 2,
+      "command": {
+        "type": "acknowledge"
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "home",
+        "system": "s0_0"
+      }
+    },
+    {
+      "actor": 1,
+      "command": {
+        "type": "home",
+        "system": "s0_2"
+      }
+    },
+    {
+      "actor": 2,
+      "command": {
+        "type": "home",
+        "system": "s2_0"
+      }
+    },
+    {
+      "actor": 0,
+      "command": {
+        "type": "animal",
+        "tech": "tech.frontier-pioneer"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "player": 0,
+      "revision": 0
+    },
+    {
+      "player": 1,
+      "revision": 1
+    },
+    {
+      "player": 2,
+      "revision": 2
+    },
+    {
+      "player": 0,
+      "revision": 3
+    },
+    {
+      "player": 1,
+      "revision": 4
+    },
+    {
+      "player": 2,
+      "revision": 5
+    },
+    {
+      "player": 0,
+      "revision": 6
+    },
+    {
+      "player": 0,
+      "revision": 7
+    }
+  ],
+  "scores": [],
+  "winners": [],
+  "endgameQueue": [],
+  "legacyRulesUntil": 0,
+  "reserveRecoveryFrom": 0,
+  "confirmedTechRulesFrom": 0,
+  "activeReserveChecksFrom": 0,
+  "expansion": {
+    "stage": "ready",
+    "queue": [],
+    "returns": []
+  }
+}

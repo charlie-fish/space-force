@@ -1,3 +1,5 @@
+import { eventIs } from "./events.js";
+import { hasAnimal } from "./tribes.js";
 import type { Action, Command, Game } from "./types.js";
 
 export const ACTION_ORDER: readonly Action[] = [
@@ -38,7 +40,10 @@ function otherActionsBeforeAttacks(g: Game): number[] {
   return s.participants.filter(
     (id) =>
       !s.frames[id].done &&
-      (s.choices[id].action !== "attack" || s.frames[id].chooseAction),
+      !hasAnimal(g, id, "newts") &&
+      (s.choices[id].action !== "attack" ||
+        s.frames[id].chooseAction ||
+        s.frames[id].choosePower),
   );
 }
 
@@ -55,6 +60,7 @@ export function attackWaitingFor(g: Game, owner: number): number[] {
 }
 
 export function simultaneousOwners(g: Game): number[] {
+  if (g.pending?.kind === "sparkly") return [g.pending.owner];
   const s = g.simultaneous;
   if (!s) return [];
   if (s.stage === "insurance") return [g.turn];
@@ -62,9 +68,30 @@ export function simultaneousOwners(g: Game): number[] {
     return s.participants.filter((id) => !s.choices[id]);
   if (s.stage === "review")
     return s.participants.filter((id) => !s.reviewed.includes(id));
-  const owners = s.participants.filter(
+  let owners = s.participants.filter(
     (id) => s.frames[id] && !s.frames[id].done,
   );
+  const reactions = owners.filter(
+    (id) =>
+      s.frames[id].pending?.kind === "animal" &&
+      s.frames[id].pending?.stage === "reward",
+  );
+  if (reactions.length)
+    return [
+      ...new Set(
+        reactions.map(
+          (id) =>
+            (
+              s.frames[id].pending as Extract<
+                NonNullable<Game["pending"]>,
+                { kind: "animal" }
+              >
+            ).owner ?? id,
+        ),
+      ),
+    ];
+  if (owners.some((id) => !hasAnimal(g, id, "newts")))
+    owners = owners.filter((id) => !hasAnimal(g, id, "newts"));
   if (!s.ordered) {
     if (!otherActionsBeforeAttacks(g).length) return owners;
     // Finish already-committed historical ATTACK effects, but do not start new ones.
@@ -72,6 +99,7 @@ export function simultaneousOwners(g: Game): number[] {
       (id) =>
         s.choices[id].action !== "attack" ||
         s.frames[id].chooseAction ||
+        s.frames[id].choosePower ||
         s.frames[id].started,
     );
   }
@@ -79,22 +107,48 @@ export function simultaneousOwners(g: Game): number[] {
     (id - g.first + g.players.length) % g.players.length;
   owners.sort(
     (a, b) =>
+      Number(hasAnimal(g, a, "newts")) - Number(hasAnimal(g, b, "newts")) ||
       ACTION_ORDER.indexOf(s.choices[a].action) -
-        ACTION_ORDER.indexOf(s.choices[b].action) || position(a) - position(b),
+        ACTION_ORDER.indexOf(s.choices[b].action) ||
+      position(a) - position(b),
   );
   return owners.slice(0, 1);
 }
+export function simultaneousFrameOwner(g: Game, owner: number): number {
+  const s = g.simultaneous;
+  return (
+    s?.participants.find((id) => {
+      const pending = s.frames[id]?.pending;
+      return (
+        s.frames[id] &&
+        !s.frames[id].done &&
+        pending?.kind === "animal" &&
+        pending.stage === "reward" &&
+        pending.owner === owner
+      );
+    }) ?? owner
+  );
+}
+export function newtWaitingFor(g: Game, owner: number): number[] {
+  return hasAnimal(g, owner, "newts") && g.simultaneous?.stage === "resolve"
+    ? g.simultaneous.participants.filter(
+        (id) => id !== owner && !g.simultaneous!.frames[id].done,
+      )
+    : [];
+}
 export function simultaneousKey(g: Game, owner: number): string | null {
+  if (g.pending?.kind === "sparkly") return `sparkly:${g.revision}:${owner}`;
   const s = g.simultaneous;
   return s && s.stage !== "insurance"
-    ? `sim:${g.round}:${s.wave}:${s.stage}:${owner}:${s.frames[owner]?.version ?? 0}`
+    ? `sim:${g.round}:${s.wave}:${s.stage}:${owner}:${s.frames[simultaneousFrameOwner(g, owner)]?.version ?? 0}`
     : null;
 }
 /** Read-only actor view; applyCommand still owns the single independent state copy. */
 export function actionView(g: Game, owner: number): Game {
   const s = g.simultaneous;
-  if (!s || s.stage === "insurance") return g;
-  const frame = s.stage === "resolve" ? s.frames[owner] : null;
+  if (!s || s.stage === "insurance" || g.pending?.kind === "sparkly") return g;
+  const frame =
+    s.stage === "resolve" ? s.frames[simultaneousFrameOwner(g, owner)] : null;
   return {
     ...g,
     turn: owner,
@@ -107,11 +161,11 @@ export function canDeclareDependency(g: Game, owner: number): boolean {
   const s = g.simultaneous;
   return Boolean(
     s &&
-    s.participants.includes(owner) &&
-    !g.players[owner].forfeited &&
-    (s.stage === "review" ||
-      (s.stage === "resolve" &&
-        Object.values(s.frames).every((f) => !f.started))),
+      s.participants.includes(owner) &&
+      !g.players[owner].forfeited &&
+      (s.stage === "review" ||
+        (s.stage === "resolve" &&
+          Object.values(s.frames).every((f) => !f.started))),
   );
 }
 export function startSimultaneousWave(g: Game, hooks: SimultaneousHooks) {
@@ -204,14 +258,46 @@ export function handleSimultaneousCommand(
   hooks: SimultaneousHooks,
 ): boolean {
   if (
-    !["simSelect", "simReady", "simDependency", "simAction"].includes(
-      command.type,
-    )
+    ![
+      "simSelect",
+      "simReady",
+      "simDependency",
+      "simAction",
+      "simPower",
+    ].includes(command.type)
   )
     return false;
   const s = g.simultaneous;
   check(g.phase === "actions" && s, "No simultaneous turn is waiting.");
-  if (command.type === "simSelect") {
+  if (command.type === "simPower") {
+    const frame = s.frames[owner],
+      p = g.players[owner];
+    check(
+      s.stage === "resolve" &&
+        frame?.choosePower &&
+        !frame.started &&
+        !frame.done &&
+        hasAnimal(g, owner, "chameleons"),
+      "Choose a Chameleon action before resolving the action.",
+    );
+    if (command.skip) {
+      delete s.choices[owner].power;
+      s.choices[owner].action = s.choices[owner].slot;
+    } else {
+      check(
+        command.action &&
+          ACTION_ORDER.includes(command.action) &&
+          p.reserve > 0 &&
+          !p.tribe!.actions.includes(command.action),
+        "Choose an unused Chameleon slot and a Reserve rocket.",
+      );
+      s.choices[owner].power = { action: command.action! };
+      s.choices[owner].action = command.action!;
+    }
+    delete frame.choosePower;
+    if (!command.skip) delete frame.chooseAction;
+    frame.version++;
+  } else if (command.type === "simSelect") {
     check(
       s.stage === "choose" &&
         s.participants.includes(owner) &&
@@ -245,9 +331,7 @@ export function handleSimultaneousCommand(
     const action = command.action ?? s.choices[owner].slot;
     check(
       ACTION_ORDER.includes(action) &&
-        (action === s.choices[owner].slot ||
-          (g.activeEvent?.id === "event.flexibility" &&
-            g.activeEvent.owner === owner)),
+        (action === s.choices[owner].slot || eventIs(g, "flexibility", owner)),
       "Only Flexibility permits a different performed action.",
     );
     s.choices[owner].action = action;
@@ -287,8 +371,7 @@ export function handleSimultaneousCommand(
         frame?.chooseAction &&
         !frame.started &&
         !frame.done &&
-        g.activeEvent?.id === "event.flexibility" &&
-        g.activeEvent.owner === owner &&
+        eventIs(g, "flexibility", owner) &&
         ACTION_ORDER.includes(command.action),
       "Only the Flexibility selector may choose a performed action here.",
     );
@@ -304,7 +387,13 @@ export function handleSimultaneousCommand(
 }
 export function advanceSimultaneous(g: Game, hooks: SimultaneousHooks) {
   const s = g.simultaneous;
-  if (!s || g.phase !== "actions" || s.stage === "insurance") return;
+  if (
+    !s ||
+    g.pending?.kind === "sparkly" ||
+    g.phase !== "actions" ||
+    s.stage === "insurance"
+  )
+    return;
   if (!s.participants.length) {
     startSimultaneousWave(g, hooks);
     return;
@@ -326,9 +415,12 @@ export function advanceSimultaneous(g: Game, hooks: SimultaneousHooks) {
         started: false,
         done: false,
         version: 0,
-        ...(directSimultaneous(g) &&
-        g.activeEvent?.id === "event.flexibility" &&
-        g.activeEvent.owner === id
+        ...(hasAnimal(g, id, "chameleons") &&
+        g.players[id].reserve > 0 &&
+        g.players[id].tribe!.actions.length < 4
+          ? { choosePower: true }
+          : {}),
+        ...(directSimultaneous(g) && eventIs(g, "flexibility", id)
           ? { chooseAction: true }
           : {}),
       };
@@ -355,8 +447,9 @@ export function advanceSimultaneous(g: Game, hooks: SimultaneousHooks) {
   const owner = simultaneousOwners(g)[0];
   check(owner !== undefined, "The simultaneous turn has no decision owner.");
   g.turn = owner;
-  g.pending = s.stage === "resolve" ? s.frames[owner].pending : null;
-  g.context = s.stage === "resolve" ? s.frames[owner].context : null;
+  const frame = s.frames[simultaneousFrameOwner(g, owner)];
+  g.pending = s.stage === "resolve" ? frame.pending : null;
+  g.context = s.stage === "resolve" ? frame.context : null;
 }
 /** Upgrade only unresolved flow; committed actions and historical logs stay intact. */
 export function upgradeSimultaneous(g: Game, hooks: SimultaneousHooks) {

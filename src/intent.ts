@@ -26,6 +26,8 @@ export function intentWarnings(game: Game, command: Command): string[] {
         }
       : command;
   command = effect;
+  if (command.type === "resolve" && command.power?.system)
+    command = { ...command, system: command.power.system };
   if (
     command.type === "resolve" &&
     !command.invest &&

@@ -19,3 +19,7 @@ The starting workspace contains base-game rules until expansion rules and assets
 Keep experimental changes on `expansion/offline`; do not merge them into `main`, push them to the Site source repository, publish a stable expansion release or deploy them until the designer asks to integrate the reviewed expansion. When that request arrives, prepare a reviewable PR covering the final rules, assets, balance evidence, compatibility/migration plan, base-game regression checks, online/private-state handling and rollout. Remove or adapt branch-only offline guards as part of that explicit integration. Do not silently turn the live base game into an experimental build.
 
 Current unexpanded release: [v3.0.0](https://github.com/charlie-fish/space-force/releases/tag/v3.0.0). General remaining work stays in [NEXT_PHASE.md](NEXT_PHASE.md).
+
+## Integration authorised · 15 December 2026
+
+The designer explicitly requested integration of the reviewed expansion and Computer (Ultron) into the live game, with Wealthy restored to seven Credits. The v4.0.0 integration is prepared from the frozen Base checkpoint and the reviewed expansion.13 implementation. The `expansion/offline` worktree and its archived test results remain unchanged; production uses the ordinary lobby, online client, community controls and owner administration. The offline launcher remains a separate compatibility/test utility. See [published rules](EXPANSION_RULES.md#live-integration--v400) and [release notes](PLAYTEST_CHANGES_4.0.md).
