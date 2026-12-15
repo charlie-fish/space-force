@@ -1,5 +1,9 @@
 # Change log
 
+## 4.1.1 — repeatable release checks
+
+- Route the automated online human test driver through the shared decision adapter so it supplies Multicultural Tension’s selected opponent home. Add a deterministic regression for that human-controlled decision. The Base/Expansion engines and computer policies are unchanged from v4.1.0. Update the portable download to the patch archive.
+
 ## 4.1.0 — mobile controls and Event choices
 
 - Fix the mobile Status Box flow when Tribe and other optional sections are present. Keep board-selected target lists and their scroll positions stable. Add linked plus/minus controls for sparkly rockets and controller-specific default computer names in local/live/asynchronous lobbies.
