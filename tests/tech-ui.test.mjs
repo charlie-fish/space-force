@@ -63,6 +63,7 @@ test("setup defaults to random Techs and offers only the five printed presets", 
     scenario: "standard",
     events: "full",
     eventBatch: "standard",
+    techNames: "compensation",
   });
   assert.ok(
     h.app
