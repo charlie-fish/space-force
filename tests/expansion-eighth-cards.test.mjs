@@ -120,7 +120,11 @@ test("Migration power UI explains the full copy and clears the pair between succ
   h.click('[data-action="animal-mode"][data-mode="apply"]');
   for (const p of g.players.slice(0, 2)) h.click(`[data-action="event-system"][data-system-id="${p.home}"]`);
   assert.equal(h.root.querySelector('[data-action="commit-event-effect"]').disabled, false);
+  const revision = h.app.getGame().revision;
   h.click('[data-action="commit-event-effect"]');
+  assert.match(h.root.querySelector('.modal').textContent, /leaves every Settlement in its current location/);
+  assert.equal(h.app.getGame().revision, revision);
+  h.click('[data-action="confirm-command"]');
   assert.equal(h.app.getGame().pending?.kind, "eventChoice");
   assert.match(h.root.textContent, /0\/2 selected/);
   assert.equal(h.root.querySelector('[data-action="commit-event-effect"]').disabled, true);
