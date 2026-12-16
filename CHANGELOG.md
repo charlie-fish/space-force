@@ -1,5 +1,10 @@
 # Change log
 
+## 4.3.1 — Base Ultron chooses one combat Tech
+
+- Make Death Sun and Soylent Green mutually exclusive acquisition choices for Base Ultron. Use the same selected option for purchase goals and the inherited planner; ownership keeps the other excluded even under Luddite Decree. Human, HAL, Skynet and Expansion purchases retain their existing rules/policies.
+- Retain existing ownership in saved games and record the new `ultron-base-2` policy identity. The v4.3.0 score and strength reports remain historical evidence.
+
 ## 4.3.0 — Compensation and Base Ultron
 
 - Rename Insurance to Compensation in card metadata, artwork, rewards and prompts. Keep the stable ownership/command ID and the same price/effect. New games record a cosmetic naming revision; historical records preserve their original wording and exact replay. Verify all 600 original Base study records still restore and replay.

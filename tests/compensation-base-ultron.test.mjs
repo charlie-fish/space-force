@@ -164,6 +164,53 @@ test("Base Ultron prefers an affordable Death Sun or Soylent Green before the la
   assert.equal(computerMove(g, 0).command.tech, "tech.research-lab");
 });
 
+test("Base Ultron selects one combat Tech and refuses the other on a later purchase", () => {
+  let g = rich(setup());
+  const pair = ["tech.death-sun", "tech.soylent-green"];
+  g.market = [...pair, "tech.research-lab"];
+  const first = computerMove(g, 0).command;
+  assert.ok(pair.includes(first.tech));
+  g.market = Object.keys(CARD_MAP).filter((id) => id.startsWith("tech."));
+  g = step(g, first);
+  g.turn = 0;
+  g.round++;
+  const extra = 15 - g.players[0].credits;
+  g.players[0].credits += extra;
+  g.players[0].reserve -= extra;
+  const other = pair.find((id) => id !== first.tech);
+  g.market = [other, "tech.research-lab"];
+  assert.notEqual(computerMove(g, 0).command.tech, other);
+  const affordable = rich(setup());
+  affordable.players[0].credits -= 5;
+  affordable.players[0].reserve += 5;
+  affordable.market = pair;
+  assert.equal(computerMove(affordable, 0).command.tech, "tech.soylent-green");
+});
+
+test("combat Tech exclusion follows ownership even during Luddite Decree, while human purchases remain legal", () => {
+  const pair = ["tech.death-sun", "tech.soylent-green"];
+  for (const owned of pair)
+    for (const inactive of [false, true]) {
+      const g = rich(setup());
+      g.players[0].techs.push(owned);
+      g.players[0].reserve--;
+      const other = pair.find((id) => id !== owned);
+      g.market = [other];
+      if (inactive)
+        g.activeEvent = {
+          id: "event.luddite-decree",
+          owner: 1,
+          round: g.round,
+        };
+      assert.deepEqual(computerMove(g, 0).command, { type: "buy", tech: null });
+      g.activeEvent = null;
+      g.market = Object.keys(CARD_MAP).filter((id) => id.startsWith("tech."));
+      const human = step(g, { type: "buy", tech: other });
+      assert.ok(pair.every((id) => human.players[0].techs.includes(id)));
+      assertInvariants(human);
+    }
+});
+
 test("Base Ultron keeps existing forbidden ownership and cannot read hidden information or mutate state", () => {
   const g = setup();
   g.players[0].techs.push("tech.government-incentives");
