@@ -19,8 +19,9 @@ import {
 } from "./expansion-engine.js";
 import { settlementSpace, nameOf, system } from "./engine.js";
 import { escape } from "./html.js";
+import { elephantEffectSummary, elephantNoEffect } from "./elephant-effects.js";
 import { sparklyZoneName } from "./sparkly.js";
-import { elephantEventModes, revisedEventChoices } from "./events.js";
+import { elephantEventModes } from "./events.js";
 import type { Action, ActionChoices, Command, Game } from "./types.js";
 export interface ExpansionDraft {
   power?: ActionChoices["power"];
@@ -148,10 +149,16 @@ export function animalPanel(
         )}<p>${total}/3 Ships allocated</p>${button("Confirm starting Ships", "commit-animal", "", total !== 3)}`;
     }
   } else if (pending.stage === "event") {
-    const migration = elephantMigrationCopies(g),
-      protection = migration && migrationOptOutAllowed(g),
-      canApply = elephantEventModes(g).includes("apply");
-    body = `<p>${escape(CARD_MAP[g.activeEvent!.id].title)}: ${escape(CARD_MAP[g.activeEvent!.id].text)}</p><p>Spend one Reserve rocket on an empty card slot, or keep the normal Event rules. ${2 - p.tribe!.tokens} slots remain for this game.</p>${!canApply ? "<p>You selected this Event, so its normal effect already applies to you. You may still opt out.</p>" : ""}${migration && canApply ? `<p>Resolve an additional Migration: choose your own two face-up systems and redistribute all players' Settlements between them, preserving each player's total and planet capacity. Resolve in player order. ${revisedEventChoices(g) ? "This is available when another player selected the Event." : "This is extra even if you selected the Event."} ${protection ? "Alternatively, keep your Settlements fixed while other Settlements can still be redistributed." : "Your Settlements have no special protection."}</p>` : ""}${canApply ? button(migration ? "Resolve an additional Migration" : "Apply the Event to me", "animal-mode", 'data-mode="apply"', p.reserve === 0) : ""}${migration && protection && !canApply ? "<p>Your Settlements stay on their current planets while the normal Migration redistributes the other players’ Settlements.</p>" : ""}${migration && !protection ? "" : button(protection ? "Keep my Settlements fixed" : "Ignore the Event for me", "animal-mode", 'data-mode="ignore"', p.reserve === 0)}${button(migration ? "Don't use Elephants" : "Use normal Event rules", "animal-mode", 'data-mode="normal"')}`;
+    const modes = elephantEventModes(g).filter(mode =>
+      mode !== "ignore" || !elephantMigrationCopies(g) || migrationOptOutAllowed(g));
+    const choices = modes.filter(mode => mode !== "normal").map(mode => {
+      const summary = elephantEffectSummary(g, mode), warning = elephantNoEffect(g, mode);
+      const label = mode === "apply"
+        ? elephantMigrationCopies(g) ? "Resolve an additional Migration" : "Opt in · apply the Event to me"
+        : elephantMigrationCopies(g) && migrationOptOutAllowed(g) ? "Keep my Settlements fixed" : "Opt out · ignore the Event for me";
+      return `<div class="elephant-option">${button(label, "animal-mode", `data-mode="${mode}" aria-describedby="elephant-summary-${mode}"`, p.reserve === 0)}<p id="elephant-summary-${mode}">${escape(summary)}${warning && !summary.includes("no effect") ? `<span class="elephant-no-effect">${escape(warning)}</span>` : ""}</p></div>`;
+    }).join("");
+    body = `<p>${escape(CARD_MAP[g.activeEvent!.id].title)}: ${escape(CARD_MAP[g.activeEvent!.id].text)}</p><p>Each use spends one Reserve rocket and one permanent card slot. ${2 - p.tribe!.tokens} slots remain for this game.</p>${!modes.includes("apply") ? "<p>You selected this Event, so its normal effect already applies to you. You may still opt out.</p>" : ""}<div class="elephant-options">${choices}</div>${button("Use normal Event rules · don't use Elephants", "animal-mode", 'data-mode="normal"')}<p>Normal Event rules cost no Elephant slot or rocket.</p>`;
   } else if (pending.stage === "reward") {
     if (pending.animal === "minks")
       body = `<p>Another player gained Explore Credits. Gain up to 3 Credits from your Reserve.</p><label>Credits <input type="number" min="0" max="3" value="${choice.amount ?? Math.min(3, p.reserve)}" data-animal-amount aria-label="Minks Credits"></label>${button("Confirm Credits", "commit-animal")}${button("Decline", "skip-animal")}`;

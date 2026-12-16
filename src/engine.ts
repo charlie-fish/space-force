@@ -12,6 +12,8 @@ import {
   attackTargetAllowed,
   multiculturalTargets,
   revisedEventChoices,
+  extendedElephantEvents,
+  canResolveTopToken,
 } from "./events.js";
 export {
   eventIs,
@@ -62,6 +64,8 @@ import {
   ENGINE_VERSION,
   LEGACY_BASE_ENGINE,
   LEGACY_BASE_CONTENT,
+  ELEVENTH_EXPANSION_ENGINE,
+  ELEVENTH_EXPANSION_CONTENT,
   TENTH_EXPANSION_ENGINE,
   TENTH_EXPANSION_CONTENT,
   GAME_SCHEMA,
@@ -254,7 +258,9 @@ function initializeGame(
     "Choose a supported test setup.",
   );
   const expansionIdentity: Pick<Game, "engine" | "content"> =
-    historicalExpansion === TENTH_EXPANSION_CONTENT
+    historicalExpansion === ELEVENTH_EXPANSION_CONTENT
+      ? { engine: ELEVENTH_EXPANSION_ENGINE, content: ELEVENTH_EXPANSION_CONTENT }
+      : historicalExpansion === TENTH_EXPANSION_CONTENT
       ? { engine: TENTH_EXPANSION_ENGINE, content: TENTH_EXPANSION_CONTENT }
       : historicalExpansion === LEGACY_EXPANSION_CONTENT
       ? { engine: LEGACY_EXPANSION_ENGINE, content: LEGACY_EXPANSION_CONTENT }
@@ -678,7 +684,7 @@ export function eligibleTokens(g: Game, id = g.turn): System[] {
     : g.systems.filter(
         (s) =>
           s.tokens.length > 0 &&
-          (eventIs(g, "cyber-attack") || s.tokens[s.tokens.length - 1] === id),
+          canResolveTopToken(g, id, s.tokens[s.tokens.length - 1]),
       );
 }
 export function canPlan(g: Game, s: System, id = g.turn): boolean {
@@ -1551,7 +1557,8 @@ export function resolveSelectedEvent(g: Game, event: string) {
       .map((_, i) => (g.first + i) % g.players.length)
       .filter(
         (id) => !g.activeEvent?.ignore?.includes(id) ||
-          (elephantMigrationCopies(g) && migrationOptOutAllowed(g)),
+          (elephantMigrationCopies(g) && migrationOptOutAllowed(g)) ||
+          (extendedElephantEvents(g) && key === "galactic-summit"),
       );
   g.pending = null;
   if (key === "ragnarok" && g.events.length) {
@@ -1789,13 +1796,16 @@ function chooseEventEffect(g: Game, choice: EventChoices) {
       "Choose a non-home system.",
     );
     for (const other of g.players) {
+      if (extendedElephantEvents(g) && g.activeEvent?.ignore?.includes(other.id)) continue;
       const total = sum(g.systems.map((s) => s.ships[other.id]));
       for (const s of g.systems) s.ships[other.id] = 0;
       target.ships[other.id] = total;
     }
     log(
       g,
-      `${label}: relocated every Ship to ${nameOf(target)}. This is not a MOVE INTO action.`,
+      extendedElephantEvents(g) && g.activeEvent?.ignore?.length
+        ? `${label}: relocated all unprotected Ships to ${nameOf(target)}. Elephant Ships stayed in place. This is not a MOVE INTO action.`
+        : `${label}: relocated every Ship to ${nameOf(target)}. This is not a MOVE INTO action.`,
     );
   } else if (key === "migration") {
     const legacy = historicalMigration(g);
@@ -3891,6 +3901,7 @@ export function assertInvariants(g: Game) {
       ? g.schema === EXPANSION_SCHEMA &&
           ((g.engine === EXPANSION_ENGINE_VERSION &&
             g.content === EXPANSION_CONTENT) ||
+            (g.engine === ELEVENTH_EXPANSION_ENGINE && g.content === ELEVENTH_EXPANSION_CONTENT) ||
             (g.engine === TENTH_EXPANSION_ENGINE && g.content === TENTH_EXPANSION_CONTENT) ||
             (g.engine === NINTH_EXPANSION_ENGINE &&
               g.content === NINTH_EXPANSION_CONTENT) ||

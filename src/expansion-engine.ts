@@ -1,5 +1,5 @@
 import { ART, CARD_MAP, DIRECTIONS, IMPLEMENTED_TECHS } from "./content.js";
-import { elephantEventModes } from "./events.js";
+import { elephantEventModes, elephantEventAllowed } from "./events.js";
 import {
   ANIMALS,
   ANIMAL_IDS,
@@ -587,15 +587,8 @@ export function handleAnimalCommand(
   if (pending.stage === "event") handleElephantChoice(g, command);
 }
 
-const FORBIDDEN_ELEPHANT = new Set([
-  "event.ragnarok",
-  "event.cyber-attack",
-  "event.galactic-summit",
-  "event.prophecy",
-  "event.technological-singularity",
-]);
 export function startElephantDecisions(g: Game, event: string) {
-  if (!expanded(g) || FORBIDDEN_ELEPHANT.has(event)) return false;
+  if (!expanded(g) || !elephantEventAllowed(g, event)) return false;
   const queue = order(g).filter(
     (id) =>
       hasAnimal(g, id, "elephants") &&

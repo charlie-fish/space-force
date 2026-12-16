@@ -26,6 +26,7 @@ import {
   eventApplies,
   multiculturalTargets,
   revisedEventChoices,
+  cyberAttackFor,
 } from "./events.js";
 import {
   ACTION_LABELS,
@@ -1086,7 +1087,7 @@ export function mountApp(
     return {
       homes: "Select an unclaimed home system on the map.",
       plan: `Place one of your ${player(g).unplaced} remaining chips on a system.`,
-      actions: eventIs(g, "cyber-attack")
+      actions: cyberAttackFor(g)
         ? "Cyber Attack: select any stack, then an unused action slot."
         : "Select a stack with your chip on top, then an unused action.",
       investments: `Allocate your ${player(g).invested} invested rockets.`,
@@ -2360,7 +2361,7 @@ export function mountApp(
           : ""
       }${draft.action ? rootActionControls(g, s) : "<p>Select an unused action slot.</p>"}`;
     else if (g.phase === "actions")
-      controls = eventIs(g, "cyber-attack")
+      controls = cyberAttackFor(g)
         ? "<p>Cyber Attack: Select a stack with any player's colour on top</p>"
         : "<p>Select a stack with your colour on top.</p>";
     return `<section id="system-status" class="console"><span class="eyebrow">System status</span><h2>${escape(nameOf(s))}</h2>${info}${stackOrder(g, s)}${controls}</section>`;

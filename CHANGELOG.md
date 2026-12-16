@@ -1,5 +1,11 @@
 # Change log
 
+## 4.2.0 — Elephant Event options and confirmations
+
+- Add Cyber Attack and Galactic Summit to Elephants' supported Events. Cyber Attack opt-out preserves normal token ownership for Elephant actions and tokens. Galactic Summit opt-in grants an extra complete gathering in player order; opt-out fixes Elephant Ships while other Ships move, including when Elephants selected the Event.
+- Put a specific provided/avoided effect summary beside every power button, with mobile wrapping and accessible descriptions. Confirm no-effect uses before paying a rocket or permanent slot, in local and online play. Also confirm empty choices after purchasing an extra Event effect, allowing the player to revise that choice.
+- New expansion games use engine 2.2.0/content 12. Preserve earlier rules and exact replay, including genuine 2.1 checkpoints. Keep Base rules and HAL/Skynet policies unchanged. Update Ultron's current-expansion adapter to avoid known empty Elephant choices; historical adapters retain their prior policy identity.
+
 ## 4.1.2 — fewer repeated board calculations
 
 - Calculate selectable stacks once per board redraw, share scoring between the Status Box and Actions and Supply, reuse the PRODUCE calculation and halve trigonometric calls for each rotated point. These derived values last for one redraw; game rules, saves and computer policies are unchanged.

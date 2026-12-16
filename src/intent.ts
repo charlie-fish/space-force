@@ -8,6 +8,7 @@ import {
   movementLosses,
 } from "./engine.js";
 import type { Command, Game } from "./types.js";
+import { elephantChoiceNoEffect, elephantNoEffect } from "./elephant-effects.js";
 
 const total = (values: Record<string, number> = {}) =>
   Object.values(values).reduce((a, b) => a + b, 0);
@@ -26,6 +27,15 @@ export function intentWarnings(game: Game, command: Command): string[] {
         }
       : command;
   command = effect;
+  const emptyElephantChoice = elephantChoiceNoEffect(game, command);
+  if (emptyElephantChoice) messages.push(`${emptyElephantChoice} Your Elephant rocket and slot are already committed. You can go back to change this choice or confirm it.`);
+  if (command.type === "animal" && !command.skip &&
+      (command.mode === "apply" || command.mode === "ignore") &&
+      game.pending?.kind === "animal" && game.pending.stage === "event" &&
+      game.pending.animal === "elephants") {
+    const reason = elephantNoEffect(game, command.mode);
+    if (reason) messages.push(`${reason} This still spends one Reserve rocket and one of your two permanent Elephant slots.`);
+  }
   if (command.type === "resolve" && command.power?.system)
     command = { ...command, system: command.power.system };
   if (

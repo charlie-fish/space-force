@@ -529,7 +529,7 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
       const startedResponse=await request(`/api/rooms/${roomId}/start`,{version:ready.room.version},token);
       assert.equal(startedResponse.status,200);
       const started=await startedResponse.json();
-      assert.equal(started.game.engine,"2.1.0");
+      assert.equal(started.game.engine,"2.2.0");
       assert.ok(started.game.players.every(p=>p.tribe));
       assert.deepEqual(started.game.config.ultronComputerPlayers,[1,2]);
       assert.equal(started.game.events,undefined);assert.equal(started.game.seed,undefined);

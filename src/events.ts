@@ -1,9 +1,22 @@
 import type { Action, Game, System } from "./types.js";
-import { GAME_CONTENT, EXPANSION_CONTENT } from "./version.js";
+import { GAME_CONTENT, EXPANSION_CONTENT, ELEVENTH_EXPANSION_CONTENT } from "./version.js";
 
 /** Earlier game records keep their original Event choices and exact replay. */
 export const revisedEventChoices = (g: Game) =>
-  g.content === GAME_CONTENT || g.content === EXPANSION_CONTENT;
+  g.content === GAME_CONTENT || g.content === EXPANSION_CONTENT || g.content === ELEVENTH_EXPANSION_CONTENT;
+
+export const extendedElephantEvents = (g: Game) => g.content === EXPANSION_CONTENT;
+export function elephantEventAllowed(g: Game, event: string) {
+  return !["event.ragnarok", "event.prophecy", "event.technological-singularity"].includes(event) &&
+    (extendedElephantEvents(g) || !["event.cyber-attack", "event.galactic-summit"].includes(event));
+}
+export function cyberAttackFor(g: Game, owner = g.turn) {
+  return extendedElephantEvents(g) ? eventApplies(g, "cyber-attack", owner) : eventIs(g, "cyber-attack");
+}
+export function canResolveTopToken(g: Game, owner: number, top: number) {
+  return top === owner || (cyberAttackFor(g, owner) &&
+    (!extendedElephantEvents(g) || !g.activeEvent?.ignore?.includes(top)));
+}
 
 export function multiculturalTargets(g: Game, owner = g.turn) {
   const opponents = revisedEventChoices(g)

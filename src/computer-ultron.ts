@@ -1,7 +1,8 @@
 import { computerActor } from "./computer.js";
 import { CARD_MAP } from "./content.js";
 import { printedTechValue } from "./tribes.js";
-import { elephantEventModes } from "./events.js";
+import { elephantEventModes, extendedElephantEvents } from "./events.js";
+import { elephantNoEffect } from "./elephant-effects.js";
 import {
   attackCost,
   attackTargetAllowed,
@@ -65,7 +66,8 @@ import type {
 } from "./types.js";
 import type { StrategyTools } from "./computer-search.js";
 
-export const ULTRON_VERSION = "ultron-2-live-2";
+export const ULTRON_VERSION = "ultron-2-live-3";
+export const PREVIOUS_ULTRON_VERSION = "ultron-2-live-2";
 const sum = (values: Record<string, number> = {}) =>
   Object.values(values).reduce((a, b) => a + b, 0);
 const rank = <T>(values: readonly T[], value: (v: T) => number) =>
@@ -1036,7 +1038,8 @@ function decideUltron(
       if (elephantEventModes(g).includes("apply") && (
         (elephantMigrationCopies(g) && hardMigration(g) !== null) ||
         (!selector &&
-          optionalBeneficiaries.some((e) => event.id === `event.${e}`))
+          (optionalBeneficiaries.some((e) => event.id === `event.${e}`) ||
+            (extendedElephantEvents(g) && event.id === "event.galactic-summit")))
       ))
         mode = "apply";
       const shared = g.systems
@@ -1089,6 +1092,7 @@ function decideUltron(
                   : ships > 3;
         if (harmful) mode = "ignore";
       }
+      if (extendedElephantEvents(g) && mode !== "normal" && elephantNoEffect(g, mode)) mode = "normal";
       return { type: "animal", mode: p.reserve > 1 ? mode : "normal" };
     }
     if (pending.stage === "reward" && pending.animal === "minks") {

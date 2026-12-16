@@ -148,7 +148,7 @@ test("Elephants can still opt out of a negative Event they selected and duplicat
   const other = step(elephant("migration", 1), { type: "animal", mode: "apply" });
   assert.equal(other.turn, 0);
   assert.deepEqual(other.eventFlow.queue, [1]);
-  for (const event of ["ragnarok", "cyber-attack", "galactic-summit", "prophecy", "technological-singularity"]) {
+  for (const event of ["ragnarok", "prophecy", "technological-singularity"]) {
     const forbidden = elephant(event); forbidden.pending = null;
     assert.equal(startElephantDecisions(forbidden, `event.${event}`), false);
   }
