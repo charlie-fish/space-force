@@ -33,7 +33,7 @@ import { reinforcementSystems } from "./expansion-engine.js";
 import type { ActionChoices, Command, Game, System } from "./types.js";
 import type { StrategyTools } from "./computer-search.js";
 
-export const ULTRON_BASE_VERSION = "ultron-base-1";
+export const ULTRON_BASE_VERSION = "ultron-base-2";
 export const ULTRON_BASE_FORBIDDEN = [
   "tech.government-incentives",
   "tech.rapid-advance",
@@ -41,6 +41,15 @@ export const ULTRON_BASE_FORBIDDEN = [
 ] as const;
 const forbidden = new Set<string>(ULTRON_BASE_FORBIDDEN);
 const preferred = new Set(["tech.death-sun", "tech.soylent-green"]);
+function allowedTech(g: Game, id: string) {
+  return (
+    !forbidden.has(id) &&
+    (!preferred.has(id) ||
+      !g.players[g.turn].techs.some(
+        (owned) => owned !== id && preferred.has(owned),
+      ))
+  );
+}
 const rank = <T>(xs: readonly T[], value: (x: T) => number) =>
   xs
     .map((x, i) => ({ x, i, v: value(x) }))
@@ -118,7 +127,7 @@ function techValue(g: Game, id: string) {
       ) * 0.3;
   return hardTechValue(g, id, value);
 }
-function shopping(g: Game) {
+function purchaseOptions(g: Game, candidates = g.market) {
   const rich = {
     ...g,
     players: g.players.map((p) =>
@@ -127,14 +136,43 @@ function shopping(g: Game) {
         : p,
     ),
   };
-  return g.market
+  return candidates
     .filter(
       (id) =>
-        !forbidden.has(id) &&
+        allowedTech(g, id) &&
         id !== "tech.sabotage" &&
         !purchaseReason(rich, id),
     )
     .map((id) => ({ id, cost: purchaseCost(g, id), value: techValue(g, id) }));
+}
+function combatChoice(
+  g: Game,
+  options = purchaseOptions(
+    g,
+    g.market.filter((id) => preferred.has(id)),
+  ),
+) {
+  const choices = options.filter((o) => preferred.has(o.id));
+  const affordable = choices.filter((o) => !purchaseReason(g, o.id));
+  return rank(
+    affordable.length ? affordable : choices,
+    (o) => o.value - o.cost * 0.32,
+  )[0]?.id;
+}
+function shopping(g: Game) {
+  const options = purchaseOptions(g),
+    chosen = combatChoice(g, options);
+  return options.filter((o) => !preferred.has(o.id) || o.id === chosen);
+}
+function shoppingMarket(g: Game) {
+  const chosen = combatChoice(g);
+  return g.market.filter(
+    (id) =>
+      allowedTech(g, id) &&
+      (!preferred.has(id) ||
+        g.players[g.turn].techs.includes(id) ||
+        id === chosen),
+  );
 }
 function purchaseGoal(g: Game) {
   const options = shopping(g),
@@ -242,7 +280,9 @@ function pressure(g: Game) {
   return value;
 }
 function evaluation(g: Game, policy: BaseUltronPolicy) {
-  const base = isFinalRound(g) ? closingValue(g) : positionValue;
+  const base = isFinalRound(g)
+    ? closingValue({ ...g, market: shoppingMarket(g) })
+    : positionValue;
   const options = shopping(g),
     horizon = Math.max(0, g.roundLimit - g.round);
   return (state: Game, topology?: readonly (readonly number[])[]) => {
@@ -426,7 +466,7 @@ export function ultronBaseCommand(
   };
   const permitted = {
     ...g,
-    market: g.market.filter((id) => !forbidden.has(id)),
+    market: shoppingMarket(g),
   };
   let old: Command | undefined;
   const fallback = () => (old ??= chooseComputerCommand(permitted));
@@ -436,7 +476,7 @@ export function ultronBaseCommand(
   if (g.phase === "tech" && !pending) return shop(g, fallback);
   if (pending?.kind === "eventChoice" && pending.event === "event.vorsprung") {
     const c = fallback();
-    return c.type === "eventChoice" && c.tech && forbidden.has(c.tech)
+    return c.type === "eventChoice" && c.tech && !allowedTech(g, c.tech)
       ? { type: "eventChoice", skip: true }
       : c;
   }
@@ -539,7 +579,7 @@ export function ultronBaseCommand(
     });
   }
   const command = fallback();
-  return command.type === "buy" && command.tech && forbidden.has(command.tech)
+  return command.type === "buy" && command.tech && !allowedTech(g, command.tech)
     ? { type: "buy", tech: null }
     : ultronInputGuard(g, command);
 }
