@@ -9,12 +9,15 @@ import gzip
 import json
 import re
 import statistics
+from zipfile import ZipFile
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--expansion-root', type=Path, required=True)
 parser.add_argument('--base-root', type=Path, default=Path('work/computer-mix-4.1.0'))
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--local-supplement', type=Path)
+parser.add_argument('--ci-artifacts', type=Path)
+parser.add_argument('--ci-outcomes', type=Path)
 args = parser.parse_args()
 out = args.output
 out.mkdir(parents=True, exist_ok=True)
@@ -26,7 +29,7 @@ def save(name, value):
 
 def table(name, rows):
     with (out / name).open('w', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
 
@@ -37,6 +40,7 @@ canonical, all_games = defaultdict(Counter), defaultdict(Counter)
 seen, source_counts, skipped, duplicates = set(), Counter(), Counter(), Counter()
 sources = []
 supplement = []
+ci_outcomes = []
 
 
 def provenance(path):
@@ -47,6 +51,14 @@ def provenance(path):
 def add(record, source, full_study=False):
     game = record.get('final', record.get('game'))
     result = record.get('result', {})
+    compact = record.get('compact_outcome')
+    if compact:
+        assert len(compact['players']) == compact['count']
+        game = {'phase':'finished', 'config':{'edition':'expansion'},
+                'winners':compact['winners'],
+                'players':[{'id':p['player'], 'tribe':{'objective':p['objective'], 'animal':p['animal']}}
+                           for p in compact['players']]}
+        result = {'players':compact['players']}
     if not game or game.get('phase') != 'finished':
         skipped[source] += 1
         return
@@ -54,7 +66,7 @@ def add(record, source, full_study=False):
     assert game['config'].get('edition') == 'expansion', source
     n = len(game['players'])
     # A rerun/copy of exactly the same state and controller evidence is one record.
-    final_digest = sha256(json.dumps(game, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    final_digest = compact['final_sha256'] if compact else sha256(json.dumps(game, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
     identity = (final_digest, json.dumps(record.get('sourceHashes', {}), sort_keys=True),
                 json.dumps(record.get('policies', []), sort_keys=True))
     if identity in seen:
@@ -64,6 +76,14 @@ def add(record, source, full_study=False):
     source_counts[source] += 1
     if source.startswith('local/'):
         supplement.append({'source': source, 'record': record})
+    if source.startswith('ci/'):
+        ci_outcomes.append({'source':source, 'record':{
+            'sourceHashes':record.get('sourceHashes', {}), 'policies':record.get('policies', []),
+            'compact_outcome':{'case':compact.get('case') if compact else record.get('c', {}).get('id'),
+                               'final_sha256':final_digest, 'count':n, 'winners':game['winners'],
+                               'players':[{'player':p['id'], 'objective':p['tribe']['objective'],
+                                           'animal':p['tribe']['animal'], 'win':p['id'] in game['winners']}
+                                          for p in game['players']]}}})
     result_players = {p['player']: p for p in result.get('players', [])}
     for p in game['players']:
         objective, animal = p['tribe']['objective'], p['tribe']['animal']
@@ -138,6 +158,33 @@ with supplement_path.open('wb') as raw:
             archive.write((json.dumps(item, separators=(',', ':')) + '\n').encode())
 sources.append({'source': supplement_path.name, 'records': len(supplement),
                 'sha256': sha256(supplement_path.read_bytes()).hexdigest()})
+
+# Include completed games from the two interrupted preliminary CI campaigns.
+# Keep compact verified outcomes in the report; original full ZIPs remain indexed.
+if args.ci_outcomes:
+    with gzip.open(args.ci_outcomes, 'rt') as stream:
+        for line in stream:
+            item = json.loads(line)
+            add(item['record'], item['source'])
+if args.ci_artifacts:
+    manifest = json.loads((args.ci_artifacts / 'manifest.json').read_text())
+    for item in manifest:
+        path = args.ci_artifacts / f"{item['run_id']}-{item['artifact_id']}.zip"
+        assert 'sha256:' + sha256(path.read_bytes()).hexdigest() == item['digest']
+        sources.append({k:v for k,v in item.items() if k != 'url'})
+        with ZipFile(path) as archive:
+            assert archive.testzip() is None
+            for name in archive.namelist():
+                if name.endswith('.json.gz'):
+                    add(json.loads(gzip.decompress(archive.read(name))), f"ci/{item['run_id']}")
+    (out / 'early-ci-artifacts-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+ci_path = out / 'expansion-ci-outcomes.jsonl.gz'
+with ci_path.open('wb') as raw:
+    with gzip.GzipFile(fileobj=raw, mode='wb', mtime=0) as archive:
+        for item in ci_outcomes:
+            archive.write((json.dumps(item, separators=(',', ':')) + '\n').encode())
+sources.append({'source':ci_path.name, 'records':len(ci_outcomes),
+                'sha256':sha256(ci_path.read_bytes()).hexdigest()})
 
 # The first rules/replay smoke campaign retains results rather than full boards.
 smoke_path = catalog / 'playtest-3.0.0-expansion.1.json'

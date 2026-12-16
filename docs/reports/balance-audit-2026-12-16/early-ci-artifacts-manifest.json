@@ -1,0 +1,212 @@
+[
+  {
+    "artifact_id": 16732125844,
+    "run_id": 49244652885,
+    "name": "ultron-2-tribe-shard-8",
+    "digest": "sha256:48fa0373d45f3950ddcde08e1e6e2be7726a10254cd76a47d126b27b85f78fc0",
+    "bytes": 661415
+  },
+  {
+    "artifact_id": 16732085059,
+    "run_id": 49244652885,
+    "name": "ultron-2-tribe-shard-3",
+    "digest": "sha256:59dbdcd99e69b6a366c9969e9b76fa1b86fac720adaab98afdd52480980eb77b",
+    "bytes": 695963
+  },
+  {
+    "artifact_id": 16732071386,
+    "run_id": 49244652885,
+    "name": "ultron-2-tribe-shard-1",
+    "digest": "sha256:a3f2789466b8b409fe406b403d010ad83608e3939db053bd105bf7c4d129ac27",
+    "bytes": 708808
+  },
+  {
+    "artifact_id": 16731911412,
+    "run_id": 49244652885,
+    "name": "ultron-2-tribe-shard-9",
+    "digest": "sha256:f326bf1b43196785889500bf4d3b7a2f285ea0ae0a3d08414a250d3745bc3d37",
+    "bytes": 692688
+  },
+  {
+    "artifact_id": 16731727560,
+    "run_id": 49244652885,
+    "name": "ultron-2-tribe-shard-2",
+    "digest": "sha256:729133489f1674257785fe1bb14e5c168ec02c74aeeab0d2006ac754fbe6076b",
+    "bytes": 674275
+  },
+  {
+    "artifact_id": 16731642524,
+    "run_id": 49244652885,
+    "name": "ultron-2-tribe-shard-10",
+    "digest": "sha256:f7c3644238efca778de9678af144543a7412a19c8b53b2cf7ebadf8aaa998843",
+    "bytes": 696500
+  },
+  {
+    "artifact_id": 16731583276,
+    "run_id": 49244652885,
+    "name": "ultron-2-tribe-shard-4",
+    "digest": "sha256:c1af6572516139a5cd15c2e575551f47a4ed7978f04ac26afb918f052512152e",
+    "bytes": 691823
+  },
+  {
+    "artifact_id": 16731421376,
+    "run_id": 49244652885,
+    "name": "ultron-2-tribe-shard-6",
+    "digest": "sha256:aebbed000c72de399409dfc6b4da964ffef9d83704a61bc7da4025bde22e2129",
+    "bytes": 670344
+  },
+  {
+    "artifact_id": 16731328255,
+    "run_id": 49244652885,
+    "name": "ultron-2-tribe-shard-11",
+    "digest": "sha256:1a002a2c19241092de8745899ad9fd3e4c311f0d3307fd96d1b1fc98b174e83a",
+    "bytes": 287638
+  },
+  {
+    "artifact_id": 16731272428,
+    "run_id": 49244652885,
+    "name": "ultron-2-tribe-shard-7",
+    "digest": "sha256:e38b72e3fb6c021df66281a1bdeb66082bf41fb633fe667af1ef37395ee5152b",
+    "bytes": 684185
+  },
+  {
+    "artifact_id": 16730199029,
+    "run_id": 49244652885,
+    "name": "ultron-2-tribe-shard-5",
+    "digest": "sha256:8708b634c95e02c28211dd282607ef5d846a84670f10af354122a0386c9191fe",
+    "bytes": 655501
+  },
+  {
+    "artifact_id": 16729914794,
+    "run_id": 49244652885,
+    "name": "ultron-2-tribe-shard-0",
+    "digest": "sha256:17dc3cb785f557dfd200d234b59c43f60b6eb9892aaa94bbd2948b3490cb8bf1",
+    "bytes": 673329
+  },
+  {
+    "artifact_id": 16733835105,
+    "run_id": 49249082699,
+    "name": "ultron-2-tribe-shard-5",
+    "digest": "sha256:296438addfc03314108ea2d76c8f4907835dee4d7a42e2842c627c9c5df0c6a1",
+    "bytes": 656378
+  },
+  {
+    "artifact_id": 16733426380,
+    "run_id": 49249082699,
+    "name": "ultron-2-tribe-shard-10",
+    "digest": "sha256:df0b6d9fa716dd64eb56c0011c6143fdb8d03f9ab86a5df17c2f46ed09d16e14",
+    "bytes": 696860
+  },
+  {
+    "artifact_id": 16733410374,
+    "run_id": 49249082699,
+    "name": "ultron-2-strength-shard-5",
+    "digest": "sha256:6aaf1c020e5a2c264d8ca21cbdd64a27dad24d9549afd9080c77510120853061",
+    "bytes": 229431
+  },
+  {
+    "artifact_id": 16733363678,
+    "run_id": 49249082699,
+    "name": "ultron-2-tribe-shard-4",
+    "digest": "sha256:4e676f27b225bb88292e02ae85853a5b140683cc533c55b42ebba528726bd12d",
+    "bytes": 692034
+  },
+  {
+    "artifact_id": 16733116325,
+    "run_id": 49249082699,
+    "name": "ultron-2-strength-shard-1",
+    "digest": "sha256:ad78a1c18086a4078be591f4f0104d632e6a7a4afc44a2065e751c6e432c0280",
+    "bytes": 210375
+  },
+  {
+    "artifact_id": 16733103736,
+    "run_id": 49249082699,
+    "name": "ultron-2-tribe-shard-7",
+    "digest": "sha256:9948f74588cffc96281dfdbfa301908c88710fdaa746e9aae8e526bae037361f",
+    "bytes": 683867
+  },
+  {
+    "artifact_id": 16733090983,
+    "run_id": 49249082699,
+    "name": "ultron-2-strength-shard-4",
+    "digest": "sha256:affe20fea07dc563fe0d2bf2a0287a4e06729669195924981507eaea70fd5e7f",
+    "bytes": 216350
+  },
+  {
+    "artifact_id": 16732993749,
+    "run_id": 49249082699,
+    "name": "ultron-2-tribe-shard-2",
+    "digest": "sha256:d74e8e49e5b30f1dbe251db743fb248a7a45cf868c4d684636c9b3bbdee44910",
+    "bytes": 360033
+  },
+  {
+    "artifact_id": 16732969913,
+    "run_id": 49249082699,
+    "name": "ultron-2-tribe-shard-1",
+    "digest": "sha256:0bce1e9ab2dd5b034bb0cc74aad4a73f5f3beaa1f1a4719efc35825c5771eb09",
+    "bytes": 708258
+  },
+  {
+    "artifact_id": 16732957229,
+    "run_id": 49249082699,
+    "name": "ultron-2-tribe-shard-11",
+    "digest": "sha256:9a0f397a9a2c8a1b15c1612f122df2df17424ab703a1ce437f947da93bb20c89",
+    "bytes": 685672
+  },
+  {
+    "artifact_id": 16732847196,
+    "run_id": 49249082699,
+    "name": "ultron-2-strength-shard-2",
+    "digest": "sha256:746c3af3e40e9f285c835d0d38b51d7c349b0bfa449c4cdae3aa7e503e37fab7",
+    "bytes": 216186
+  },
+  {
+    "artifact_id": 16732744740,
+    "run_id": 49249082699,
+    "name": "ultron-2-tribe-shard-8",
+    "digest": "sha256:b5f5058a5d84332207080e637daa06912a0eebb490ca25298b0df49b0a101f75",
+    "bytes": 661058
+  },
+  {
+    "artifact_id": 16732568046,
+    "run_id": 49249082699,
+    "name": "ultron-2-strength-shard-0",
+    "digest": "sha256:cc0f8e79548d9c323e4bcf11f74a5f092ea6c3d44979fa2b86436703dc46a6f2",
+    "bytes": 220712
+  },
+  {
+    "artifact_id": 16732248798,
+    "run_id": 49249082699,
+    "name": "ultron-2-tribe-shard-0",
+    "digest": "sha256:a2e8ee5055e7eeaba6722ec7ed4281f62fc4ae352e68992abef2bb085aca22c5",
+    "bytes": 673541
+  },
+  {
+    "artifact_id": 16732028699,
+    "run_id": 49249082699,
+    "name": "ultron-2-strength-shard-3",
+    "digest": "sha256:0b206c622ee2a143997c441b0407a1a478d1c56459f35ba3c7830f64e4cf83d9",
+    "bytes": 231377
+  },
+  {
+    "artifact_id": 16731859318,
+    "run_id": 49249082699,
+    "name": "ultron-2-tribe-shard-9",
+    "digest": "sha256:c74c475294a72488b075a8eb3c89f11d95e60a3bcc100d90eef776b84259070c",
+    "bytes": 692743
+  },
+  {
+    "artifact_id": 16731839784,
+    "run_id": 49249082699,
+    "name": "ultron-2-tribe-shard-3",
+    "digest": "sha256:b6dba4857576d5506bab61cd95375ca7ea394475a30e58f63356d4686c2595fb",
+    "bytes": 696147
+  },
+  {
+    "artifact_id": 16731829953,
+    "run_id": 49249082699,
+    "name": "ultron-2-tribe-shard-6",
+    "digest": "sha256:3c1c3fb2524ffea2548ffa9ae0fd18943dd328bba8339731e9cbccc066baf3df",
+    "bytes": 669992
+  }
+]

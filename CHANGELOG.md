@@ -4,7 +4,7 @@
 
 - Calculate selectable stacks once per board redraw, share scoring between the Status Box and Actions and Supply, reuse the PRODUCE calculation and halve trigonometric calls for each rotated point. These derived values last for one redraw; game rules, saves and computer policies are unchanged.
 - Compare all five rendered views at 2–7 players with v4.1.1 and verify 1,210 exact coordinate results. Last-token reads fall by 43–75% in the local comparison; this is an operation-count result, not a device frame-rate claim.
-- Preserve a read-only audit of 12,179 retained completed expansion games and the existing 600-game Base campaign, including full CSV denominators, source hashes, the distinction between complete studies and development evidence, and balance leads. The report and supplemental study records remain outside the browser/server bundle. The v4.1.2 release includes a separate report ZIP.
+- Preserve a read-only audit of 15,066 retained completed expansion games, including two earlier CI campaigns and the existing 600-game Base campaign, including full CSV denominators, source hashes, the distinction between complete studies and development evidence, and balance leads. The report and supplemental study records remain outside the browser/server bundle. The v4.1.2 release includes a separate report ZIP.
 
 ## 4.1.1 — repeatable release checks
 

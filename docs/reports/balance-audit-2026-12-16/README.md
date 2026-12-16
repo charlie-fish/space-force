@@ -1,25 +1,25 @@
 # Space Force balance evidence · 16 December 2026
 
-This read-only audit covers 12,179 retained completed expansion games: 12,164 complete final states plus 15 initial rules/replay games retaining results only. The eight complete balance studies account for 11,520 games (expansion.5, .6, .7, .8, .10, .11, .12 and .13). Additional completed development, strength, smoke and early comparison records are included. No games were rerun or rescored under newer rules.
+This read-only audit covers 15,066 retained completed expansion games: 15,051 complete final states plus 15 initial rules/replay games retaining results only. The eight complete balance studies account for 11,520 games (expansion.5, .6, .7, .8, .10, .11, .12 and .13). Additional completed development, strength, smoke and early comparison records are included, plus 2,887 completed games from two earlier interrupted CI campaigns (runs 49244652885 and 49249082699). All 30 retained CI ZIPs were downloaded and verified against GitHub’s SHA-256 digests. No games were rerun or rescored under newer rules.
 
-Copies and reruns of identical final state/controller evidence are counted once. Unfinished/failure positions are excluded. Nested historical/report copies of the eight corpora and duplicate local exports are excluded. This audits the retained evidence, not every transient unit-test position or an unavailable early CI artifact. The source inventory, hashes and duplicate/exclusion counts are in expansion-summary.json.
+Copies and reruns of identical final state/controller evidence are counted once. Unfinished/failure positions are excluded. Nested historical/report copies of the eight corpora and duplicate local exports are excluded. This audits the retained evidence, including the earlier CI archives, rather than every transient unit-test position. The source inventory, hashes and duplicate/exclusion counts are in expansion-summary.json.
 
 ## Tribes with no wins, or wins in every retained appearance
 
-A sole or shared victory counts as a win. “Always” therefore means winning every observed appearance; the sole always-winning combination below actually won outright every time. Counts combine historical rule versions and are not current-rule balance estimates.
+A sole or shared victory counts as a win. “Always” therefore means winning every observed appearance. No combination meets that condition across the full retained evidence. Counts combine historical rule versions and are not current-rule balance estimates.
 
 | Players | Never won | Won every appearance |
 | --- | --- | --- |
-| 2 | None | Fertile Pangolins (48/48) |
-| 3 | Threatening Elephants (0/48); Ubiquitous Minks (0/48) | None |
+| 2 | None | None |
+| 3 | None | None |
 | 4 | None | None |
-| 5 | Amicable Chameleons (0/40); Cautious Chameleons (0/46); Economical Storks (0/41); Threatening Newts (0/41); Ubiquitous Ants (0/41); Ubiquitous Pangolins (0/45); Wealthy Newts (0/58) | None |
-| 6 | Bright Elephants (0/48); Bright Newts (0/48); Economical Chameleons (0/48); Threatening Newts (0/49); Threatening Pangolins (0/55); Ubiquitous Chameleons (0/58); Wealthy Dolphins (0/49); Wealthy Pangolins (0/48) | None |
-| 7 | Amicable Dolphins (0/60); Diverse Ants (0/56); Diverse Minks (0/56); Invasive Rats (0/57); Ubiquitous Elephants (0/56) | None |
+| 5 | Cautious Chameleons (0/56); Economical Storks (0/51); Ubiquitous Ants (0/50); Wealthy Newts (0/80) | None |
+| 6 | Bright Elephants (0/60); Bright Newts (0/59); Economical Chameleons (0/60); Threatening Newts (0/60); Threatening Pangolins (0/66); Ubiquitous Chameleons (0/69); Wealthy Dolphins (0/60); Wealthy Pangolins (0/60) | None |
+| 7 | Amicable Dolphins (0/73); Diverse Ants (0/70); Diverse Minks (0/69); Ubiquitous Elephants (0/70) | None |
 
-Fertile Pangolins’ 48/48 two-player record is six matched setups repeated across eight versions, not 48 independent random setups. Most individual Tribe/count cells have only 5–8 appearances in each full study. The full sweeps share deals/seeds; different rules and policy revisions do not turn them into independent repetitions. Human play could produce different outcomes.
+Fertile Pangolins won 48/48 two-player appearances in the eight complete studies, but 59/60 across all retained completed games. Their loss is in preliminary CI run 49244652885, case balance-2-0-121. The same six matched setups were repeated across campaign versions; these are not 60 independent random setups. Most individual Tribe/count cells have only 5–8 appearances in each full study. The full sweeps share deals/seeds; different rules and policy revisions do not turn them into independent repetitions. Human play could produce different outcomes.
 
-Including development evidence removes five apparent never-winners from the full-study-only list: Diverse Ants (4 players), Amicable Dolphins, Diverse Minks and Ubiquitous Storks (5 players), and Ubiquitous Chameleons (7 players). Both scopes are preserved in the two expansion CSVs.
+The eight complete studies alone have 27 never-winning Tribe/count cells. Including completed development games and the earlier CI campaigns reduces this to 16. Both scopes are preserved in the two expansion CSVs.
 
 ## The 600 default-settings Base games
 
@@ -71,6 +71,8 @@ A local JSDOM comparison against compiled v4.1.1 preserved the exact rendered ou
 - expansion-complete-studies.csv: the narrower eight-full-study scope.
 - expansion-summary.json: provenance, exclusions, copies, source counts and hashes.
 - expansion-local-supplement.jsonl.gz: the 62 early local balance records missing from the catalog archives.
+- expansion-ci-outcomes.jsonl.gz: compact verified outcomes, final-state hashes and policy hashes for the 2,887 additional completed CI games; full boards remain in the original ZIPs.
+- early-ci-artifacts-manifest.json: the 30 original GitHub artifact IDs and ZIP digests. The two interrupted campaigns each retain a failed/nonfinal case, excluded from win/loss counts.
 - base-player-results.csv: all 2,700 Base player outcomes and final Tech ownership.
 - base-by-player-count.csv, base-by-starting-seat.csv, base-home-associations.csv, base-tech-associations.csv and base-event-associations.csv: complete descriptive results.
 - base-summary.json and render-benchmark.json: full machine-readable summaries and output hashes.
@@ -78,8 +80,10 @@ A local JSDOM comparison against compiled v4.1.1 preserved the exact rendered ou
 From the live checkout, with the retained offline expansion archives and original 600-game dataset available:
 
 ```sh
-python scripts/audit-balance-evidence.py --expansion-root ../space-force-expansion --base-root work/computer-mix-4.1.0 --local-supplement docs/reports/balance-audit-2026-12-16/expansion-local-supplement.jsonl.gz --output work/reproduced-balance-audit
+python scripts/audit-balance-evidence.py --expansion-root ../space-force-expansion --base-root work/computer-mix-4.1.0 --local-supplement docs/reports/balance-audit-2026-12-16/expansion-local-supplement.jsonl.gz --ci-outcomes docs/reports/balance-audit-2026-12-16/expansion-ci-outcomes.jsonl.gz --output work/reproduced-balance-audit
 ```
+
+The compact CI outcomes reproduce the win/loss aggregation. To revalidate their original full boards, download the ZIPs listed in early-ci-artifacts-manifest.json and pass their folder with --ci-artifacts instead of --ci-outcomes.
 
 Render comparison: compile v4.1.1 UI/geometry modules in an isolated checkout, retain them next to their compiled dependencies, compile the current checkout, then run scripts/benchmark-ui-render.mjs with those two baseline module paths and an output JSON path. The hashes in render-benchmark.json identify the measured modules.
 
