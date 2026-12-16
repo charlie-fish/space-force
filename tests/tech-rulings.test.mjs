@@ -32,7 +32,7 @@ test("Insurance gives no reward after its owner resolves their final token while
   assert.equal(g.turn, 1);
   assert.equal(g.pending, null);
   assert.equal(g.players[0].credits, initial);
-  assert.throws(() => step(g, { type: "insurance" }), /No Insurance/);
+  assert.throws(() => step(g, { type: "insurance" }), /No Compensation/);
 });
 
 test("buried tokens keep Insurance active across skips and an empty home remains a legal Ship destination", () => {

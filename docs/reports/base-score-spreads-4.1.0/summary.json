@@ -1,0 +1,5254 @@
+{
+  "method": "Historical Base study: 600 completed games, 100 at each player count, Normal turns, Normal homes, Random Techs and Random Events. These are the original HAL/Skynet/Ultron games from v4.1.0, before the new Base Ultron policy. No games were rerun or rescored. Winning-player statistics include every declared winner (including shared victories); a separate winning-score-per-game series counts each game once. A zero first-to-second point gap means tied points before the Credit tie-break.",
+  "studyIdentity": "8a1ff1bd3e22d72aabec21eaccd05cf64344d4b1275620105919c55ce86945c5",
+  "sourceManifestSHA256": "432a1ff57a28144fe14050c18524b25ffba091fe9f2128089276b1b83005a48a",
+  "sourceRecords": [
+    {
+      "id": "2-001",
+      "sha256": "cb6b42c203d6852e05afacca2ad28ff25267f37dd132c5057d49d309be8f8ec2"
+    },
+    {
+      "id": "2-002",
+      "sha256": "23ca31339452639eb7e662c245d21b7823f52429f76017de049ac7d66eca59d6"
+    },
+    {
+      "id": "2-003",
+      "sha256": "eb013d917a65b5699908e562afdb91bdb147078381b73077e2630d461fe89315"
+    },
+    {
+      "id": "2-004",
+      "sha256": "305dc7390b8e35ad09c5f06f3f8489d7a4d9bca3b402da9fa69e6cab46eb3630"
+    },
+    {
+      "id": "2-005",
+      "sha256": "7db7ae33194aa8386c885b6c4ebd06dfdc1d79ee6ac476a0dab038cff5fadbba"
+    },
+    {
+      "id": "2-006",
+      "sha256": "28daad0cbc4b35563482633e7b13ab33f34b6b4836ff02f5ca47068de17b7446"
+    },
+    {
+      "id": "2-007",
+      "sha256": "272acfa84fc0115b3e976b7e99bf65ec9d5b21a79d0725b8de410240f47f0e2b"
+    },
+    {
+      "id": "2-008",
+      "sha256": "2e8e2511a2afb129162b73021b25cd37c0e02eec3beb0042ecf72f841028e904"
+    },
+    {
+      "id": "2-009",
+      "sha256": "ec5a2716180aa9a59a848ead412ca8354309e30f312166c81fd896c075bfc272"
+    },
+    {
+      "id": "2-010",
+      "sha256": "9d1f657884402f9d68b9d699c7778a41400d0c391457315d077ecbaf8a3c3270"
+    },
+    {
+      "id": "2-011",
+      "sha256": "e8c7fb2a6a13e9b85cb1d8bc7e4904ac2e562f333810b0063604ce38ac0e7aa0"
+    },
+    {
+      "id": "2-012",
+      "sha256": "ae8e9d656baac366695fa152cae4f5723528b1ad37571f2904a81bfed123e07f"
+    },
+    {
+      "id": "2-013",
+      "sha256": "ef2ff83d370d6629a2fb835d96ccb1f276b2ffdbe3332f947ce93fa09ffe5233"
+    },
+    {
+      "id": "2-014",
+      "sha256": "2753edaa06b702e8ea6cc993077407018923784cd9bc921cd792f57bed720baf"
+    },
+    {
+      "id": "2-015",
+      "sha256": "ed95fb75203378230be65b57c45de3156bdf0e51c43577cb4df1b217f571cb6c"
+    },
+    {
+      "id": "2-016",
+      "sha256": "7cc41e45388d756afe22e40df7074f991b9c83e56e699f921d50d78aaf0ef6f6"
+    },
+    {
+      "id": "2-017",
+      "sha256": "6dfd6584b90d79eaa0e945ddd4adfb71305475b7d561a38954fda589ccfb1b87"
+    },
+    {
+      "id": "2-018",
+      "sha256": "c45721a9de64db83aea053488dc9fa7b69f5ede302bf5b986e3848625f1782dd"
+    },
+    {
+      "id": "2-019",
+      "sha256": "896d34e5e86c4141804e7ae6174f36a4e8e76e00b35c6f7f42b4fff662ecf608"
+    },
+    {
+      "id": "2-020",
+      "sha256": "7d3d7f137c3ab327520a11a740c8822fc3e1cb381413f16791c4e0e39f9ce61f"
+    },
+    {
+      "id": "2-021",
+      "sha256": "d893b3fa06f046baf54e0351304d6fdafe444c8e656cb956d857b8adf07be9ba"
+    },
+    {
+      "id": "2-022",
+      "sha256": "78273e8ef2483288a88552dd50501f245b8ca6c46d3fb828b6c423eb1fd37bec"
+    },
+    {
+      "id": "2-023",
+      "sha256": "db021f7305bafa0b728f4970fa084e336325b0ec7bd4fb2cd80d41f85935b97c"
+    },
+    {
+      "id": "2-024",
+      "sha256": "5906db3ba24345df3bb3775d058cbc50d69c35976c271576fe4474c1e8a6dec2"
+    },
+    {
+      "id": "2-025",
+      "sha256": "e681535da85ae46492d1e9e324ef9e6c04b24a25601bdbcf889be36e362ec219"
+    },
+    {
+      "id": "2-026",
+      "sha256": "5a3e1724090b197246bf87406783e6e0631cf95894731cfb86b185daa542ff95"
+    },
+    {
+      "id": "2-027",
+      "sha256": "ff2e932004632a612d4e14778807df3b289438acf604fab9815d6580870ea6d7"
+    },
+    {
+      "id": "2-028",
+      "sha256": "9114fb8fcfed4d7fb7b64507effb5f0f0ce55f7ed314c3014556564a6ba6fa9d"
+    },
+    {
+      "id": "2-029",
+      "sha256": "058d1c4b7e6226e4128bad5ccb3977d51aca0f921bf570db54c8339202a2fe59"
+    },
+    {
+      "id": "2-030",
+      "sha256": "e425dc6e6f58b489e8a748a1777cf3513d7f8f43f3c8b4caf76cf5caeb104758"
+    },
+    {
+      "id": "2-031",
+      "sha256": "d0d918d172bd7e354e4c1ed8b6b070f8ebe1e9144808fd51b557b43e44a72681"
+    },
+    {
+      "id": "2-032",
+      "sha256": "16a6821e25a732a96085efc44382be1023c47f93d397915d099c371499e933c0"
+    },
+    {
+      "id": "2-033",
+      "sha256": "d30e7f234c76c2b9b5c962b332e1180db57c9cdc8ae77ea7b4f45a3f787dc0d6"
+    },
+    {
+      "id": "2-034",
+      "sha256": "53654286605797ee0641d4d41479e84aebf14dae0906e0d55bc464ff17494064"
+    },
+    {
+      "id": "2-035",
+      "sha256": "260748810df1fb3958265d16287c01cfd6b3722092b7dfb44743014cde1595c0"
+    },
+    {
+      "id": "2-036",
+      "sha256": "79e763f104cf8fdf3807ef5118f48e7416560f01984cb9db84e958ef81f1af23"
+    },
+    {
+      "id": "2-037",
+      "sha256": "d0a26df0825b35acbfdffa81a62a4d45392e6895fc27f6469de65439f14c0ed2"
+    },
+    {
+      "id": "2-038",
+      "sha256": "fe19ef448aa072a82d3186fa08d2c58e57d852502448c93c5e3b98521fed5696"
+    },
+    {
+      "id": "2-039",
+      "sha256": "d34b2aab9ae1bc3ba6fdf317bfd2852646dfde1c76f5c29bbcf2e2f0b986a12d"
+    },
+    {
+      "id": "2-040",
+      "sha256": "9c2995f9e00971aa38b959f79b5883eca8d3bd8ad329cbf5aeb3ea036f21192b"
+    },
+    {
+      "id": "2-041",
+      "sha256": "283c1e353e1a94fc911bb50a0ef6ac5e667b9c4e3ee0ec51e306a9c8f8ad17b9"
+    },
+    {
+      "id": "2-042",
+      "sha256": "011144ee158467db0db201cbf82c192718469fcfaf77ff612f6109e5cf75f4f7"
+    },
+    {
+      "id": "2-043",
+      "sha256": "c1678811de9fe800bd1b8d82df0e8e2ee4e5efe2297006af69d11da6e4d24856"
+    },
+    {
+      "id": "2-044",
+      "sha256": "0b918be100a961ac0b4f7f8d59ab14f62a3f94266b994dd69593c18f12b5bfc0"
+    },
+    {
+      "id": "2-045",
+      "sha256": "2f8ac99689f659f6d55915c57d1e0d53eea1b0a71eb389c8aef8e0b838322aa8"
+    },
+    {
+      "id": "2-046",
+      "sha256": "b1ca63975d57d9ed806f4ea0ca3233122bb318861a4a5152dc6398d9947f52d6"
+    },
+    {
+      "id": "2-047",
+      "sha256": "48d621b57702dbf6bd2b31e9963b1b370c1485018f2dac85e0698c25a26a1877"
+    },
+    {
+      "id": "2-048",
+      "sha256": "8ff6112351f9931ec512887992b626d8c9c589f80230d6518cddd6f5a5351e7d"
+    },
+    {
+      "id": "2-049",
+      "sha256": "1fb227f9e4253b96759eae2679bf662f8ccef818d303c4645e24b882d688c0a0"
+    },
+    {
+      "id": "2-050",
+      "sha256": "b1061c84f552b60a35841b95fbcbfa62001f88910aa44100962b53bab751e22e"
+    },
+    {
+      "id": "2-051",
+      "sha256": "968ce0e9c74ec86ef22b6d6ca2c0a32d1b41cf7a0c2a7fad4fb11868c3205da3"
+    },
+    {
+      "id": "2-052",
+      "sha256": "333d1238c71571d4ca69dfae2539ef812f676ca370de994c9755802437cbfd0a"
+    },
+    {
+      "id": "2-053",
+      "sha256": "81b0567a5591607c6cb3546d9cf61f831e007ecdb06224c7b5a0575c476c7fe0"
+    },
+    {
+      "id": "2-054",
+      "sha256": "1eec50848d865be994e00ab0251ae27daf3b2f7c29954644164391133a87906f"
+    },
+    {
+      "id": "2-055",
+      "sha256": "3dffd6580d6c9a533f32ca6f55e96144825a28fd91c57a610e427b1ae86cea5b"
+    },
+    {
+      "id": "2-056",
+      "sha256": "78cbd65f0e4b7a03fc7d6ead637813bd4eafb0e8bf040dac9433fd7f0739bf54"
+    },
+    {
+      "id": "2-057",
+      "sha256": "4b7e884f9304f1de0e68e56b8330a0aaf2f1d03f7bfffe9db76e029085a11b27"
+    },
+    {
+      "id": "2-058",
+      "sha256": "c93eb15c96b71021930751261dd3718fb0ea2a76ed0879817d30369223e2cdac"
+    },
+    {
+      "id": "2-059",
+      "sha256": "003f6222a91d03a2d21b4249d305d3c9b3cc6fecf774ab241a9dc78f0cd3d9fb"
+    },
+    {
+      "id": "2-060",
+      "sha256": "15a6216d419325794b80c63e7ab3e05d2ea4628ac70b69a15bd7637cd11aa735"
+    },
+    {
+      "id": "2-061",
+      "sha256": "83925b720269393bf322b6313840f89cdea3308519ebca6a1a43d68e60888182"
+    },
+    {
+      "id": "2-062",
+      "sha256": "385551a4def3ab014b77413b65adf5467669ee7a4a5a1edcb2d5df080586141f"
+    },
+    {
+      "id": "2-063",
+      "sha256": "23290a1dc641543b11bac15479e488a8be27bd7776b20cc5e1f832b478b1319f"
+    },
+    {
+      "id": "2-064",
+      "sha256": "12b4b60e1d21cc7349776325b752c8aa8de2766e45d4aa44ba32ba9c5201bdf5"
+    },
+    {
+      "id": "2-065",
+      "sha256": "cd78d6ccacbe252df39db06b7543f2126e1829e58ed513c7b7aaf8f30f5b2599"
+    },
+    {
+      "id": "2-066",
+      "sha256": "1e6521ec2dde681b74a5f78e5aaa054cbe5c3fd90faeb13e10226450ab6f2a12"
+    },
+    {
+      "id": "2-067",
+      "sha256": "9e01886af5e3c6eeceb9c0b8d6f115231a5e4e8639010536c7ff22b3e85d3530"
+    },
+    {
+      "id": "2-068",
+      "sha256": "343920087e03757ddfd21958d1d8855a3ab030932f5c450debb18ffd647604b5"
+    },
+    {
+      "id": "2-069",
+      "sha256": "51a7e39e4d4330d371bac5116a4d02c7aab64be57be41908ed6bd8648831d0dd"
+    },
+    {
+      "id": "2-070",
+      "sha256": "b254c4c27da2671e32dff8d10c306946383fc9789ece7f1f3a7febc5530f07a7"
+    },
+    {
+      "id": "2-071",
+      "sha256": "ac3d91f887fa86c5dc367bb6ec472ed9f3b7d24c26c5798ffa6961152c3a6e8c"
+    },
+    {
+      "id": "2-072",
+      "sha256": "6a49cfb48cd8298394802164e98fa451209609ffca841b335399546ef1caacb2"
+    },
+    {
+      "id": "2-073",
+      "sha256": "cc682da9936f4dc06ddc2388d349e8452c99e12d2aac8e78fc2137ab4ee94f55"
+    },
+    {
+      "id": "2-074",
+      "sha256": "00dfe2a1ac0fc3aa3fbf3330ca5ab25be798bed63d5ac4e1136f6ca1bc57a47d"
+    },
+    {
+      "id": "2-075",
+      "sha256": "1af7193b652707f5c1d7f8e324d517903f3a4895485cdeaa99e5ef0acff832d8"
+    },
+    {
+      "id": "2-076",
+      "sha256": "22f8ca5b54e7aee44a17959dd3607c24de53ad60f22c3a9dc7228d75defab72c"
+    },
+    {
+      "id": "2-077",
+      "sha256": "d91785ea1685d1dd31e911b9ef2f084f13a9cd73df4b82672b248e594ecd559a"
+    },
+    {
+      "id": "2-078",
+      "sha256": "70457089961b21b7a6dc9ef0c16e15f684630abf7b54d16d82e34de421da8f39"
+    },
+    {
+      "id": "2-079",
+      "sha256": "15cea871886e41d3c49cf97f820033de861a8af75a321bdab613b4371aff08fc"
+    },
+    {
+      "id": "2-080",
+      "sha256": "73aa774d78aaa1ef14122bc75aa4c02f887dda04850bccecac6beacde92bb4ef"
+    },
+    {
+      "id": "2-081",
+      "sha256": "093b5ca61998386a91e16bad74aaa85f4b674e4d81a11f15ddaa1960999430c9"
+    },
+    {
+      "id": "2-082",
+      "sha256": "f65cc1059bdee39a6498d313901617354110b843f9224b7e15ea98de1a62d211"
+    },
+    {
+      "id": "2-083",
+      "sha256": "ed5fb25161b2dde836813de27b3f32791174761ac5f2939f2d66ca1e4fbf6ad2"
+    },
+    {
+      "id": "2-084",
+      "sha256": "3835960f45cf6f03cd8d2c76cf73332d77b5d7a7b6b9a27b56ad56a1d78baaed"
+    },
+    {
+      "id": "2-085",
+      "sha256": "83a8b8c7d7d1424182b9ea6952ace05402d7dc1439d8ba31e0fec46275b18325"
+    },
+    {
+      "id": "2-086",
+      "sha256": "0c5ea78a0b4e7aca23e59b5ca102e20bb4cf91864471054ae7e5a690567e0e3a"
+    },
+    {
+      "id": "2-087",
+      "sha256": "bc30ae25c53fe1262201af8b81effe1a877bd9d0b3f347e3f91a146cc90215e9"
+    },
+    {
+      "id": "2-088",
+      "sha256": "f39e2ba14a4ea4a189e7a50479cf85374f44fc6f7e0a33626bf7d15baa80ec18"
+    },
+    {
+      "id": "2-089",
+      "sha256": "db5c6947597a0b39924b1635f6a5f0efb3f9333f25801f41cfe0814bfb4d80f4"
+    },
+    {
+      "id": "2-090",
+      "sha256": "ad1bfd0ab6d87782c28938618f4dbd76d6acdca200cfba371b33bf9ce365808b"
+    },
+    {
+      "id": "2-091",
+      "sha256": "b8e366dfba51f0a7e343bf5c320894352109a18cb021de699d2e859b6a803c7f"
+    },
+    {
+      "id": "2-092",
+      "sha256": "7331f92542d19c3c91efecd7e9bc2552ef84329296abf1ed1573531409d90f54"
+    },
+    {
+      "id": "2-093",
+      "sha256": "00c0a2f7d36c47f13e2b00b4b41f4dc8a544db0e2fcb554cc6ff597e3a6bef38"
+    },
+    {
+      "id": "2-094",
+      "sha256": "520284f1641082d1e041cf68b511a2c963c4c8a1df33e60596c8f8135204939f"
+    },
+    {
+      "id": "2-095",
+      "sha256": "0e25d0d9499577ab480d8e2ecf4f40cf0c41a8570cdd8f8a9cab5625a0e1b3ec"
+    },
+    {
+      "id": "2-096",
+      "sha256": "13f8c2f26e626d2af867fbd04141a44699e179fa5a3a850de5bc8cc31f981de5"
+    },
+    {
+      "id": "2-097",
+      "sha256": "84f5f8c40bf9a4e67aa9ae149bbdf53fe7a2a765fa9ebe2c252200809fca664b"
+    },
+    {
+      "id": "2-098",
+      "sha256": "b4f5eaa8116d8b5787242e658043d02b44a60e80d12830414a87117a4299caa4"
+    },
+    {
+      "id": "2-099",
+      "sha256": "17911049cad8a38d52c89db22bf58aacffc84073d8e1b4ba8c6e9ca2f1244528"
+    },
+    {
+      "id": "2-100",
+      "sha256": "c34cd515f487d43ed2dc518a858a6711f337eab2a29cd54d23181a472abc68b8"
+    },
+    {
+      "id": "3-001",
+      "sha256": "424fec13f676761d6ca4501f7a23614ff8d859c3d3275b063858d4bf2c30b327"
+    },
+    {
+      "id": "3-002",
+      "sha256": "873acd00af584db43fd1ed2341953938abe829fdf5f676ef350bd27cc2da31df"
+    },
+    {
+      "id": "3-003",
+      "sha256": "130e4f6c85fd40af1c97430a1bc2c46782e65efa6a478c5881087ba2a46fbcbc"
+    },
+    {
+      "id": "3-004",
+      "sha256": "01f0f66b1f1cda08e651aee64f295fb195dbe34cc0a90c9a0e44a2264f58fa4e"
+    },
+    {
+      "id": "3-005",
+      "sha256": "33dd07ae4371210ce1044989915a66dd7122f440012cfbc1be46db683ae347ed"
+    },
+    {
+      "id": "3-006",
+      "sha256": "d70bdd5ae38591c4f087adb7a7a41f01cae4f2c7d48a9d1cf3e8abdac8758872"
+    },
+    {
+      "id": "3-007",
+      "sha256": "801196e944775288663920f8d41941b021a9f0751030053c114a63d1311fc82d"
+    },
+    {
+      "id": "3-008",
+      "sha256": "9d4756fa11d6e3aa6ba948c8167f8f0a37b10a3c25ed3612e1468c842a4d0b8c"
+    },
+    {
+      "id": "3-009",
+      "sha256": "6e55c4e60a8b9b8653c21e6385f4274529dee8203cfa685d08f5e211c2b2c071"
+    },
+    {
+      "id": "3-010",
+      "sha256": "5fa6bdc3efe64c118e4d31266c5911159969c0ea94b8966216d37ce34d93707d"
+    },
+    {
+      "id": "3-011",
+      "sha256": "50cb8c7a49ff148d6ba668029c6312677889ab560013c1312a294df7d5c8c220"
+    },
+    {
+      "id": "3-012",
+      "sha256": "6fb768231e9d41975d726650f3986ed4e98ce7aa9bc7b554d8e18330675b47c1"
+    },
+    {
+      "id": "3-013",
+      "sha256": "298cdfb8f6c0728b152c930af6b70093e6b9334c527cda7673a42a4f59f290e5"
+    },
+    {
+      "id": "3-014",
+      "sha256": "670c95cccb72fe2a6a49e41e82ae7988c373454a7e4afea9cbb90f9ffa58078e"
+    },
+    {
+      "id": "3-015",
+      "sha256": "d8614f5ae162ddf13c24b9141ae9829e29f4efddaa2f969e5f101cc2c180a974"
+    },
+    {
+      "id": "3-016",
+      "sha256": "42dd89ba9684d1311d8fbaa630bf58413c4a00e7d9e3bdc0b6215246337b9d3b"
+    },
+    {
+      "id": "3-017",
+      "sha256": "b7d59ab94489d7bc95809320597181e046321f267fb97430f1afdfb52135c16b"
+    },
+    {
+      "id": "3-018",
+      "sha256": "30192046e44876262631c4e56100c21effc0e599cc3d390bda8ad144c566532e"
+    },
+    {
+      "id": "3-019",
+      "sha256": "5efee4031d706648b62d06d40c6071c2fd8de1f6eae33fc85d491f0cd155de0d"
+    },
+    {
+      "id": "3-020",
+      "sha256": "a5c2ae7699b74be3ea0f374fb2b9223a9f36d29d3987615a371d733e4ac95abf"
+    },
+    {
+      "id": "3-021",
+      "sha256": "bc056096758dfeb3fa01ac4d4de712896d62f5f75a8131518c00f7a42486d30c"
+    },
+    {
+      "id": "3-022",
+      "sha256": "9bc5f53a0cfefe17551bab48d733412b743dde50af049ce2d89f512294cc277d"
+    },
+    {
+      "id": "3-023",
+      "sha256": "297aed87d3064d25e73cc26abbc01711b8e7ddbea49a586abebc12fc99728fbe"
+    },
+    {
+      "id": "3-024",
+      "sha256": "b31e3d79a8fd9ed1a5e7085d03917a5817a520d274d0e158e934c8a60ff97f11"
+    },
+    {
+      "id": "3-025",
+      "sha256": "598fe63aad14a6850d9153f306f83637fdaff6352f2eb889f06ac22cdf50f531"
+    },
+    {
+      "id": "3-026",
+      "sha256": "f00e95e25937e18c72a40abfc1876f41497ab8d7ff33c32d40b64d09008d90c0"
+    },
+    {
+      "id": "3-027",
+      "sha256": "d089eefc3a4cd989d04c4628343c491d9f0b294d91f3d4949652f9987a02de23"
+    },
+    {
+      "id": "3-028",
+      "sha256": "85c0f7eb21cf9decfdd023a412ded4cf50278b1a31d8485e242de2678d8ac5f5"
+    },
+    {
+      "id": "3-029",
+      "sha256": "4e95fd24cdd689ec82cf9e3531b217eb10975b430a0a59a8414ec6e8738b324a"
+    },
+    {
+      "id": "3-030",
+      "sha256": "a54e7d0109602d936a2da0ff8f3a94ee6e302ceb73d6128b809e073480bcc957"
+    },
+    {
+      "id": "3-031",
+      "sha256": "a1b215ab94045a32347ef9e938df181662ddbecfef2fce231a78f1bc76a473cc"
+    },
+    {
+      "id": "3-032",
+      "sha256": "eb0556fe41d625982413ae9291e538fc01aded155f8561ab31ae3e55a4d69425"
+    },
+    {
+      "id": "3-033",
+      "sha256": "a8b40d8dfb2e7df81472646589bb132976410fc1c26bc514706824796c8e18f8"
+    },
+    {
+      "id": "3-034",
+      "sha256": "c7da62f1867008e738c1a75ba0017c7982e77a80cbd850fbf12519db9eb6e944"
+    },
+    {
+      "id": "3-035",
+      "sha256": "a8e67eba7db00717592997c431b8417875a4e26758c14f701708711eecfd739c"
+    },
+    {
+      "id": "3-036",
+      "sha256": "ca590b74cf4991a77c03fc1d50f2578d180e764d1c4ba911548848ea357cc6c6"
+    },
+    {
+      "id": "3-037",
+      "sha256": "d97e27e61f378dd37206a746c981d80a0b9f47d9bf53078ea1b11582d7d679be"
+    },
+    {
+      "id": "3-038",
+      "sha256": "42de51dd841d239b8fd73a2c22709ec5b5978232a45ca41fd32680cc27a5020e"
+    },
+    {
+      "id": "3-039",
+      "sha256": "e19e768f6fed408fd10bdf747f80733adfe577e12fa3d89a8fb385a835cc9eb7"
+    },
+    {
+      "id": "3-040",
+      "sha256": "939c8fd7b23a1050bdf09f6640fc871e6b181ed1f703680834983c15f0989f42"
+    },
+    {
+      "id": "3-041",
+      "sha256": "d90d5ab7389b3ca9afcd76dfc84d9228061e59a26e423b041986bd132fefac34"
+    },
+    {
+      "id": "3-042",
+      "sha256": "f14407ec33d508a4794c07f1036652f96b37234a485a596ad0acdd592360a11d"
+    },
+    {
+      "id": "3-043",
+      "sha256": "10b41c2552540ed69db85d7f094b4817c6c08b4ea769ca8d75566aeccb0ed9d7"
+    },
+    {
+      "id": "3-044",
+      "sha256": "fb73b8319ab9cb997d3655a543d3033f3e46adc8117500aae81903eac7938dd5"
+    },
+    {
+      "id": "3-045",
+      "sha256": "e195689b8f76784b4b8880a66ee834043705fc6570943ffabb73f381148ea264"
+    },
+    {
+      "id": "3-046",
+      "sha256": "c8df3665016d814bfae6a8a09b283754ccf77d9cbfcd3707e3cd0e3299908bb2"
+    },
+    {
+      "id": "3-047",
+      "sha256": "d513eea6eb8d377fba5f851b5af4ca5c3e20f949b62a89fb3315f3ec1028809f"
+    },
+    {
+      "id": "3-048",
+      "sha256": "e8294905b2188baf0b5d62a374260d2ed83859a95abdd236c172ef2614d2644e"
+    },
+    {
+      "id": "3-049",
+      "sha256": "1ee70a00d9f8dcf4de3df16c2c054b3dab5a2e5b26556bf6a80ad5cb12ec8a5e"
+    },
+    {
+      "id": "3-050",
+      "sha256": "3ea7f5817f5039b157909929dec6989ae4d1c4368565601f6352df72c266d122"
+    },
+    {
+      "id": "3-051",
+      "sha256": "e8b16f6b8d6779aaad5e460c112fc890beea830272b249461d55dac68aed9d63"
+    },
+    {
+      "id": "3-052",
+      "sha256": "ae7c456ab9a44ff3057fcf1e3f00d4c99a906c062a40b3e3480fafd6a1bb4959"
+    },
+    {
+      "id": "3-053",
+      "sha256": "113c35984687d918198180cd4211578af9bfbeb308755e40560e2911bb076181"
+    },
+    {
+      "id": "3-054",
+      "sha256": "ed35aee35f6798d42c8a0c5db57b0707da64e435939d537fad91670ee7ae50bb"
+    },
+    {
+      "id": "3-055",
+      "sha256": "2de8c7985cc2ca9293d1fb3841da818287a66a9adef1fc0fa8d9344db61efbda"
+    },
+    {
+      "id": "3-056",
+      "sha256": "50170e3ca6043e49d2ddad7dfd2866c2f65e1301b66ce2eeab166bc81e4dd064"
+    },
+    {
+      "id": "3-057",
+      "sha256": "9debf22b27bf2e303b06986b8fcc3c4fb31ad69bfea2e468bc31b11e7d6d93ec"
+    },
+    {
+      "id": "3-058",
+      "sha256": "b4bb93b3843f897cfa1ceab17d386e733f9187ba6170e016a6b9b6825fabd74c"
+    },
+    {
+      "id": "3-059",
+      "sha256": "8f6105711ab5d0d48f2a3598983233f4ad2af78d9d42c1e717868df2f7fea9c7"
+    },
+    {
+      "id": "3-060",
+      "sha256": "64736fc4571d43616ff7f953b038e6fa4730aade506fc141d468c85203aa4a24"
+    },
+    {
+      "id": "3-061",
+      "sha256": "4c352d6df8676090f1f36ba795b0c17c618b0ef92cd7e5e7af86f7c353462c56"
+    },
+    {
+      "id": "3-062",
+      "sha256": "5dfc64a84e344b5c3806a1c227a8b1d3170ad542295cfc18f4c673561be3a440"
+    },
+    {
+      "id": "3-063",
+      "sha256": "39069cf2f72c40c881a201bb618e7577d04a25035ab5bd71d49b52d740cc797b"
+    },
+    {
+      "id": "3-064",
+      "sha256": "6c06f1635fbe8d7e12349b611c788d7974582471a24650b007d516e41b254573"
+    },
+    {
+      "id": "3-065",
+      "sha256": "782319a0375f267eda51c384fad2a7a94b03572768de1202e8ef7a4e0a62977a"
+    },
+    {
+      "id": "3-066",
+      "sha256": "74859f9b106cc334a7f40d57e21bbdeba8fe5d8bf7884fa1676b15c04cc07168"
+    },
+    {
+      "id": "3-067",
+      "sha256": "c957d07a75060c72482e6d13cebf1f30e9b32ea7995e34b1b964c05ccee1b784"
+    },
+    {
+      "id": "3-068",
+      "sha256": "b4e1cd41e6797d6889d85bdd912e9f0e5d62602cacf6914f4b63b48c397df6b7"
+    },
+    {
+      "id": "3-069",
+      "sha256": "961205178a68b6181aa2237e25a6b92ec8ac995e51081804bd0f69416a582993"
+    },
+    {
+      "id": "3-070",
+      "sha256": "1455fcd0a4a9a15d3519615039f7ca8836082b551e5eaf0b96c973d52b7f6949"
+    },
+    {
+      "id": "3-071",
+      "sha256": "e37a4d6755041fe34fb3a23d45204b650854040952514991f522e3ddcf6e94e3"
+    },
+    {
+      "id": "3-072",
+      "sha256": "b8b46d95bf372717de3c158f97d5d6406032adafa16d3902cb4afed5a320ac3c"
+    },
+    {
+      "id": "3-073",
+      "sha256": "a7c899cc6353ae108cd8398c03d1bd044db4cfaa66320ebcaec4f961f17969fd"
+    },
+    {
+      "id": "3-074",
+      "sha256": "37795bc56ec0fc498b19de124427c196e1bc024a40d74dd1f6d67b27ecac5422"
+    },
+    {
+      "id": "3-075",
+      "sha256": "ea6aaa9c5d7746c46753a413894090c30e857b34036c741ecb943c85091c88f1"
+    },
+    {
+      "id": "3-076",
+      "sha256": "42f54d079bf7e88c1ae44b8110dbffe97a28a4fac6c66f20dafd7abf78a03539"
+    },
+    {
+      "id": "3-077",
+      "sha256": "c7d88720c273a61e75fef3515bda4354dc6627f12a9dae3ddbfbb667cb02714c"
+    },
+    {
+      "id": "3-078",
+      "sha256": "88bad94f12865bb21c0890be247e60e0dcf158ceaae8dda34a0d65b0f5bfdc16"
+    },
+    {
+      "id": "3-079",
+      "sha256": "7f0134de42a970f76956a3cd03053b84344248460a5ea33ae4fc17cb9f9e431b"
+    },
+    {
+      "id": "3-080",
+      "sha256": "7718f6cc978e31f47f827f2b180022f6d45d31c560f676e3ecb6fe9f7c3dc02a"
+    },
+    {
+      "id": "3-081",
+      "sha256": "9143bda9a024e870589142f9cf6dba716c5cb14c6f518bc4d82c09e777f8cd05"
+    },
+    {
+      "id": "3-082",
+      "sha256": "ce9292763af72ef1214d8a152917f896479a6f7241db1ce3c4d500e0b0ab34a2"
+    },
+    {
+      "id": "3-083",
+      "sha256": "ae66a982a208d3abf61c3e00b7c5507347c6ea86b56ca689147ed1abf7c50888"
+    },
+    {
+      "id": "3-084",
+      "sha256": "c40a5994d97a2f16e079978b93d86e695faba5ff6adcfb6692ed356de21d8409"
+    },
+    {
+      "id": "3-085",
+      "sha256": "647f4774a8c5ad272c604bde71a3513551b2d909848e283affabcecdd448a170"
+    },
+    {
+      "id": "3-086",
+      "sha256": "d0ef71e0ad0c15de0eb48e750a2dca89c15712a172e8f3a48b65587256bc83b8"
+    },
+    {
+      "id": "3-087",
+      "sha256": "3e2af54618ea8c1e962466d0933256875bb391c360b1ccd3cc402f91a83cecb8"
+    },
+    {
+      "id": "3-088",
+      "sha256": "fb97678439d2cdbdce1c781aa40bc194c9a1d43d93ee999f46fa7ae92f626774"
+    },
+    {
+      "id": "3-089",
+      "sha256": "b8b9e532a63afbbe9f95599500060d3fd4d719de49d4c60e0b85b5eb94b99720"
+    },
+    {
+      "id": "3-090",
+      "sha256": "9124faa55b16f52aa370a05287d664c23f440daddac20142de4c4b668e4f5249"
+    },
+    {
+      "id": "3-091",
+      "sha256": "7bcf4c9cd37e31ccc86211a5694c18061286c1618e20959531686f9996a394df"
+    },
+    {
+      "id": "3-092",
+      "sha256": "86cb35e1db3cb741f8268a0aa55a8a8c5050b8b7fea2ba206813145a977bd16d"
+    },
+    {
+      "id": "3-093",
+      "sha256": "0592e1d6d3a9830aa9a2770522e98dade872b61b432e13ac6b1ab1e3f7d1d9f6"
+    },
+    {
+      "id": "3-094",
+      "sha256": "3f95165557b75c7cea9d9f6240c7d4ab0eda44d2222db09bf314bb26d04f598b"
+    },
+    {
+      "id": "3-095",
+      "sha256": "e0b98ac6bcbd946dd4b2fb256a3290359b090c08faa75e4b68e6151628e4b96c"
+    },
+    {
+      "id": "3-096",
+      "sha256": "2358896915cc43fa6e17f44f71bcbb773202cedfeb037fb544dccb8d9d7e6cc5"
+    },
+    {
+      "id": "3-097",
+      "sha256": "8150fb2436e14843ed951d732031a26de84b3e4dbb50591a5c63676184ad120b"
+    },
+    {
+      "id": "3-098",
+      "sha256": "09517cc9ac576b55530b407c3570c779f025ab9251524c9aec396be412e0dfed"
+    },
+    {
+      "id": "3-099",
+      "sha256": "8bb63ed436d1386fcf14c47dfeee46c802ea056cdd785859b8285dc5aacda1ad"
+    },
+    {
+      "id": "3-100",
+      "sha256": "d2d4fc8d6b9b723904248911ce28f8459f54136abd60429e36c4714c072be8de"
+    },
+    {
+      "id": "4-001",
+      "sha256": "9c6c336623ba8345063ce22d012cf4367e692c6222d49119e00f313f4e812aba"
+    },
+    {
+      "id": "4-002",
+      "sha256": "2e90dbaec981153fc2b949211f7ff4ba33a24fdc6eb98ec700e9865259e457a9"
+    },
+    {
+      "id": "4-003",
+      "sha256": "8a59b6d86e2eab179cc2dc4931c872cd263e67c4db22118db19c6ba3d9f12a69"
+    },
+    {
+      "id": "4-004",
+      "sha256": "fa10dd092a178ca4a079f26824fc108f8e2c58ab83c29b87a5746462c11f1b31"
+    },
+    {
+      "id": "4-005",
+      "sha256": "d5e7be14c20b799452349488a00b2ea978e7027b926e8ec90d66940be2b5a0a2"
+    },
+    {
+      "id": "4-006",
+      "sha256": "45c242ddf62ffe1383aa7d987e6f689edc5923a0f9dd451dc221e20cca8836ab"
+    },
+    {
+      "id": "4-007",
+      "sha256": "f859b64b9d367612a4c01032d928ec20d040e0afd8b1391bfc7e5c1f432c3ace"
+    },
+    {
+      "id": "4-008",
+      "sha256": "d17e0d186f1840c52487d3cd34e0dbc4cf1370c1f092195a11605a158bf14427"
+    },
+    {
+      "id": "4-009",
+      "sha256": "fd2cbe1cbbd22ef1641b0fbd9c03e67484766808aeb518bdb110042c897922a5"
+    },
+    {
+      "id": "4-010",
+      "sha256": "ec67ac1a0a5343fe093b3ba5e997a5470f3314a1a35c9cbfaa7b47f8f746f9e7"
+    },
+    {
+      "id": "4-011",
+      "sha256": "5e0275192129bac39b725d550a7162770c8547d4d2b54307be6746b6b6be8a40"
+    },
+    {
+      "id": "4-012",
+      "sha256": "acee9f928663cb30df5db51a4e459bdfb432ba09ae5996b25a750a993d6ace16"
+    },
+    {
+      "id": "4-013",
+      "sha256": "6d0bb7fd8ef954ae7285bb25dc7c2c93daa28d548fb9cea144187455f110874b"
+    },
+    {
+      "id": "4-014",
+      "sha256": "1d3d58bc8ffff512b7261e4a5a9dfc0bbc6a432184adc539cfff6124653b5e6e"
+    },
+    {
+      "id": "4-015",
+      "sha256": "e04a2c91917815010af76ddcc433349ca188640259f36427165c6b661c3b77cd"
+    },
+    {
+      "id": "4-016",
+      "sha256": "da4537a8d9e291238fb43c8fa4c35516a2243a17a919cd86ee0e864c1018b3f3"
+    },
+    {
+      "id": "4-017",
+      "sha256": "6b39de32bd9f808ac1cd69a139b9f38af1bd4d9075894dfb187240a85ee2eb9c"
+    },
+    {
+      "id": "4-018",
+      "sha256": "050a03c2fa616cdc81bf9b6f1c04ddef3cf495cec26a8b4d01184ad6ba993fbc"
+    },
+    {
+      "id": "4-019",
+      "sha256": "4e77aa1bc2eb56e697d6001b4e9e6c2ceb09961bdc89d767b3115517a46ef445"
+    },
+    {
+      "id": "4-020",
+      "sha256": "36d68fb06fbe66ba70be1d411932994af084f2ea52078479c99fb74f7c459d9e"
+    },
+    {
+      "id": "4-021",
+      "sha256": "0bec02efa1fd80db647eb70fd1d43ea9bbff0d2bbf434e08473a0aed21b6cd45"
+    },
+    {
+      "id": "4-022",
+      "sha256": "61eee678a233bb74e3de7776784e62e1a1e8c5ec507913f2b940fad926c99bce"
+    },
+    {
+      "id": "4-023",
+      "sha256": "e5a3c3957e05099d25406b3cdf272f9d8801cf9a3725406a9916030521b0fe64"
+    },
+    {
+      "id": "4-024",
+      "sha256": "a2f5b355c4f99e6c6c57b6df5bd827e049812b2855a5f3edba54a494769a1e9f"
+    },
+    {
+      "id": "4-025",
+      "sha256": "90ab6b984268a42ef9c3b29d05a3b92b3712526466f2e50f672068b86abe30b0"
+    },
+    {
+      "id": "4-026",
+      "sha256": "854a25239113e01b6295bfec50e429413e8f1806c23e3645d2277b3b404ccd69"
+    },
+    {
+      "id": "4-027",
+      "sha256": "b77737cb88a4180e988aeaa3b25b78639938de5eeb732f9eeefe915ee0769538"
+    },
+    {
+      "id": "4-028",
+      "sha256": "a6510c6f2b7d52d063551064cd92ff36db2eac66fb94612d82edb8ebd84a0da9"
+    },
+    {
+      "id": "4-029",
+      "sha256": "9372c891a5e4e84ff0e64f9c3525e388455ec235f88ce68624bb636c08345d65"
+    },
+    {
+      "id": "4-030",
+      "sha256": "aae41a76346d3d655b4bb8e0141aae127b73d9b15c2f5ed31e2860088f38061f"
+    },
+    {
+      "id": "4-031",
+      "sha256": "900062519406135f8d1c37296aa9fc728841d348158d473803ce01e769d94b0f"
+    },
+    {
+      "id": "4-032",
+      "sha256": "56e7d2546ad94739d95f0a80dc5c34613b2d7a42bb56045ee304b812fb06ee7e"
+    },
+    {
+      "id": "4-033",
+      "sha256": "e0476cd2873ccb5720cd3767f464712b3f33548d4507e6020cd737316e40ded2"
+    },
+    {
+      "id": "4-034",
+      "sha256": "9c325944b8af277feadd57d203127ae676a0f1dec89c7431ab967a45c7546fb1"
+    },
+    {
+      "id": "4-035",
+      "sha256": "8741941887fb1d52c30de6a66ee7d1610937712f1cecb256c2aee3dd6e524953"
+    },
+    {
+      "id": "4-036",
+      "sha256": "4fcce26fcb9e185779753d09aeb5d9bd0e5511e741bac02f7fd187dc4fd7d811"
+    },
+    {
+      "id": "4-037",
+      "sha256": "31e1d917de32447e6fd3b3fa4b57f49f1818298576e8f53cc6b0f41dffac42d3"
+    },
+    {
+      "id": "4-038",
+      "sha256": "2fe48aac9bac4cb52529e970f7562796d7e083200f80bd4f969b1b28fa054e75"
+    },
+    {
+      "id": "4-039",
+      "sha256": "ac71a6f5a543a3df982f0c4bf89ff4cca13d43c197e38f2f51808c8bcf4e1b55"
+    },
+    {
+      "id": "4-040",
+      "sha256": "2479ab60cc23594247b039ff13f944dc3d2b29706937abeb8f0f7d8a94c50e21"
+    },
+    {
+      "id": "4-041",
+      "sha256": "2e86283a3976475a89f7077a2eaab98fab1c344fe24810bd9a05fd6e7ce4c490"
+    },
+    {
+      "id": "4-042",
+      "sha256": "731ff63958765dfb3ac21e72d8fa45b7f56c90c2f157b63f17da06c9f6dab940"
+    },
+    {
+      "id": "4-043",
+      "sha256": "158cab3a7479f4e8ddf86b1d377a3762041882b42898dd011e76f8a2277af979"
+    },
+    {
+      "id": "4-044",
+      "sha256": "f40fee65dd03a6bbe94eeaecd7ee13fb8f80451c44004e7f011cad291485520a"
+    },
+    {
+      "id": "4-045",
+      "sha256": "07a1f8d32092beb14adbde8e3722efd5d3b0de07fe039692c49211a6ce4afd8e"
+    },
+    {
+      "id": "4-046",
+      "sha256": "751089ab820507e6137030a01f1391a5123209f689b99a8405ae9cef9b6c9103"
+    },
+    {
+      "id": "4-047",
+      "sha256": "2efa6a030723fb49178cfd0697c49dde6533a4781f08665063d608141e35e36f"
+    },
+    {
+      "id": "4-048",
+      "sha256": "33dea79cf465b824b2ff39d5844151a43e65c9fc691a074e7cf99289bd5527a3"
+    },
+    {
+      "id": "4-049",
+      "sha256": "3dda5b49980c3c564b414e5643769a66b096dfbed66d32839e823d45ca751537"
+    },
+    {
+      "id": "4-050",
+      "sha256": "8309f16eb8f67eedcb7cce672365f3e6516af0e7ed2378be385bad1924da2be2"
+    },
+    {
+      "id": "4-051",
+      "sha256": "7eb2c2bd9a1c52985f6e49a2bab9540f6b43167a2b96df0e7c7233a2a942cf15"
+    },
+    {
+      "id": "4-052",
+      "sha256": "f9a0d2038d6f6a4339d5e9f027b042f812ee074e383ad5ee478fa5ca2282dd98"
+    },
+    {
+      "id": "4-053",
+      "sha256": "c0c122dcd47fe127ac22b0d6d81856b59e5d592c8802e75495372cd00708ccea"
+    },
+    {
+      "id": "4-054",
+      "sha256": "920bcf34fbfc8ddab2ff8162f93907366e4b07beae9a31b93cfbfe5c7d24c9cf"
+    },
+    {
+      "id": "4-055",
+      "sha256": "63c65f838a3d0958aaf89937eb3219c9ba3fb3cd377e9ee2d5b1459c80a88edd"
+    },
+    {
+      "id": "4-056",
+      "sha256": "1155c30098683d678a8a9d3adc1f172da0d94765be0537456f53a75cc3c720fd"
+    },
+    {
+      "id": "4-057",
+      "sha256": "8db562012c47eb2c134d693db6539e39c4c122077d3126f6b4add074862f0054"
+    },
+    {
+      "id": "4-058",
+      "sha256": "80f20462984f81fbdad3bc39170a2c0a8b24aa02d7b38206c7ca5294c652d019"
+    },
+    {
+      "id": "4-059",
+      "sha256": "d63814240779284b24785ce8ca83c8c5ce4105787430933efba68b51b38074c6"
+    },
+    {
+      "id": "4-060",
+      "sha256": "7122254fa80c42e55c0e76037431c4c559383186017e7ac66acf3b095e3f78c8"
+    },
+    {
+      "id": "4-061",
+      "sha256": "541cf97c6488e4f48fa18227d3beaa1ca3872bf287e28a99fcc9ad4083c142a9"
+    },
+    {
+      "id": "4-062",
+      "sha256": "f2e95de7814b9f33b949216b93074b5b57cf7e6819c8d0775b1ba4186a2649f0"
+    },
+    {
+      "id": "4-063",
+      "sha256": "424c828bba8f4ceb7dfd59483f34a6db628073634b3e4959b695e3721413d0a9"
+    },
+    {
+      "id": "4-064",
+      "sha256": "2fc676a99806e67e3a95fb03534e555c7e44ac6e80508eee16a38d5f4c556684"
+    },
+    {
+      "id": "4-065",
+      "sha256": "d8fc134d0efb73acf8d77acfc969f9e632490b0edf0328452320feaa8aaa655f"
+    },
+    {
+      "id": "4-066",
+      "sha256": "7e013051a67366ea4869bddfa42b91b68eef45aa2a19bfe8680df014e90b289e"
+    },
+    {
+      "id": "4-067",
+      "sha256": "f0db661b1a71fed168fa1a4f3349b3c0e8d2f63d27e36ab1f941a6730118f103"
+    },
+    {
+      "id": "4-068",
+      "sha256": "695191e150b7f688366b356cf3008dd884dd5a0449f2b4b495d01d0ef47b7398"
+    },
+    {
+      "id": "4-069",
+      "sha256": "e4593a45788b6ced07dc899ae6e9f0a8e54f68fdc8d0280d535e102ef528587f"
+    },
+    {
+      "id": "4-070",
+      "sha256": "60f2564377db7572b710ff4f3f5adbc96c3c5a57b81443ac1f764e6a108f727d"
+    },
+    {
+      "id": "4-071",
+      "sha256": "ad8c1fdf0a726bda22c7e7b302e09b6fb5dd1dca8906005e0f8a7f3c80f343c0"
+    },
+    {
+      "id": "4-072",
+      "sha256": "4d1348ba6db87f8f39c22542f47a5f12bf90cf5f9f03923d8a8dd3031c1f95c3"
+    },
+    {
+      "id": "4-073",
+      "sha256": "1cf1c1941d57e947694a31b0a04dbb6d3c1cf9a2e7f3d2c1c1c1125406d1a170"
+    },
+    {
+      "id": "4-074",
+      "sha256": "d6e7a699ad63f8fcc92cc0a6cfe36f2a25133234b04c917430c85191cd9b494a"
+    },
+    {
+      "id": "4-075",
+      "sha256": "c0e8951c0834f7f2a076abbc60804d55458b6eedb6d84a2a03f76ec1699916fe"
+    },
+    {
+      "id": "4-076",
+      "sha256": "fcda618430c4a33602c0e68dbed7a7389fdf53c71cff94f54bd8a149571099df"
+    },
+    {
+      "id": "4-077",
+      "sha256": "2bd0b47c598e344ad3b98074b92f003157ea37030fae5a0ccf209dba96eda43b"
+    },
+    {
+      "id": "4-078",
+      "sha256": "24da2dae7d3a9b4fd119190f0bfc653cd30dc263cfd17a64e6d8142b7578a04a"
+    },
+    {
+      "id": "4-079",
+      "sha256": "860a7db14d074a76da3513d33e20740563fec03d530fd1062ee4fa44b8a777df"
+    },
+    {
+      "id": "4-080",
+      "sha256": "bf5e213ced2fd472849269d4d71659f080f7b918591edfca8f5f3ffa2accfd12"
+    },
+    {
+      "id": "4-081",
+      "sha256": "89ade4c7b513bdc5aead3f42009433a8b299426448b2c7148a9d4a9f8ba05b42"
+    },
+    {
+      "id": "4-082",
+      "sha256": "22a5f7387a33d715335aa1f8481b3532a66eb11c0eb47f068373ba2c3281893e"
+    },
+    {
+      "id": "4-083",
+      "sha256": "e07f2992f1eba0476b892cf205cf44439be0ac1659aa67cf3e11f250de5005ce"
+    },
+    {
+      "id": "4-084",
+      "sha256": "ad5d84afa9214a8920bd53be9c4adae6a2ac317b8fd8f4f1e3fb8956b35f89a8"
+    },
+    {
+      "id": "4-085",
+      "sha256": "7f77d264aad033024ec7d79cfbf8eb2ca4276fe1e3ad90dd04693bcfb5f72284"
+    },
+    {
+      "id": "4-086",
+      "sha256": "ca94dda22befa095bb02252bc81e16ff2b9b72d514e994aaeaa08397af5bc252"
+    },
+    {
+      "id": "4-087",
+      "sha256": "9e3c094be78d8be78bb133325b1238aa5b59821de7b4d5c53a5e0fd9222412df"
+    },
+    {
+      "id": "4-088",
+      "sha256": "8767025d639265ce2734c8a03a63462e8a59661133f2be90e74371ea7a8752d8"
+    },
+    {
+      "id": "4-089",
+      "sha256": "ac604d1ebc48b5e7e05da73471324b93079e470f34fad374cda444a89326d5d9"
+    },
+    {
+      "id": "4-090",
+      "sha256": "8919b0ba02c6cb725fd455a4b8022023c45accd70b6039fc5e16cabce81621df"
+    },
+    {
+      "id": "4-091",
+      "sha256": "290fc7b1e7650a302451d3617615235b7ea6ec40b6bbde14a77d70243583a0af"
+    },
+    {
+      "id": "4-092",
+      "sha256": "17e30ffe0ca136847ab8d70c88cdefcd8c0c4f68bec01764980aa84655a0eab0"
+    },
+    {
+      "id": "4-093",
+      "sha256": "941a74d0bfa361ff8a7943f296cd140041b3db37237cac9e89f907f00d5b20c7"
+    },
+    {
+      "id": "4-094",
+      "sha256": "5c988bfd116b3707cc2e91a6e765e0d5a3b1141dfb44e813a8b6605d2d4d398b"
+    },
+    {
+      "id": "4-095",
+      "sha256": "881e262c6f4cbbfbf48cbda7c4d951c1cc1b915f154c866155bdab1273625d9a"
+    },
+    {
+      "id": "4-096",
+      "sha256": "eba306756142476561a279d13e9e39c00dfa46fc9ad0ccf9e18fce44f7f20d36"
+    },
+    {
+      "id": "4-097",
+      "sha256": "4a86c9786dddf3bad6fdd92023fb201ffaaefc4b2d710c9ee8af47b0498e20a9"
+    },
+    {
+      "id": "4-098",
+      "sha256": "4ffed404ad7b760f8221805ad7ab3013d873f09fd43326563bde82d20432d394"
+    },
+    {
+      "id": "4-099",
+      "sha256": "5b27f8e0eb3245a813db1afcea15fe988df4f8bf9582e0186caa9443ba0e570c"
+    },
+    {
+      "id": "4-100",
+      "sha256": "f20fc534b36562ec179856fd70053c01308f881ede4b9fc635474faa19e3e2fd"
+    },
+    {
+      "id": "5-001",
+      "sha256": "f4a0f1c9eec861df3b87040bd11b512457080c703cd40d83647d4e4b424fe8cb"
+    },
+    {
+      "id": "5-002",
+      "sha256": "74668f3036666f5cf68f29d8b2aa0643453a3415bdd4e48f0ee74b7236a53212"
+    },
+    {
+      "id": "5-003",
+      "sha256": "d65abc42c6931b8c1a1b0b170610c0eedfa5bfafe88d9180bd556ff686532b22"
+    },
+    {
+      "id": "5-004",
+      "sha256": "f8e143df4e61d68d61cba317516c47810b39cec8d977c749e8880a259424978e"
+    },
+    {
+      "id": "5-005",
+      "sha256": "57a9e4ab7c1dd82d2e571de28418d1c7c9c557455cc60e1b8da197a5cc05a81c"
+    },
+    {
+      "id": "5-006",
+      "sha256": "489dda2d15ca7304285ed95bd6627384ff3d5077a8d09800528b7a2d688118cd"
+    },
+    {
+      "id": "5-007",
+      "sha256": "ed7035ffc21aa5f9aa164ba0272b5a9ac94fb906bd1c3dbe23ff08c97707e0a8"
+    },
+    {
+      "id": "5-008",
+      "sha256": "966d7e42b703bc3b627d2e160a4692a9d7ce0ec5b63643cd94622b5a3276f2d2"
+    },
+    {
+      "id": "5-009",
+      "sha256": "5b17aee3a5d811acce83191abf449240af28757f4b2ead2fb8a38a938eb1bad4"
+    },
+    {
+      "id": "5-010",
+      "sha256": "0db9a22cb01bc5fc06b959d823c501a3359f74af9d1bdc1acf43256d6e0c7a01"
+    },
+    {
+      "id": "5-011",
+      "sha256": "78b73f248d03093aa867a9fe161a0827c029665c333316862e7eb14fb5f42296"
+    },
+    {
+      "id": "5-012",
+      "sha256": "0e6d8be5f78ad5e0191bb57fbe06a3178cbe2b63887997c1e8decb70db9ce85d"
+    },
+    {
+      "id": "5-013",
+      "sha256": "49a5e8587bd0f352818023365018cb01e86bf139413c62206924b901461dabf4"
+    },
+    {
+      "id": "5-014",
+      "sha256": "9ad7ef6d7482606ed1af0e382fbdc19fd4c7fae8dd39044f9f004c76495d2c93"
+    },
+    {
+      "id": "5-015",
+      "sha256": "a69bc4d372e7e87ca296fa1ff21b5efe1a1edbb8b4e8717d50f7639ba09f3064"
+    },
+    {
+      "id": "5-016",
+      "sha256": "e842675debaeb13627b67ed501f5e3f605678cadd5063839493966de309a0b38"
+    },
+    {
+      "id": "5-017",
+      "sha256": "0a7fb9edd102c567e21060570c764713533e96c9039c592de7a324e5bcc3a846"
+    },
+    {
+      "id": "5-018",
+      "sha256": "42363b1c122a25fea7aa9550166a2a2c7e28b21340a86aea481c887dec484c71"
+    },
+    {
+      "id": "5-019",
+      "sha256": "035a490fed0393e7025021cd152b0db215ab1c717675f26060592e7adc937f30"
+    },
+    {
+      "id": "5-020",
+      "sha256": "4e99a04d11873fc25fc0deda4c30551fbd968b88100a9ce05dcda667dd1350ef"
+    },
+    {
+      "id": "5-021",
+      "sha256": "06cec742ee77172245ab7b598ff429b1a3eed4bb20d0d42621d719af423505e5"
+    },
+    {
+      "id": "5-022",
+      "sha256": "b4a1062d679d02a567fc97a9ee57887128054cadad850b18eaebb022976e91c3"
+    },
+    {
+      "id": "5-023",
+      "sha256": "b8a6145e4a19d8565f16947b8854f952eacccd0dfdc272b7778d3eb1d62ded2c"
+    },
+    {
+      "id": "5-024",
+      "sha256": "c4a9cd6b72e476eef7f472598acbc71ca58118552249cbb07b2ff72c718635bf"
+    },
+    {
+      "id": "5-025",
+      "sha256": "8313feb99e9587cc591a005dc85acec041b899c1c874e830c6c5654521c9c509"
+    },
+    {
+      "id": "5-026",
+      "sha256": "0c6bf375409cdb1de845aa51abc55af0b8cc53400878e8ebe3ff37cd9de3dd75"
+    },
+    {
+      "id": "5-027",
+      "sha256": "485492eda6663237dbbaaba7c93c883d5d6b5c224243c4e8dc18aa2775ef9acb"
+    },
+    {
+      "id": "5-028",
+      "sha256": "363177ffedb0a1008c8a24cb6e425274ef7343b23cac20030c6f19a95efcb2d3"
+    },
+    {
+      "id": "5-029",
+      "sha256": "c8d531e79ae32d995856094594d741f73a8994c1aa0acea6a85d7373a07d0fd3"
+    },
+    {
+      "id": "5-030",
+      "sha256": "02d3064a022a5bed011ef310c5d8d2ca2b9338e6f5fde5636dd30c82e9a843dc"
+    },
+    {
+      "id": "5-031",
+      "sha256": "3760f8a4614cf13d8f16a78f9446034a1e768efb2b86b361681b475eb8a6bfca"
+    },
+    {
+      "id": "5-032",
+      "sha256": "067ae81f69fc175ef8d49a0aeafa656c7f585b0dacc2c50f5b1c60a4f012a7b7"
+    },
+    {
+      "id": "5-033",
+      "sha256": "67eb8bde6d7ce5eb765e35f6a4765cee4252cf92ad8d3f655bb524b14575ffdb"
+    },
+    {
+      "id": "5-034",
+      "sha256": "6d210035c41981fd24b7f212248cf7bbf7346d92dae8722e3ff5f34264dfdd63"
+    },
+    {
+      "id": "5-035",
+      "sha256": "853917e4886b0527f6cb24c60e855aa2d0e5bbc03d8da7eabd3d11a225bbdb06"
+    },
+    {
+      "id": "5-036",
+      "sha256": "7fbde9174fbd725b9b15cd924879ce0fe5d0e040967dd4565043164bbe9d97c8"
+    },
+    {
+      "id": "5-037",
+      "sha256": "629efa9f6c5919ee3250617b5ad1621df0d8cbe6ea06f415389cdccddf0a7006"
+    },
+    {
+      "id": "5-038",
+      "sha256": "5151a7178586c391fd98cbb30b06024028366376a9d792f47520a78e88060dc5"
+    },
+    {
+      "id": "5-039",
+      "sha256": "41a6b004d001e534aa2e77ca526d888eb7436bb1f463a8bab0a38ffd70abc80b"
+    },
+    {
+      "id": "5-040",
+      "sha256": "f2e82d5401aa82b108258380592b185165c8c8bb9e1c0c544fc9dfdc5abb21c5"
+    },
+    {
+      "id": "5-041",
+      "sha256": "63eca62b3eec19e1a806794959ee3630f44da88090db1827c19f25ee83769dbe"
+    },
+    {
+      "id": "5-042",
+      "sha256": "1827a633c4ab6d906d3140574af268feefaf8141768a9b113b8e4a777b93e281"
+    },
+    {
+      "id": "5-043",
+      "sha256": "0500bf4e432957019995525af161dc3e122fddfd38f101d2dbf18428c1cb77db"
+    },
+    {
+      "id": "5-044",
+      "sha256": "ac33656ddd0e175d7d684f825fc7a745d46aecd9e7dbff625511c39ba2188217"
+    },
+    {
+      "id": "5-045",
+      "sha256": "ad6c7ee29e0fde9fa0346be5f0d605b6ff19ff14590e57c3adc2d8226dfa5b4a"
+    },
+    {
+      "id": "5-046",
+      "sha256": "72081cf67ef670268ef6b8f83bb00a422a1b43eb15422d8e97887a9558d3d8fe"
+    },
+    {
+      "id": "5-047",
+      "sha256": "01302cbf1597d90e705c2badaa10ad854bc6436f4aa3de463dd912abaed63f4d"
+    },
+    {
+      "id": "5-048",
+      "sha256": "cdb294ae122dab0495398a878da8f9308fed6ffb7936bab3a116598ce2e8b42a"
+    },
+    {
+      "id": "5-049",
+      "sha256": "8668a13d3680f7f1f32c24873b61aca03215536c14dbf23a749d6ecf538dd29e"
+    },
+    {
+      "id": "5-050",
+      "sha256": "bcb612bfb445d1929272ba16983f799c6c8cd1a3175182171a976a7032e1ada2"
+    },
+    {
+      "id": "5-051",
+      "sha256": "d69b9642501b3c82be1484ec01b16ee8453516e6fc0e19cdc2b065a697f878f9"
+    },
+    {
+      "id": "5-052",
+      "sha256": "eb5b79df5f21065892b81b5cd2eaa115b373daefddb366d0ac17d7a72bc7cb55"
+    },
+    {
+      "id": "5-053",
+      "sha256": "4f11849494a4110c681d1457e2a53a25fc49b157f040a7fd578b922ce7fd8934"
+    },
+    {
+      "id": "5-054",
+      "sha256": "cef14ea7882aa63402df43381c2cb91b66e3623ebbad19784b7fd5bd30a12563"
+    },
+    {
+      "id": "5-055",
+      "sha256": "6e0e8a0a8ba9ad46271df5815b910c8eedcff755ec87d8805800db4ea63c0d64"
+    },
+    {
+      "id": "5-056",
+      "sha256": "c6933eefbe7cc2dcd0e786f6098b803a42ebb3c2c08b10a68fe4d4c2e67864a3"
+    },
+    {
+      "id": "5-057",
+      "sha256": "ab8047716e449728bcf672927d6c56c842399a51c33f17e3a372213b5f68fb70"
+    },
+    {
+      "id": "5-058",
+      "sha256": "0e3ee38cf74c71be0f3ecbefd99b32d75805ed357258fded23c889922944412d"
+    },
+    {
+      "id": "5-059",
+      "sha256": "cde0c2393678d42b1f4ddf53d0992330e109b987df76075916f5ad0f07394d23"
+    },
+    {
+      "id": "5-060",
+      "sha256": "d14c4eb1d1646c5f6118e9b0c3d7c884ed2befcca59c3c8a50a0c28cee29651f"
+    },
+    {
+      "id": "5-061",
+      "sha256": "3c9b12056e69e8874a5611eb89a6d70d92861d905fee765b190e0bf1d4366d43"
+    },
+    {
+      "id": "5-062",
+      "sha256": "bde6cd0c86192ef6d535821d4a0adad5051cab675b62457d0973bc1c86e84f0a"
+    },
+    {
+      "id": "5-063",
+      "sha256": "18da4428d5637fd6adea1b4e46ecd1a7dcc6f77c8ab91e6fafc8ac5e7e5d8567"
+    },
+    {
+      "id": "5-064",
+      "sha256": "fcdd7a97323397a198cca63ac77eba771763e14cd2d29d6e7b476811d67111c0"
+    },
+    {
+      "id": "5-065",
+      "sha256": "404ef9898c69b0aa132d78de5f20f00121434c3025758c2c702ca84596a51270"
+    },
+    {
+      "id": "5-066",
+      "sha256": "5f519a23bb04e2f8f04857be25461292bbd74973fce24b1402a1b7923155c253"
+    },
+    {
+      "id": "5-067",
+      "sha256": "e1079da6ac55fb01f07498fdea5a89eb0767bd50738225f3d89183cfacaa0ca6"
+    },
+    {
+      "id": "5-068",
+      "sha256": "90fb26ed37e32553f926cd420c40b356882ef7da4484e7745214a3248bdd0d19"
+    },
+    {
+      "id": "5-069",
+      "sha256": "ac5f5f06c4b0ed46b1302e8871969e1c038931acf58c05a3498820c586752bda"
+    },
+    {
+      "id": "5-070",
+      "sha256": "e14f82b4bac762fe2e88f0b7e831321e6f90ab05d05949e83223b54185d20e3b"
+    },
+    {
+      "id": "5-071",
+      "sha256": "2d4f9a300548480278b8a8d19abe6901cc52b259f99b58b9a041ebea4aee7031"
+    },
+    {
+      "id": "5-072",
+      "sha256": "acfaceb5437fe668d7db21aad16474b2f87b3f77b2954f3085f47859672c341e"
+    },
+    {
+      "id": "5-073",
+      "sha256": "09bb4716e19880218c7f607f94f25eecda4bb86171bf01c9d810f3b8d39fb073"
+    },
+    {
+      "id": "5-074",
+      "sha256": "21a16326d1b1a00222f4a63f6979f23ef428782b3476bfd04032a2811840011c"
+    },
+    {
+      "id": "5-075",
+      "sha256": "6e2649120b29462f4178e2bab2bde3a0d8a92b8171c97690682391cd1dda7a82"
+    },
+    {
+      "id": "5-076",
+      "sha256": "7ba18808cd9519d9514064149d19ff303dc5b1fd47945da1b03108b1724c4ac8"
+    },
+    {
+      "id": "5-077",
+      "sha256": "2b94a944de013929bc7e710646c20459e3e376ebde3a1525e0a069bd2caf7b45"
+    },
+    {
+      "id": "5-078",
+      "sha256": "472e703eee55239d05fe2c129bc17c669bd0914d62f3bdb0de940af2ff1c414b"
+    },
+    {
+      "id": "5-079",
+      "sha256": "d15c5ab86b6cf7b37b55e46e9d708dcd14fa69b3ed760eb312eef6476bde7104"
+    },
+    {
+      "id": "5-080",
+      "sha256": "99b63701404cce70a6bd0fad7c231a5b5e522ba67b5f4e854947fa58e35fa524"
+    },
+    {
+      "id": "5-081",
+      "sha256": "e2a1f1798c232ce7e16cf1c66be7d3f31a4cefeb84238f69985f5dc5ee11a227"
+    },
+    {
+      "id": "5-082",
+      "sha256": "2428cd8237a9f27c133b1945de15672de8c5fdfabfa5194302f91847e66d059d"
+    },
+    {
+      "id": "5-083",
+      "sha256": "3bf9fd222935cb2e1407fe0f0f55b5c58a275ee29a7c96208e4a1b5fab477bef"
+    },
+    {
+      "id": "5-084",
+      "sha256": "b781ecd1c056664661b0f1181ff1959e671076648747867b00204d266523f674"
+    },
+    {
+      "id": "5-085",
+      "sha256": "5b9c3bf94e2b634ed081701501010407b6e91b7a720cdbfd23aca22adf2876b8"
+    },
+    {
+      "id": "5-086",
+      "sha256": "fd1152b1f0e7ffe0136a828711e3976632a20fb14dd43b18439df650711c1e62"
+    },
+    {
+      "id": "5-087",
+      "sha256": "4c51f98d8c8c0f295e4fc670af288394eff36a932ae478a535a2a54d756c4325"
+    },
+    {
+      "id": "5-088",
+      "sha256": "d8752a826732b102bcf2475cdfebd39eae9f467c54f4ad20e3830e96e95f59fe"
+    },
+    {
+      "id": "5-089",
+      "sha256": "c61e63408c638df0209d75e640d43534107ffc18b520f5ffc0d1e0829544eafd"
+    },
+    {
+      "id": "5-090",
+      "sha256": "6acf09aa8631c6e65eeb906982a597d5c58c11d3ff7322c3d843b46c22d06968"
+    },
+    {
+      "id": "5-091",
+      "sha256": "97f521f29f859d41d38761492cf43efc65c952460dfd37576fa5454560b09438"
+    },
+    {
+      "id": "5-092",
+      "sha256": "94f2737529d13ba659c8bae97db18e71428774d1aa6b6237c00c8e6fe4756df3"
+    },
+    {
+      "id": "5-093",
+      "sha256": "fcc0613f81bab9c2fb73687bef716fcb29a9da97a0e9458979c62d252bd30ad5"
+    },
+    {
+      "id": "5-094",
+      "sha256": "ed74420dd024decef6a6e551c14a217cf19497dc3c5b9c490dd9d8fa91b12651"
+    },
+    {
+      "id": "5-095",
+      "sha256": "3965980b938c72824ce2572aebce58fc86f5be9cbbd124fbc1d17964ba69f3e8"
+    },
+    {
+      "id": "5-096",
+      "sha256": "49ba66402cc18a1c09b903e0a632a4b60767b35d9ad9b54036781139d19416d5"
+    },
+    {
+      "id": "5-097",
+      "sha256": "954ee5c5ece0791c3fe577b78a4698d4a1cb4fdfa1f290d264b368c23fb84de6"
+    },
+    {
+      "id": "5-098",
+      "sha256": "6981a0c1637308aebe2bd9cc3b3f469c96ca199f928cfe9579de7ebaf958b1d3"
+    },
+    {
+      "id": "5-099",
+      "sha256": "d59bfb67c67690265b89e262611b8dadfe4165a844e32c5d068c05409e065a19"
+    },
+    {
+      "id": "5-100",
+      "sha256": "53184f7d54bbfce9c565f20d553807cf9b6fe1ac21703c19ca8a19d17d705f58"
+    },
+    {
+      "id": "6-001",
+      "sha256": "1c8e1599587a38607ea7639542e07b6c4b20930601b4253c88ec13d54e331393"
+    },
+    {
+      "id": "6-002",
+      "sha256": "f96e91a713297b7893327d355e31763fb3f69eb3e5bda5e5ab786e51db923522"
+    },
+    {
+      "id": "6-003",
+      "sha256": "f089153aa13686d4fff662ba8f57c5765f7538a3f703504db2e6a13eb7db8015"
+    },
+    {
+      "id": "6-004",
+      "sha256": "426bbcd4eb72e84f31627e57458776807f05a62fdb3eaa284f5aca7522555ceb"
+    },
+    {
+      "id": "6-005",
+      "sha256": "002e7eb2ad8aee0db8b75d89ad4ac3ac1871c83828e71e1855a7368edc7a038b"
+    },
+    {
+      "id": "6-006",
+      "sha256": "e40f0069e05fdfbc4d2dd5e20649a5041947ae356343cba4c486a2642376139b"
+    },
+    {
+      "id": "6-007",
+      "sha256": "5d48df835eb73f61db4b03a581c3006de7ac15dd1ca01966ca7b5689c3f70a43"
+    },
+    {
+      "id": "6-008",
+      "sha256": "8357a1692d7e56bf82436ff1b94981a5f822f6354531436a4a272f1178644405"
+    },
+    {
+      "id": "6-009",
+      "sha256": "ca80037e784b187d3fde09c37a452cdba9c663896bf8e52675665787b6a2bafc"
+    },
+    {
+      "id": "6-010",
+      "sha256": "5205a2a2144f5b06d9f914ddef2d9f12a0ea1ecde54d5038d38b97849f586ee9"
+    },
+    {
+      "id": "6-011",
+      "sha256": "910fb151aa0d0955065e166ec7714e10d7157f9145899e2d4b2ac5ef169d3584"
+    },
+    {
+      "id": "6-012",
+      "sha256": "dfda2c704c3c1ab65413ff0e620e8b2bd8c321535e237712097360cfa463d6b5"
+    },
+    {
+      "id": "6-013",
+      "sha256": "4aaf480c0d6846b5a9ebe9a78f3cdc37474fb674445ae78e38bc93ab7d8c8c91"
+    },
+    {
+      "id": "6-014",
+      "sha256": "2415a3172a4e959aa7d6a7fe184e7407a8f8d80cb1d81ed32ca23f75b5f011b1"
+    },
+    {
+      "id": "6-015",
+      "sha256": "909056ea20f57fdc4809dcf988ca1166630efa1b022ca87680eda1a05392cbff"
+    },
+    {
+      "id": "6-016",
+      "sha256": "25ab816716680f85bae0a66162ef1b0dffd4a89dce8ea323fe641dce41e5b5a5"
+    },
+    {
+      "id": "6-017",
+      "sha256": "5340028c9e1da78bb773e34881ef27ee2a13e3a0d740cfed4fa5f0b429432a85"
+    },
+    {
+      "id": "6-018",
+      "sha256": "2ab7b54fb8055bd07f4f8b1494cb3e6da646b2c5e137091163159531b51f6780"
+    },
+    {
+      "id": "6-019",
+      "sha256": "2dcf314dc259a0a02f65bdec1e102451b7f8d8b8b7a88bb3f438767c95df5649"
+    },
+    {
+      "id": "6-020",
+      "sha256": "3c07de6ce319443c62f297815e7bf12ec27860e48b204609d13c544d66bafd41"
+    },
+    {
+      "id": "6-021",
+      "sha256": "415b54af3e6d690c3c164b29680c1847762ed28cab25c66f600eef7e867ad3be"
+    },
+    {
+      "id": "6-022",
+      "sha256": "90f5b65f4eee47d4c9800e5110078649c07b3d6ac9da935e16ebb49335875ec6"
+    },
+    {
+      "id": "6-023",
+      "sha256": "530563bc941c8b95ffad4c37cf7c30b8c601dea651a5b3fbc8957564000b91f8"
+    },
+    {
+      "id": "6-024",
+      "sha256": "af0e6e2e556f83bca2c8880ddc803ba14fcb91634063ae1180c54fd8b3c42188"
+    },
+    {
+      "id": "6-025",
+      "sha256": "5ba414998b5f2f2eedb105fdf82d445da4c6483a4d28606b018ea59653c00b17"
+    },
+    {
+      "id": "6-026",
+      "sha256": "33560bda0428080780685a7eb2e135afc70e4497f6b7b4b21fc5c5fceeb5df90"
+    },
+    {
+      "id": "6-027",
+      "sha256": "4f391595947c097890b83fc487443a90227e847d95d9a2ab5a7efefeadc54ae6"
+    },
+    {
+      "id": "6-028",
+      "sha256": "41263e39bb998b8f00690d08170d89a07884cbde844f5719532ab47bdd6a8bdc"
+    },
+    {
+      "id": "6-029",
+      "sha256": "f673de60f326314d6f7d60b1fc5492d5961ff2f64e7a6aa37d6fdaec55ccf1ed"
+    },
+    {
+      "id": "6-030",
+      "sha256": "32ee7c9d6305a7b2d9be1ec6bd4430ea8f5780daa7c02b1a2a3224a287b55e1c"
+    },
+    {
+      "id": "6-031",
+      "sha256": "b4470b727cc0c30970cb71195809c924596b4751f9576d52657a5b4788bfb6e5"
+    },
+    {
+      "id": "6-032",
+      "sha256": "7ac20d22c0fd05c88d916339d1125970196c3f9a28d798be0ba588f99a12d658"
+    },
+    {
+      "id": "6-033",
+      "sha256": "3665e5f548c313d92a0c9056b3e51213711905937734bd186480c0e00f7e1818"
+    },
+    {
+      "id": "6-034",
+      "sha256": "457738e19da35326f265bd010e0f3d2452c89b02cded5ed637a7abeff823be17"
+    },
+    {
+      "id": "6-035",
+      "sha256": "6fabce88027ac6e69799a505a1799cec17dcbf8e4a5d77e2b7ab9b46b41bdd9f"
+    },
+    {
+      "id": "6-036",
+      "sha256": "b0166388c40fc540928d854094f36a81391a6999b0063ee2d38f0ff6ef86d2ae"
+    },
+    {
+      "id": "6-037",
+      "sha256": "cf6d89d9692d91e683f3e192703edcd9e2b7c3dcd60be846e7c5e10bec469280"
+    },
+    {
+      "id": "6-038",
+      "sha256": "001fc1f5a6057640711d6cc1553e5cf156ffbc7cb3a519308dcc405acb6c9a26"
+    },
+    {
+      "id": "6-039",
+      "sha256": "f86e819bbd651cc656d64d6d43a138f46ce9b781d5662dac9e6ea23c4e0ad31a"
+    },
+    {
+      "id": "6-040",
+      "sha256": "702e74e7b14302b9cb65b82f71aeb387cc24fc372f71534e6236647d0aa7976f"
+    },
+    {
+      "id": "6-041",
+      "sha256": "dd0f587647e14215092d83ab7d52e39663cf7f39312b493aea29223219bdc45a"
+    },
+    {
+      "id": "6-042",
+      "sha256": "3c212429c754d037183da42cb82a34b971e40cbaa946622163ec772c99853321"
+    },
+    {
+      "id": "6-043",
+      "sha256": "1512f202b32a7a6e17c27b1bc51ac13357263c52ad96b1b44fdfa3f4aa1e24dd"
+    },
+    {
+      "id": "6-044",
+      "sha256": "9f2c61bd2a635326ceebc4da0f8c6c1295ddb2c5c3fe1ed99c9182856c071a39"
+    },
+    {
+      "id": "6-045",
+      "sha256": "460d434b9cba4c064e84ef8aa682629b26ce72231c3e5a8760be4190ee420767"
+    },
+    {
+      "id": "6-046",
+      "sha256": "67462428fc00371f2bde7faa05ba0e37878d1bde672fbb47ffd71073b0175b94"
+    },
+    {
+      "id": "6-047",
+      "sha256": "82c6f29aad39c2c550368aaef5ebaf0cda84dd352b9e078cc240fc9321cf04af"
+    },
+    {
+      "id": "6-048",
+      "sha256": "92922218812ebc0e8f831ab42fa967bd34e9147624893ab783214883fdb268d1"
+    },
+    {
+      "id": "6-049",
+      "sha256": "00feed1985574a3fad541d5184389ddbd1f0329016cf6d48a0a6efb16172d280"
+    },
+    {
+      "id": "6-050",
+      "sha256": "5cb40322a9aa413ef9f8066ac535527d230f5bb1917e691e5be93d0f7f5e744f"
+    },
+    {
+      "id": "6-051",
+      "sha256": "cad0a2d2f6ab026ee33d1a32aad8bb4ae186512962aac1b6cb8f27ef436f0240"
+    },
+    {
+      "id": "6-052",
+      "sha256": "89b863b8092197c19d1ff05de6a1de1172f74d6c2e7dc4cd2d73e5605f415a3d"
+    },
+    {
+      "id": "6-053",
+      "sha256": "fddbe4c5f45639ea85446d182e85635e9eaca0a585ba5920e662bc392de07839"
+    },
+    {
+      "id": "6-054",
+      "sha256": "d7e71d29a0901b203190d66acf754dc6da9796dd36b48b172b380d0c9ac51a9d"
+    },
+    {
+      "id": "6-055",
+      "sha256": "676e0aa21045b11c50df08eedbb829ff26fdfbd7cd7fbb57bf5e99927524938c"
+    },
+    {
+      "id": "6-056",
+      "sha256": "7924c1b15e4a9bf37d325c3b29b3d4100f31d1b6b640ba6b9df89f89867005d8"
+    },
+    {
+      "id": "6-057",
+      "sha256": "6f370faa3a1fa168deaad70b31a873d2da1103aa5e039c8bc220728ff0d9cb81"
+    },
+    {
+      "id": "6-058",
+      "sha256": "0d90e8f409ec0db3d25f63bbe744881cf26b62e869e754e70f239b82704f8069"
+    },
+    {
+      "id": "6-059",
+      "sha256": "8d5535ef7543eaaae566cfd6ca01b3f69addf801eb05fa9f4cf6c10e2ccb139b"
+    },
+    {
+      "id": "6-060",
+      "sha256": "c49e0bf3f88edc230ff464413d0d8c983fa2a1189a53e467ae1b492e842b1dd2"
+    },
+    {
+      "id": "6-061",
+      "sha256": "a55faa2793be12e5c89ff45a5f8de8f1a02f10ed93734bbf598835f8ebf1c08f"
+    },
+    {
+      "id": "6-062",
+      "sha256": "94203567a447d8d67a2e776711ef48071ada44033ca54bd10bbfd84c1b57c367"
+    },
+    {
+      "id": "6-063",
+      "sha256": "728a30b093352564facaca0022f66d0048892b6adcd918952888be15c9e039cf"
+    },
+    {
+      "id": "6-064",
+      "sha256": "3c271c32d1e1bf750c43711e19421b0a3422fc5dcfc6ea1865b7e7a2cc21c7ae"
+    },
+    {
+      "id": "6-065",
+      "sha256": "7dd581d9cb33dbab649d6e2b76860779ce6f838d74699a34776404e24a6e927f"
+    },
+    {
+      "id": "6-066",
+      "sha256": "df227b3d33be470a0340c1773286a0e0d829f2e0a7979b5b0f69efd60e665eef"
+    },
+    {
+      "id": "6-067",
+      "sha256": "4faa609c0c4673f78e1e26ff66d113a12d0c5a3bda3986b8531be6792d0e84dd"
+    },
+    {
+      "id": "6-068",
+      "sha256": "41e24caa90b6a289c4056185e353dc29900c05ea1289fb7b3fcbb45bebb78f35"
+    },
+    {
+      "id": "6-069",
+      "sha256": "aef10b3897b91d3187c822a3f4e3bee0cf2536f23d569a89adc5813e4f769a8f"
+    },
+    {
+      "id": "6-070",
+      "sha256": "409b4d1ab2e5915a9e89b6f87d0134d1b207a31910d72325c908291d16b3f149"
+    },
+    {
+      "id": "6-071",
+      "sha256": "e3ee450420f21628ce11f97c984f6e38498363fc8e691c2e7f0d5a3877737548"
+    },
+    {
+      "id": "6-072",
+      "sha256": "dac7f106eca7937b1d3ed935c4615e5812c4e818171860852753175b76cb8bc6"
+    },
+    {
+      "id": "6-073",
+      "sha256": "54f72f187b77be14bcea343c65d9563ee276089109017ad4db205d2af44e3a0d"
+    },
+    {
+      "id": "6-074",
+      "sha256": "255766ed180ce8d0677cdb3df6e08a1afb99aeac04ef982027239b7364b01ef9"
+    },
+    {
+      "id": "6-075",
+      "sha256": "8ae45982493665c1140b986c44ff46c264cd18ad75bc64bceb02bf7118e17cb7"
+    },
+    {
+      "id": "6-076",
+      "sha256": "baf499e4fb5166a53443686e209ba5cf6f496bc067e907e9fe17fb612b5611ab"
+    },
+    {
+      "id": "6-077",
+      "sha256": "a5551d80f236c720301b987a216eea62e78bfe8b282fc83e882f871e2e46cd28"
+    },
+    {
+      "id": "6-078",
+      "sha256": "3b930b68ce9f4d4fde31d9cd1ee2152b03bff912273440d6a95de56bc15298ee"
+    },
+    {
+      "id": "6-079",
+      "sha256": "6a583459b74727218608898fe9f966c7b7a63960ea0b2f23af9b0e7f3ea7a266"
+    },
+    {
+      "id": "6-080",
+      "sha256": "4c1a488ea9353a3ba88044c3c66dac8fad15fb7e0b98759536968b2b26693e3e"
+    },
+    {
+      "id": "6-081",
+      "sha256": "157519abb9f4b143e48c124dcc1c50bf78dff5e3bc8b6b4e2a7c7ba2d8f0835c"
+    },
+    {
+      "id": "6-082",
+      "sha256": "9ef203fdc0216ef099e41c9d8956a36b70d6c0b9c9b3abe20813fda052eb7c1f"
+    },
+    {
+      "id": "6-083",
+      "sha256": "8c269fefa35db4e30bfe7bacce2d514d8e0afcd2350a589aaafbb213e901a9d2"
+    },
+    {
+      "id": "6-084",
+      "sha256": "ad4b486507a72a6a1f8ebd325bef03e1cfbb935485789b1b29c62e6f5d372e93"
+    },
+    {
+      "id": "6-085",
+      "sha256": "fb2d69b3a11ef9f1457cf6f5a72bd8efbe3d715de2641a57c309927dbc1d5bae"
+    },
+    {
+      "id": "6-086",
+      "sha256": "c10b460d4be57d41d2bba0ead818be24e013345913e9b46d4f4faadd41e41189"
+    },
+    {
+      "id": "6-087",
+      "sha256": "496770a2092854ba67012c1a3157eeb92e9786366f7be64027140360372cb11d"
+    },
+    {
+      "id": "6-088",
+      "sha256": "689d67f935bc1539c0feffd3af9a1d5d32b4f3ddef25c053a0f9c8ea4b9b7fa4"
+    },
+    {
+      "id": "6-089",
+      "sha256": "63d08b3195292a6917dab7676f55c55ff2622a60323e77776e7a250c2991c72e"
+    },
+    {
+      "id": "6-090",
+      "sha256": "c0d85bd94b061d0870f20f15b7c44908017a8da3b1f6866c5b5200a22111f424"
+    },
+    {
+      "id": "6-091",
+      "sha256": "4b5958aa297d3ab0a7c315cd9642e5f651c42fee5d7f88ad384232d3fcd86ba7"
+    },
+    {
+      "id": "6-092",
+      "sha256": "56d4b1672758248ba2db340e678fb4017fb8fefde2f8ce275e869c74fcd9408f"
+    },
+    {
+      "id": "6-093",
+      "sha256": "c724db60edb4406e1b2e3ab9948a11f76fd01723f6df5b51a7e8af309b9b49fd"
+    },
+    {
+      "id": "6-094",
+      "sha256": "dbdfbff1b786543d5f968aa25b13754a22d856961217dfe38e472692415c1528"
+    },
+    {
+      "id": "6-095",
+      "sha256": "90c2aa399b7264824dccd6ee7c17b75051cbf4e11a86f474b8664d1eca29f876"
+    },
+    {
+      "id": "6-096",
+      "sha256": "df2fc534cca36ce3107c812f34736775a7f99fd32e82b9e1b30df407dd8157bd"
+    },
+    {
+      "id": "6-097",
+      "sha256": "ef3b4f1b7d6453f1605d083ac3fab7015fc2d0c25ba6f4d6698319bd5d70be68"
+    },
+    {
+      "id": "6-098",
+      "sha256": "a3dc727b7c7ccb0b19d1ccfdc4d4dbdc40409e544bc8cc4225e98b8665417a5d"
+    },
+    {
+      "id": "6-099",
+      "sha256": "503503613280f229358ae5c2b6ae7393d0080bf77b4e5e89f7efa2e4434ecb3d"
+    },
+    {
+      "id": "6-100",
+      "sha256": "6dc31c09c5a840e49ac959ad6d85c0a22ed3af79288f90ed1ec2a12bea81becb"
+    },
+    {
+      "id": "7-001",
+      "sha256": "3c13308b8dc6d6fc309045d8bd36508e766a3ff93fca011c3213372e149df997"
+    },
+    {
+      "id": "7-002",
+      "sha256": "3bf64ffca9351b7204059cb1a23c436fea03a657042d614cb6f334192b2d6736"
+    },
+    {
+      "id": "7-003",
+      "sha256": "10a544562bdbaf64927ed144b9608c41f3b26aebc0e83a004fd239d45006ab28"
+    },
+    {
+      "id": "7-004",
+      "sha256": "e140282a28635e9c1f8a901d60516596276bdbd643d11ceefd02b9be5ba05a64"
+    },
+    {
+      "id": "7-005",
+      "sha256": "e52fefaa7eb2714e8b41dc763efcdf66f680b72fdbebe0b90bc56333a9d81504"
+    },
+    {
+      "id": "7-006",
+      "sha256": "66d808e859895e9225cddbbadc4cd708a04bc78446609e6471926ac4ed2e82c5"
+    },
+    {
+      "id": "7-007",
+      "sha256": "6abc274d5d3162a06a91cfd287769778be9e86465910ed04d8b8679579a0e550"
+    },
+    {
+      "id": "7-008",
+      "sha256": "8d442cb23fbff4a8f380049eb0a58f2f10d8f0c6c4c3088d3d2ce70d4511a0a1"
+    },
+    {
+      "id": "7-009",
+      "sha256": "a3b9159759ab26a76d8434aa30233b93abdd190e5b3142cf9da8ec868eba5a16"
+    },
+    {
+      "id": "7-010",
+      "sha256": "2cc8bd48d298d13e24ab6f7b30381a7bbdd5f07c491838d7356bf1e0185ffbcb"
+    },
+    {
+      "id": "7-011",
+      "sha256": "df307e953299cf0cea9c30bfa4728bc3c8f62458d003656fd5655f99ee811495"
+    },
+    {
+      "id": "7-012",
+      "sha256": "e386e5f92e844942ff7799c48e0e46ae7456f34da2e3642531917b4a16245031"
+    },
+    {
+      "id": "7-013",
+      "sha256": "ac35cccfdd668b307c888d04ce9d0b55e4bc1dca8c4978a828b315c3240a0e63"
+    },
+    {
+      "id": "7-014",
+      "sha256": "d043b70fbd380769066eecedc319d038efdc5e49befb57a91df78bc0e8934056"
+    },
+    {
+      "id": "7-015",
+      "sha256": "2050c17066674cde082004a5cfcb544439e5920c9756dacc9b6d303ee37b322a"
+    },
+    {
+      "id": "7-016",
+      "sha256": "a5fbb0b18289a5a3e4127f21f59e753b89d23bd3106383c7896b784b010ae2d2"
+    },
+    {
+      "id": "7-017",
+      "sha256": "d0d0cb6489d09b98b7d3f0c027fa86db820e286c1a9b06369446e49e6832bfa4"
+    },
+    {
+      "id": "7-018",
+      "sha256": "2b33742a4589f7189e0738d7424cc233f451ab9dd97d60d89341911a6a5e0d75"
+    },
+    {
+      "id": "7-019",
+      "sha256": "19d2d835d94acd1a305ad0a6df8ba33114dba09b0f3c12014baca3cdec107794"
+    },
+    {
+      "id": "7-020",
+      "sha256": "05212654fc102ae8ad8d2d31be059950860dfc21918d56958746852e64139437"
+    },
+    {
+      "id": "7-021",
+      "sha256": "d58bffddd99e799fd600a9065e3df24582b3b0ef550cb5fe84f938a4d72bbd95"
+    },
+    {
+      "id": "7-022",
+      "sha256": "27696856f38e7b1399fcf458f09844859b1966308c36547efc8820b45aaf405b"
+    },
+    {
+      "id": "7-023",
+      "sha256": "76f67b5b54eb04709d5569e2b24612c34a9ba3d7691a505748693bfbfffd4467"
+    },
+    {
+      "id": "7-024",
+      "sha256": "b4e2efe2746dac6b2966ae13f7cfdbf228ef0df174e2c1560d6dced6285a82af"
+    },
+    {
+      "id": "7-025",
+      "sha256": "14ad870e8302aacb2ffdbea0a23966fc2d39de2b21282f9ccf38c6ed2bf10918"
+    },
+    {
+      "id": "7-026",
+      "sha256": "a8285b50ed0734b8f4535fc6ae0d8f6e2875b35f04e6a2d133e69915e3cbcdd5"
+    },
+    {
+      "id": "7-027",
+      "sha256": "eb6ad0a5763351041d8ccee3ca77cb4ca088096410ca7c6ba1ef47bc69e93062"
+    },
+    {
+      "id": "7-028",
+      "sha256": "3fc8e6fbd6c9ccc6313455d5de52a2b39f532403a17c4233380ea7a6cdb02612"
+    },
+    {
+      "id": "7-029",
+      "sha256": "9697faa4788883a90723fef958f0debe74b3d5763fbd653b71d011bb7ea91688"
+    },
+    {
+      "id": "7-030",
+      "sha256": "bb467068c784b523b6a4b97039155b14f7739c4ffedd7646c5ef2694f7de3be4"
+    },
+    {
+      "id": "7-031",
+      "sha256": "3bbc12748cc8b1f2c187989c8f5be84cef8fe6fda47607addd3b64ec111e058f"
+    },
+    {
+      "id": "7-032",
+      "sha256": "3f4653eb15bebcf5ad23d2665dcacd3b77481be8853bff6119f24a7eac19b699"
+    },
+    {
+      "id": "7-033",
+      "sha256": "ef50e83f031c14389484e2f81ed6c29e05e8eadc493498cd09a5957efd31b83e"
+    },
+    {
+      "id": "7-034",
+      "sha256": "990bc1eb0e775996c698f50452f18f670d09b0c11d3e670a6151684cf14824f5"
+    },
+    {
+      "id": "7-035",
+      "sha256": "e51cf02f6fa3529097aaa10fd3ca9aec4c43966d7b61f67e022bf9bea2678053"
+    },
+    {
+      "id": "7-036",
+      "sha256": "b8b426c9aa8a9ff5c441f4b7ff425ca6adf96951e20ed26adfaaa01557cc8cd8"
+    },
+    {
+      "id": "7-037",
+      "sha256": "7b84ac4f7dff4d0c723628b5799750e7bee6e3b3f1da189a13ac6cf24528364c"
+    },
+    {
+      "id": "7-038",
+      "sha256": "e2903af8979734d423bf175d469671571e69df32976420d2c115e4513e4ea121"
+    },
+    {
+      "id": "7-039",
+      "sha256": "89cf63e25a1405beb1e82ca8ec1f51914ddc03d608f70c0f058a6f913423b0b5"
+    },
+    {
+      "id": "7-040",
+      "sha256": "9b975172f697b9bf0a02072ac9567cfa008accc0bc629ca574c8eaf8dbcf3585"
+    },
+    {
+      "id": "7-041",
+      "sha256": "bf96416d5a90d2eaf12f7ec3574884d437abaac19dac6eaddccd10e4dff641c8"
+    },
+    {
+      "id": "7-042",
+      "sha256": "172bb2379c87e6ca5989612cae6fd55f885fc9893f9dde48d2c8dedecb41e470"
+    },
+    {
+      "id": "7-043",
+      "sha256": "47b5ec4486474c4ec1e40f891ffacb926b74f2278346c49b1b724111b12c9546"
+    },
+    {
+      "id": "7-044",
+      "sha256": "cecdc2e2b8e0e1d6a884e76b0bcc4fe99382659c42bb7a3c22448e7c142c48dc"
+    },
+    {
+      "id": "7-045",
+      "sha256": "727a843fe2a22dc4ac347fd916784550cd3f5ae520c08664581658f5e7a3744a"
+    },
+    {
+      "id": "7-046",
+      "sha256": "99948f0bacdac438ece180b24959aff209247cd6ea6b7574cf252b7eed7db423"
+    },
+    {
+      "id": "7-047",
+      "sha256": "6ecb4220ca269c3c0c03a8d902df73990803d9f6c4db50c5a6a1bd2dc28709e4"
+    },
+    {
+      "id": "7-048",
+      "sha256": "e463b7a2ceeb96b4680eefc53361e480ee659072eb57876f37a73ada129e6be0"
+    },
+    {
+      "id": "7-049",
+      "sha256": "46c57eb16e1df2db02a07e4b93891c2c0947d3549f9fed2c4e26e603a814ba50"
+    },
+    {
+      "id": "7-050",
+      "sha256": "7627a11215bc3144bbea6171a1db450904fb95d0444af7bf98565b19d2acc1ef"
+    },
+    {
+      "id": "7-051",
+      "sha256": "9a1098067462e56135ad61fb361d7ce5386822c90fd0c68917087c711a1c9364"
+    },
+    {
+      "id": "7-052",
+      "sha256": "599362a4f58a11dfefb4d12bf66e095c0d76995ee14045ad26f63bf96f80673a"
+    },
+    {
+      "id": "7-053",
+      "sha256": "b557077cb6de75021661ffe5d51c853a0efeeb0c5cec10cff49f7172ce244bfe"
+    },
+    {
+      "id": "7-054",
+      "sha256": "47d6a3e9779f30c966145f58cf08f841c68c84f3b91a26ff474b69eb68916670"
+    },
+    {
+      "id": "7-055",
+      "sha256": "313843f3ec0d3b5173a5ecbbb7539c1470b764906d4936c509a7a0032b5eef8c"
+    },
+    {
+      "id": "7-056",
+      "sha256": "f73ac69eb99aec2ca36b920587ac6ea06f22ef23a8284007907e557c98fc7a3c"
+    },
+    {
+      "id": "7-057",
+      "sha256": "85c6dc6cefa38834576467a26dc20c5f3d5988c5825777cf042b99e824686dc0"
+    },
+    {
+      "id": "7-058",
+      "sha256": "fe94309f0bcfad2e45ef81a624162f51e365591277f492ae4e3e43b68fd3f1cd"
+    },
+    {
+      "id": "7-059",
+      "sha256": "43429903e8c8cda28e7627bffce208a8b70e7576eb6b108782a8e0d589d11097"
+    },
+    {
+      "id": "7-060",
+      "sha256": "e66ff867125e2ab9e480dfe8f5375426117b8032ffa2275c3a88ba39df60da79"
+    },
+    {
+      "id": "7-061",
+      "sha256": "a6bf937c058c54d0bdc845eb734e44c04dd210f851607e04b28290014377e204"
+    },
+    {
+      "id": "7-062",
+      "sha256": "e1080990d0498f81ba10de44ce6d8be52fd226e8a4eec93012fe3d91254526f8"
+    },
+    {
+      "id": "7-063",
+      "sha256": "63aec3c2a856f28840878aff8eb241f466ed8ade9abd97425c28aa681f532de0"
+    },
+    {
+      "id": "7-064",
+      "sha256": "bdb8b1051d11ad6a577d4a0614d9b0bfbf13337963927f1b663419a8294bb1e0"
+    },
+    {
+      "id": "7-065",
+      "sha256": "f57f16984dbfd51dbc22ffcba3c744f8a9c9416fa5faf58929176055289df356"
+    },
+    {
+      "id": "7-066",
+      "sha256": "21cc04663e38ad55dc2172f882c8dfaefe96ccd254f27b52ddc370909d842599"
+    },
+    {
+      "id": "7-067",
+      "sha256": "8e82115f7acc0fba4811d9b123f23e8d060802f94ec136ff4650ecf25e91efb9"
+    },
+    {
+      "id": "7-068",
+      "sha256": "b30cbaaa8d2a4b0e5a3a9c1bd8cd422456cac74246132d75ca9ae5e47618f064"
+    },
+    {
+      "id": "7-069",
+      "sha256": "8d55aa5e24ccce9fd5cde3d8670b16d4036b123d02dbaed902ccd9a4ce00e5a6"
+    },
+    {
+      "id": "7-070",
+      "sha256": "0e688c98a80e5f977c184b3673446ae0b76f18db43983ea1c6c14d4b0a032f6e"
+    },
+    {
+      "id": "7-071",
+      "sha256": "a0cd979836916bcbce0ddb378f48387aa201d26eff6b4bf31bd8b1a1eac7e9f0"
+    },
+    {
+      "id": "7-072",
+      "sha256": "d9b684fce284a7030de4ef2d02a11efa233d61abb9e2cf180f81d60b437e3be6"
+    },
+    {
+      "id": "7-073",
+      "sha256": "91078995f4bc287f6d7e56e7f42d364ae2c9b8aa393a733a88db214570ff1a3d"
+    },
+    {
+      "id": "7-074",
+      "sha256": "526d73aa4a79fc33689e77912eb446e0fb181b1e7cecb2fcc8cd99b353e0e7b6"
+    },
+    {
+      "id": "7-075",
+      "sha256": "2988dcaa623889b792391cb170b0e1ed7466c37845da6ee1974045db94501010"
+    },
+    {
+      "id": "7-076",
+      "sha256": "6f78ccc434fd1fd4b970cc9b274ded2305a0afaaee687acf2930d7ee91adf325"
+    },
+    {
+      "id": "7-077",
+      "sha256": "05438419cff74a951cdf13cce0770c58b7a09afc0300d2a32fd6e99998b9aae9"
+    },
+    {
+      "id": "7-078",
+      "sha256": "963c87869bcd55bfcd2f80c0f6d25bb5ed8a63b6f1de18a3749525e0c3e70da9"
+    },
+    {
+      "id": "7-079",
+      "sha256": "10800959157f797a0e3344d2d55c9b2b98cc2e866da0df1ca99e7524b13f6b6b"
+    },
+    {
+      "id": "7-080",
+      "sha256": "d93fb667efbcf0d96a1f6f21c0f0e23260d6a7cd368c80f8672e17615e05a404"
+    },
+    {
+      "id": "7-081",
+      "sha256": "a5a7eda133e755d8e735c958a48c2e08f7b3032e55464272511186936c71c4be"
+    },
+    {
+      "id": "7-082",
+      "sha256": "bdf4060b577f69ad168199573804528ab2cde7a422fd0052570450f9dc35fe95"
+    },
+    {
+      "id": "7-083",
+      "sha256": "58fae0ed0d51a7bdc33d90c811f10ad4b9d6fba6132c6678e0fdff585472c79f"
+    },
+    {
+      "id": "7-084",
+      "sha256": "25fdf01ab46228339ef6abeac960c29c44306548ff5495ad0d2d4998158c1773"
+    },
+    {
+      "id": "7-085",
+      "sha256": "a0b7d420e2d2406f847da9827243857aa5f5a5512551be432079328b81322f22"
+    },
+    {
+      "id": "7-086",
+      "sha256": "038bae2d5dd0c450b8594adca5da5cb36dc1a2082b57c1aca4d5b4fc835c3a23"
+    },
+    {
+      "id": "7-087",
+      "sha256": "320c08c3d1713ba8ea6a553f78f18ca901a5030d246a24c91ebd4808274f8833"
+    },
+    {
+      "id": "7-088",
+      "sha256": "cee28e1a81bc9bd244ef842a2fd71d637284ef0e70bbbf0c3132b819079cc987"
+    },
+    {
+      "id": "7-089",
+      "sha256": "0978442983ba2e9120042dbcd51d6d3f6fe6f96d30e6ed902ae1ed1a83f1c20e"
+    },
+    {
+      "id": "7-090",
+      "sha256": "ff40ac496e07b30cb6c8ce4b0040411f6f7f67148575e8d20655f04c5e4e95d0"
+    },
+    {
+      "id": "7-091",
+      "sha256": "43cab631c374d7fd9fc86c3afb0005979b80ee3c7eabd012d9103c2b9cc4a8cc"
+    },
+    {
+      "id": "7-092",
+      "sha256": "7b5ce788542d1659ba0940a1a24c48cd249b539d06b52b1db20b20728976dae0"
+    },
+    {
+      "id": "7-093",
+      "sha256": "632391ab695fca49a9809b5a7a8814d87125a8f2467f02815d4c7068fbe382e6"
+    },
+    {
+      "id": "7-094",
+      "sha256": "2f5f672adc58d147dd0081ad17989338e292afc69ac6cb37752c0ef5858c0ec1"
+    },
+    {
+      "id": "7-095",
+      "sha256": "a2886c2e786e648138717c4d9820c5a46123fb4beeb38a53dab9bdca589b408a"
+    },
+    {
+      "id": "7-096",
+      "sha256": "50f367f0adebc6b3fb324e087bddfb452b4004804b82943951190c8e5d1c93e7"
+    },
+    {
+      "id": "7-097",
+      "sha256": "fb7e2883141696396e61169b5c112c4b4a68a65841378c787c18e05667e47170"
+    },
+    {
+      "id": "7-098",
+      "sha256": "9cae09ba38ee43c544ba00190e20afcdba9575bd317737a943ed1540f81cbb36"
+    },
+    {
+      "id": "7-099",
+      "sha256": "7a8cb00e08ec7ef0524fdd6d0a5ac09d2a49cefcaa570b81dfeed561aed9a769"
+    },
+    {
+      "id": "7-100",
+      "sha256": "0373f4226eafcce84d3345375425b63e5cbd5b5bee3a3c7003411e1d6a0c1a94"
+    }
+  ],
+  "rows": [
+    {
+      "players": 2,
+      "scope": "all_players",
+      "n": 200,
+      "minimum": 13,
+      "maximum": 28,
+      "range": 15,
+      "mean": 21.595,
+      "median": 22.0,
+      "populationStandardDeviation": 2.9514360911258097
+    },
+    {
+      "players": 2,
+      "scope": "winning_players",
+      "n": 101,
+      "minimum": 17,
+      "maximum": 28,
+      "range": 11,
+      "mean": 23.198019801980198,
+      "median": 23,
+      "populationStandardDeviation": 2.3463466524512673
+    },
+    {
+      "players": 2,
+      "scope": "winning_score_per_game",
+      "n": 100,
+      "minimum": 17,
+      "maximum": 28,
+      "range": 11,
+      "mean": 23.23,
+      "median": 23.0,
+      "populationStandardDeviation": 2.336043663975483
+    },
+    {
+      "players": 2,
+      "scope": "first_second_gap",
+      "n": 100,
+      "minimum": 0,
+      "maximum": 10,
+      "range": 10,
+      "mean": 3.27,
+      "median": 3.0,
+      "populationStandardDeviation": 2.2174534944390603
+    },
+    {
+      "players": 2,
+      "scope": "highest_lowest_gap",
+      "n": 100,
+      "minimum": 0,
+      "maximum": 10,
+      "range": 10,
+      "mean": 3.27,
+      "median": 3.0,
+      "populationStandardDeviation": 2.2174534944390603
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "n": 300,
+      "minimum": 16,
+      "maximum": 34,
+      "range": 18,
+      "mean": 25.243333333333332,
+      "median": 25.0,
+      "populationStandardDeviation": 3.1172833614472
+    },
+    {
+      "players": 3,
+      "scope": "winning_players",
+      "n": 105,
+      "minimum": 20,
+      "maximum": 34,
+      "range": 14,
+      "mean": 26.876190476190477,
+      "median": 27,
+      "populationStandardDeviation": 2.724475443073271
+    },
+    {
+      "players": 3,
+      "scope": "winning_score_per_game",
+      "n": 100,
+      "minimum": 20,
+      "maximum": 34,
+      "range": 14,
+      "mean": 26.95,
+      "median": 27.0,
+      "populationStandardDeviation": 2.7472713735632306
+    },
+    {
+      "players": 3,
+      "scope": "first_second_gap",
+      "n": 100,
+      "minimum": 0,
+      "maximum": 12,
+      "range": 12,
+      "mean": 1.77,
+      "median": 1.0,
+      "populationStandardDeviation": 1.6962016389568784
+    },
+    {
+      "players": 3,
+      "scope": "highest_lowest_gap",
+      "n": 100,
+      "minimum": 0,
+      "maximum": 14,
+      "range": 14,
+      "mean": 3.35,
+      "median": 3.0,
+      "populationStandardDeviation": 2.165063509461097
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "n": 400,
+      "minimum": 15,
+      "maximum": 34,
+      "range": 19,
+      "mean": 23.7,
+      "median": 24.0,
+      "populationStandardDeviation": 2.9706901555025897
+    },
+    {
+      "players": 4,
+      "scope": "winning_players",
+      "n": 105,
+      "minimum": 19,
+      "maximum": 34,
+      "range": 15,
+      "mean": 25.761904761904763,
+      "median": 26,
+      "populationStandardDeviation": 2.653026338511261
+    },
+    {
+      "players": 4,
+      "scope": "winning_score_per_game",
+      "n": 100,
+      "minimum": 19,
+      "maximum": 34,
+      "range": 15,
+      "mean": 25.79,
+      "median": 26.0,
+      "populationStandardDeviation": 2.6881034206294965
+    },
+    {
+      "players": 4,
+      "scope": "first_second_gap",
+      "n": 100,
+      "minimum": 0,
+      "maximum": 6,
+      "range": 6,
+      "mean": 1.39,
+      "median": 1.0,
+      "populationStandardDeviation": 1.3030349189488362
+    },
+    {
+      "players": 4,
+      "scope": "highest_lowest_gap",
+      "n": 100,
+      "minimum": 1,
+      "maximum": 13,
+      "range": 12,
+      "mean": 4.3,
+      "median": 4.0,
+      "populationStandardDeviation": 2.193171219946131
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "n": 500,
+      "minimum": 14,
+      "maximum": 32,
+      "range": 18,
+      "mean": 24.24,
+      "median": 24.0,
+      "populationStandardDeviation": 2.6499811320083015
+    },
+    {
+      "players": 5,
+      "scope": "winning_players",
+      "n": 105,
+      "minimum": 21,
+      "maximum": 32,
+      "range": 11,
+      "mean": 26.238095238095237,
+      "median": 26,
+      "populationStandardDeviation": 2.2361693841789423
+    },
+    {
+      "players": 5,
+      "scope": "winning_score_per_game",
+      "n": 100,
+      "minimum": 21,
+      "maximum": 32,
+      "range": 11,
+      "mean": 26.28,
+      "median": 26.0,
+      "populationStandardDeviation": 2.24535075210979
+    },
+    {
+      "players": 5,
+      "scope": "first_second_gap",
+      "n": 100,
+      "minimum": 0,
+      "maximum": 6,
+      "range": 6,
+      "mean": 1.13,
+      "median": 1.0,
+      "populationStandardDeviation": 1.2700787377166818
+    },
+    {
+      "players": 5,
+      "scope": "highest_lowest_gap",
+      "n": 100,
+      "minimum": 1,
+      "maximum": 12,
+      "range": 11,
+      "mean": 4.33,
+      "median": 4.0,
+      "populationStandardDeviation": 1.9547634127944997
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "n": 600,
+      "minimum": 17,
+      "maximum": 32,
+      "range": 15,
+      "mean": 24.605,
+      "median": 25.0,
+      "populationStandardDeviation": 2.669389755480954
+    },
+    {
+      "players": 6,
+      "scope": "winning_players",
+      "n": 104,
+      "minimum": 22,
+      "maximum": 32,
+      "range": 10,
+      "mean": 27.096153846153847,
+      "median": 27.0,
+      "populationStandardDeviation": 2.0686265918070763
+    },
+    {
+      "players": 6,
+      "scope": "winning_score_per_game",
+      "n": 100,
+      "minimum": 22,
+      "maximum": 32,
+      "range": 10,
+      "mean": 27.08,
+      "median": 27.0,
+      "populationStandardDeviation": 2.0575713839378698
+    },
+    {
+      "players": 6,
+      "scope": "first_second_gap",
+      "n": 100,
+      "minimum": 0,
+      "maximum": 3,
+      "range": 3,
+      "mean": 1.07,
+      "median": 1.0,
+      "populationStandardDeviation": 0.8031811750782012
+    },
+    {
+      "players": 6,
+      "scope": "highest_lowest_gap",
+      "n": 100,
+      "minimum": 2,
+      "maximum": 10,
+      "range": 8,
+      "mean": 5.16,
+      "median": 5.0,
+      "populationStandardDeviation": 1.8095303258028035
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "n": 700,
+      "minimum": 15,
+      "maximum": 33,
+      "range": 18,
+      "mean": 23.672857142857143,
+      "median": 24.0,
+      "populationStandardDeviation": 2.718214825346719
+    },
+    {
+      "players": 7,
+      "scope": "winning_players",
+      "n": 102,
+      "minimum": 20,
+      "maximum": 33,
+      "range": 13,
+      "mean": 26.235294117647058,
+      "median": 26.0,
+      "populationStandardDeviation": 2.1925742350579394
+    },
+    {
+      "players": 7,
+      "scope": "winning_score_per_game",
+      "n": 100,
+      "minimum": 20,
+      "maximum": 33,
+      "range": 13,
+      "mean": 26.21,
+      "median": 26.0,
+      "populationStandardDeviation": 2.1785086642012694
+    },
+    {
+      "players": 7,
+      "scope": "first_second_gap",
+      "n": 100,
+      "minimum": 0,
+      "maximum": 4,
+      "range": 4,
+      "mean": 0.99,
+      "median": 1.0,
+      "populationStandardDeviation": 0.9643132271207318
+    },
+    {
+      "players": 7,
+      "scope": "highest_lowest_gap",
+      "n": 100,
+      "minimum": 2,
+      "maximum": 14,
+      "range": 12,
+      "mean": 5.53,
+      "median": 5.0,
+      "populationStandardDeviation": 2.247020249129945
+    }
+  ],
+  "histograms": [
+    {
+      "players": 2,
+      "scope": "all_players",
+      "points": 13,
+      "observations": 1,
+      "percent": 0.5
+    },
+    {
+      "players": 2,
+      "scope": "all_players",
+      "points": 14,
+      "observations": 1,
+      "percent": 0.5
+    },
+    {
+      "players": 2,
+      "scope": "all_players",
+      "points": 15,
+      "observations": 3,
+      "percent": 1.5
+    },
+    {
+      "players": 2,
+      "scope": "all_players",
+      "points": 16,
+      "observations": 5,
+      "percent": 2.5
+    },
+    {
+      "players": 2,
+      "scope": "all_players",
+      "points": 17,
+      "observations": 8,
+      "percent": 4.0
+    },
+    {
+      "players": 2,
+      "scope": "all_players",
+      "points": 18,
+      "observations": 7,
+      "percent": 3.5
+    },
+    {
+      "players": 2,
+      "scope": "all_players",
+      "points": 19,
+      "observations": 19,
+      "percent": 9.5
+    },
+    {
+      "players": 2,
+      "scope": "all_players",
+      "points": 20,
+      "observations": 32,
+      "percent": 16.0
+    },
+    {
+      "players": 2,
+      "scope": "all_players",
+      "points": 21,
+      "observations": 23,
+      "percent": 11.5
+    },
+    {
+      "players": 2,
+      "scope": "all_players",
+      "points": 22,
+      "observations": 22,
+      "percent": 11.0
+    },
+    {
+      "players": 2,
+      "scope": "all_players",
+      "points": 23,
+      "observations": 28,
+      "percent": 14.0
+    },
+    {
+      "players": 2,
+      "scope": "all_players",
+      "points": 24,
+      "observations": 14,
+      "percent": 7.0
+    },
+    {
+      "players": 2,
+      "scope": "all_players",
+      "points": 25,
+      "observations": 17,
+      "percent": 8.5
+    },
+    {
+      "players": 2,
+      "scope": "all_players",
+      "points": 26,
+      "observations": 10,
+      "percent": 5.0
+    },
+    {
+      "players": 2,
+      "scope": "all_players",
+      "points": 27,
+      "observations": 8,
+      "percent": 4.0
+    },
+    {
+      "players": 2,
+      "scope": "all_players",
+      "points": 28,
+      "observations": 2,
+      "percent": 1.0
+    },
+    {
+      "players": 2,
+      "scope": "winning_players",
+      "points": 17,
+      "observations": 1,
+      "percent": 0.9900990099009901
+    },
+    {
+      "players": 2,
+      "scope": "winning_players",
+      "points": 18,
+      "observations": 1,
+      "percent": 0.9900990099009901
+    },
+    {
+      "players": 2,
+      "scope": "winning_players",
+      "points": 19,
+      "observations": 1,
+      "percent": 0.9900990099009901
+    },
+    {
+      "players": 2,
+      "scope": "winning_players",
+      "points": 20,
+      "observations": 12,
+      "percent": 11.881188118811881
+    },
+    {
+      "players": 2,
+      "scope": "winning_players",
+      "points": 21,
+      "observations": 11,
+      "percent": 10.891089108910892
+    },
+    {
+      "players": 2,
+      "scope": "winning_players",
+      "points": 22,
+      "observations": 13,
+      "percent": 12.871287128712872
+    },
+    {
+      "players": 2,
+      "scope": "winning_players",
+      "points": 23,
+      "observations": 19,
+      "percent": 18.81188118811881
+    },
+    {
+      "players": 2,
+      "scope": "winning_players",
+      "points": 24,
+      "observations": 10,
+      "percent": 9.900990099009901
+    },
+    {
+      "players": 2,
+      "scope": "winning_players",
+      "points": 25,
+      "observations": 14,
+      "percent": 13.861386138613861
+    },
+    {
+      "players": 2,
+      "scope": "winning_players",
+      "points": 26,
+      "observations": 10,
+      "percent": 9.900990099009901
+    },
+    {
+      "players": 2,
+      "scope": "winning_players",
+      "points": 27,
+      "observations": 7,
+      "percent": 6.930693069306931
+    },
+    {
+      "players": 2,
+      "scope": "winning_players",
+      "points": 28,
+      "observations": 2,
+      "percent": 1.9801980198019802
+    },
+    {
+      "players": 2,
+      "scope": "winning_score_per_game",
+      "points": 17,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 2,
+      "scope": "winning_score_per_game",
+      "points": 18,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 2,
+      "scope": "winning_score_per_game",
+      "points": 19,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 2,
+      "scope": "winning_score_per_game",
+      "points": 20,
+      "observations": 11,
+      "percent": 11.0
+    },
+    {
+      "players": 2,
+      "scope": "winning_score_per_game",
+      "points": 21,
+      "observations": 11,
+      "percent": 11.0
+    },
+    {
+      "players": 2,
+      "scope": "winning_score_per_game",
+      "points": 22,
+      "observations": 13,
+      "percent": 13.0
+    },
+    {
+      "players": 2,
+      "scope": "winning_score_per_game",
+      "points": 23,
+      "observations": 19,
+      "percent": 19.0
+    },
+    {
+      "players": 2,
+      "scope": "winning_score_per_game",
+      "points": 24,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 2,
+      "scope": "winning_score_per_game",
+      "points": 25,
+      "observations": 14,
+      "percent": 14.0
+    },
+    {
+      "players": 2,
+      "scope": "winning_score_per_game",
+      "points": 26,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 2,
+      "scope": "winning_score_per_game",
+      "points": 27,
+      "observations": 7,
+      "percent": 7.0
+    },
+    {
+      "players": 2,
+      "scope": "winning_score_per_game",
+      "points": 28,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 2,
+      "scope": "first_second_gap",
+      "points": 0,
+      "observations": 11,
+      "percent": 11.0
+    },
+    {
+      "players": 2,
+      "scope": "first_second_gap",
+      "points": 1,
+      "observations": 12,
+      "percent": 12.0
+    },
+    {
+      "players": 2,
+      "scope": "first_second_gap",
+      "points": 2,
+      "observations": 16,
+      "percent": 16.0
+    },
+    {
+      "players": 2,
+      "scope": "first_second_gap",
+      "points": 3,
+      "observations": 20,
+      "percent": 20.0
+    },
+    {
+      "players": 2,
+      "scope": "first_second_gap",
+      "points": 4,
+      "observations": 14,
+      "percent": 14.0
+    },
+    {
+      "players": 2,
+      "scope": "first_second_gap",
+      "points": 5,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 2,
+      "scope": "first_second_gap",
+      "points": 6,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 2,
+      "scope": "first_second_gap",
+      "points": 7,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 2,
+      "scope": "first_second_gap",
+      "points": 8,
+      "observations": 3,
+      "percent": 3.0
+    },
+    {
+      "players": 2,
+      "scope": "first_second_gap",
+      "points": 9,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 2,
+      "scope": "first_second_gap",
+      "points": 10,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 2,
+      "scope": "highest_lowest_gap",
+      "points": 0,
+      "observations": 11,
+      "percent": 11.0
+    },
+    {
+      "players": 2,
+      "scope": "highest_lowest_gap",
+      "points": 1,
+      "observations": 12,
+      "percent": 12.0
+    },
+    {
+      "players": 2,
+      "scope": "highest_lowest_gap",
+      "points": 2,
+      "observations": 16,
+      "percent": 16.0
+    },
+    {
+      "players": 2,
+      "scope": "highest_lowest_gap",
+      "points": 3,
+      "observations": 20,
+      "percent": 20.0
+    },
+    {
+      "players": 2,
+      "scope": "highest_lowest_gap",
+      "points": 4,
+      "observations": 14,
+      "percent": 14.0
+    },
+    {
+      "players": 2,
+      "scope": "highest_lowest_gap",
+      "points": 5,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 2,
+      "scope": "highest_lowest_gap",
+      "points": 6,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 2,
+      "scope": "highest_lowest_gap",
+      "points": 7,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 2,
+      "scope": "highest_lowest_gap",
+      "points": 8,
+      "observations": 3,
+      "percent": 3.0
+    },
+    {
+      "players": 2,
+      "scope": "highest_lowest_gap",
+      "points": 9,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 2,
+      "scope": "highest_lowest_gap",
+      "points": 10,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 16,
+      "observations": 3,
+      "percent": 1.0
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 18,
+      "observations": 5,
+      "percent": 1.6666666666666667
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 19,
+      "observations": 5,
+      "percent": 1.6666666666666667
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 20,
+      "observations": 7,
+      "percent": 2.3333333333333335
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 21,
+      "observations": 13,
+      "percent": 4.333333333333333
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 22,
+      "observations": 16,
+      "percent": 5.333333333333333
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 23,
+      "observations": 27,
+      "percent": 9.0
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 24,
+      "observations": 39,
+      "percent": 13.0
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 25,
+      "observations": 49,
+      "percent": 16.333333333333332
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 26,
+      "observations": 42,
+      "percent": 14.0
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 27,
+      "observations": 25,
+      "percent": 8.333333333333334
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 28,
+      "observations": 24,
+      "percent": 8.0
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 29,
+      "observations": 18,
+      "percent": 6.0
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 30,
+      "observations": 15,
+      "percent": 5.0
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 31,
+      "observations": 5,
+      "percent": 1.6666666666666667
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 32,
+      "observations": 5,
+      "percent": 1.6666666666666667
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 33,
+      "observations": 1,
+      "percent": 0.3333333333333333
+    },
+    {
+      "players": 3,
+      "scope": "all_players",
+      "points": 34,
+      "observations": 1,
+      "percent": 0.3333333333333333
+    },
+    {
+      "players": 3,
+      "scope": "winning_players",
+      "points": 20,
+      "observations": 1,
+      "percent": 0.9523809523809523
+    },
+    {
+      "players": 3,
+      "scope": "winning_players",
+      "points": 21,
+      "observations": 2,
+      "percent": 1.9047619047619047
+    },
+    {
+      "players": 3,
+      "scope": "winning_players",
+      "points": 22,
+      "observations": 3,
+      "percent": 2.857142857142857
+    },
+    {
+      "players": 3,
+      "scope": "winning_players",
+      "points": 23,
+      "observations": 3,
+      "percent": 2.857142857142857
+    },
+    {
+      "players": 3,
+      "scope": "winning_players",
+      "points": 24,
+      "observations": 10,
+      "percent": 9.523809523809524
+    },
+    {
+      "players": 3,
+      "scope": "winning_players",
+      "points": 25,
+      "observations": 12,
+      "percent": 11.428571428571429
+    },
+    {
+      "players": 3,
+      "scope": "winning_players",
+      "points": 26,
+      "observations": 21,
+      "percent": 20.0
+    },
+    {
+      "players": 3,
+      "scope": "winning_players",
+      "points": 27,
+      "observations": 10,
+      "percent": 9.523809523809524
+    },
+    {
+      "players": 3,
+      "scope": "winning_players",
+      "points": 28,
+      "observations": 15,
+      "percent": 14.285714285714286
+    },
+    {
+      "players": 3,
+      "scope": "winning_players",
+      "points": 29,
+      "observations": 10,
+      "percent": 9.523809523809524
+    },
+    {
+      "players": 3,
+      "scope": "winning_players",
+      "points": 30,
+      "observations": 9,
+      "percent": 8.571428571428571
+    },
+    {
+      "players": 3,
+      "scope": "winning_players",
+      "points": 31,
+      "observations": 2,
+      "percent": 1.9047619047619047
+    },
+    {
+      "players": 3,
+      "scope": "winning_players",
+      "points": 32,
+      "observations": 5,
+      "percent": 4.761904761904762
+    },
+    {
+      "players": 3,
+      "scope": "winning_players",
+      "points": 33,
+      "observations": 1,
+      "percent": 0.9523809523809523
+    },
+    {
+      "players": 3,
+      "scope": "winning_players",
+      "points": 34,
+      "observations": 1,
+      "percent": 0.9523809523809523
+    },
+    {
+      "players": 3,
+      "scope": "winning_score_per_game",
+      "points": 20,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 3,
+      "scope": "winning_score_per_game",
+      "points": 21,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 3,
+      "scope": "winning_score_per_game",
+      "points": 22,
+      "observations": 3,
+      "percent": 3.0
+    },
+    {
+      "players": 3,
+      "scope": "winning_score_per_game",
+      "points": 23,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 3,
+      "scope": "winning_score_per_game",
+      "points": 24,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 3,
+      "scope": "winning_score_per_game",
+      "points": 25,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 3,
+      "scope": "winning_score_per_game",
+      "points": 26,
+      "observations": 20,
+      "percent": 20.0
+    },
+    {
+      "players": 3,
+      "scope": "winning_score_per_game",
+      "points": 27,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 3,
+      "scope": "winning_score_per_game",
+      "points": 28,
+      "observations": 14,
+      "percent": 14.0
+    },
+    {
+      "players": 3,
+      "scope": "winning_score_per_game",
+      "points": 29,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 3,
+      "scope": "winning_score_per_game",
+      "points": 30,
+      "observations": 9,
+      "percent": 9.0
+    },
+    {
+      "players": 3,
+      "scope": "winning_score_per_game",
+      "points": 31,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 3,
+      "scope": "winning_score_per_game",
+      "points": 32,
+      "observations": 5,
+      "percent": 5.0
+    },
+    {
+      "players": 3,
+      "scope": "winning_score_per_game",
+      "points": 33,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 3,
+      "scope": "winning_score_per_game",
+      "points": 34,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 3,
+      "scope": "first_second_gap",
+      "points": 0,
+      "observations": 18,
+      "percent": 18.0
+    },
+    {
+      "players": 3,
+      "scope": "first_second_gap",
+      "points": 1,
+      "observations": 36,
+      "percent": 36.0
+    },
+    {
+      "players": 3,
+      "scope": "first_second_gap",
+      "points": 2,
+      "observations": 23,
+      "percent": 23.0
+    },
+    {
+      "players": 3,
+      "scope": "first_second_gap",
+      "points": 3,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 3,
+      "scope": "first_second_gap",
+      "points": 4,
+      "observations": 8,
+      "percent": 8.0
+    },
+    {
+      "players": 3,
+      "scope": "first_second_gap",
+      "points": 5,
+      "observations": 3,
+      "percent": 3.0
+    },
+    {
+      "players": 3,
+      "scope": "first_second_gap",
+      "points": 6,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 3,
+      "scope": "first_second_gap",
+      "points": 12,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 3,
+      "scope": "highest_lowest_gap",
+      "points": 0,
+      "observations": 3,
+      "percent": 3.0
+    },
+    {
+      "players": 3,
+      "scope": "highest_lowest_gap",
+      "points": 1,
+      "observations": 16,
+      "percent": 16.0
+    },
+    {
+      "players": 3,
+      "scope": "highest_lowest_gap",
+      "points": 2,
+      "observations": 20,
+      "percent": 20.0
+    },
+    {
+      "players": 3,
+      "scope": "highest_lowest_gap",
+      "points": 3,
+      "observations": 21,
+      "percent": 21.0
+    },
+    {
+      "players": 3,
+      "scope": "highest_lowest_gap",
+      "points": 4,
+      "observations": 16,
+      "percent": 16.0
+    },
+    {
+      "players": 3,
+      "scope": "highest_lowest_gap",
+      "points": 5,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 3,
+      "scope": "highest_lowest_gap",
+      "points": 6,
+      "observations": 6,
+      "percent": 6.0
+    },
+    {
+      "players": 3,
+      "scope": "highest_lowest_gap",
+      "points": 7,
+      "observations": 4,
+      "percent": 4.0
+    },
+    {
+      "players": 3,
+      "scope": "highest_lowest_gap",
+      "points": 8,
+      "observations": 3,
+      "percent": 3.0
+    },
+    {
+      "players": 3,
+      "scope": "highest_lowest_gap",
+      "points": 14,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 15,
+      "observations": 1,
+      "percent": 0.25
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 16,
+      "observations": 3,
+      "percent": 0.75
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 17,
+      "observations": 5,
+      "percent": 1.25
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 18,
+      "observations": 6,
+      "percent": 1.5
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 19,
+      "observations": 22,
+      "percent": 5.5
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 20,
+      "observations": 20,
+      "percent": 5.0
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 21,
+      "observations": 29,
+      "percent": 7.25
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 22,
+      "observations": 54,
+      "percent": 13.5
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 23,
+      "observations": 45,
+      "percent": 11.25
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 24,
+      "observations": 51,
+      "percent": 12.75
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 25,
+      "observations": 49,
+      "percent": 12.25
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 26,
+      "observations": 48,
+      "percent": 12.0
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 27,
+      "observations": 32,
+      "percent": 8.0
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 28,
+      "observations": 16,
+      "percent": 4.0
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 29,
+      "observations": 12,
+      "percent": 3.0
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 30,
+      "observations": 3,
+      "percent": 0.75
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 31,
+      "observations": 3,
+      "percent": 0.75
+    },
+    {
+      "players": 4,
+      "scope": "all_players",
+      "points": 34,
+      "observations": 1,
+      "percent": 0.25
+    },
+    {
+      "players": 4,
+      "scope": "winning_players",
+      "points": 19,
+      "observations": 2,
+      "percent": 1.9047619047619047
+    },
+    {
+      "players": 4,
+      "scope": "winning_players",
+      "points": 21,
+      "observations": 4,
+      "percent": 3.8095238095238093
+    },
+    {
+      "players": 4,
+      "scope": "winning_players",
+      "points": 22,
+      "observations": 7,
+      "percent": 6.666666666666667
+    },
+    {
+      "players": 4,
+      "scope": "winning_players",
+      "points": 23,
+      "observations": 10,
+      "percent": 9.523809523809524
+    },
+    {
+      "players": 4,
+      "scope": "winning_players",
+      "points": 24,
+      "observations": 7,
+      "percent": 6.666666666666667
+    },
+    {
+      "players": 4,
+      "scope": "winning_players",
+      "points": 25,
+      "observations": 11,
+      "percent": 10.476190476190476
+    },
+    {
+      "players": 4,
+      "scope": "winning_players",
+      "points": 26,
+      "observations": 23,
+      "percent": 21.904761904761905
+    },
+    {
+      "players": 4,
+      "scope": "winning_players",
+      "points": 27,
+      "observations": 19,
+      "percent": 18.095238095238095
+    },
+    {
+      "players": 4,
+      "scope": "winning_players",
+      "points": 28,
+      "observations": 7,
+      "percent": 6.666666666666667
+    },
+    {
+      "players": 4,
+      "scope": "winning_players",
+      "points": 29,
+      "observations": 8,
+      "percent": 7.619047619047619
+    },
+    {
+      "players": 4,
+      "scope": "winning_players",
+      "points": 30,
+      "observations": 3,
+      "percent": 2.857142857142857
+    },
+    {
+      "players": 4,
+      "scope": "winning_players",
+      "points": 31,
+      "observations": 3,
+      "percent": 2.857142857142857
+    },
+    {
+      "players": 4,
+      "scope": "winning_players",
+      "points": 34,
+      "observations": 1,
+      "percent": 0.9523809523809523
+    },
+    {
+      "players": 4,
+      "scope": "winning_score_per_game",
+      "points": 19,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 4,
+      "scope": "winning_score_per_game",
+      "points": 21,
+      "observations": 4,
+      "percent": 4.0
+    },
+    {
+      "players": 4,
+      "scope": "winning_score_per_game",
+      "points": 22,
+      "observations": 6,
+      "percent": 6.0
+    },
+    {
+      "players": 4,
+      "scope": "winning_score_per_game",
+      "points": 23,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 4,
+      "scope": "winning_score_per_game",
+      "points": 24,
+      "observations": 7,
+      "percent": 7.0
+    },
+    {
+      "players": 4,
+      "scope": "winning_score_per_game",
+      "points": 25,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 4,
+      "scope": "winning_score_per_game",
+      "points": 26,
+      "observations": 21,
+      "percent": 21.0
+    },
+    {
+      "players": 4,
+      "scope": "winning_score_per_game",
+      "points": 27,
+      "observations": 18,
+      "percent": 18.0
+    },
+    {
+      "players": 4,
+      "scope": "winning_score_per_game",
+      "points": 28,
+      "observations": 7,
+      "percent": 7.0
+    },
+    {
+      "players": 4,
+      "scope": "winning_score_per_game",
+      "points": 29,
+      "observations": 8,
+      "percent": 8.0
+    },
+    {
+      "players": 4,
+      "scope": "winning_score_per_game",
+      "points": 30,
+      "observations": 3,
+      "percent": 3.0
+    },
+    {
+      "players": 4,
+      "scope": "winning_score_per_game",
+      "points": 31,
+      "observations": 3,
+      "percent": 3.0
+    },
+    {
+      "players": 4,
+      "scope": "winning_score_per_game",
+      "points": 34,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 4,
+      "scope": "first_second_gap",
+      "points": 0,
+      "observations": 28,
+      "percent": 28.0
+    },
+    {
+      "players": 4,
+      "scope": "first_second_gap",
+      "points": 1,
+      "observations": 34,
+      "percent": 34.0
+    },
+    {
+      "players": 4,
+      "scope": "first_second_gap",
+      "points": 2,
+      "observations": 20,
+      "percent": 20.0
+    },
+    {
+      "players": 4,
+      "scope": "first_second_gap",
+      "points": 3,
+      "observations": 11,
+      "percent": 11.0
+    },
+    {
+      "players": 4,
+      "scope": "first_second_gap",
+      "points": 4,
+      "observations": 4,
+      "percent": 4.0
+    },
+    {
+      "players": 4,
+      "scope": "first_second_gap",
+      "points": 5,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 4,
+      "scope": "first_second_gap",
+      "points": 6,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 4,
+      "scope": "highest_lowest_gap",
+      "points": 1,
+      "observations": 7,
+      "percent": 7.0
+    },
+    {
+      "players": 4,
+      "scope": "highest_lowest_gap",
+      "points": 2,
+      "observations": 13,
+      "percent": 13.0
+    },
+    {
+      "players": 4,
+      "scope": "highest_lowest_gap",
+      "points": 3,
+      "observations": 21,
+      "percent": 21.0
+    },
+    {
+      "players": 4,
+      "scope": "highest_lowest_gap",
+      "points": 4,
+      "observations": 19,
+      "percent": 19.0
+    },
+    {
+      "players": 4,
+      "scope": "highest_lowest_gap",
+      "points": 5,
+      "observations": 14,
+      "percent": 14.0
+    },
+    {
+      "players": 4,
+      "scope": "highest_lowest_gap",
+      "points": 6,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 4,
+      "scope": "highest_lowest_gap",
+      "points": 7,
+      "observations": 9,
+      "percent": 9.0
+    },
+    {
+      "players": 4,
+      "scope": "highest_lowest_gap",
+      "points": 8,
+      "observations": 4,
+      "percent": 4.0
+    },
+    {
+      "players": 4,
+      "scope": "highest_lowest_gap",
+      "points": 9,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 4,
+      "scope": "highest_lowest_gap",
+      "points": 11,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 4,
+      "scope": "highest_lowest_gap",
+      "points": 13,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 14,
+      "observations": 1,
+      "percent": 0.2
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 15,
+      "observations": 1,
+      "percent": 0.2
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 17,
+      "observations": 1,
+      "percent": 0.2
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 18,
+      "observations": 8,
+      "percent": 1.6
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 19,
+      "observations": 14,
+      "percent": 2.8
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 20,
+      "observations": 22,
+      "percent": 4.4
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 21,
+      "observations": 25,
+      "percent": 5.0
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 22,
+      "observations": 43,
+      "percent": 8.6
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 23,
+      "observations": 61,
+      "percent": 12.2
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 24,
+      "observations": 79,
+      "percent": 15.8
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 25,
+      "observations": 85,
+      "percent": 17.0
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 26,
+      "observations": 74,
+      "percent": 14.8
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 27,
+      "observations": 42,
+      "percent": 8.4
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 28,
+      "observations": 21,
+      "percent": 4.2
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 29,
+      "observations": 13,
+      "percent": 2.6
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 30,
+      "observations": 6,
+      "percent": 1.2
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 31,
+      "observations": 2,
+      "percent": 0.4
+    },
+    {
+      "players": 5,
+      "scope": "all_players",
+      "points": 32,
+      "observations": 2,
+      "percent": 0.4
+    },
+    {
+      "players": 5,
+      "scope": "winning_players",
+      "points": 21,
+      "observations": 2,
+      "percent": 1.9047619047619047
+    },
+    {
+      "players": 5,
+      "scope": "winning_players",
+      "points": 22,
+      "observations": 6,
+      "percent": 5.714285714285714
+    },
+    {
+      "players": 5,
+      "scope": "winning_players",
+      "points": 23,
+      "observations": 2,
+      "percent": 1.9047619047619047
+    },
+    {
+      "players": 5,
+      "scope": "winning_players",
+      "points": 24,
+      "observations": 11,
+      "percent": 10.476190476190476
+    },
+    {
+      "players": 5,
+      "scope": "winning_players",
+      "points": 25,
+      "observations": 13,
+      "percent": 12.380952380952381
+    },
+    {
+      "players": 5,
+      "scope": "winning_players",
+      "points": 26,
+      "observations": 28,
+      "percent": 26.666666666666668
+    },
+    {
+      "players": 5,
+      "scope": "winning_players",
+      "points": 27,
+      "observations": 15,
+      "percent": 14.285714285714286
+    },
+    {
+      "players": 5,
+      "scope": "winning_players",
+      "points": 28,
+      "observations": 11,
+      "percent": 10.476190476190476
+    },
+    {
+      "players": 5,
+      "scope": "winning_players",
+      "points": 29,
+      "observations": 10,
+      "percent": 9.523809523809524
+    },
+    {
+      "players": 5,
+      "scope": "winning_players",
+      "points": 30,
+      "observations": 4,
+      "percent": 3.8095238095238093
+    },
+    {
+      "players": 5,
+      "scope": "winning_players",
+      "points": 31,
+      "observations": 1,
+      "percent": 0.9523809523809523
+    },
+    {
+      "players": 5,
+      "scope": "winning_players",
+      "points": 32,
+      "observations": 2,
+      "percent": 1.9047619047619047
+    },
+    {
+      "players": 5,
+      "scope": "winning_score_per_game",
+      "points": 21,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 5,
+      "scope": "winning_score_per_game",
+      "points": 22,
+      "observations": 5,
+      "percent": 5.0
+    },
+    {
+      "players": 5,
+      "scope": "winning_score_per_game",
+      "points": 23,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 5,
+      "scope": "winning_score_per_game",
+      "points": 24,
+      "observations": 11,
+      "percent": 11.0
+    },
+    {
+      "players": 5,
+      "scope": "winning_score_per_game",
+      "points": 25,
+      "observations": 12,
+      "percent": 12.0
+    },
+    {
+      "players": 5,
+      "scope": "winning_score_per_game",
+      "points": 26,
+      "observations": 27,
+      "percent": 27.0
+    },
+    {
+      "players": 5,
+      "scope": "winning_score_per_game",
+      "points": 27,
+      "observations": 13,
+      "percent": 13.0
+    },
+    {
+      "players": 5,
+      "scope": "winning_score_per_game",
+      "points": 28,
+      "observations": 11,
+      "percent": 11.0
+    },
+    {
+      "players": 5,
+      "scope": "winning_score_per_game",
+      "points": 29,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 5,
+      "scope": "winning_score_per_game",
+      "points": 30,
+      "observations": 4,
+      "percent": 4.0
+    },
+    {
+      "players": 5,
+      "scope": "winning_score_per_game",
+      "points": 31,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 5,
+      "scope": "winning_score_per_game",
+      "points": 32,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 5,
+      "scope": "first_second_gap",
+      "points": 0,
+      "observations": 36,
+      "percent": 36.0
+    },
+    {
+      "players": 5,
+      "scope": "first_second_gap",
+      "points": 1,
+      "observations": 37,
+      "percent": 37.0
+    },
+    {
+      "players": 5,
+      "scope": "first_second_gap",
+      "points": 2,
+      "observations": 15,
+      "percent": 15.0
+    },
+    {
+      "players": 5,
+      "scope": "first_second_gap",
+      "points": 3,
+      "observations": 7,
+      "percent": 7.0
+    },
+    {
+      "players": 5,
+      "scope": "first_second_gap",
+      "points": 4,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 5,
+      "scope": "first_second_gap",
+      "points": 5,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 5,
+      "scope": "first_second_gap",
+      "points": 6,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 5,
+      "scope": "highest_lowest_gap",
+      "points": 1,
+      "observations": 5,
+      "percent": 5.0
+    },
+    {
+      "players": 5,
+      "scope": "highest_lowest_gap",
+      "points": 2,
+      "observations": 12,
+      "percent": 12.0
+    },
+    {
+      "players": 5,
+      "scope": "highest_lowest_gap",
+      "points": 3,
+      "observations": 17,
+      "percent": 17.0
+    },
+    {
+      "players": 5,
+      "scope": "highest_lowest_gap",
+      "points": 4,
+      "observations": 21,
+      "percent": 21.0
+    },
+    {
+      "players": 5,
+      "scope": "highest_lowest_gap",
+      "points": 5,
+      "observations": 25,
+      "percent": 25.0
+    },
+    {
+      "players": 5,
+      "scope": "highest_lowest_gap",
+      "points": 6,
+      "observations": 9,
+      "percent": 9.0
+    },
+    {
+      "players": 5,
+      "scope": "highest_lowest_gap",
+      "points": 7,
+      "observations": 6,
+      "percent": 6.0
+    },
+    {
+      "players": 5,
+      "scope": "highest_lowest_gap",
+      "points": 8,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 5,
+      "scope": "highest_lowest_gap",
+      "points": 10,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 5,
+      "scope": "highest_lowest_gap",
+      "points": 12,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "points": 17,
+      "observations": 1,
+      "percent": 0.16666666666666666
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "points": 18,
+      "observations": 5,
+      "percent": 0.8333333333333334
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "points": 19,
+      "observations": 11,
+      "percent": 1.8333333333333333
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "points": 20,
+      "observations": 27,
+      "percent": 4.5
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "points": 21,
+      "observations": 40,
+      "percent": 6.666666666666667
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "points": 22,
+      "observations": 51,
+      "percent": 8.5
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "points": 23,
+      "observations": 70,
+      "percent": 11.666666666666666
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "points": 24,
+      "observations": 69,
+      "percent": 11.5
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "points": 25,
+      "observations": 87,
+      "percent": 14.5
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "points": 26,
+      "observations": 85,
+      "percent": 14.166666666666666
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "points": 27,
+      "observations": 73,
+      "percent": 12.166666666666666
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "points": 28,
+      "observations": 43,
+      "percent": 7.166666666666667
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "points": 29,
+      "observations": 27,
+      "percent": 4.5
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "points": 30,
+      "observations": 7,
+      "percent": 1.1666666666666667
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "points": 31,
+      "observations": 2,
+      "percent": 0.3333333333333333
+    },
+    {
+      "players": 6,
+      "scope": "all_players",
+      "points": 32,
+      "observations": 2,
+      "percent": 0.3333333333333333
+    },
+    {
+      "players": 6,
+      "scope": "winning_players",
+      "points": 22,
+      "observations": 3,
+      "percent": 2.8846153846153846
+    },
+    {
+      "players": 6,
+      "scope": "winning_players",
+      "points": 23,
+      "observations": 4,
+      "percent": 3.8461538461538463
+    },
+    {
+      "players": 6,
+      "scope": "winning_players",
+      "points": 24,
+      "observations": 3,
+      "percent": 2.8846153846153846
+    },
+    {
+      "players": 6,
+      "scope": "winning_players",
+      "points": 25,
+      "observations": 10,
+      "percent": 9.615384615384615
+    },
+    {
+      "players": 6,
+      "scope": "winning_players",
+      "points": 26,
+      "observations": 18,
+      "percent": 17.307692307692307
+    },
+    {
+      "players": 6,
+      "scope": "winning_players",
+      "points": 27,
+      "observations": 21,
+      "percent": 20.192307692307693
+    },
+    {
+      "players": 6,
+      "scope": "winning_players",
+      "points": 28,
+      "observations": 18,
+      "percent": 17.307692307692307
+    },
+    {
+      "players": 6,
+      "scope": "winning_players",
+      "points": 29,
+      "observations": 17,
+      "percent": 16.346153846153847
+    },
+    {
+      "players": 6,
+      "scope": "winning_players",
+      "points": 30,
+      "observations": 6,
+      "percent": 5.769230769230769
+    },
+    {
+      "players": 6,
+      "scope": "winning_players",
+      "points": 31,
+      "observations": 2,
+      "percent": 1.9230769230769231
+    },
+    {
+      "players": 6,
+      "scope": "winning_players",
+      "points": 32,
+      "observations": 2,
+      "percent": 1.9230769230769231
+    },
+    {
+      "players": 6,
+      "scope": "winning_score_per_game",
+      "points": 22,
+      "observations": 3,
+      "percent": 3.0
+    },
+    {
+      "players": 6,
+      "scope": "winning_score_per_game",
+      "points": 23,
+      "observations": 4,
+      "percent": 4.0
+    },
+    {
+      "players": 6,
+      "scope": "winning_score_per_game",
+      "points": 24,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 6,
+      "scope": "winning_score_per_game",
+      "points": 25,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 6,
+      "scope": "winning_score_per_game",
+      "points": 26,
+      "observations": 18,
+      "percent": 18.0
+    },
+    {
+      "players": 6,
+      "scope": "winning_score_per_game",
+      "points": 27,
+      "observations": 20,
+      "percent": 20.0
+    },
+    {
+      "players": 6,
+      "scope": "winning_score_per_game",
+      "points": 28,
+      "observations": 18,
+      "percent": 18.0
+    },
+    {
+      "players": 6,
+      "scope": "winning_score_per_game",
+      "points": 29,
+      "observations": 16,
+      "percent": 16.0
+    },
+    {
+      "players": 6,
+      "scope": "winning_score_per_game",
+      "points": 30,
+      "observations": 5,
+      "percent": 5.0
+    },
+    {
+      "players": 6,
+      "scope": "winning_score_per_game",
+      "points": 31,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 6,
+      "scope": "winning_score_per_game",
+      "points": 32,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 6,
+      "scope": "first_second_gap",
+      "points": 0,
+      "observations": 24,
+      "percent": 24.0
+    },
+    {
+      "players": 6,
+      "scope": "first_second_gap",
+      "points": 1,
+      "observations": 50,
+      "percent": 50.0
+    },
+    {
+      "players": 6,
+      "scope": "first_second_gap",
+      "points": 2,
+      "observations": 21,
+      "percent": 21.0
+    },
+    {
+      "players": 6,
+      "scope": "first_second_gap",
+      "points": 3,
+      "observations": 5,
+      "percent": 5.0
+    },
+    {
+      "players": 6,
+      "scope": "highest_lowest_gap",
+      "points": 2,
+      "observations": 3,
+      "percent": 3.0
+    },
+    {
+      "players": 6,
+      "scope": "highest_lowest_gap",
+      "points": 3,
+      "observations": 18,
+      "percent": 18.0
+    },
+    {
+      "players": 6,
+      "scope": "highest_lowest_gap",
+      "points": 4,
+      "observations": 20,
+      "percent": 20.0
+    },
+    {
+      "players": 6,
+      "scope": "highest_lowest_gap",
+      "points": 5,
+      "observations": 18,
+      "percent": 18.0
+    },
+    {
+      "players": 6,
+      "scope": "highest_lowest_gap",
+      "points": 6,
+      "observations": 17,
+      "percent": 17.0
+    },
+    {
+      "players": 6,
+      "scope": "highest_lowest_gap",
+      "points": 7,
+      "observations": 15,
+      "percent": 15.0
+    },
+    {
+      "players": 6,
+      "scope": "highest_lowest_gap",
+      "points": 8,
+      "observations": 4,
+      "percent": 4.0
+    },
+    {
+      "players": 6,
+      "scope": "highest_lowest_gap",
+      "points": 9,
+      "observations": 3,
+      "percent": 3.0
+    },
+    {
+      "players": 6,
+      "scope": "highest_lowest_gap",
+      "points": 10,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 15,
+      "observations": 2,
+      "percent": 0.2857142857142857
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 16,
+      "observations": 4,
+      "percent": 0.5714285714285714
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 17,
+      "observations": 7,
+      "percent": 1.0
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 18,
+      "observations": 7,
+      "percent": 1.0
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 19,
+      "observations": 28,
+      "percent": 4.0
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 20,
+      "observations": 37,
+      "percent": 5.285714285714286
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 21,
+      "observations": 52,
+      "percent": 7.428571428571429
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 22,
+      "observations": 89,
+      "percent": 12.714285714285714
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 23,
+      "observations": 105,
+      "percent": 15.0
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 24,
+      "observations": 94,
+      "percent": 13.428571428571429
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 25,
+      "observations": 91,
+      "percent": 13.0
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 26,
+      "observations": 88,
+      "percent": 12.571428571428571
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 27,
+      "observations": 51,
+      "percent": 7.285714285714286
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 28,
+      "observations": 19,
+      "percent": 2.7142857142857144
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 29,
+      "observations": 17,
+      "percent": 2.4285714285714284
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 30,
+      "observations": 7,
+      "percent": 1.0
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 31,
+      "observations": 1,
+      "percent": 0.14285714285714285
+    },
+    {
+      "players": 7,
+      "scope": "all_players",
+      "points": 33,
+      "observations": 1,
+      "percent": 0.14285714285714285
+    },
+    {
+      "players": 7,
+      "scope": "winning_players",
+      "points": 20,
+      "observations": 1,
+      "percent": 0.9803921568627451
+    },
+    {
+      "players": 7,
+      "scope": "winning_players",
+      "points": 21,
+      "observations": 1,
+      "percent": 0.9803921568627451
+    },
+    {
+      "players": 7,
+      "scope": "winning_players",
+      "points": 22,
+      "observations": 3,
+      "percent": 2.9411764705882355
+    },
+    {
+      "players": 7,
+      "scope": "winning_players",
+      "points": 23,
+      "observations": 3,
+      "percent": 2.9411764705882355
+    },
+    {
+      "players": 7,
+      "scope": "winning_players",
+      "points": 24,
+      "observations": 13,
+      "percent": 12.745098039215685
+    },
+    {
+      "players": 7,
+      "scope": "winning_players",
+      "points": 25,
+      "observations": 15,
+      "percent": 14.705882352941176
+    },
+    {
+      "players": 7,
+      "scope": "winning_players",
+      "points": 26,
+      "observations": 21,
+      "percent": 20.58823529411765
+    },
+    {
+      "players": 7,
+      "scope": "winning_players",
+      "points": 27,
+      "observations": 20,
+      "percent": 19.607843137254903
+    },
+    {
+      "players": 7,
+      "scope": "winning_players",
+      "points": 28,
+      "observations": 10,
+      "percent": 9.803921568627452
+    },
+    {
+      "players": 7,
+      "scope": "winning_players",
+      "points": 29,
+      "observations": 7,
+      "percent": 6.862745098039215
+    },
+    {
+      "players": 7,
+      "scope": "winning_players",
+      "points": 30,
+      "observations": 6,
+      "percent": 5.882352941176471
+    },
+    {
+      "players": 7,
+      "scope": "winning_players",
+      "points": 31,
+      "observations": 1,
+      "percent": 0.9803921568627451
+    },
+    {
+      "players": 7,
+      "scope": "winning_players",
+      "points": 33,
+      "observations": 1,
+      "percent": 0.9803921568627451
+    },
+    {
+      "players": 7,
+      "scope": "winning_score_per_game",
+      "points": 20,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 7,
+      "scope": "winning_score_per_game",
+      "points": 21,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 7,
+      "scope": "winning_score_per_game",
+      "points": 22,
+      "observations": 3,
+      "percent": 3.0
+    },
+    {
+      "players": 7,
+      "scope": "winning_score_per_game",
+      "points": 23,
+      "observations": 3,
+      "percent": 3.0
+    },
+    {
+      "players": 7,
+      "scope": "winning_score_per_game",
+      "points": 24,
+      "observations": 13,
+      "percent": 13.0
+    },
+    {
+      "players": 7,
+      "scope": "winning_score_per_game",
+      "points": 25,
+      "observations": 14,
+      "percent": 14.0
+    },
+    {
+      "players": 7,
+      "scope": "winning_score_per_game",
+      "points": 26,
+      "observations": 21,
+      "percent": 21.0
+    },
+    {
+      "players": 7,
+      "scope": "winning_score_per_game",
+      "points": 27,
+      "observations": 20,
+      "percent": 20.0
+    },
+    {
+      "players": 7,
+      "scope": "winning_score_per_game",
+      "points": 28,
+      "observations": 10,
+      "percent": 10.0
+    },
+    {
+      "players": 7,
+      "scope": "winning_score_per_game",
+      "points": 29,
+      "observations": 7,
+      "percent": 7.0
+    },
+    {
+      "players": 7,
+      "scope": "winning_score_per_game",
+      "points": 30,
+      "observations": 5,
+      "percent": 5.0
+    },
+    {
+      "players": 7,
+      "scope": "winning_score_per_game",
+      "points": 31,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 7,
+      "scope": "winning_score_per_game",
+      "points": 33,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 7,
+      "scope": "first_second_gap",
+      "points": 0,
+      "observations": 35,
+      "percent": 35.0
+    },
+    {
+      "players": 7,
+      "scope": "first_second_gap",
+      "points": 1,
+      "observations": 41,
+      "percent": 41.0
+    },
+    {
+      "players": 7,
+      "scope": "first_second_gap",
+      "points": 2,
+      "observations": 16,
+      "percent": 16.0
+    },
+    {
+      "players": 7,
+      "scope": "first_second_gap",
+      "points": 3,
+      "observations": 6,
+      "percent": 6.0
+    },
+    {
+      "players": 7,
+      "scope": "first_second_gap",
+      "points": 4,
+      "observations": 2,
+      "percent": 2.0
+    },
+    {
+      "players": 7,
+      "scope": "highest_lowest_gap",
+      "points": 2,
+      "observations": 5,
+      "percent": 5.0
+    },
+    {
+      "players": 7,
+      "scope": "highest_lowest_gap",
+      "points": 3,
+      "observations": 16,
+      "percent": 16.0
+    },
+    {
+      "players": 7,
+      "scope": "highest_lowest_gap",
+      "points": 4,
+      "observations": 13,
+      "percent": 13.0
+    },
+    {
+      "players": 7,
+      "scope": "highest_lowest_gap",
+      "points": 5,
+      "observations": 20,
+      "percent": 20.0
+    },
+    {
+      "players": 7,
+      "scope": "highest_lowest_gap",
+      "points": 6,
+      "observations": 16,
+      "percent": 16.0
+    },
+    {
+      "players": 7,
+      "scope": "highest_lowest_gap",
+      "points": 7,
+      "observations": 14,
+      "percent": 14.0
+    },
+    {
+      "players": 7,
+      "scope": "highest_lowest_gap",
+      "points": 8,
+      "observations": 8,
+      "percent": 8.0
+    },
+    {
+      "players": 7,
+      "scope": "highest_lowest_gap",
+      "points": 10,
+      "observations": 6,
+      "percent": 6.0
+    },
+    {
+      "players": 7,
+      "scope": "highest_lowest_gap",
+      "points": 11,
+      "observations": 1,
+      "percent": 1.0
+    },
+    {
+      "players": 7,
+      "scope": "highest_lowest_gap",
+      "points": 14,
+      "observations": 1,
+      "percent": 1.0
+    }
+  ]
+}

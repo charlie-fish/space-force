@@ -460,6 +460,8 @@ export interface Simultaneous {
   insurance: number[];
 }
 export interface GameConfig {
+  /** Presentation revision only; absent in historical records so their logs replay exactly. */
+  techNames?: "compensation";
   /** Missing retains the frozen base-game setup and random sequence. */
   edition?: "base" | "expansion";
   /** New artwork geometry; absence in saved records preserves the original Dolphin map. */

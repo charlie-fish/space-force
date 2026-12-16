@@ -1,5 +1,5 @@
 /** Application releases can advance without changing saved-game rules. */
-export const RELEASE_VERSION = "4.2.0";
+export const RELEASE_VERSION = "4.3.0";
 export const ENGINE_VERSION = "1.5.0";
 export const GAME_SCHEMA = 11;
 export const GAME_CONTENT = "opponent-homes-event-choices-9";

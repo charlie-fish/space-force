@@ -1,5 +1,11 @@
 # Change log
 
+## 4.3.0 — Compensation and Base Ultron
+
+- Rename Insurance to Compensation in card metadata, artwork, rewards and prompts. Keep the stable ownership/command ID and the same price/effect. New games record a cosmetic naming revision; historical records preserve their original wording and exact replay. Verify all 600 original Base study records still restore and replay.
+- Give Base Ultron its own policy: avoid Government Incentives, Rapid Advance and Banking, seek Death Sun/Soylent Green, and add bounded invasion, combat, purchase-funding and final-action planning. Keep HAL/Skynet and Expansion Ultron behaviour unchanged; freeze 84 Expansion decisions as regressions.
+- Preserve a read-only score-spread report from the original 600 games, including winning-player distributions, point gaps, frequencies and source hashes. Publish a separate paired validation report for the new Base policy; do not mix those games with the original study.
+
 ## 4.2.0 — Elephant Event options and confirmations
 
 - Add Cyber Attack and Galactic Summit to Elephants' supported Events. Cyber Attack opt-out preserves normal token ownership for Elephant actions and tokens. Galactic Summit opt-in grants an extra complete gathering in player order; opt-out fixes Elephant Ships while other Ships move, including when Elephants selected the Event.

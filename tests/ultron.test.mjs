@@ -393,7 +393,7 @@ test("Ultron Storks obey normal Investment placement restrictions while Reinforc
   );
   applyCommand(g, 0, c);
 });
-test("Ultron Base mode uses the unchanged Skynet policy through the same observation boundary", () => {
+test("Ultron Base mode receives the same masked observation boundary", () => {
   const g = createGame(2, 41, [], {
     techPreset: "random",
     scenario: "standard",

@@ -1,4 +1,5 @@
 import { eventIs } from "./events.js";
+import { cardTitle } from "./card-labels.js";
 import { hasAnimal } from "./tribes.js";
 import type { Action, Command, Game } from "./types.js";
 
@@ -209,7 +210,7 @@ export function nextSimultaneousInsurance(g: Game, hooks: SimultaneousHooks) {
     g.pending = { kind: "insurance", after: owner, remaining: 0 };
     hooks.log(
       g,
-      "Insurance: no token is on top for this simultaneous turn. Choose a Credit or a Ship.",
+      `${cardTitle(g,"tech.insurance")}: no token is on top for this simultaneous turn. Choose a Credit or a Ship.`,
       owner,
     );
     return;

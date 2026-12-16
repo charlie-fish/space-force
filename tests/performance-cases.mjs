@@ -4,6 +4,7 @@ import {
   boardConnected,
   legalOrientations,
   featureOptions,
+  replayGame,
 } from "../work/compiled/engine.js";
 import {
   fleetPositions,
@@ -72,6 +73,8 @@ export function completePosition(count, batch) {
   });
   g.engine = LEGACY_BASE_ENGINE;
   g.content = LEGACY_BASE_CONTENT;
+  delete g.config.techNames;
+  g = replayGame(g);
   g.migrationRulesFrom = Number.MAX_SAFE_INTEGER;
   for (let n = 0; n < 1800 && g.phase !== "finished"; n++)
     g = step(g, botCommand(g));

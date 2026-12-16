@@ -97,7 +97,7 @@ test("the built Worker serves cached assets and uses the migrated D1 binding for
     );
     assert.equal((await request("/api/health")).status, 200);
     for (const [id, card] of Object.entries(artwork.cards).filter(
-      ([, card]) => card.source.archive === "Updated card graphics.zip",
+      ([id, card]) => card.source.archive === "Updated card graphics.zip" || id === "tech.insurance",
     )) {
       const response = await request(card.image);
       assert.equal(response.status, 200, id);

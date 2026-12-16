@@ -259,7 +259,8 @@ export function restoreGame(value: unknown): Game {
 /** Old migration paths retain the pre-correction Event identity. */
 function createLegacyGame(...args: Parameters<typeof createGame>): Game {
   const game = createGame(...args);
+  delete game.config.techNames;
   game.engine = LEGACY_BASE_ENGINE;
   game.content = LEGACY_BASE_CONTENT;
-  return game;
+  return replayGame(game);
 }

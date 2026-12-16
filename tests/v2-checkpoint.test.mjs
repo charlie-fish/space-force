@@ -9,9 +9,11 @@ import { LEGACY_BASE_ENGINE, LEGACY_BASE_CONTENT } from "../work/compiled/versio
 
 for (const record of checkpoint.records) {
   test(`v2 preserves the captured v1.4 ${record.count}-player ${record.config.actionMode} game exactly`, () => {
-    const game = createGame(record.count, record.seed, [], record.config);
+    let game = createGame(record.count, record.seed, [], record.config);
+    delete game.config.techNames;
     game.engine = LEGACY_BASE_ENGINE;
     game.content = LEGACY_BASE_CONTENT;
+    game = replayGame(game);
     assert.equal(
       createHash("sha256").update(JSON.stringify(game)).digest("hex"),
       record.sha256,

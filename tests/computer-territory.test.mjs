@@ -238,7 +238,7 @@ test("frozen strategy 5 and unchanged Base content stay intact alongside separat
   }))
     assert.equal(
       createHash("sha256").update(file === "src/cards-data.json"
-        ? readFileSync(file, "utf8").replace("Immediately, the player who selected this Event may add 1 Settlement from their Reserve onto an opponent’s home planet, if there is capacity.", "Immediately, the player who selected this Event may add 1 Settlement from their Reserve onto the home planet of the player to their left, if there is capacity.")
+        ? readFileSync(file, "utf8").replace('"title": "Compensation"','"title": "Insurance"').replace("Immediately, the player who selected this Event may add 1 Settlement from their Reserve onto an opponent’s home planet, if there is capacity.", "Immediately, the player who selected this Event may add 1 Settlement from their Reserve onto the home planet of the player to their left, if there is capacity.")
         : readFileSync(file)).digest("hex"),
       expected,
       file,

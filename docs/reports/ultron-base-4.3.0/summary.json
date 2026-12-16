@@ -1,0 +1,2454 @@
+{
+  "method": "Fresh paired validation: the three policies use matching initial seeds, focal seats, maps and opponents. Each game has one focal Ultron; opponents use the frozen v4.2.0 HAL/Skynet policies. Normal and simultaneous actions are included. Previous allows all Techs; restricted has the new bans/preferences with the old round planner; tactical adds the new Base planning. Co-winners split one victory. Every completed game passed invariants and exact command replay. Development maps were not used for this validation. Small per-count samples do not establish universal playing strength or calibration against humans.",
+  "studyIdentity": "68b00734afe09a41c5d36f99f1bd964068a7c83ce852e1bbbd9e98058557a690",
+  "policies": {
+    "restricted": {
+      "planning": false,
+      "economy": 0.4,
+      "pressure": 0.35,
+      "bidSaving": 0
+    },
+    "tactical": {
+      "planning": true,
+      "economy": 0.4,
+      "pressure": 0.35,
+      "bidSaving": 0
+    }
+  },
+  "totals": [
+    {
+      "profile": "previous",
+      "games": 48,
+      "wins": 15.5,
+      "winRate": 0.3229166666666667,
+      "meanScore": 23.75,
+      "meanMargin": -1.2083333333333333
+    },
+    {
+      "profile": "restricted",
+      "games": 48,
+      "wins": 8.5,
+      "winRate": 0.17708333333333334,
+      "meanScore": 23.208333333333332,
+      "meanMargin": -1.75
+    },
+    {
+      "profile": "tactical",
+      "games": 48,
+      "wins": 9.5,
+      "winRate": 0.19791666666666666,
+      "meanScore": 23.3125,
+      "meanMargin": -1.5208333333333333
+    }
+  ],
+  "differences": {
+    "winChangeRestricted": {
+      "mean": 0.020833333333333332,
+      "pairedBootstrap95": [
+        -0.08333333333333333,
+        0.125
+      ]
+    },
+    "marginChangeRestricted": {
+      "mean": 0.22916666666666666,
+      "pairedBootstrap95": [
+        -0.375,
+        0.875
+      ]
+    },
+    "winChangePrevious": {
+      "mean": -0.125,
+      "pairedBootstrap95": [
+        -0.2604166666666667,
+        0.010416666666666666
+      ]
+    },
+    "marginChangePrevious": {
+      "mean": -0.3125,
+      "pairedBootstrap95": [
+        -1.2083333333333333,
+        0.6458333333333334
+      ]
+    }
+  },
+  "comparison": [
+    {
+      "players": 2,
+      "profile": "previous",
+      "games": 8,
+      "wins": 2,
+      "winRate": 0.25,
+      "meanScore": 21.625,
+      "meanMargin": -1.125,
+      "meanCredits": 7.625,
+      "meanPreferredPurchases": 0,
+      "meanAttacks": 3.5
+    },
+    {
+      "players": 2,
+      "profile": "restricted",
+      "games": 8,
+      "wins": 4,
+      "winRate": 0.5,
+      "meanScore": 22,
+      "meanMargin": 1.875,
+      "meanCredits": 5.875,
+      "meanPreferredPurchases": 1,
+      "meanAttacks": 3.625
+    },
+    {
+      "players": 2,
+      "profile": "tactical",
+      "games": 8,
+      "wins": 5,
+      "winRate": 0.625,
+      "meanScore": 23,
+      "meanMargin": 2.75,
+      "meanCredits": 4.625,
+      "meanPreferredPurchases": 0.875,
+      "meanAttacks": 3.375
+    },
+    {
+      "players": 3,
+      "profile": "previous",
+      "games": 8,
+      "wins": 4,
+      "winRate": 0.5,
+      "meanScore": 24.375,
+      "meanMargin": -0.125,
+      "meanCredits": 7.75,
+      "meanPreferredPurchases": 0,
+      "meanAttacks": 2.875
+    },
+    {
+      "players": 3,
+      "profile": "restricted",
+      "games": 8,
+      "wins": 3,
+      "winRate": 0.375,
+      "meanScore": 25.625,
+      "meanMargin": -0.375,
+      "meanCredits": 3.375,
+      "meanPreferredPurchases": 0.625,
+      "meanAttacks": 3.375
+    },
+    {
+      "players": 3,
+      "profile": "tactical",
+      "games": 8,
+      "wins": 1.5,
+      "winRate": 0.1875,
+      "meanScore": 24.75,
+      "meanMargin": -1.125,
+      "meanCredits": 6.5,
+      "meanPreferredPurchases": 0.625,
+      "meanAttacks": 3.375
+    },
+    {
+      "players": 4,
+      "profile": "previous",
+      "games": 8,
+      "wins": 3.5,
+      "winRate": 0.4375,
+      "meanScore": 23.375,
+      "meanMargin": -0.5,
+      "meanCredits": 7.75,
+      "meanPreferredPurchases": 0,
+      "meanAttacks": 2
+    },
+    {
+      "players": 4,
+      "profile": "restricted",
+      "games": 8,
+      "wins": 0,
+      "winRate": 0,
+      "meanScore": 21.25,
+      "meanMargin": -2.875,
+      "meanCredits": 6.625,
+      "meanPreferredPurchases": 0.75,
+      "meanAttacks": 1.75
+    },
+    {
+      "players": 4,
+      "profile": "tactical",
+      "games": 8,
+      "wins": 1,
+      "winRate": 0.125,
+      "meanScore": 21.75,
+      "meanMargin": -2.25,
+      "meanCredits": 6.875,
+      "meanPreferredPurchases": 0.75,
+      "meanAttacks": 1.625
+    },
+    {
+      "players": 5,
+      "profile": "previous",
+      "games": 8,
+      "wins": 3,
+      "winRate": 0.375,
+      "meanScore": 24.625,
+      "meanMargin": -0.625,
+      "meanCredits": 6.875,
+      "meanPreferredPurchases": 0,
+      "meanAttacks": 1.75
+    },
+    {
+      "players": 5,
+      "profile": "restricted",
+      "games": 8,
+      "wins": 1,
+      "winRate": 0.125,
+      "meanScore": 23.25,
+      "meanMargin": -3,
+      "meanCredits": 6.625,
+      "meanPreferredPurchases": 0.125,
+      "meanAttacks": 1.375
+    },
+    {
+      "players": 5,
+      "profile": "tactical",
+      "games": 8,
+      "wins": 1,
+      "winRate": 0.125,
+      "meanScore": 23.25,
+      "meanMargin": -2.5,
+      "meanCredits": 6.375,
+      "meanPreferredPurchases": 0.125,
+      "meanAttacks": 1.375
+    },
+    {
+      "players": 6,
+      "profile": "previous",
+      "games": 8,
+      "wins": 1,
+      "winRate": 0.125,
+      "meanScore": 24.125,
+      "meanMargin": -3.375,
+      "meanCredits": 5.875,
+      "meanPreferredPurchases": 0,
+      "meanAttacks": 1.25
+    },
+    {
+      "players": 6,
+      "profile": "restricted",
+      "games": 8,
+      "wins": 0,
+      "winRate": 0,
+      "meanScore": 23.5,
+      "meanMargin": -3.625,
+      "meanCredits": 5.625,
+      "meanPreferredPurchases": 0.125,
+      "meanAttacks": 1.25
+    },
+    {
+      "players": 6,
+      "profile": "tactical",
+      "games": 8,
+      "wins": 0,
+      "winRate": 0,
+      "meanScore": 23.5,
+      "meanMargin": -3.625,
+      "meanCredits": 6.625,
+      "meanPreferredPurchases": 0.125,
+      "meanAttacks": 1.375
+    },
+    {
+      "players": 7,
+      "profile": "previous",
+      "games": 8,
+      "wins": 2,
+      "winRate": 0.25,
+      "meanScore": 24.375,
+      "meanMargin": -1.5,
+      "meanCredits": 3.875,
+      "meanPreferredPurchases": 0,
+      "meanAttacks": 1.125
+    },
+    {
+      "players": 7,
+      "profile": "restricted",
+      "games": 8,
+      "wins": 0.5,
+      "winRate": 0.0625,
+      "meanScore": 23.625,
+      "meanMargin": -2.5,
+      "meanCredits": 4,
+      "meanPreferredPurchases": 0.25,
+      "meanAttacks": 1.125
+    },
+    {
+      "players": 7,
+      "profile": "tactical",
+      "games": 8,
+      "wins": 1,
+      "winRate": 0.125,
+      "meanScore": 23.625,
+      "meanMargin": -2.375,
+      "meanCredits": 4.375,
+      "meanPreferredPurchases": 0.25,
+      "meanAttacks": 1
+    }
+  ],
+  "paired": [
+    {
+      "players": 2,
+      "index": 0,
+      "seed": 93200023,
+      "seat": 0,
+      "mode": "normal",
+      "winChangeRestricted": 1,
+      "marginChangeRestricted": 6,
+      "winChangePrevious": 1,
+      "marginChangePrevious": 11
+    },
+    {
+      "players": 2,
+      "index": 1,
+      "seed": 93201032,
+      "seat": 1,
+      "mode": "normal",
+      "winChangeRestricted": -1,
+      "marginChangeRestricted": -7,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 1
+    },
+    {
+      "players": 2,
+      "index": 2,
+      "seed": 93202041,
+      "seat": 0,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": -2,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 2
+    },
+    {
+      "players": 2,
+      "index": 3,
+      "seed": 93203050,
+      "seat": 1,
+      "mode": "simultaneous",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 1,
+      "marginChangePrevious": 9
+    },
+    {
+      "players": 2,
+      "index": 4,
+      "seed": 93204059,
+      "seat": 0,
+      "mode": "normal",
+      "winChangeRestricted": 1,
+      "marginChangeRestricted": 10,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 2
+    },
+    {
+      "players": 2,
+      "index": 5,
+      "seed": 93205068,
+      "seat": 1,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 0
+    },
+    {
+      "players": 2,
+      "index": 6,
+      "seed": 93206077,
+      "seat": 0,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 0
+    },
+    {
+      "players": 2,
+      "index": 7,
+      "seed": 93207086,
+      "seat": 1,
+      "mode": "simultaneous",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 1,
+      "marginChangePrevious": 6
+    },
+    {
+      "players": 3,
+      "index": 0,
+      "seed": 93300026,
+      "seat": 0,
+      "mode": "normal",
+      "winChangeRestricted": -1,
+      "marginChangeRestricted": -3,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 1
+    },
+    {
+      "players": 3,
+      "index": 1,
+      "seed": 93301035,
+      "seat": 1,
+      "mode": "normal",
+      "winChangeRestricted": 0.5,
+      "marginChangeRestricted": 1,
+      "winChangePrevious": -0.5,
+      "marginChangePrevious": -1
+    },
+    {
+      "players": 3,
+      "index": 2,
+      "seed": 93302044,
+      "seat": 2,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": -2,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 3
+    },
+    {
+      "players": 3,
+      "index": 3,
+      "seed": 93303053,
+      "seat": 0,
+      "mode": "simultaneous",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": -2
+    },
+    {
+      "players": 3,
+      "index": 4,
+      "seed": 93304062,
+      "seat": 1,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": -1,
+      "marginChangePrevious": -4
+    },
+    {
+      "players": 3,
+      "index": 5,
+      "seed": 93305071,
+      "seat": 2,
+      "mode": "normal",
+      "winChangeRestricted": -1,
+      "marginChangeRestricted": -2,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 0
+    },
+    {
+      "players": 3,
+      "index": 6,
+      "seed": 93306080,
+      "seat": 0,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 2
+    },
+    {
+      "players": 3,
+      "index": 7,
+      "seed": 93307089,
+      "seat": 1,
+      "mode": "simultaneous",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": -1,
+      "marginChangePrevious": -7
+    },
+    {
+      "players": 4,
+      "index": 0,
+      "seed": 93400029,
+      "seat": 0,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 2,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 1
+    },
+    {
+      "players": 4,
+      "index": 1,
+      "seed": 93401038,
+      "seat": 1,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 0
+    },
+    {
+      "players": 4,
+      "index": 2,
+      "seed": 93402047,
+      "seat": 2,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": -1,
+      "marginChangePrevious": -3
+    },
+    {
+      "players": 4,
+      "index": 3,
+      "seed": 93403056,
+      "seat": 3,
+      "mode": "simultaneous",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": -1,
+      "winChangePrevious": 0,
+      "marginChangePrevious": -3
+    },
+    {
+      "players": 4,
+      "index": 4,
+      "seed": 93404065,
+      "seat": 0,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": -1,
+      "marginChangePrevious": -4
+    },
+    {
+      "players": 4,
+      "index": 5,
+      "seed": 93405074,
+      "seat": 1,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 0
+    },
+    {
+      "players": 4,
+      "index": 6,
+      "seed": 93406083,
+      "seat": 2,
+      "mode": "normal",
+      "winChangeRestricted": 1,
+      "marginChangeRestricted": 3,
+      "winChangePrevious": 0,
+      "marginChangePrevious": -1
+    },
+    {
+      "players": 4,
+      "index": 7,
+      "seed": 93407092,
+      "seat": 3,
+      "mode": "simultaneous",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 1,
+      "winChangePrevious": -0.5,
+      "marginChangePrevious": -4
+    },
+    {
+      "players": 5,
+      "index": 0,
+      "seed": 93500032,
+      "seat": 0,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": -1
+    },
+    {
+      "players": 5,
+      "index": 1,
+      "seed": 93501041,
+      "seat": 1,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": -2
+    },
+    {
+      "players": 5,
+      "index": 2,
+      "seed": 93502050,
+      "seat": 2,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": -6
+    },
+    {
+      "players": 5,
+      "index": 3,
+      "seed": 93503059,
+      "seat": 3,
+      "mode": "simultaneous",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 3,
+      "winChangePrevious": -1,
+      "marginChangePrevious": -2
+    },
+    {
+      "players": 5,
+      "index": 4,
+      "seed": 93504068,
+      "seat": 4,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 1
+    },
+    {
+      "players": 5,
+      "index": 5,
+      "seed": 93505077,
+      "seat": 0,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": -1,
+      "winChangePrevious": 0,
+      "marginChangePrevious": -3
+    },
+    {
+      "players": 5,
+      "index": 6,
+      "seed": 93506086,
+      "seat": 1,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 2,
+      "winChangePrevious": -1,
+      "marginChangePrevious": -2
+    },
+    {
+      "players": 5,
+      "index": 7,
+      "seed": 93507095,
+      "seat": 2,
+      "mode": "simultaneous",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 0
+    },
+    {
+      "players": 6,
+      "index": 0,
+      "seed": 93600035,
+      "seat": 0,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": -2
+    },
+    {
+      "players": 6,
+      "index": 1,
+      "seed": 93601044,
+      "seat": 1,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 0
+    },
+    {
+      "players": 6,
+      "index": 2,
+      "seed": 93602053,
+      "seat": 2,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 0
+    },
+    {
+      "players": 6,
+      "index": 3,
+      "seed": 93603062,
+      "seat": 3,
+      "mode": "simultaneous",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 5
+    },
+    {
+      "players": 6,
+      "index": 4,
+      "seed": 93604071,
+      "seat": 4,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": -5
+    },
+    {
+      "players": 6,
+      "index": 5,
+      "seed": 93605080,
+      "seat": 5,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 1
+    },
+    {
+      "players": 6,
+      "index": 6,
+      "seed": 93606089,
+      "seat": 0,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 3
+    },
+    {
+      "players": 6,
+      "index": 7,
+      "seed": 93607098,
+      "seat": 1,
+      "mode": "simultaneous",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": -1,
+      "marginChangePrevious": -4
+    },
+    {
+      "players": 7,
+      "index": 0,
+      "seed": 93700038,
+      "seat": 0,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 1
+    },
+    {
+      "players": 7,
+      "index": 1,
+      "seed": 93701047,
+      "seat": 1,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 1
+    },
+    {
+      "players": 7,
+      "index": 2,
+      "seed": 93702056,
+      "seat": 2,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 0
+    },
+    {
+      "players": 7,
+      "index": 3,
+      "seed": 93703065,
+      "seat": 3,
+      "mode": "simultaneous",
+      "winChangeRestricted": 0.5,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": -1
+    },
+    {
+      "players": 7,
+      "index": 4,
+      "seed": 93704074,
+      "seat": 4,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": -2
+    },
+    {
+      "players": 7,
+      "index": 5,
+      "seed": 93705083,
+      "seat": 5,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": 0,
+      "marginChangePrevious": -3
+    },
+    {
+      "players": 7,
+      "index": 6,
+      "seed": 93706092,
+      "seat": 6,
+      "mode": "normal",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 1,
+      "winChangePrevious": 0,
+      "marginChangePrevious": 0
+    },
+    {
+      "players": 7,
+      "index": 7,
+      "seed": 93707101,
+      "seat": 0,
+      "mode": "simultaneous",
+      "winChangeRestricted": 0,
+      "marginChangeRestricted": 0,
+      "winChangePrevious": -1,
+      "marginChangePrevious": -3
+    }
+  ],
+  "baselineCommit": "00b2ce94dd44617ab53887c9090f465dfa9b1786",
+  "baselineCompiledSHA256": {
+    "admin.js": "e40040151b67796fa1cfb61895013dae7f4bc342ce7f81296bbb57febfeca558",
+    "administration.js": "2594d833d93e980e7106fe0ded089ca63d77246b939e69eb2bb85b5a18518fa3",
+    "art-data.json": "3ce94d5f8b9506ccb0ad1d15da021c3753b0a496cfe416b4c8e966e6f3448ab2",
+    "cards-data.json": "1d0c5efe4f4cdc0f4b98dfd7daf6d5071b96b7770ae5f34eb2132b1b804af7c9",
+    "celebration.js": "a96a0f9ca4f1ac155d3639867c1bc557fe74cabffe1072be9f56b34bc6641c9d",
+    "community-content.js": "4bf0953a001c765b4ee6400a1fb121453baf7c3997f835ad1a93270b5153a2c2",
+    "community-controls.js": "d41365f61385e64cdd06c72e7a147645ddbb348bc3cd17f513c7855879bda0be",
+    "community-schema.js": "be5794a6af13fc6678b7bd7f86d294c74e2ee83bacb7c052ece4b49e6c117dca",
+    "computer-closing.js": "7a301035bc23669a382eaba499efc732c731cf365c1a7fde2ed5dac5f49e6f38",
+    "computer-expansion.js": "88c86cd35e5556743a5cd367ad31645d301f284e87ce1a16f0c54418ccd5466a",
+    "computer-hard.js": "ad58872566eac67d067de21847fb5fe38b4e2a76e2fe57303361533596874ae3",
+    "computer-labels.js": "3194f1f40967cb4f8b4754c0a3130be349b3f57d606473252a3a7ba7006570ca",
+    "computer-opponents.js": "7a70b73e1efa5568e908c6fcac49d60dca846fef8688b665b758deef067f4c3c",
+    "computer-response.js": "12c50eb338ed4eb30895270999c00d4bf056134e717b00590aabb122f8fbe6ab",
+    "computer-search.js": "57ea796a2a00bd4e82cb4ff07e5a6027973334e6f773d8dfc98e46656bd83d71",
+    "computer-territory.js": "c9be7ac26bdc299590cb8ae419817a4ae317c56ca48657c864606fb3a6085d60",
+    "computer-ultron.js": "942d7460c9e9441b71ac6ca5d8bae67d6c087f24c34d887326448b59b5fd05fc",
+    "computer.js": "def6ed8e98f4b1f48676eb73ef89fe70241eb552abba28f6d05ce9599c9cbe47",
+    "content.js": "ad9f7f1f92f1ec21a02b70f3b5930178da62d0e2c27ac5b7adb5caa50d6a3ddd",
+    "disclosure.js": "312bb7523768e791cb9dcc19ae880295bdbaff313d79ae1f7b2dcaef65ee7a2c",
+    "elephant-effects.js": "f4107ccbaeee29dab71f5294813d62841069f7dbe5ddeb7982c66d86a6f6f5e4",
+    "engine.js": "706054ca9029e6f87d6004c64053364053923fe9ecbeb6ea920ec9de1e201d2d",
+    "events.js": "461d7392876732d890bd8480b936f51bd929186c458183275d258b63d481f0f7",
+    "expansion-engine.js": "f15567c4fbdf826e4288d8d938b89ce50eb07bd1bb7d3ac038e38d5125bbd16b",
+    "expansion-offline.js": "695dc66c921cd55dffb1ef3f5b010d6dca420b14ef05199d5ed1074932c542e1",
+    "geometry-before.js": "67af6d6cdb1e16fe522efc5019b550552dec30e2360d496f1bb8ee23ac09d749",
+    "geometry-v411.js": "b83639d5bb851767b1f1cc0100238d319f2ff4afd7ed91e5084c96abc5ce16a1",
+    "geometry.js": "bc3ebb9cbdcfac6ba02783f06b6f8c8f7155c9c1ba51f237e0c6d4e44422e340",
+    "html.js": "2fed695828a98c0f99eaec1edf4cde23144630fec93d48eda6052d343a0a34ca",
+    "http-utils.js": "239a3af2ccb1ab88e06154fa0ed3be3370fc9a009057c338bad45ee536ff117f",
+    "intent.js": "4e1c936c33cacee5bb12ae12a4365e9ba80d73e6baf68d85a1d63ecec21288e6",
+    "layouts-data.json": "d6cee0725e034c8a08cbf4ecdfcbb88ab5a39f3c71e5a9ac92e9f974dfdf7f6f",
+    "lion-rotation.js": "330c55036009b8166854c4a8f51189ca2573c1ed98df862123f58dd3444e65f5",
+    "lobby.js": "112af4c536f33f42056d5ffd0cc08c04827bbc85f6152aace9e6df1b3c3a447c",
+    "migration.js": "5416069e8cd83c2a6f19960fcab646c934c02bbf6a52f38099b30f31f4af75b9",
+    "persistence.js": "db540d143c1b1d8ed3a68af01c0ccfdbc9e4e74428241a8940bc697dd9d089cf",
+    "quick-play.js": "18e107e6334cf28c1ce218ba90e86c1348e2abc18181079215617c556ae4164a",
+    "rocket-trace.js": "3eff246bf13fa7835a45b55be07d076c9d6e32c356e13bdb3ef3f5c0bd73b7d5",
+    "simultaneous.js": "257d015d3081a0ccb3fecca2da38e101b613b9b08495e939a461e292420befba",
+    "sparkly-draft.js": "159146fd91ef81ffd8ec330ca5694d9cb5ab867c1d1788f5ef43137e86ef0a69",
+    "sparkly.js": "cc3e0e6ba5699691a3b6259150dc541da6241d870e6754a85d5f1ae72fb1b9b6",
+    "static-http.js": "91127d249fef4b8ece674f955b2a95aabb34812eb97e382b1e314f399086fee7",
+    "tribes-ui.js": "5644a2f2c64b0347c6fa0d4d41f745049a2ded4ed305827919f3179594a1fa2d",
+    "tribes.js": "3096cffcb77943f3fac66f9b51f81ff88075e732208d2ad9d95efe0166a57132",
+    "types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "ui-v411.js": "af7d52e385170a6d48b50511474365b5a4ccf87d4643c186ea09946db6b340ae",
+    "ui.js": "d1784acc0adad59d54e8c03ff3c5121edeed639ebb228d395b315eaef97ac276",
+    "version.js": "e75142764cbe62cb507927fcf2a132952f4c0787a276d347b88cce39f76dc0f0"
+  },
+  "source": {
+    "identity": "68b00734afe09a41c5d36f99f1bd964068a7c83ce852e1bbbd9e98058557a690",
+    "suite": "validation",
+    "policies": {
+      "restricted": {
+        "planning": false,
+        "economy": 0.4,
+        "pressure": 0.35,
+        "bidSaving": 0
+      },
+      "tactical": {
+        "planning": true,
+        "economy": 0.4,
+        "pressure": 0.35,
+        "bidSaving": 0
+      }
+    },
+    "cases": [
+      {
+        "players": 2,
+        "index": 0,
+        "seat": 0,
+        "seed": 93200023,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "2-0-previous"
+      },
+      {
+        "players": 2,
+        "index": 0,
+        "seat": 0,
+        "seed": 93200023,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "2-0-restricted"
+      },
+      {
+        "players": 2,
+        "index": 0,
+        "seat": 0,
+        "seed": 93200023,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "2-0-tactical"
+      },
+      {
+        "players": 2,
+        "index": 1,
+        "seat": 1,
+        "seed": 93201032,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "2-1-previous"
+      },
+      {
+        "players": 2,
+        "index": 1,
+        "seat": 1,
+        "seed": 93201032,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "2-1-restricted"
+      },
+      {
+        "players": 2,
+        "index": 1,
+        "seat": 1,
+        "seed": 93201032,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "2-1-tactical"
+      },
+      {
+        "players": 2,
+        "index": 2,
+        "seat": 0,
+        "seed": 93202041,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "2-2-previous"
+      },
+      {
+        "players": 2,
+        "index": 2,
+        "seat": 0,
+        "seed": 93202041,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "2-2-restricted"
+      },
+      {
+        "players": 2,
+        "index": 2,
+        "seat": 0,
+        "seed": 93202041,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "2-2-tactical"
+      },
+      {
+        "players": 2,
+        "index": 3,
+        "seat": 1,
+        "seed": 93203050,
+        "mode": "simultaneous",
+        "profile": "previous",
+        "id": "2-3-previous"
+      },
+      {
+        "players": 2,
+        "index": 3,
+        "seat": 1,
+        "seed": 93203050,
+        "mode": "simultaneous",
+        "profile": "restricted",
+        "id": "2-3-restricted"
+      },
+      {
+        "players": 2,
+        "index": 3,
+        "seat": 1,
+        "seed": 93203050,
+        "mode": "simultaneous",
+        "profile": "tactical",
+        "id": "2-3-tactical"
+      },
+      {
+        "players": 2,
+        "index": 4,
+        "seat": 0,
+        "seed": 93204059,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "2-4-previous"
+      },
+      {
+        "players": 2,
+        "index": 4,
+        "seat": 0,
+        "seed": 93204059,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "2-4-restricted"
+      },
+      {
+        "players": 2,
+        "index": 4,
+        "seat": 0,
+        "seed": 93204059,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "2-4-tactical"
+      },
+      {
+        "players": 2,
+        "index": 5,
+        "seat": 1,
+        "seed": 93205068,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "2-5-previous"
+      },
+      {
+        "players": 2,
+        "index": 5,
+        "seat": 1,
+        "seed": 93205068,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "2-5-restricted"
+      },
+      {
+        "players": 2,
+        "index": 5,
+        "seat": 1,
+        "seed": 93205068,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "2-5-tactical"
+      },
+      {
+        "players": 2,
+        "index": 6,
+        "seat": 0,
+        "seed": 93206077,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "2-6-previous"
+      },
+      {
+        "players": 2,
+        "index": 6,
+        "seat": 0,
+        "seed": 93206077,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "2-6-restricted"
+      },
+      {
+        "players": 2,
+        "index": 6,
+        "seat": 0,
+        "seed": 93206077,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "2-6-tactical"
+      },
+      {
+        "players": 2,
+        "index": 7,
+        "seat": 1,
+        "seed": 93207086,
+        "mode": "simultaneous",
+        "profile": "previous",
+        "id": "2-7-previous"
+      },
+      {
+        "players": 2,
+        "index": 7,
+        "seat": 1,
+        "seed": 93207086,
+        "mode": "simultaneous",
+        "profile": "restricted",
+        "id": "2-7-restricted"
+      },
+      {
+        "players": 2,
+        "index": 7,
+        "seat": 1,
+        "seed": 93207086,
+        "mode": "simultaneous",
+        "profile": "tactical",
+        "id": "2-7-tactical"
+      },
+      {
+        "players": 3,
+        "index": 0,
+        "seat": 0,
+        "seed": 93300026,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "3-0-previous"
+      },
+      {
+        "players": 3,
+        "index": 0,
+        "seat": 0,
+        "seed": 93300026,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "3-0-restricted"
+      },
+      {
+        "players": 3,
+        "index": 0,
+        "seat": 0,
+        "seed": 93300026,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "3-0-tactical"
+      },
+      {
+        "players": 3,
+        "index": 1,
+        "seat": 1,
+        "seed": 93301035,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "3-1-previous"
+      },
+      {
+        "players": 3,
+        "index": 1,
+        "seat": 1,
+        "seed": 93301035,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "3-1-restricted"
+      },
+      {
+        "players": 3,
+        "index": 1,
+        "seat": 1,
+        "seed": 93301035,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "3-1-tactical"
+      },
+      {
+        "players": 3,
+        "index": 2,
+        "seat": 2,
+        "seed": 93302044,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "3-2-previous"
+      },
+      {
+        "players": 3,
+        "index": 2,
+        "seat": 2,
+        "seed": 93302044,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "3-2-restricted"
+      },
+      {
+        "players": 3,
+        "index": 2,
+        "seat": 2,
+        "seed": 93302044,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "3-2-tactical"
+      },
+      {
+        "players": 3,
+        "index": 3,
+        "seat": 0,
+        "seed": 93303053,
+        "mode": "simultaneous",
+        "profile": "previous",
+        "id": "3-3-previous"
+      },
+      {
+        "players": 3,
+        "index": 3,
+        "seat": 0,
+        "seed": 93303053,
+        "mode": "simultaneous",
+        "profile": "restricted",
+        "id": "3-3-restricted"
+      },
+      {
+        "players": 3,
+        "index": 3,
+        "seat": 0,
+        "seed": 93303053,
+        "mode": "simultaneous",
+        "profile": "tactical",
+        "id": "3-3-tactical"
+      },
+      {
+        "players": 3,
+        "index": 4,
+        "seat": 1,
+        "seed": 93304062,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "3-4-previous"
+      },
+      {
+        "players": 3,
+        "index": 4,
+        "seat": 1,
+        "seed": 93304062,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "3-4-restricted"
+      },
+      {
+        "players": 3,
+        "index": 4,
+        "seat": 1,
+        "seed": 93304062,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "3-4-tactical"
+      },
+      {
+        "players": 3,
+        "index": 5,
+        "seat": 2,
+        "seed": 93305071,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "3-5-previous"
+      },
+      {
+        "players": 3,
+        "index": 5,
+        "seat": 2,
+        "seed": 93305071,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "3-5-restricted"
+      },
+      {
+        "players": 3,
+        "index": 5,
+        "seat": 2,
+        "seed": 93305071,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "3-5-tactical"
+      },
+      {
+        "players": 3,
+        "index": 6,
+        "seat": 0,
+        "seed": 93306080,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "3-6-previous"
+      },
+      {
+        "players": 3,
+        "index": 6,
+        "seat": 0,
+        "seed": 93306080,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "3-6-restricted"
+      },
+      {
+        "players": 3,
+        "index": 6,
+        "seat": 0,
+        "seed": 93306080,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "3-6-tactical"
+      },
+      {
+        "players": 3,
+        "index": 7,
+        "seat": 1,
+        "seed": 93307089,
+        "mode": "simultaneous",
+        "profile": "previous",
+        "id": "3-7-previous"
+      },
+      {
+        "players": 3,
+        "index": 7,
+        "seat": 1,
+        "seed": 93307089,
+        "mode": "simultaneous",
+        "profile": "restricted",
+        "id": "3-7-restricted"
+      },
+      {
+        "players": 3,
+        "index": 7,
+        "seat": 1,
+        "seed": 93307089,
+        "mode": "simultaneous",
+        "profile": "tactical",
+        "id": "3-7-tactical"
+      },
+      {
+        "players": 4,
+        "index": 0,
+        "seat": 0,
+        "seed": 93400029,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "4-0-previous"
+      },
+      {
+        "players": 4,
+        "index": 0,
+        "seat": 0,
+        "seed": 93400029,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "4-0-restricted"
+      },
+      {
+        "players": 4,
+        "index": 0,
+        "seat": 0,
+        "seed": 93400029,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "4-0-tactical"
+      },
+      {
+        "players": 4,
+        "index": 1,
+        "seat": 1,
+        "seed": 93401038,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "4-1-previous"
+      },
+      {
+        "players": 4,
+        "index": 1,
+        "seat": 1,
+        "seed": 93401038,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "4-1-restricted"
+      },
+      {
+        "players": 4,
+        "index": 1,
+        "seat": 1,
+        "seed": 93401038,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "4-1-tactical"
+      },
+      {
+        "players": 4,
+        "index": 2,
+        "seat": 2,
+        "seed": 93402047,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "4-2-previous"
+      },
+      {
+        "players": 4,
+        "index": 2,
+        "seat": 2,
+        "seed": 93402047,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "4-2-restricted"
+      },
+      {
+        "players": 4,
+        "index": 2,
+        "seat": 2,
+        "seed": 93402047,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "4-2-tactical"
+      },
+      {
+        "players": 4,
+        "index": 3,
+        "seat": 3,
+        "seed": 93403056,
+        "mode": "simultaneous",
+        "profile": "previous",
+        "id": "4-3-previous"
+      },
+      {
+        "players": 4,
+        "index": 3,
+        "seat": 3,
+        "seed": 93403056,
+        "mode": "simultaneous",
+        "profile": "restricted",
+        "id": "4-3-restricted"
+      },
+      {
+        "players": 4,
+        "index": 3,
+        "seat": 3,
+        "seed": 93403056,
+        "mode": "simultaneous",
+        "profile": "tactical",
+        "id": "4-3-tactical"
+      },
+      {
+        "players": 4,
+        "index": 4,
+        "seat": 0,
+        "seed": 93404065,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "4-4-previous"
+      },
+      {
+        "players": 4,
+        "index": 4,
+        "seat": 0,
+        "seed": 93404065,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "4-4-restricted"
+      },
+      {
+        "players": 4,
+        "index": 4,
+        "seat": 0,
+        "seed": 93404065,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "4-4-tactical"
+      },
+      {
+        "players": 4,
+        "index": 5,
+        "seat": 1,
+        "seed": 93405074,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "4-5-previous"
+      },
+      {
+        "players": 4,
+        "index": 5,
+        "seat": 1,
+        "seed": 93405074,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "4-5-restricted"
+      },
+      {
+        "players": 4,
+        "index": 5,
+        "seat": 1,
+        "seed": 93405074,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "4-5-tactical"
+      },
+      {
+        "players": 4,
+        "index": 6,
+        "seat": 2,
+        "seed": 93406083,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "4-6-previous"
+      },
+      {
+        "players": 4,
+        "index": 6,
+        "seat": 2,
+        "seed": 93406083,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "4-6-restricted"
+      },
+      {
+        "players": 4,
+        "index": 6,
+        "seat": 2,
+        "seed": 93406083,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "4-6-tactical"
+      },
+      {
+        "players": 4,
+        "index": 7,
+        "seat": 3,
+        "seed": 93407092,
+        "mode": "simultaneous",
+        "profile": "previous",
+        "id": "4-7-previous"
+      },
+      {
+        "players": 4,
+        "index": 7,
+        "seat": 3,
+        "seed": 93407092,
+        "mode": "simultaneous",
+        "profile": "restricted",
+        "id": "4-7-restricted"
+      },
+      {
+        "players": 4,
+        "index": 7,
+        "seat": 3,
+        "seed": 93407092,
+        "mode": "simultaneous",
+        "profile": "tactical",
+        "id": "4-7-tactical"
+      },
+      {
+        "players": 5,
+        "index": 0,
+        "seat": 0,
+        "seed": 93500032,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "5-0-previous"
+      },
+      {
+        "players": 5,
+        "index": 0,
+        "seat": 0,
+        "seed": 93500032,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "5-0-restricted"
+      },
+      {
+        "players": 5,
+        "index": 0,
+        "seat": 0,
+        "seed": 93500032,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "5-0-tactical"
+      },
+      {
+        "players": 5,
+        "index": 1,
+        "seat": 1,
+        "seed": 93501041,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "5-1-previous"
+      },
+      {
+        "players": 5,
+        "index": 1,
+        "seat": 1,
+        "seed": 93501041,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "5-1-restricted"
+      },
+      {
+        "players": 5,
+        "index": 1,
+        "seat": 1,
+        "seed": 93501041,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "5-1-tactical"
+      },
+      {
+        "players": 5,
+        "index": 2,
+        "seat": 2,
+        "seed": 93502050,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "5-2-previous"
+      },
+      {
+        "players": 5,
+        "index": 2,
+        "seat": 2,
+        "seed": 93502050,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "5-2-restricted"
+      },
+      {
+        "players": 5,
+        "index": 2,
+        "seat": 2,
+        "seed": 93502050,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "5-2-tactical"
+      },
+      {
+        "players": 5,
+        "index": 3,
+        "seat": 3,
+        "seed": 93503059,
+        "mode": "simultaneous",
+        "profile": "previous",
+        "id": "5-3-previous"
+      },
+      {
+        "players": 5,
+        "index": 3,
+        "seat": 3,
+        "seed": 93503059,
+        "mode": "simultaneous",
+        "profile": "restricted",
+        "id": "5-3-restricted"
+      },
+      {
+        "players": 5,
+        "index": 3,
+        "seat": 3,
+        "seed": 93503059,
+        "mode": "simultaneous",
+        "profile": "tactical",
+        "id": "5-3-tactical"
+      },
+      {
+        "players": 5,
+        "index": 4,
+        "seat": 4,
+        "seed": 93504068,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "5-4-previous"
+      },
+      {
+        "players": 5,
+        "index": 4,
+        "seat": 4,
+        "seed": 93504068,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "5-4-restricted"
+      },
+      {
+        "players": 5,
+        "index": 4,
+        "seat": 4,
+        "seed": 93504068,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "5-4-tactical"
+      },
+      {
+        "players": 5,
+        "index": 5,
+        "seat": 0,
+        "seed": 93505077,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "5-5-previous"
+      },
+      {
+        "players": 5,
+        "index": 5,
+        "seat": 0,
+        "seed": 93505077,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "5-5-restricted"
+      },
+      {
+        "players": 5,
+        "index": 5,
+        "seat": 0,
+        "seed": 93505077,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "5-5-tactical"
+      },
+      {
+        "players": 5,
+        "index": 6,
+        "seat": 1,
+        "seed": 93506086,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "5-6-previous"
+      },
+      {
+        "players": 5,
+        "index": 6,
+        "seat": 1,
+        "seed": 93506086,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "5-6-restricted"
+      },
+      {
+        "players": 5,
+        "index": 6,
+        "seat": 1,
+        "seed": 93506086,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "5-6-tactical"
+      },
+      {
+        "players": 5,
+        "index": 7,
+        "seat": 2,
+        "seed": 93507095,
+        "mode": "simultaneous",
+        "profile": "previous",
+        "id": "5-7-previous"
+      },
+      {
+        "players": 5,
+        "index": 7,
+        "seat": 2,
+        "seed": 93507095,
+        "mode": "simultaneous",
+        "profile": "restricted",
+        "id": "5-7-restricted"
+      },
+      {
+        "players": 5,
+        "index": 7,
+        "seat": 2,
+        "seed": 93507095,
+        "mode": "simultaneous",
+        "profile": "tactical",
+        "id": "5-7-tactical"
+      },
+      {
+        "players": 6,
+        "index": 0,
+        "seat": 0,
+        "seed": 93600035,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "6-0-previous"
+      },
+      {
+        "players": 6,
+        "index": 0,
+        "seat": 0,
+        "seed": 93600035,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "6-0-restricted"
+      },
+      {
+        "players": 6,
+        "index": 0,
+        "seat": 0,
+        "seed": 93600035,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "6-0-tactical"
+      },
+      {
+        "players": 6,
+        "index": 1,
+        "seat": 1,
+        "seed": 93601044,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "6-1-previous"
+      },
+      {
+        "players": 6,
+        "index": 1,
+        "seat": 1,
+        "seed": 93601044,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "6-1-restricted"
+      },
+      {
+        "players": 6,
+        "index": 1,
+        "seat": 1,
+        "seed": 93601044,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "6-1-tactical"
+      },
+      {
+        "players": 6,
+        "index": 2,
+        "seat": 2,
+        "seed": 93602053,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "6-2-previous"
+      },
+      {
+        "players": 6,
+        "index": 2,
+        "seat": 2,
+        "seed": 93602053,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "6-2-restricted"
+      },
+      {
+        "players": 6,
+        "index": 2,
+        "seat": 2,
+        "seed": 93602053,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "6-2-tactical"
+      },
+      {
+        "players": 6,
+        "index": 3,
+        "seat": 3,
+        "seed": 93603062,
+        "mode": "simultaneous",
+        "profile": "previous",
+        "id": "6-3-previous"
+      },
+      {
+        "players": 6,
+        "index": 3,
+        "seat": 3,
+        "seed": 93603062,
+        "mode": "simultaneous",
+        "profile": "restricted",
+        "id": "6-3-restricted"
+      },
+      {
+        "players": 6,
+        "index": 3,
+        "seat": 3,
+        "seed": 93603062,
+        "mode": "simultaneous",
+        "profile": "tactical",
+        "id": "6-3-tactical"
+      },
+      {
+        "players": 6,
+        "index": 4,
+        "seat": 4,
+        "seed": 93604071,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "6-4-previous"
+      },
+      {
+        "players": 6,
+        "index": 4,
+        "seat": 4,
+        "seed": 93604071,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "6-4-restricted"
+      },
+      {
+        "players": 6,
+        "index": 4,
+        "seat": 4,
+        "seed": 93604071,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "6-4-tactical"
+      },
+      {
+        "players": 6,
+        "index": 5,
+        "seat": 5,
+        "seed": 93605080,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "6-5-previous"
+      },
+      {
+        "players": 6,
+        "index": 5,
+        "seat": 5,
+        "seed": 93605080,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "6-5-restricted"
+      },
+      {
+        "players": 6,
+        "index": 5,
+        "seat": 5,
+        "seed": 93605080,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "6-5-tactical"
+      },
+      {
+        "players": 6,
+        "index": 6,
+        "seat": 0,
+        "seed": 93606089,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "6-6-previous"
+      },
+      {
+        "players": 6,
+        "index": 6,
+        "seat": 0,
+        "seed": 93606089,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "6-6-restricted"
+      },
+      {
+        "players": 6,
+        "index": 6,
+        "seat": 0,
+        "seed": 93606089,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "6-6-tactical"
+      },
+      {
+        "players": 6,
+        "index": 7,
+        "seat": 1,
+        "seed": 93607098,
+        "mode": "simultaneous",
+        "profile": "previous",
+        "id": "6-7-previous"
+      },
+      {
+        "players": 6,
+        "index": 7,
+        "seat": 1,
+        "seed": 93607098,
+        "mode": "simultaneous",
+        "profile": "restricted",
+        "id": "6-7-restricted"
+      },
+      {
+        "players": 6,
+        "index": 7,
+        "seat": 1,
+        "seed": 93607098,
+        "mode": "simultaneous",
+        "profile": "tactical",
+        "id": "6-7-tactical"
+      },
+      {
+        "players": 7,
+        "index": 0,
+        "seat": 0,
+        "seed": 93700038,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "7-0-previous"
+      },
+      {
+        "players": 7,
+        "index": 0,
+        "seat": 0,
+        "seed": 93700038,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "7-0-restricted"
+      },
+      {
+        "players": 7,
+        "index": 0,
+        "seat": 0,
+        "seed": 93700038,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "7-0-tactical"
+      },
+      {
+        "players": 7,
+        "index": 1,
+        "seat": 1,
+        "seed": 93701047,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "7-1-previous"
+      },
+      {
+        "players": 7,
+        "index": 1,
+        "seat": 1,
+        "seed": 93701047,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "7-1-restricted"
+      },
+      {
+        "players": 7,
+        "index": 1,
+        "seat": 1,
+        "seed": 93701047,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "7-1-tactical"
+      },
+      {
+        "players": 7,
+        "index": 2,
+        "seat": 2,
+        "seed": 93702056,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "7-2-previous"
+      },
+      {
+        "players": 7,
+        "index": 2,
+        "seat": 2,
+        "seed": 93702056,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "7-2-restricted"
+      },
+      {
+        "players": 7,
+        "index": 2,
+        "seat": 2,
+        "seed": 93702056,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "7-2-tactical"
+      },
+      {
+        "players": 7,
+        "index": 3,
+        "seat": 3,
+        "seed": 93703065,
+        "mode": "simultaneous",
+        "profile": "previous",
+        "id": "7-3-previous"
+      },
+      {
+        "players": 7,
+        "index": 3,
+        "seat": 3,
+        "seed": 93703065,
+        "mode": "simultaneous",
+        "profile": "restricted",
+        "id": "7-3-restricted"
+      },
+      {
+        "players": 7,
+        "index": 3,
+        "seat": 3,
+        "seed": 93703065,
+        "mode": "simultaneous",
+        "profile": "tactical",
+        "id": "7-3-tactical"
+      },
+      {
+        "players": 7,
+        "index": 4,
+        "seat": 4,
+        "seed": 93704074,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "7-4-previous"
+      },
+      {
+        "players": 7,
+        "index": 4,
+        "seat": 4,
+        "seed": 93704074,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "7-4-restricted"
+      },
+      {
+        "players": 7,
+        "index": 4,
+        "seat": 4,
+        "seed": 93704074,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "7-4-tactical"
+      },
+      {
+        "players": 7,
+        "index": 5,
+        "seat": 5,
+        "seed": 93705083,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "7-5-previous"
+      },
+      {
+        "players": 7,
+        "index": 5,
+        "seat": 5,
+        "seed": 93705083,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "7-5-restricted"
+      },
+      {
+        "players": 7,
+        "index": 5,
+        "seat": 5,
+        "seed": 93705083,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "7-5-tactical"
+      },
+      {
+        "players": 7,
+        "index": 6,
+        "seat": 6,
+        "seed": 93706092,
+        "mode": "normal",
+        "profile": "previous",
+        "id": "7-6-previous"
+      },
+      {
+        "players": 7,
+        "index": 6,
+        "seat": 6,
+        "seed": 93706092,
+        "mode": "normal",
+        "profile": "restricted",
+        "id": "7-6-restricted"
+      },
+      {
+        "players": 7,
+        "index": 6,
+        "seat": 6,
+        "seed": 93706092,
+        "mode": "normal",
+        "profile": "tactical",
+        "id": "7-6-tactical"
+      },
+      {
+        "players": 7,
+        "index": 7,
+        "seat": 0,
+        "seed": 93707101,
+        "mode": "simultaneous",
+        "profile": "previous",
+        "id": "7-7-previous"
+      },
+      {
+        "players": 7,
+        "index": 7,
+        "seat": 0,
+        "seed": 93707101,
+        "mode": "simultaneous",
+        "profile": "restricted",
+        "id": "7-7-restricted"
+      },
+      {
+        "players": 7,
+        "index": 7,
+        "seat": 0,
+        "seed": 93707101,
+        "mode": "simultaneous",
+        "profile": "tactical",
+        "id": "7-7-tactical"
+      }
+    ],
+    "hashes": {
+      "src/engine.ts": "b6ea7a7d90bb76732161f9ac58d602cccd7a540e07a6107443292c0bdd655c20",
+      "work/compiled/engine.js": "02c26c1e6c624383ab7142c0bf7944ebcc5330fae8a866cb75299454a410c2ed",
+      "src/card-labels.ts": "4ab063c5db8e7f31b126afbca3b0474390e8ac3d63592fcc6d831dcbd40a4a0a",
+      "work/compiled/card-labels.js": "25af535b3f9a6b799ab366e8136feab5d5f3dc903dfe6eb96625433e94117be3",
+      "src/computer.ts": "ea5fb70eb319e3222fc87416226105e50b462dd16b23efc6f8bd5e7e148a8a51",
+      "work/compiled/computer.js": "def6ed8e98f4b1f48676eb73ef89fe70241eb552abba28f6d05ce9599c9cbe47",
+      "src/computer-expansion.ts": "7784e604f090177eb0a6b9ba32a2717d3c635455208423a174aff6d6fadff2ec",
+      "work/compiled/computer-expansion.js": "4ede833b98f214348cea23286e3073a40a760ab3135a88af8ef306512d7a44ac",
+      "src/computer-ultron.ts": "29051ce103af07e1a3e07dc9dba7785236c3ed8de7a81a911024b3efcdbcf655",
+      "work/compiled/computer-ultron.js": "493ec604f3407fc3ddd7a25318e9d5e46db27b857b4e4671e3f66ed70f481993",
+      "src/computer-ultron-base.ts": "bc40f194ea8486799dd9be128bde67893937b2fdaded173cf3d857d83511418e",
+      "work/compiled/computer-ultron-base.js": "214b9318a182c3d7d3e17ed966c2e7513c25f7679ff105299c34e44ae52a44d0",
+      "src/computer-search.ts": "722572c7ae9363c39b0984f4fa5631374bae5f399a27e551e76a0d8e7a098692",
+      "work/compiled/computer-search.js": "57ea796a2a00bd4e82cb4ff07e5a6027973334e6f773d8dfc98e46656bd83d71",
+      "src/computer-hard.ts": "a309742ee483ba571a28175752745c41c88af9742ee036dcf5dc05859954fec6",
+      "work/compiled/computer-hard.js": "ad58872566eac67d067de21847fb5fe38b4e2a76e2fe57303361533596874ae3",
+      "src/computer-opponents.ts": "028604055ade3661bb2c1ec5b27605aa3b3296358a5b430d99b2d8b4a9c8ea46",
+      "work/compiled/computer-opponents.js": "7a70b73e1efa5568e908c6fcac49d60dca846fef8688b665b758deef067f4c3c",
+      "src/computer-response.ts": "783837d4e3e17c3484175e9a5e23cc367847d59cd4a004e3466ca0685baef980",
+      "work/compiled/computer-response.js": "12c50eb338ed4eb30895270999c00d4bf056134e717b00590aabb122f8fbe6ab",
+      "src/computer-territory.ts": "6872e37aadab8a49b056b5b239624c909904ba8537ee6bde1b94142e738111d0",
+      "work/compiled/computer-territory.js": "c9be7ac26bdc299590cb8ae419817a4ae317c56ca48657c864606fb3a6085d60",
+      "src/computer-closing.ts": "019e6ee82f12822fbf06154eca9dee91bd19d3d0422fae2ddbac3dfd7c6280df",
+      "work/compiled/computer-closing.js": "7a301035bc23669a382eaba499efc732c731cf365c1a7fde2ed5dac5f49e6f38",
+      "scripts/benchmark-ultron-base.mjs": "5a672dd7a5f936ce9f6f68fa69eb129e49a9f7a046f6a1e50388c55a12bbdf85",
+      "work/compiled/cards-data.json": "d4980ba1cb3781979fec40351229a5b519340ae447bb41d2cda7eee85b97f92b"
+    },
+    "method": "Paired common seeds and seats; current masked observation for the focal Ultron, pre-change HAL/Skynet opponents. Previous is the old unrestricted Ultron; restricted applies the same new Tech preferences/bans with the old round planner. Tactical adds the new round/combat/economy planning. Original 600 games are not rerun.",
+    "rows": [
+      {
+        "players": 2,
+        "profile": "previous",
+        "games": 8,
+        "winRate": 0.25,
+        "meanScore": 21.625,
+        "meanMargin": -1.125,
+        "meanCredits": 7.625,
+        "preferredPurchases": 0,
+        "attacks": 3.5,
+        "p95DecisionMs": 39.11043599999903,
+        "maxDecisionMs": 101.97937699999989
+      },
+      {
+        "players": 2,
+        "profile": "restricted",
+        "games": 8,
+        "winRate": 0.5,
+        "meanScore": 22,
+        "meanMargin": 1.875,
+        "meanCredits": 5.875,
+        "preferredPurchases": 1,
+        "attacks": 3.625,
+        "p95DecisionMs": 52.451266999999916,
+        "maxDecisionMs": 92.249323
+      },
+      {
+        "players": 2,
+        "profile": "tactical",
+        "games": 8,
+        "winRate": 0.625,
+        "meanScore": 23,
+        "meanMargin": 2.75,
+        "meanCredits": 4.625,
+        "preferredPurchases": 0.875,
+        "attacks": 3.375,
+        "p95DecisionMs": 56.17703299999994,
+        "maxDecisionMs": 112.41849199999979
+      },
+      {
+        "players": 3,
+        "profile": "previous",
+        "games": 8,
+        "winRate": 0.5,
+        "meanScore": 24.375,
+        "meanMargin": -0.125,
+        "meanCredits": 7.75,
+        "preferredPurchases": 0,
+        "attacks": 2.875,
+        "p95DecisionMs": 45.225069000000076,
+        "maxDecisionMs": 104.35855699999956
+      },
+      {
+        "players": 3,
+        "profile": "restricted",
+        "games": 8,
+        "winRate": 0.375,
+        "meanScore": 25.625,
+        "meanMargin": -0.375,
+        "meanCredits": 3.375,
+        "preferredPurchases": 0.625,
+        "attacks": 3.375,
+        "p95DecisionMs": 51.65743000000293,
+        "maxDecisionMs": 99.22075400000176
+      },
+      {
+        "players": 3,
+        "profile": "tactical",
+        "games": 8,
+        "winRate": 0.1875,
+        "meanScore": 24.75,
+        "meanMargin": -1.125,
+        "meanCredits": 6.5,
+        "preferredPurchases": 0.625,
+        "attacks": 3.375,
+        "p95DecisionMs": 62.42167900000641,
+        "maxDecisionMs": 195.66102799999499
+      },
+      {
+        "players": 4,
+        "profile": "previous",
+        "games": 8,
+        "winRate": 0.4375,
+        "meanScore": 23.375,
+        "meanMargin": -0.5,
+        "meanCredits": 7.75,
+        "preferredPurchases": 0,
+        "attacks": 2,
+        "p95DecisionMs": 73.18280599999707,
+        "maxDecisionMs": 171.418479999993
+      },
+      {
+        "players": 4,
+        "profile": "restricted",
+        "games": 8,
+        "winRate": 0,
+        "meanScore": 21.25,
+        "meanMargin": -2.875,
+        "meanCredits": 6.625,
+        "preferredPurchases": 0.75,
+        "attacks": 1.75,
+        "p95DecisionMs": 92.03301400000055,
+        "maxDecisionMs": 328.15927900001407
+      },
+      {
+        "players": 4,
+        "profile": "tactical",
+        "games": 8,
+        "winRate": 0.125,
+        "meanScore": 21.75,
+        "meanMargin": -2.25,
+        "meanCredits": 6.875,
+        "preferredPurchases": 0.75,
+        "attacks": 1.625,
+        "p95DecisionMs": 104.14919900000677,
+        "maxDecisionMs": 494.5350860000035
+      },
+      {
+        "players": 5,
+        "profile": "previous",
+        "games": 8,
+        "winRate": 0.375,
+        "meanScore": 24.625,
+        "meanMargin": -0.625,
+        "meanCredits": 6.875,
+        "preferredPurchases": 0,
+        "attacks": 1.75,
+        "p95DecisionMs": 88.04933400001028,
+        "maxDecisionMs": 213.93442500001402
+      },
+      {
+        "players": 5,
+        "profile": "restricted",
+        "games": 8,
+        "winRate": 0.125,
+        "meanScore": 23.25,
+        "meanMargin": -3,
+        "meanCredits": 6.625,
+        "preferredPurchases": 0.125,
+        "attacks": 1.375,
+        "p95DecisionMs": 86.77795999997761,
+        "maxDecisionMs": 247.50237499998184
+      },
+      {
+        "players": 5,
+        "profile": "tactical",
+        "games": 8,
+        "winRate": 0.125,
+        "meanScore": 23.25,
+        "meanMargin": -2.5,
+        "meanCredits": 6.375,
+        "preferredPurchases": 0.125,
+        "attacks": 1.375,
+        "p95DecisionMs": 98.98638699998264,
+        "maxDecisionMs": 331.2859630000021
+      },
+      {
+        "players": 6,
+        "profile": "previous",
+        "games": 8,
+        "winRate": 0.125,
+        "meanScore": 24.125,
+        "meanMargin": -3.375,
+        "meanCredits": 5.875,
+        "preferredPurchases": 0,
+        "attacks": 1.25,
+        "p95DecisionMs": 143.6976020000002,
+        "maxDecisionMs": 379.08640900003957
+      },
+      {
+        "players": 6,
+        "profile": "restricted",
+        "games": 8,
+        "winRate": 0,
+        "meanScore": 23.5,
+        "meanMargin": -3.625,
+        "meanCredits": 5.625,
+        "preferredPurchases": 0.125,
+        "attacks": 1.25,
+        "p95DecisionMs": 127.40248200000497,
+        "maxDecisionMs": 393.43562000000384
+      },
+      {
+        "players": 6,
+        "profile": "tactical",
+        "games": 8,
+        "winRate": 0,
+        "meanScore": 23.5,
+        "meanMargin": -3.625,
+        "meanCredits": 6.625,
+        "preferredPurchases": 0.125,
+        "attacks": 1.375,
+        "p95DecisionMs": 141.21153400000185,
+        "maxDecisionMs": 389.26327100000344
+      },
+      {
+        "players": 7,
+        "profile": "previous",
+        "games": 8,
+        "winRate": 0.25,
+        "meanScore": 24.375,
+        "meanMargin": -1.5,
+        "meanCredits": 3.875,
+        "preferredPurchases": 0,
+        "attacks": 1.125,
+        "p95DecisionMs": 174.8752659999882,
+        "maxDecisionMs": 444.92582300002687
+      },
+      {
+        "players": 7,
+        "profile": "restricted",
+        "games": 8,
+        "winRate": 0.0625,
+        "meanScore": 23.625,
+        "meanMargin": -2.5,
+        "meanCredits": 4,
+        "preferredPurchases": 0.25,
+        "attacks": 1.125,
+        "p95DecisionMs": 156.2976760000456,
+        "maxDecisionMs": 486.9568440000294
+      },
+      {
+        "players": 7,
+        "profile": "tactical",
+        "games": 8,
+        "winRate": 0.125,
+        "meanScore": 23.625,
+        "meanMargin": -2.375,
+        "meanCredits": 4.375,
+        "preferredPurchases": 0.25,
+        "attacks": 1,
+        "p95DecisionMs": 202.93232299998635,
+        "maxDecisionMs": 532.186577000015
+      }
+    ]
+  }
+}
