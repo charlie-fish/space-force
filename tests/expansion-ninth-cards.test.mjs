@@ -53,8 +53,8 @@ test("restored Migration opt-out fixes only Elephant Settlements and preserves t
 test("Migration keeps duplication for non-selectors and the free normal-rules choice for everyone", () => {
   for (const selector of [0,1]) for (const mode of ["apply","normal"]) {
     let g = position(selector);
-    assert.equal(g.engine,"2.1.0");
-    assert.equal(g.content,"tribes-objectives-powers-11");
+    assert.equal(g.engine,"2.2.0");
+    assert.equal(g.content,"tribes-objectives-powers-12");
     const credits = g.players[1].credits;
     g.players[1].reserve += credits-7;
     g.players[1].credits = 7;

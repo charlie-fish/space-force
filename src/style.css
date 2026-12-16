@@ -3298,3 +3298,9 @@ svg.poker-chip {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+.elephant-options {display:grid;gap:.7rem;margin:.8rem 0;min-width:0}
+.elephant-option {display:grid;grid-template-columns:minmax(9rem,15rem) minmax(0,1fr);gap:.75rem;align-items:start}
+.elephant-option button,.elephant-option p {margin:0;min-width:0;overflow-wrap:anywhere}
+.elephant-no-effect {display:block;margin-top:.35rem;font-weight:650}
+@media(max-width:760px){.elephant-option{grid-template-columns:minmax(0,1fr)}}

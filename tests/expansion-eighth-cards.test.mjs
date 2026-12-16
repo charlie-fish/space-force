@@ -39,8 +39,8 @@ function relocate(g, ids, owner) {
 test("Wealthy needs seven Credits at every count; old saves retain seven and eight-Ship/four-per-three rules", () => {
   for (let n = 2; n <= 7; n++) {
     const g = createGame(n, 20, [], { ...checkpoint.config, computerPlayers: [], hardComputerPlayers: [], ultronComputerPlayers: [] });
-    assert.equal(g.engine, "2.1.0");
-    assert.equal(g.content, "tribes-objectives-powers-11");
+    assert.equal(g.engine, "2.2.0");
+    assert.equal(g.content, "tribes-objectives-powers-12");
     g.phase = "finished";
     const p = g.players[0];
     p.tribe.objective = "wealthy";
@@ -115,12 +115,16 @@ test("Migration power UI explains the full copy and clears the pair between succ
   g.config.computerPlayers = [];
   h.app.setGame(g);
   assert.match(h.root.textContent, /additional Migration/);
-  assert.match(h.root.textContent, /all players' Settlements/);
+  assert.match(h.root.textContent, /all players['’] Settlements/);
   assert.equal(h.root.querySelector('[data-action="animal-mode"][data-mode="ignore"]'), null);
   h.click('[data-action="animal-mode"][data-mode="apply"]');
   for (const p of g.players.slice(0, 2)) h.click(`[data-action="event-system"][data-system-id="${p.home}"]`);
   assert.equal(h.root.querySelector('[data-action="commit-event-effect"]').disabled, false);
+  const revision = h.app.getGame().revision;
   h.click('[data-action="commit-event-effect"]');
+  assert.match(h.root.querySelector('.modal').textContent, /leaves every Settlement in its current location/);
+  assert.equal(h.app.getGame().revision, revision);
+  h.click('[data-action="confirm-command"]');
   assert.equal(h.app.getGame().pending?.kind, "eventChoice");
   assert.match(h.root.textContent, /0\/2 selected/);
   assert.equal(h.root.querySelector('[data-action="commit-event-effect"]').disabled, true);

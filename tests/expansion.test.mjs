@@ -388,11 +388,9 @@ test("Elephants can receive the selecting player benefit in player order and ign
   assert.equal(g.players[0].credits, 10);
   assert.equal(g.players[0].tribe.tokens, 2);
 });
-test("Elephants cannot modify any of the five excluded Events", () => {
+test("Elephants cannot modify any of the three excluded Events", () => {
   for (const id of [
     "ragnarok",
-    "cyber-attack",
-    "galactic-summit",
     "prophecy",
     "technological-singularity",
   ]) {
@@ -557,7 +555,7 @@ test("expansion saves retain their separate rules identity and deterministic rep
   let g = createGame(3, 121, [], config);
   g = step(g, { type: "acknowledge" });
   assert.deepEqual(restoreGame(structuredClone(g)), g);
-  assert.equal(g.engine, "2.1.0");
+  assert.equal(g.engine, "2.2.0");
 });
 test("local setup exposes Base/Expansion, announces Tribes, and keeps their toggle below Players & supply", () => {
   const h = harness();
