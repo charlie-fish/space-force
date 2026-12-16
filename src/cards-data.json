@@ -409,7 +409,7 @@
     },
     {
       "id": "tech.insurance",
-      "title": "Insurance",
+      "title": "Compensation",
       "type": "tech",
       "cost": 3,
       "text": "During the ACTIONS phase, while you still have action tokens on the board, each time your turn is skipped because none of your action tokens are on top of a stack, gain 1 Credit or 1 Ship. Place a gained Ship anywhere you have a Settlement, or in your home system.",

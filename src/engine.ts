@@ -1,4 +1,5 @@
 import { traceRockets } from "./rocket-trace.js";
+import { cardTitle } from "./card-labels.js";
 import { chooseSparkly, reconcileSparkly, rocketZones } from "./sparkly.js";
 import {
   EVENT_BATCHES,
@@ -217,7 +218,7 @@ export function createGame(
   names: string[] = [],
   config: GameConfig = { techPreset: "family", scenario: "standard" },
 ): Game {
-  return initializeGame(count, seed, names, config);
+  return initializeGame(count, seed, names, { ...config, techNames: "compensation" });
 }
 function initializeGame(
   count: number,
@@ -506,7 +507,7 @@ function initializeGame(
     g.market[g.market.indexOf(excluded)] = replacement;
     log(
       g,
-      `${excluded === "tech.foresight" ? "Simpler Events excludes Foresight" : "Simultaneous actions excludes Gravity Drive"}; replaced it with ${CARD_MAP[replacement].title} under R08.`,
+      `${excluded === "tech.foresight" ? "Simpler Events excludes Foresight" : "Simultaneous actions excludes Gravity Drive"}; replaced it with ${cardTitle(g,replacement)} under R08.`,
       null,
     );
   }
@@ -909,7 +910,7 @@ function advanceActions(g: Game, after: number, remaining = g.players.length) {
       g.pending = { kind: "insurance", after: id, remaining: remaining - step };
       log(
         g,
-        "Insurance: your ACTIONS turn was skipped because none of your tokens was on top. Choose a Credit or a Ship.",
+        `${cardTitle(g,"tech.insurance")}: your ACTIONS turn was skipped because none of your tokens was on top. Choose a Credit or a Ship.`,
       );
       return;
     }
@@ -1607,7 +1608,7 @@ export function resolveSelectedEvent(g: Game, event: string) {
       CARD_MAP[event].title,
       [
         extra.length
-          ? `Added ${extra.map((id) => CARD_MAP[id].title).join(", ")} to the Tech display.`
+          ? `Added ${extra.map((id) => cardTitle(g,id)).join(", ")} to the Tech display.`
           : "All Techs are already in the display.",
       ],
       { kind: "eventRewards" },
@@ -2822,14 +2823,14 @@ function buy(
   p.credits -= cost;
   p.reserve += cost - 1;
   p.techs.push(tech);
-  log(g, `Bought ${CARD_MAP[tech].title} for ${cost} Credits.`);
+  log(g, `Bought ${cardTitle(g,tech)} for ${cost} Credits.`);
   if (tech === "tech.sabotage") {
     const target = player(g, sabotageTarget!.player);
     target.techs.splice(target.techs.indexOf(sabotageTarget!.tech), 1);
     target.reserve++;
     log(
       g,
-      `Sabotage: undiscounted value ${value}; removed ${CARD_MAP[sabotageTarget!.tech].title} from ${target.name}. Its ownership rocket returned to their Reserve.`,
+      `Sabotage: undiscounted value ${value}; removed ${cardTitle(g,sabotageTarget!.tech)} from ${target.name}. Its ownership rocket returned to their Reserve.`,
     );
   }
   if (tech === "tech.disruptor" && isFinalRound(g))
@@ -3292,19 +3293,19 @@ export function applyCommand(
   } else if (command.type === "insurance") {
     requireRule(
       g.pending?.kind === "insurance",
-      "No Insurance reward is pending.",
+      "No Compensation reward is pending.",
     );
     const after = g.pending.after,
       remaining = g.pending.remaining;
     requireRule(
       historicalTechRules(g) || g.systems.some((s) => s.tokens.includes(actor)),
-      "Insurance applies only while you still have action tokens on the board.",
+      "Compensation applies only while you still have action tokens on the board.",
     );
     if (command.system)
       requireRule(
         (!historicalTechRules(g) && command.system === p.home) ||
           system(g, command.system).planets.some((p) => p.owners[actor] > 0),
-        "Insurance Ships need your home system or a system with one of your Settlements.",
+        "Compensation Ships need your home system or a system with one of your Settlements.",
       );
     if (p.reserve > 0) {
       p.reserve--;
@@ -3312,14 +3313,14 @@ export function applyCommand(
       else p.credits++;
       log(
         g,
-        `Insurance: gained 1 ${command.system ? `Ship in ${nameOf(system(g, command.system))}` : "Credit"} from Reserve.`,
+        `${cardTitle(g,"tech.insurance")}: gained 1 ${command.system ? `Ship in ${nameOf(system(g, command.system))}` : "Credit"} from Reserve.`,
       );
       advanceActions(g, after, remaining);
     } else if (
       pauseReserve(
         g,
         actor,
-        "Insurance",
+        cardTitle(g,"tech.insurance"),
         1,
         1,
         command.system
@@ -3330,7 +3331,7 @@ export function applyCommand(
     ) {
       // The skipped-turn reward resumes only after recovery is completed or declined.
     } else
-      notice(g, "Reserve empty", [reserveWarning("Insurance", 1, 0)], {
+      notice(g, "Reserve empty", [reserveWarning(cardTitle(g,"tech.insurance"), 1, 0)], {
         kind: "insuranceNext",
         after,
         remaining,
@@ -4036,7 +4037,7 @@ export function assertInvariants(g: Game) {
         Number.isInteger(g.pending.remaining) &&
         g.pending.remaining >= 0 &&
         g.pending.remaining < g.players.length,
-      "Invalid Insurance checkpoint.",
+      "Invalid Compensation checkpoint.",
     );
   if (g.pending?.kind === "eminent")
     requireRule(

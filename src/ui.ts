@@ -1054,7 +1054,7 @@ export function mountApp(
     if (pending?.kind === "filibuster")
       return "Filibuster: lift one of your tokens to the top of its stack, or pass.";
     if (pending?.kind === "insurance")
-      return "Insurance: choose a Credit or a Ship for this skipped turn.";
+      return "Compensation: choose a Credit or a Ship for this skipped turn.";
     if (pending?.kind === "eminent")
       return "Eminent Domain: choose whether to SETTLE at home before scoring.";
     if (pending?.kind === "mercenaries")
@@ -2226,7 +2226,7 @@ export function mountApp(
     if (g.pending?.kind === "insurance") {
       const p = player(g),
         places = availableSystems(g);
-      return `<section class="console"><div class="eyebrow">Insurance · skipped turn</div><h2>Gain one Credit or Ship</h2><p>No action token of yours was on top. Choose one reward from Reserve. ${p.reserve === 0 ? "Reserve is empty; Flexible Economy can return Credits before choosing, if you own it." : `${p.reserve} Reserve available.`}</p>${button("Take 1 Credit", "insurance-credit", "", false, "primary")}<div class="feature-options">${places.map((s) => button(`Take 1 Ship in ${escape(nameOf(s))}`, "insurance-ship", `data-system-id="${s.id}" aria-pressed="${selected === s.id}"`, false, selected === s.id ? "selected" : "secondary")).join("")}</div></section>`;
+      return `<section class="console"><div class="eyebrow">Compensation · skipped turn</div><h2>Gain one Credit or Ship</h2><p>No action token of yours was on top. Choose one reward from Reserve. ${p.reserve === 0 ? "Reserve is empty; Flexible Economy can return Credits before choosing, if you own it." : `${p.reserve} Reserve available.`}</p>${button("Take 1 Credit", "insurance-credit", "", false, "primary")}<div class="feature-options">${places.map((s) => button(`Take 1 Ship in ${escape(nameOf(s))}`, "insurance-ship", `data-system-id="${s.id}" aria-pressed="${selected === s.id}"`, false, selected === s.id ? "selected" : "secondary")).join("")}</div></section>`;
     }
     if (g.pending?.kind === "eminent")
       return `<section class="console"><div class="eyebrow">Eminent Domain · before scoring</div><h2>One last SETTLE at home?</h2><p>Resolve a free SETTLE in ${escape(nameOf(system(g, player(g).home!)))} with its applicable Tech effects. No action token or unused slot is required.</p>${button("Use free SETTLE", "use-eminent", "", false, "primary")}${button("Skip and continue", "skip-eminent", "", false, "quiet")}</section>`;

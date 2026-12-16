@@ -72,6 +72,25 @@ jobs:
                   assert "index.html" in bundle.namelist()
                   assert any(name.startswith("art/") for name in bundle.namelist())
               checks.append(f"{sha256(archive.read_bytes()).hexdigest()}  {archive.name}")
+          if os.environ["RELEASE_TAG"] == "v4.3.0":
+              reports = {
+                  "score-spreads": Path("docs/reports/base-score-spreads-4.1.0"),
+                  "ultron-base": Path("docs/reports/ultron-base-4.3.0"),
+              }
+              archive = output / f"space-force-{os.environ['RELEASE_TAG']}-reports.zip"
+              with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=9) as bundle:
+                  for folder, root in reports.items():
+                      for line in (root / "SHA256SUMS.txt").read_text().splitlines():
+                          digest, name = line.split("  ", 1)
+                          assert sha256((root / name).read_bytes()).hexdigest() == digest, name
+                      for path in sorted(root.rglob("*")):
+                          if path.is_file():
+                              bundle.write(path, Path(folder) / path.relative_to(root))
+              with ZipFile(archive) as bundle:
+                  assert bundle.testzip() is None
+                  assert "score-spreads/report.html" in bundle.namelist()
+                  assert "ultron-base/report.html" in bundle.namelist()
+              checks.append(f"{sha256(archive.read_bytes()).hexdigest()}  {archive.name}")
           report = Path("docs/reports/balance-audit-2026-12-16")
           if os.environ["RELEASE_TAG"] == "v4.1.2" and report.is_dir():
               for line in (report / "SHA256SUMS.txt").read_text().splitlines():

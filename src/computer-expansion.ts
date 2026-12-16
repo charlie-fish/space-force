@@ -1,4 +1,5 @@
 import { ultronCommand, ULTRON_VERSION, PREVIOUS_ULTRON_VERSION } from "./computer-ultron.js";
+import { ultronBaseCommand, ULTRON_BASE_VERSION } from "./computer-ultron-base.js";
 import { elephantEventModes, multiculturalTargets, revisedEventChoices, extendedElephantEvents } from "./events.js";
 import { sparklyFlow } from "./rocket-trace.js";
 import {
@@ -318,7 +319,7 @@ function chooseExpansionCommand(g: Game): Command {
 }
 export function computerStrategy(g: Game, owner = g.turn) {
   return g.config.ultronComputerPlayers?.includes(computerActor(g, owner))
-    ? extendedElephantEvents(g) ? ULTRON_VERSION : PREVIOUS_ULTRON_VERSION
+    ? !expanded(g) ? ULTRON_BASE_VERSION : extendedElephantEvents(g) ? ULTRON_VERSION : PREVIOUS_ULTRON_VERSION
     : baseStrategy(g, owner);
 }
 function chooseMove(game: Game, owner = computerDecisionOwner(game)) {
@@ -328,10 +329,9 @@ function chooseMove(game: Game, owner = computerDecisionOwner(game)) {
   )
     return {
       owner,
-      command: ultronCommand(
-        computerObservation(game, owner),
-        expanded(game) ? expansionComputerCommand : chooseComputerCommand,
-      ),
+      command: expanded(game)
+        ? ultronCommand(computerObservation(game, owner), expansionComputerCommand)
+        : ultronBaseCommand(computerObservation(game, owner)),
     };
   if (!expanded(game)) return baseMove(game, owner);
   return owner === null

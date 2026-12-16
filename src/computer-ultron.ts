@@ -1445,3 +1445,6 @@ export function ultronCommand(
 ): Command {
   return ultronInputGuard(observation, decideUltron(observation, fallback));
 }
+
+// Reuse the existing public-information tactics without changing Expansion's policy.
+export { choices as ultronBodyChoices, tools as ultronPlanningTools };
