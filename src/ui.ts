@@ -1207,6 +1207,7 @@ export function mountApp(
     s: System,
     miniature = false,
     feature: ReturnType<typeof featureOptions> = [],
+    selectable?: ReadonlySet<string>,
   ) {
     const W = HEX_WIDTH,
       x = miniature ? 0 : W * (s.q + s.r / 2),
@@ -1224,7 +1225,7 @@ export function mountApp(
       (!remote || remote.snapshot.canAct) &&
       g.phase === "actions" &&
       !g.pending &&
-      selectableStacks(g).some((o) => o.id === s.id);
+      (selectable?.has(s.id) ?? false);
     const legal =
       !miniature &&
       (!remote || remote.snapshot.canAct) &&
@@ -1373,7 +1374,14 @@ export function mountApp(
       g.pending.tech === "tech.kessler-syndrome"
         ? featureOptions(g, g.pending.tech)
         : [];
-    const layers = centers.map(({ s }) => systemLayers(g, s, false, feature));
+    const selectable = new Set(
+      (!remote || remote.snapshot.canAct) && g.phase === "actions" && !g.pending
+        ? selectableStacks(g).map((s) => s.id)
+        : [],
+    );
+    const layers = centers.map(({ s }) =>
+      systemLayers(g, s, false, feature, selectable),
+    );
     const backgrounds = layers.map((layer) => layer.background).join("");
     const pieces = layers.map((layer) => layer.pieces).join("");
     const labels = centers
@@ -2097,9 +2105,10 @@ export function mountApp(
       return `<p>Choose incoming Ships.${!s.revealed ? " Moving here reveals the system; orientation follows after commitment." : ""}</p>${movementControls(g, s, draft.sources)}${blackHoles(s) ? `<small>Destination: up to ${blackHoles(s)} incoming Ships will be lost to black holes and returned as Credits.</small>` : ""}`;
     if (draft.action === "settle") return settlementControls(g, s);
     if (draft.action === "produce") {
-      const total = Math.min(p.reserve, production(g, s)),
+      const output = production(g, s),
+        total = Math.min(p.reserve, output),
         credits = draft.credits ?? 0;
-      return `<div class="production-controls"><p><strong>${total}</strong> rockets available from ${production(g, s)} production.</p>${total < production(g, s) ? `<p class="reserve-shortfall">Production is limited by Reserve: ${total} of ${production(g, s)} rockets are available.</p>` : ""}${numberControl("Ships produced", "produce-ships", total - credits, total)}${numberControl("Credits produced", "produce-credits", credits, total)}<p class="allocation-total valid">Producing ${total - credits} Ships and ${credits} Credits.</p></div>`;
+      return `<div class="production-controls"><p><strong>${total}</strong> rockets available from ${output} production.</p>${total < output ? `<p class="reserve-shortfall">Production is limited by Reserve: ${total} of ${output} rockets are available.</p>` : ""}${numberControl("Ships produced", "produce-ships", total - credits, total)}${numberControl("Credits produced", "produce-credits", credits, total)}<p class="allocation-total valid">Producing ${total - credits} Ships and ${credits} Credits.</p></div>`;
     }
     if (draft.action === "attack") {
       const totals = attackTotals(),
@@ -2590,9 +2599,9 @@ export function mountApp(
       )}</div>${replacementControls(g, s, Math.max(0, pending.amount - allocated), true)}<p>${kept + allocated} / ${pending.amount} displaced rockets assigned.</p>${button("Confirm displaced allocation", "commit-redistribute", "", kept + allocated !== pending.amount, "primary")}</section>`;
   }
 
-  function actionsView(g: Game) {
+  function actionsView(g: Game, scores: ReturnType<typeof scoreGame>) {
     const p = player(g, remote?.snapshot.playerId ?? g.turn);
-    const live = scoreGame(g).find((s) => s.player === p.id)!;
+    const live = scores.find((s) => s.player === p.id)!;
     return `<section class="actions-view"><div class="section-heading"><span class="eyebrow">Your action board</span><h2>${escape(p.name)}’s Actions</h2><p>Four action slots. You can do each action once per round.</p></div><div class="personal-board"><div class="supply reserve"><h3>Reserve</h3>${rocket(p.style, 68)}<strong>${p.reserve}</strong><span>Uncommitted rockets</span>${sparklyAt(p, "reserve") ? `<span class="sparkly-key">✦ ${sparklyAt(p, "reserve")} sparkly blue</span>` : ""}</div><div class="action-board">${(Object.keys(ACTION_LABELS) as Action[]).map((action) => `<div class="action-slot ${p.used.includes(action) ? "used" : ""}"><div class="receiving-slot">${p.used.includes(action) ? `<svg class="poker-chip" aria-hidden="true" viewBox="-29 -29 58 60">${chipFace(p.slotOwners?.[action] ?? p.style, 0, 0, 26)}</svg>` : '<span class="empty-chip"></span>'}</div><strong>${ACTION_LABELS[action]}</strong><small>${p.investedActions.includes(action) ? `${rocket(p.style, 18).repeat(investmentAmount(g))} Invested this round` : p.blockedAction === action ? "Blocked by Politics" : p.used.includes(action) ? "Used this round" : "Available"}</small></div>`).join("")}</div><div class="supply credits"><h3>Credits</h3>${rocket(p.style, 68)}<strong>${p.credits}</strong><span>Spend on Tech</span>${sparklyAt(p, "credits") ? `<span class="sparkly-key">✦ ${sparklyAt(p, "credits")} sparkly blue</span>` : ""}</div></div><div class="resource-breakdown"><span><strong>${p.invested}</strong> Invested${p.freeInvestments.length ? ` (${p.freeInvestments.length} from free actions)` : ""}</span><span><strong>${g.systems.reduce((n, s) => n + s.ships[p.id], 0)}</strong> Ships</span><span><strong>${g.systems.reduce((n, s) => n + s.planets.reduce((a, planet) => a + planet.owners[p.id], 0), 0)}</strong> Settlements</span><span><strong>${p.techs.length + Math.max(0, (p.tribe?.lionMarkers ?? 1) - 1)}</strong> Tech markers</span>${p.tribe?.tokens ? `<span><strong>${p.tribe.tokens}</strong> Power Animal markers</span>` : ""}<span><strong>${rocketSupply(p, g)}</strong> Rockets total</span></div><p class="score-preview">Current position: ${live.planets} settled planets + ${live.systems} patrolled systems + ${live.techs} Techs = <strong>${live.total} points</strong></p><p class="muted">Resolve chips on the Board. Select a stack, assign an unused slot, then act or Invest.</p>${button("Return to Board", "to-board", "", false, "secondary")}</section>`;
   }
   function purchaseButtons(g: Game, id: string) {
@@ -3061,9 +3070,8 @@ export function mountApp(
       active = token.stages.find((s) => s.id === g.phase)!;
     return `<div class="economy-tracker"><span class="eyebrow">Economy · first player: ${escape(player(g, g.first).name)}</span><svg class="first-player-token" role="img" aria-label="First-player token: ${attrs(active.label)}" viewBox="0 0 ${token.width} ${token.height}"><image href="${token.image}" width="${token.width}" height="${token.height}"/><rect class="economy-highlight" x="${active.region.x * token.width}" y="${active.region.y * token.height}" width="${active.region.width * token.width}" height="${active.region.height * token.height}" rx="12"/></svg><ol class="economy-stages">${token.stages.map((stage, i) => `<li class="${stage.id === g.phase ? "active" : ""}" ${stage.id === g.phase ? 'aria-current="step"' : ""}>${i + 1}. ${escape(stage.label)}</li>`).join("")}</ol></div>`;
   }
-  function statusBox(g: Game) {
+  function statusBox(g: Game, scores: ReturnType<typeof scoreGame>) {
     const p = player(g),
-      scores = scoreGame(g),
       history = remote
         ? g.log.filter((entry) => entry.revision > remote.snapshot.historyFrom)
         : sinceLastDecision(g),
@@ -3136,7 +3144,8 @@ export function mountApp(
     if (!game) root.innerHTML = landing() + overlay();
     else {
       const g = game,
-        p = player(g, remote?.snapshot.playerId ?? g.turn);
+        p = player(g, remote?.snapshot.playerId ?? g.turn),
+        scores = scoreGame(g);
       const panel =
         view === "board"
           ? `<div class="board-layout">${systemMap(g)}</div>`
@@ -3145,7 +3154,7 @@ export function mountApp(
             : view === "event"
               ? eventView(g)
               : view === "actions"
-                ? actionsView(g)
+                ? actionsView(g, scores)
                 : aidView();
       const shortcuts: Record<View, string> = {
         board: "B",
@@ -3154,7 +3163,7 @@ export function mountApp(
         actions: "A",
         player_aid: "P",
       };
-      root.innerHTML = `<div class="game-shell">${sharedArt(g)}<header class="game-header"><button class="wordmark" data-action="help" aria-label="Space Force help"><span>SPACE</span><span>FORCE</span></button><div class="round-status"><span class="eyebrow">${remote ? (remote.snapshot.room.settings.format === "async" ? "Asynchronous" : "Live online") : "Local"} ${TECH_PRESETS[g.config.techPreset].label} game · ${g.config.events === "full" ? "full Events & bidding" : g.config.events === "foresight-test" ? "Tech playtest Events" : "simpler Events"}${g.config.scenario === "five-tech-chain" ? " · R01 scenario" : ""}</span><strong>Round ${g.round} / ${g.roundLimit}</strong><span>${phaseLabel(g)}</span></div><div class="header-player${expanded(g) && p.tribe ? " has-tribe" : ""}">${badge(p.style, p.name, expanded(g) && p.tribe ? tribeName(p) : "")}<div class="resource-pills"><span><small>Reserve</small><strong>${p.reserve}</strong></span><span><small>Credits</small><strong>${p.credits}</strong></span></div></div><div class="header-tools">${button("?", "help", 'aria-label="Open Help"')}${appOptions.onLobby && !remote ? button("Lobby", "go-lobby", "", false, "quiet") : ""}${button(remote ? "Lobby" : "New", remote ? "go-lobby" : "new-game", "", false, "quiet")}</div></header>${onlineBar()}${statusBox(g)}${g.phase === "finished" ? finalScores(g) : tutorial(g)}<nav class="view-tabs" aria-label="Game views" role="tablist"><button type="button" class="status-shortcut" data-action="to-status" aria-controls="status-box">Status Box<span class="shortcut-hint"> (S)</span></button>${(Object.keys(VIEW_LABELS) as View[]).map((v) => `<button id="tab-${v}" role="tab" aria-selected="${view === v}" aria-controls="game-panel" data-view="${v}" class="${view === v ? "active" : ""}"><span aria-hidden="true">${{ board: "⬡", techs: "✧", event: "◷", actions: "↗", player_aid: "▤" }[v]}</span>${VIEW_LABELS[v]}<span class="shortcut-hint"> (${shortcuts[v]})</span></button>`).join("")}</nav><main id="game-panel" class="main-panel" role="tabpanel" aria-labelledby="tab-${view}" tabindex="-1">${panel}</main><footer class="game-footer"><span>${remote ? "Saved on the server" : autosave ? "Autosaved on this device" : "Session only · local storage unavailable"}</span><span>${g.config.actionMode === "simultaneous" ? "Simultaneous actions" : "Normal turns"} · ${g.players.length} players · revision ${g.revision}</span>${button("Game record ↓", "export", "", false, "text-link")}<details class="history"><summary>Recent game history</summary><ol>${g.log
+      root.innerHTML = `<div class="game-shell">${sharedArt(g)}<header class="game-header"><button class="wordmark" data-action="help" aria-label="Space Force help"><span>SPACE</span><span>FORCE</span></button><div class="round-status"><span class="eyebrow">${remote ? (remote.snapshot.room.settings.format === "async" ? "Asynchronous" : "Live online") : "Local"} ${TECH_PRESETS[g.config.techPreset].label} game · ${g.config.events === "full" ? "full Events & bidding" : g.config.events === "foresight-test" ? "Tech playtest Events" : "simpler Events"}${g.config.scenario === "five-tech-chain" ? " · R01 scenario" : ""}</span><strong>Round ${g.round} / ${g.roundLimit}</strong><span>${phaseLabel(g)}</span></div><div class="header-player${expanded(g) && p.tribe ? " has-tribe" : ""}">${badge(p.style, p.name, expanded(g) && p.tribe ? tribeName(p) : "")}<div class="resource-pills"><span><small>Reserve</small><strong>${p.reserve}</strong></span><span><small>Credits</small><strong>${p.credits}</strong></span></div></div><div class="header-tools">${button("?", "help", 'aria-label="Open Help"')}${appOptions.onLobby && !remote ? button("Lobby", "go-lobby", "", false, "quiet") : ""}${button(remote ? "Lobby" : "New", remote ? "go-lobby" : "new-game", "", false, "quiet")}</div></header>${onlineBar()}${statusBox(g, scores)}${g.phase === "finished" ? finalScores(g) : tutorial(g)}<nav class="view-tabs" aria-label="Game views" role="tablist"><button type="button" class="status-shortcut" data-action="to-status" aria-controls="status-box">Status Box<span class="shortcut-hint"> (S)</span></button>${(Object.keys(VIEW_LABELS) as View[]).map((v) => `<button id="tab-${v}" role="tab" aria-selected="${view === v}" aria-controls="game-panel" data-view="${v}" class="${view === v ? "active" : ""}"><span aria-hidden="true">${{ board: "⬡", techs: "✧", event: "◷", actions: "↗", player_aid: "▤" }[v]}</span>${VIEW_LABELS[v]}<span class="shortcut-hint"> (${shortcuts[v]})</span></button>`).join("")}</nav><main id="game-panel" class="main-panel" role="tabpanel" aria-labelledby="tab-${view}" tabindex="-1">${panel}</main><footer class="game-footer"><span>${remote ? "Saved on the server" : autosave ? "Autosaved on this device" : "Session only · local storage unavailable"}</span><span>${g.config.actionMode === "simultaneous" ? "Simultaneous actions" : "Normal turns"} · ${g.players.length} players · revision ${g.revision}</span>${button("Game record ↓", "export", "", false, "text-link")}<details class="history"><summary>Recent game history</summary><ol>${g.log
         .slice(-30)
         .reverse()
         .map(
