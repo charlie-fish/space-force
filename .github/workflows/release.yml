@@ -72,6 +72,20 @@ jobs:
                   assert "index.html" in bundle.namelist()
                   assert any(name.startswith("art/") for name in bundle.namelist())
               checks.append(f"{sha256(archive.read_bytes()).hexdigest()}  {archive.name}")
+          report = Path("docs/reports/balance-audit-2026-12-16")
+          if os.environ["RELEASE_TAG"] == "v4.1.2" and report.is_dir():
+              for line in (report / "SHA256SUMS.txt").read_text().splitlines():
+                  digest, name = line.split("  ", 1)
+                  assert sha256((report / name).read_bytes()).hexdigest() == digest, name
+              archive = output / f"space-force-{os.environ['RELEASE_TAG']}-balance-audit.zip"
+              with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=9) as bundle:
+                  for path in sorted(report.rglob("*")):
+                      if path.is_file():
+                          bundle.write(path, path.relative_to(report))
+              with ZipFile(archive) as bundle:
+                  assert bundle.testzip() is None
+                  assert "report.html" in bundle.namelist()
+              checks.append(f"{sha256(archive.read_bytes()).hexdigest()}  {archive.name}")
           (output / "SHA256SUMS.txt").write_text("\n".join(checks) + "\n")
           PY
       - run: npm run build:worker

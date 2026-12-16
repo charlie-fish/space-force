@@ -1,0 +1,1235 @@
+{
+  "games": 600,
+  "players": 2700,
+  "by_count": [
+    {
+      "players": 2,
+      "games": 100,
+      "seats": 200,
+      "mean_score": 21.595,
+      "mean_planet_points": 13.295,
+      "mean_patrol_points": 3.545,
+      "mean_tech_points": 4.755,
+      "mean_credits": 8.82,
+      "mean_reserve": 3.15,
+      "mean_ships": 6.435,
+      "mean_settlements": 16.84,
+      "mean_shared_planets": 10.36,
+      "empty_reserve_pct": 17.0,
+      "median_credits": 9.0,
+      "score_tied_games": 11,
+      "mean_winning_margin": 3.27
+    },
+    {
+      "players": 3,
+      "games": 100,
+      "seats": 300,
+      "mean_score": 25.243333333333332,
+      "mean_planet_points": 15.41,
+      "mean_patrol_points": 5,
+      "mean_tech_points": 4.833333333333333,
+      "mean_credits": 6.136666666666667,
+      "mean_reserve": 2.14,
+      "mean_ships": 7.95,
+      "mean_settlements": 18.94,
+      "mean_shared_planets": 12.153333333333334,
+      "empty_reserve_pct": 25.0,
+      "median_credits": 6.0,
+      "score_tied_games": 18,
+      "mean_winning_margin": 1.77
+    },
+    {
+      "players": 4,
+      "games": 100,
+      "seats": 400,
+      "mean_score": 23.7,
+      "mean_planet_points": 14.4125,
+      "mean_patrol_points": 5.1775,
+      "mean_tech_points": 4.11,
+      "mean_credits": 6.32,
+      "mean_reserve": 3.535,
+      "mean_ships": 8.4625,
+      "mean_settlements": 17.5725,
+      "mean_shared_planets": 10.6825,
+      "empty_reserve_pct": 14.5,
+      "median_credits": 6.0,
+      "score_tied_games": 28,
+      "mean_winning_margin": 1.39
+    },
+    {
+      "players": 5,
+      "games": 100,
+      "seats": 500,
+      "mean_score": 24.24,
+      "mean_planet_points": 14.838,
+      "mean_patrol_points": 5.358,
+      "mean_tech_points": 4.044,
+      "mean_credits": 5.522,
+      "mean_reserve": 3.476,
+      "mean_ships": 9.016,
+      "mean_settlements": 17.942,
+      "mean_shared_planets": 11.4,
+      "empty_reserve_pct": 15.4,
+      "median_credits": 5.0,
+      "score_tied_games": 36,
+      "mean_winning_margin": 1.13
+    },
+    {
+      "players": 6,
+      "games": 100,
+      "seats": 600,
+      "mean_score": 24.605,
+      "mean_planet_points": 14.898333333333333,
+      "mean_patrol_points": 5.551666666666667,
+      "mean_tech_points": 4.155,
+      "mean_credits": 5.166666666666667,
+      "mean_reserve": 3.0183333333333335,
+      "mean_ships": 9.563333333333333,
+      "mean_settlements": 18.096666666666668,
+      "mean_shared_planets": 11.355,
+      "empty_reserve_pct": 12.0,
+      "median_credits": 5.0,
+      "score_tied_games": 24,
+      "mean_winning_margin": 1.07
+    },
+    {
+      "players": 7,
+      "games": 100,
+      "seats": 700,
+      "mean_score": 23.672857142857143,
+      "mean_planet_points": 14.037142857142857,
+      "mean_patrol_points": 5.467142857142857,
+      "mean_tech_points": 4.168571428571428,
+      "mean_credits": 5.741428571428571,
+      "mean_reserve": 3.1871428571428573,
+      "mean_ships": 9.64,
+      "mean_settlements": 17.262857142857143,
+      "mean_shared_planets": 10.854285714285714,
+      "empty_reserve_pct": 13.428571428571429,
+      "median_credits": 5.0,
+      "score_tied_games": 35,
+      "mean_winning_margin": 0.99
+    }
+  ],
+  "by_seat": [
+    {
+      "players": 2,
+      "starting_seat": 1,
+      "appearances": 100,
+      "wins_ties_split": 44.5,
+      "mean_score": 21.73,
+      "controller_adjusted_excess_pp": -5.7201492537313445
+    },
+    {
+      "players": 2,
+      "starting_seat": 2,
+      "appearances": 100,
+      "wins_ties_split": 55.5,
+      "mean_score": 21.46,
+      "controller_adjusted_excess_pp": 5.720149253731342
+    },
+    {
+      "players": 3,
+      "starting_seat": 1,
+      "appearances": 100,
+      "wins_ties_split": 31.333333333333332,
+      "mean_score": 25.14,
+      "controller_adjusted_excess_pp": -1.8450000000000002
+    },
+    {
+      "players": 3,
+      "starting_seat": 2,
+      "appearances": 100,
+      "wins_ties_split": 32.333333333333336,
+      "mean_score": 25.06,
+      "controller_adjusted_excess_pp": -1.1
+    },
+    {
+      "players": 3,
+      "starting_seat": 3,
+      "appearances": 100,
+      "wins_ties_split": 36.333333333333336,
+      "mean_score": 25.53,
+      "controller_adjusted_excess_pp": 2.945
+    },
+    {
+      "players": 4,
+      "starting_seat": 1,
+      "appearances": 100,
+      "wins_ties_split": 25.5,
+      "mean_score": 23.35,
+      "controller_adjusted_excess_pp": 0.4626024015262036
+    },
+    {
+      "players": 4,
+      "starting_seat": 2,
+      "appearances": 100,
+      "wins_ties_split": 16.5,
+      "mean_score": 23.47,
+      "controller_adjusted_excess_pp": -8.541156996970036
+    },
+    {
+      "players": 4,
+      "starting_seat": 3,
+      "appearances": 100,
+      "wins_ties_split": 29.0,
+      "mean_score": 24.13,
+      "controller_adjusted_excess_pp": 4.039277297721917
+    },
+    {
+      "players": 4,
+      "starting_seat": 4,
+      "appearances": 100,
+      "wins_ties_split": 29.0,
+      "mean_score": 23.85,
+      "controller_adjusted_excess_pp": 4.039277297721918
+    },
+    {
+      "players": 5,
+      "starting_seat": 1,
+      "appearances": 100,
+      "wins_ties_split": 16.5,
+      "mean_score": 23.85,
+      "controller_adjusted_excess_pp": -3.4635728542914177
+    },
+    {
+      "players": 5,
+      "starting_seat": 2,
+      "appearances": 100,
+      "wins_ties_split": 17.0,
+      "mean_score": 24.17,
+      "controller_adjusted_excess_pp": -3.006487025948104
+    },
+    {
+      "players": 5,
+      "starting_seat": 3,
+      "appearances": 100,
+      "wins_ties_split": 21.333333333333332,
+      "mean_score": 24.42,
+      "controller_adjusted_excess_pp": 1.3697604790419156
+    },
+    {
+      "players": 5,
+      "starting_seat": 4,
+      "appearances": 100,
+      "wins_ties_split": 24.333333333333332,
+      "mean_score": 24.47,
+      "controller_adjusted_excess_pp": 4.326846307385229
+    },
+    {
+      "players": 5,
+      "starting_seat": 5,
+      "appearances": 100,
+      "wins_ties_split": 20.833333333333332,
+      "mean_score": 24.29,
+      "controller_adjusted_excess_pp": 0.7734530938123748
+    },
+    {
+      "players": 6,
+      "starting_seat": 1,
+      "appearances": 100,
+      "wins_ties_split": 8.5,
+      "mean_score": 24.05,
+      "controller_adjusted_excess_pp": -8.107500000000002
+    },
+    {
+      "players": 6,
+      "starting_seat": 2,
+      "appearances": 100,
+      "wins_ties_split": 23.0,
+      "mean_score": 24.94,
+      "controller_adjusted_excess_pp": 6.2700000000000005
+    },
+    {
+      "players": 6,
+      "starting_seat": 3,
+      "appearances": 100,
+      "wins_ties_split": 19.5,
+      "mean_score": 25.05,
+      "controller_adjusted_excess_pp": 2.8375
+    },
+    {
+      "players": 6,
+      "starting_seat": 4,
+      "appearances": 100,
+      "wins_ties_split": 22.0,
+      "mean_score": 24.79,
+      "controller_adjusted_excess_pp": 5.3925
+    },
+    {
+      "players": 6,
+      "starting_seat": 5,
+      "appearances": 100,
+      "wins_ties_split": 15.5,
+      "mean_score": 24.5,
+      "controller_adjusted_excess_pp": -1.2300000000000004
+    },
+    {
+      "players": 6,
+      "starting_seat": 6,
+      "appearances": 100,
+      "wins_ties_split": 11.5,
+      "mean_score": 24.3,
+      "controller_adjusted_excess_pp": -5.1625000000000005
+    },
+    {
+      "players": 7,
+      "starting_seat": 1,
+      "appearances": 100,
+      "wins_ties_split": 7.0,
+      "mean_score": 23.28,
+      "controller_adjusted_excess_pp": -7.274265434136678
+    },
+    {
+      "players": 7,
+      "starting_seat": 2,
+      "appearances": 100,
+      "wins_ties_split": 18.0,
+      "mean_score": 23.78,
+      "controller_adjusted_excess_pp": 3.743369648949048
+    },
+    {
+      "players": 7,
+      "starting_seat": 3,
+      "appearances": 100,
+      "wins_ties_split": 12.0,
+      "mean_score": 23.58,
+      "controller_adjusted_excess_pp": -2.2566303510509518
+    },
+    {
+      "players": 7,
+      "starting_seat": 4,
+      "appearances": 100,
+      "wins_ties_split": 20.5,
+      "mean_score": 23.92,
+      "controller_adjusted_excess_pp": 6.159210960713106
+    },
+    {
+      "players": 7,
+      "starting_seat": 5,
+      "appearances": 100,
+      "wins_ties_split": 15.5,
+      "mean_score": 23.84,
+      "controller_adjusted_excess_pp": 1.225734565863321
+    },
+    {
+      "players": 7,
+      "starting_seat": 6,
+      "appearances": 100,
+      "wins_ties_split": 12.0,
+      "mean_score": 23.36,
+      "controller_adjusted_excess_pp": -2.2566303510509518
+    },
+    {
+      "players": 7,
+      "starting_seat": 7,
+      "appearances": 100,
+      "wins_ties_split": 15.0,
+      "mean_score": 23.95,
+      "controller_adjusted_excess_pp": 0.6592109607131064
+    }
+  ],
+  "techs": [
+    {
+      "tech": "tech.assembly-line",
+      "owners": 282,
+      "win_rate_pct": 19.148936170212767,
+      "mean_score": 23.854609929078013,
+      "games_ever_displayed": 210,
+      "seats_ever_offered": 955,
+      "players_who_acquired": 282,
+      "acquisitions": 282,
+      "controller_count_adjusted_excess_pp": -3.139191895431527
+    },
+    {
+      "tech": "tech.rapid-advance",
+      "owners": 926,
+      "win_rate_pct": 22.840172786177106,
+      "mean_score": 24.64254859611231,
+      "games_ever_displayed": 222,
+      "seats_ever_offered": 1014,
+      "players_who_acquired": 947,
+      "acquisitions": 963,
+      "controller_count_adjusted_excess_pp": 1.1578397325202467
+    },
+    {
+      "tech": "tech.frontier-pioneer",
+      "owners": 522,
+      "win_rate_pct": 23.467432950191572,
+      "mean_score": 24.185823754789272,
+      "games_ever_displayed": 225,
+      "seats_ever_offered": 1024,
+      "players_who_acquired": 528,
+      "acquisitions": 529,
+      "controller_count_adjusted_excess_pp": 0.01651114750796593
+    },
+    {
+      "tech": "tech.genesis",
+      "owners": 515,
+      "win_rate_pct": 24.23948220064725,
+      "mean_score": 24.246601941747574,
+      "games_ever_displayed": 212,
+      "seats_ever_offered": 936,
+      "players_who_acquired": 517,
+      "acquisitions": 517,
+      "controller_count_adjusted_excess_pp": 1.1510887153811342
+    },
+    {
+      "tech": "tech.population-explosion",
+      "owners": 808,
+      "win_rate_pct": 22.772277227722775,
+      "mean_score": 24.711633663366335,
+      "games_ever_displayed": 193,
+      "seats_ever_offered": 857,
+      "players_who_acquired": 843,
+      "acquisitions": 891,
+      "controller_count_adjusted_excess_pp": -0.04415376356930453
+    },
+    {
+      "tech": "tech.soylent-green",
+      "owners": 1,
+      "win_rate_pct": 100.0,
+      "mean_score": 20,
+      "games_ever_displayed": 209,
+      "seats_ever_offered": 964,
+      "players_who_acquired": 1,
+      "acquisitions": 1,
+      "controller_count_adjusted_excess_pp": 29.54545454545454
+    },
+    {
+      "tech": "tech.planet-killer",
+      "owners": 223,
+      "win_rate_pct": 31.988041853512705,
+      "mean_score": 23.780269058295964,
+      "games_ever_displayed": 204,
+      "seats_ever_offered": 904,
+      "players_who_acquired": 223,
+      "acquisitions": 223,
+      "controller_count_adjusted_excess_pp": 1.5950838384438517
+    },
+    {
+      "tech": "tech.artificial-warp",
+      "owners": 634,
+      "win_rate_pct": 22.239747634069403,
+      "mean_score": 24.07097791798107,
+      "games_ever_displayed": 224,
+      "seats_ever_offered": 1005,
+      "players_who_acquired": 636,
+      "acquisitions": 640,
+      "controller_count_adjusted_excess_pp": -0.976107314957825
+    },
+    {
+      "tech": "tech.arcologies",
+      "owners": 269,
+      "win_rate_pct": 29.739776951672862,
+      "mean_score": 25.516728624535315,
+      "games_ever_displayed": 185,
+      "seats_ever_offered": 848,
+      "players_who_acquired": 271,
+      "acquisitions": 274,
+      "controller_count_adjusted_excess_pp": 5.965133091284959
+    },
+    {
+      "tech": "tech.kessler-syndrome",
+      "owners": 157,
+      "win_rate_pct": 24.522292993630572,
+      "mean_score": 24.14012738853503,
+      "games_ever_displayed": 218,
+      "seats_ever_offered": 956,
+      "players_who_acquired": 157,
+      "acquisitions": 157,
+      "controller_count_adjusted_excess_pp": 1.4109785731646995
+    },
+    {
+      "tech": "tech.planet-nine",
+      "owners": 412,
+      "win_rate_pct": 23.54368932038835,
+      "mean_score": 23.633495145631066,
+      "games_ever_displayed": 198,
+      "seats_ever_offered": 882,
+      "players_who_acquired": 414,
+      "acquisitions": 417,
+      "controller_count_adjusted_excess_pp": -0.24582431937358204
+    },
+    {
+      "tech": "tech.mercenaries",
+      "owners": 10,
+      "win_rate_pct": 50.0,
+      "mean_score": 25.2,
+      "games_ever_displayed": 197,
+      "seats_ever_offered": 866,
+      "players_who_acquired": 10,
+      "acquisitions": 10,
+      "controller_count_adjusted_excess_pp": 22.59242661657946
+    },
+    {
+      "tech": "tech.banking",
+      "owners": 855,
+      "win_rate_pct": 23.859649122807017,
+      "mean_score": 23.42105263157895,
+      "games_ever_displayed": 237,
+      "seats_ever_offered": 1087,
+      "players_who_acquired": 858,
+      "acquisitions": 865,
+      "controller_count_adjusted_excess_pp": 1.7523552237549458
+    },
+    {
+      "tech": "tech.spice",
+      "owners": 111,
+      "win_rate_pct": 28.37837837837838,
+      "mean_score": 24.153153153153152,
+      "games_ever_displayed": 212,
+      "seats_ever_offered": 935,
+      "players_who_acquired": 111,
+      "acquisitions": 111,
+      "controller_count_adjusted_excess_pp": 1.6399672946762658
+    },
+    {
+      "tech": "tech.agility",
+      "owners": 459,
+      "win_rate_pct": 20.515613652868556,
+      "mean_score": 24.017429193899783,
+      "games_ever_displayed": 216,
+      "seats_ever_offered": 981,
+      "players_who_acquired": 462,
+      "acquisitions": 465,
+      "controller_count_adjusted_excess_pp": -2.311406994292906
+    },
+    {
+      "tech": "tech.gravity-drive",
+      "owners": 18,
+      "win_rate_pct": 27.77777777777778,
+      "mean_score": 23.72222222222222,
+      "games_ever_displayed": 179,
+      "seats_ever_offered": 809,
+      "players_who_acquired": 18,
+      "acquisitions": 18,
+      "controller_count_adjusted_excess_pp": 1.19367101142435
+    },
+    {
+      "tech": "tech.foresight",
+      "owners": 731,
+      "win_rate_pct": 21.773825809393525,
+      "mean_score": 24.355677154582764,
+      "games_ever_displayed": 199,
+      "seats_ever_offered": 906,
+      "players_who_acquired": 736,
+      "acquisitions": 776,
+      "controller_count_adjusted_excess_pp": -0.6141486486902419
+    },
+    {
+      "tech": "tech.patents",
+      "owners": 166,
+      "win_rate_pct": 25.903614457831324,
+      "mean_score": 23.897590361445783,
+      "games_ever_displayed": 183,
+      "seats_ever_offered": 808,
+      "players_who_acquired": 190,
+      "acquisitions": 194,
+      "controller_count_adjusted_excess_pp": -1.5209741669521777
+    },
+    {
+      "tech": "tech.research-lab",
+      "owners": 690,
+      "win_rate_pct": 24.347826086956523,
+      "mean_score": 24.3536231884058,
+      "games_ever_displayed": 204,
+      "seats_ever_offered": 911,
+      "players_who_acquired": 697,
+      "acquisitions": 701,
+      "controller_count_adjusted_excess_pp": 0.5651601736175036
+    },
+    {
+      "tech": "tech.death-sun",
+      "owners": 1,
+      "win_rate_pct": 0,
+      "mean_score": 25,
+      "games_ever_displayed": 192,
+      "seats_ever_offered": 881,
+      "players_who_acquired": 1,
+      "acquisitions": 1,
+      "controller_count_adjusted_excess_pp": -38.83333333333333
+    },
+    {
+      "tech": "tech.cloaking",
+      "owners": 4,
+      "win_rate_pct": 25.0,
+      "mean_score": 23.5,
+      "games_ever_displayed": 229,
+      "seats_ever_offered": 989,
+      "players_who_acquired": 4,
+      "acquisitions": 4,
+      "controller_count_adjusted_excess_pp": 6.421667508323045
+    },
+    {
+      "tech": "tech.strategic-stall",
+      "owners": 189,
+      "win_rate_pct": 22.486772486772484,
+      "mean_score": 24.084656084656086,
+      "games_ever_displayed": 217,
+      "seats_ever_offered": 987,
+      "players_who_acquired": 189,
+      "acquisitions": 189,
+      "controller_count_adjusted_excess_pp": -0.5151846564288811
+    },
+    {
+      "tech": "tech.filibuster",
+      "owners": 145,
+      "win_rate_pct": 24.482758620689655,
+      "mean_score": 24.03448275862069,
+      "games_ever_displayed": 202,
+      "seats_ever_offered": 934,
+      "players_who_acquired": 146,
+      "acquisitions": 146,
+      "controller_count_adjusted_excess_pp": 0.6238064298048499
+    },
+    {
+      "tech": "tech.patrol",
+      "owners": 51,
+      "win_rate_pct": 31.372549019607842,
+      "mean_score": 23.980392156862745,
+      "games_ever_displayed": 193,
+      "seats_ever_offered": 856,
+      "players_who_acquired": 51,
+      "acquisitions": 51,
+      "controller_count_adjusted_excess_pp": 2.0927777543063084
+    },
+    {
+      "tech": "tech.insurance",
+      "owners": 730,
+      "win_rate_pct": 20.82191780821918,
+      "mean_score": 24.153424657534245,
+      "games_ever_displayed": 208,
+      "seats_ever_offered": 962,
+      "players_who_acquired": 757,
+      "acquisitions": 800,
+      "controller_count_adjusted_excess_pp": -0.8458928288351049
+    },
+    {
+      "tech": "tech.eminent-domain",
+      "owners": 631,
+      "win_rate_pct": 23.375594294770206,
+      "mean_score": 23.93026941362916,
+      "games_ever_displayed": 209,
+      "seats_ever_offered": 923,
+      "players_who_acquired": 633,
+      "acquisitions": 643,
+      "controller_count_adjusted_excess_pp": 0.8438274899502005
+    },
+    {
+      "tech": "tech.disruptor",
+      "owners": 21,
+      "win_rate_pct": 23.809523809523807,
+      "mean_score": 23.61904761904762,
+      "games_ever_displayed": 219,
+      "seats_ever_offered": 982,
+      "players_who_acquired": 21,
+      "acquisitions": 21,
+      "controller_count_adjusted_excess_pp": -1.6011674466971362
+    },
+    {
+      "tech": "tech.sabotage",
+      "owners": 491,
+      "win_rate_pct": 24.779361846571625,
+      "mean_score": 23.409368635437882,
+      "games_ever_displayed": 222,
+      "seats_ever_offered": 1015,
+      "players_who_acquired": 491,
+      "acquisitions": 491,
+      "controller_count_adjusted_excess_pp": -0.11654605643025662
+    },
+    {
+      "tech": "tech.flexible-economy",
+      "owners": 883,
+      "win_rate_pct": 21.857304643261607,
+      "mean_score": 23.722536806342017,
+      "games_ever_displayed": 219,
+      "seats_ever_offered": 986,
+      "players_who_acquired": 918,
+      "acquisitions": 1040,
+      "controller_count_adjusted_excess_pp": -0.008618992456230204
+    },
+    {
+      "tech": "tech.government-incentives",
+      "owners": 543,
+      "win_rate_pct": 26.826273787599753,
+      "mean_score": 25.0902394106814,
+      "games_ever_displayed": 211,
+      "seats_ever_offered": 933,
+      "players_who_acquired": 547,
+      "acquisitions": 549,
+      "controller_count_adjusted_excess_pp": 3.8355385712931427
+    }
+  ],
+  "homes": [
+    {
+      "players": 2,
+      "home": "system.attwood",
+      "appearances": 32,
+      "win_rate_pct": 53.125,
+      "mean_score": 21.28125,
+      "controller_adjusted_excess_pp": 7.787059023066485
+    },
+    {
+      "players": 2,
+      "home": "system.banks",
+      "appearances": 33,
+      "win_rate_pct": 30.303030303030305,
+      "mean_score": 21.393939393939394,
+      "controller_adjusted_excess_pp": -12.095514164713622
+    },
+    {
+      "players": 2,
+      "home": "system.bujold",
+      "appearances": 41,
+      "win_rate_pct": 74.39024390243902,
+      "mean_score": 22.121951219512194,
+      "controller_adjusted_excess_pp": 11.933679716715753
+    },
+    {
+      "players": 2,
+      "home": "system.butler",
+      "appearances": 32,
+      "win_rate_pct": 53.125,
+      "mean_score": 22.34375,
+      "controller_adjusted_excess_pp": -8.100831071913165
+    },
+    {
+      "players": 2,
+      "home": "system.clarke",
+      "appearances": 35,
+      "win_rate_pct": 38.57142857142858,
+      "mean_score": 21.02857142857143,
+      "controller_adjusted_excess_pp": -4.943787555727855
+    },
+    {
+      "players": 2,
+      "home": "system.simak",
+      "appearances": 27,
+      "win_rate_pct": 44.44444444444444,
+      "mean_score": 21.25925925925926,
+      "controller_adjusted_excess_pp": 3.442384039398964
+    },
+    {
+      "players": 3,
+      "home": "system.attwood",
+      "appearances": 43,
+      "win_rate_pct": 40.310077519379846,
+      "mean_score": 25.209302325581394,
+      "controller_adjusted_excess_pp": 7.720930232558139
+    },
+    {
+      "players": 3,
+      "home": "system.banks",
+      "appearances": 48,
+      "win_rate_pct": 31.25,
+      "mean_score": 25.791666666666668,
+      "controller_adjusted_excess_pp": 1.6354166666666665
+    },
+    {
+      "players": 3,
+      "home": "system.bujold",
+      "appearances": 56,
+      "win_rate_pct": 36.30952380952381,
+      "mean_score": 24.589285714285715,
+      "controller_adjusted_excess_pp": -3.2738095238095233
+    },
+    {
+      "players": 3,
+      "home": "system.butler",
+      "appearances": 54,
+      "win_rate_pct": 31.48148148148148,
+      "mean_score": 25.333333333333332,
+      "controller_adjusted_excess_pp": -7.601851851851853
+    },
+    {
+      "players": 3,
+      "home": "system.clarke",
+      "appearances": 52,
+      "win_rate_pct": 25.64102564102564,
+      "mean_score": 25.403846153846153,
+      "controller_adjusted_excess_pp": -0.701923076923077
+    },
+    {
+      "players": 3,
+      "home": "system.simak",
+      "appearances": 47,
+      "win_rate_pct": 36.17021276595745,
+      "mean_score": 25.21276595744681,
+      "controller_adjusted_excess_pp": 4.677304964539007
+    },
+    {
+      "players": 4,
+      "home": "system.attwood",
+      "appearances": 64,
+      "win_rate_pct": 28.125,
+      "mean_score": 23.6875,
+      "controller_adjusted_excess_pp": 3.44509244192571
+    },
+    {
+      "players": 4,
+      "home": "system.banks",
+      "appearances": 67,
+      "win_rate_pct": 22.388059701492537,
+      "mean_score": 23.53731343283582,
+      "controller_adjusted_excess_pp": -2.7005863958180143
+    },
+    {
+      "players": 4,
+      "home": "system.bujold",
+      "appearances": 61,
+      "win_rate_pct": 22.131147540983605,
+      "mean_score": 24.19672131147541,
+      "controller_adjusted_excess_pp": -3.059811873701871
+    },
+    {
+      "players": 4,
+      "home": "system.butler",
+      "appearances": 64,
+      "win_rate_pct": 29.6875,
+      "mean_score": 24.15625,
+      "controller_adjusted_excess_pp": 4.756235271013354
+    },
+    {
+      "players": 4,
+      "home": "system.clarke",
+      "appearances": 75,
+      "win_rate_pct": 18.0,
+      "mean_score": 23.12,
+      "controller_adjusted_excess_pp": -6.4768638012942805
+    },
+    {
+      "players": 4,
+      "home": "system.simak",
+      "appearances": 69,
+      "win_rate_pct": 30.434782608695656,
+      "mean_score": 23.63768115942029,
+      "controller_adjusted_excess_pp": 4.76040035195061
+    },
+    {
+      "players": 5,
+      "home": "system.attwood",
+      "appearances": 91,
+      "win_rate_pct": 23.626373626373624,
+      "mean_score": 24.307692307692307,
+      "controller_adjusted_excess_pp": 3.1969028975016993
+    },
+    {
+      "players": 5,
+      "home": "system.banks",
+      "appearances": 82,
+      "win_rate_pct": 13.414634146341465,
+      "mean_score": 24.109756097560975,
+      "controller_adjusted_excess_pp": -6.317852100676697
+    },
+    {
+      "players": 5,
+      "home": "system.bujold",
+      "appearances": 87,
+      "win_rate_pct": 22.22222222222222,
+      "mean_score": 24.333333333333332,
+      "controller_adjusted_excess_pp": 2.00289077018377
+    },
+    {
+      "players": 5,
+      "home": "system.butler",
+      "appearances": 78,
+      "win_rate_pct": 24.145299145299145,
+      "mean_score": 24.602564102564102,
+      "controller_adjusted_excess_pp": 4.1353191053789855
+    },
+    {
+      "players": 5,
+      "home": "system.clarke",
+      "appearances": 83,
+      "win_rate_pct": 19.879518072289155,
+      "mean_score": 23.867469879518072,
+      "controller_adjusted_excess_pp": -0.172546473318424
+    },
+    {
+      "players": 5,
+      "home": "system.simak",
+      "appearances": 79,
+      "win_rate_pct": 16.244725738396625,
+      "mean_score": 24.227848101265824,
+      "controller_adjusted_excess_pp": -3.2321433083200692
+    },
+    {
+      "players": 6,
+      "home": "system.attwood",
+      "appearances": 100,
+      "win_rate_pct": 17.5,
+      "mean_score": 24.69,
+      "controller_adjusted_excess_pp": 1.0699999999999998
+    },
+    {
+      "players": 6,
+      "home": "system.banks",
+      "appearances": 100,
+      "win_rate_pct": 13.0,
+      "mean_score": 24.28,
+      "controller_adjusted_excess_pp": -3.3125
+    },
+    {
+      "players": 6,
+      "home": "system.bujold",
+      "appearances": 100,
+      "win_rate_pct": 22.0,
+      "mean_score": 24.85,
+      "controller_adjusted_excess_pp": 6.22
+    },
+    {
+      "players": 6,
+      "home": "system.butler",
+      "appearances": 100,
+      "win_rate_pct": 19.0,
+      "mean_score": 24.62,
+      "controller_adjusted_excess_pp": 1.3574999999999997
+    },
+    {
+      "players": 6,
+      "home": "system.clarke",
+      "appearances": 100,
+      "win_rate_pct": 18.5,
+      "mean_score": 24.71,
+      "controller_adjusted_excess_pp": 1.4749999999999996
+    },
+    {
+      "players": 6,
+      "home": "system.simak",
+      "appearances": 100,
+      "win_rate_pct": 10.0,
+      "mean_score": 24.48,
+      "controller_adjusted_excess_pp": -6.8100000000000005
+    },
+    {
+      "players": 7,
+      "home": "system.adams",
+      "appearances": 100,
+      "win_rate_pct": 7.000000000000001,
+      "mean_score": 23.28,
+      "controller_adjusted_excess_pp": -7.274265434136678
+    },
+    {
+      "players": 7,
+      "home": "system.attwood",
+      "appearances": 100,
+      "win_rate_pct": 17.5,
+      "mean_score": 23.89,
+      "controller_adjusted_excess_pp": 3.5094640695499058
+    },
+    {
+      "players": 7,
+      "home": "system.banks",
+      "appearances": 100,
+      "win_rate_pct": 14.000000000000002,
+      "mean_score": 23.43,
+      "controller_adjusted_excess_pp": 0.5456696379443158
+    },
+    {
+      "players": 7,
+      "home": "system.bujold",
+      "appearances": 100,
+      "win_rate_pct": 12.5,
+      "mean_score": 23.46,
+      "controller_adjusted_excess_pp": -1.605948057664796
+    },
+    {
+      "players": 7,
+      "home": "system.butler",
+      "appearances": 100,
+      "win_rate_pct": 18.5,
+      "mean_score": 23.97,
+      "controller_adjusted_excess_pp": 3.5035765379113015
+    },
+    {
+      "players": 7,
+      "home": "system.clarke",
+      "appearances": 100,
+      "win_rate_pct": 16.0,
+      "mean_score": 23.93,
+      "controller_adjusted_excess_pp": 0.9410696599537801
+    },
+    {
+      "players": 7,
+      "home": "system.simak",
+      "appearances": 100,
+      "win_rate_pct": 14.499999999999998,
+      "mean_score": 23.75,
+      "controller_adjusted_excess_pp": 0.3804335864421698
+    }
+  ],
+  "events": [
+    {
+      "event": "event.cyber-attack",
+      "candidate_appearances": 170,
+      "selections": 69,
+      "selection_rate_when_offered_pct": 40.588235294117645,
+      "mean_paid_bid": 0.2318840579710145,
+      "selector_win_rate_pct": 19.565217391304348,
+      "controller_count_adjusted_excess_pp": -7.294772323582922
+    },
+    {
+      "event": "event.ceasefire",
+      "candidate_appearances": 173,
+      "selections": 61,
+      "selection_rate_when_offered_pct": 35.26011560693642,
+      "mean_paid_bid": 0.29508196721311475,
+      "selector_win_rate_pct": 30.327868852459016,
+      "controller_count_adjusted_excess_pp": 2.2422436084693764
+    },
+    {
+      "event": "event.communist-decree",
+      "candidate_appearances": 171,
+      "selections": 58,
+      "selection_rate_when_offered_pct": 33.91812865497076,
+      "mean_paid_bid": 0.5689655172413793,
+      "selector_win_rate_pct": 29.88505747126437,
+      "controller_count_adjusted_excess_pp": 5.840992295931401
+    },
+    {
+      "event": "event.ragnarok",
+      "candidate_appearances": 183,
+      "selections": 67,
+      "selection_rate_when_offered_pct": 36.612021857923494,
+      "mean_paid_bid": 1.3432835820895523,
+      "selector_win_rate_pct": 38.059701492537314,
+      "controller_count_adjusted_excess_pp": 5.5071109339564295
+    },
+    {
+      "event": "event.stealth-invasion",
+      "candidate_appearances": 174,
+      "selections": 125,
+      "selection_rate_when_offered_pct": 71.83908045977012,
+      "mean_paid_bid": 1.352,
+      "selector_win_rate_pct": 28.799999999999997,
+      "controller_count_adjusted_excess_pp": 0.12388915564837094
+    },
+    {
+      "event": "event.scrambler",
+      "candidate_appearances": 177,
+      "selections": 50,
+      "selection_rate_when_offered_pct": 28.24858757062147,
+      "mean_paid_bid": 0.28,
+      "selector_win_rate_pct": 30.0,
+      "controller_count_adjusted_excess_pp": 2.6802705614978373
+    },
+    {
+      "event": "event.economic-boom",
+      "candidate_appearances": 166,
+      "selections": 108,
+      "selection_rate_when_offered_pct": 65.06024096385542,
+      "mean_paid_bid": 1.1666666666666667,
+      "selector_win_rate_pct": 26.851851851851855,
+      "controller_count_adjusted_excess_pp": -0.8902337277647387
+    },
+    {
+      "event": "event.luddite-decree",
+      "candidate_appearances": 169,
+      "selections": 7,
+      "selection_rate_when_offered_pct": 4.1420118343195265,
+      "mean_paid_bid": 0,
+      "selector_win_rate_pct": 0,
+      "controller_count_adjusted_excess_pp": -21.27505915273994
+    },
+    {
+      "event": "event.all-your-base",
+      "candidate_appearances": 198,
+      "selections": 158,
+      "selection_rate_when_offered_pct": 79.79797979797979,
+      "mean_paid_bid": 2.348101265822785,
+      "selector_win_rate_pct": 24.68354430379747,
+      "controller_count_adjusted_excess_pp": -2.2478586532773166
+    },
+    {
+      "event": "event.technological-singularity",
+      "candidate_appearances": 158,
+      "selections": 62,
+      "selection_rate_when_offered_pct": 39.24050632911393,
+      "mean_paid_bid": 0.22580645161290322,
+      "selector_win_rate_pct": 29.03225806451613,
+      "controller_count_adjusted_excess_pp": 2.718330324782923
+    },
+    {
+      "event": "event.flexibility",
+      "candidate_appearances": 164,
+      "selections": 67,
+      "selection_rate_when_offered_pct": 40.853658536585364,
+      "mean_paid_bid": 0.1791044776119403,
+      "selector_win_rate_pct": 27.363184079601986,
+      "controller_count_adjusted_excess_pp": -1.5997334534839738
+    },
+    {
+      "event": "event.multicultural-tension",
+      "candidate_appearances": 184,
+      "selections": 68,
+      "selection_rate_when_offered_pct": 36.95652173913044,
+      "mean_paid_bid": 0.22058823529411764,
+      "selector_win_rate_pct": 27.941176470588236,
+      "controller_count_adjusted_excess_pp": -0.1908134568081379
+    },
+    {
+      "event": "event.consolidation",
+      "candidate_appearances": 168,
+      "selections": 143,
+      "selection_rate_when_offered_pct": 85.11904761904762,
+      "mean_paid_bid": 3.104895104895105,
+      "selector_win_rate_pct": 28.904428904428904,
+      "controller_count_adjusted_excess_pp": 0.8246104698748649
+    },
+    {
+      "event": "event.spacetime-rip",
+      "candidate_appearances": 186,
+      "selections": 147,
+      "selection_rate_when_offered_pct": 79.03225806451613,
+      "mean_paid_bid": 1.2380952380952381,
+      "selector_win_rate_pct": 25.510204081632654,
+      "controller_count_adjusted_excess_pp": -1.9860423877487745
+    },
+    {
+      "event": "event.politics",
+      "candidate_appearances": 164,
+      "selections": 65,
+      "selection_rate_when_offered_pct": 39.63414634146341,
+      "mean_paid_bid": 0.3230769230769231,
+      "selector_win_rate_pct": 27.692307692307693,
+      "controller_count_adjusted_excess_pp": 0.5489622980526091
+    },
+    {
+      "event": "event.vorsprung",
+      "candidate_appearances": 169,
+      "selections": 158,
+      "selection_rate_when_offered_pct": 93.49112426035504,
+      "mean_paid_bid": 3.9556962025316458,
+      "selector_win_rate_pct": 33.860759493670884,
+      "controller_count_adjusted_excess_pp": 8.496811506659945
+    },
+    {
+      "event": "event.turtling",
+      "candidate_appearances": 175,
+      "selections": 71,
+      "selection_rate_when_offered_pct": 40.57142857142857,
+      "mean_paid_bid": 0.43661971830985913,
+      "selector_win_rate_pct": 29.577464788732392,
+      "controller_count_adjusted_excess_pp": 2.3627217797370657
+    },
+    {
+      "event": "event.gravitational-lensing",
+      "candidate_appearances": 172,
+      "selections": 71,
+      "selection_rate_when_offered_pct": 41.27906976744186,
+      "mean_paid_bid": 0.30985915492957744,
+      "selector_win_rate_pct": 27.464788732394368,
+      "controller_count_adjusted_excess_pp": -2.29496751960949
+    },
+    {
+      "event": "event.migration",
+      "candidate_appearances": 179,
+      "selections": 171,
+      "selection_rate_when_offered_pct": 95.53072625698324,
+      "mean_paid_bid": 4.309941520467836,
+      "selector_win_rate_pct": 43.567251461988306,
+      "controller_count_adjusted_excess_pp": 9.607228525419576
+    },
+    {
+      "event": "event.recession",
+      "candidate_appearances": 162,
+      "selections": 68,
+      "selection_rate_when_offered_pct": 41.97530864197531,
+      "mean_paid_bid": 0.2647058823529412,
+      "selector_win_rate_pct": 22.058823529411764,
+      "controller_count_adjusted_excess_pp": -4.734782906602271
+    },
+    {
+      "event": "event.hive-mind",
+      "candidate_appearances": 188,
+      "selections": 116,
+      "selection_rate_when_offered_pct": 61.702127659574465,
+      "mean_paid_bid": 3.706896551724138,
+      "selector_win_rate_pct": 25.862068965517242,
+      "controller_count_adjusted_excess_pp": -0.5565291551628383
+    },
+    {
+      "event": "event.ammo-shortage",
+      "candidate_appearances": 162,
+      "selections": 62,
+      "selection_rate_when_offered_pct": 38.27160493827161,
+      "mean_paid_bid": 0.1774193548387097,
+      "selector_win_rate_pct": 27.956989247311824,
+      "controller_count_adjusted_excess_pp": -2.8933467646589968
+    },
+    {
+      "event": "event.famine",
+      "candidate_appearances": 178,
+      "selections": 0,
+      "selection_rate_when_offered_pct": 0.0,
+      "mean_paid_bid": null,
+      "selector_win_rate_pct": null,
+      "controller_count_adjusted_excess_pp": null
+    },
+    {
+      "event": "event.el-mayarah",
+      "candidate_appearances": 167,
+      "selections": 124,
+      "selection_rate_when_offered_pct": 74.25149700598803,
+      "mean_paid_bid": 3.5483870967741935,
+      "selector_win_rate_pct": 27.688172043010752,
+      "controller_count_adjusted_excess_pp": 0.43641435563138475
+    },
+    {
+      "event": "event.capital-injection",
+      "candidate_appearances": 182,
+      "selections": 153,
+      "selection_rate_when_offered_pct": 84.06593406593407,
+      "mean_paid_bid": 2.6405228758169934,
+      "selector_win_rate_pct": 25.163398692810457,
+      "controller_count_adjusted_excess_pp": -1.549330271890679
+    },
+    {
+      "event": "event.galactic-summit",
+      "candidate_appearances": 180,
+      "selections": 72,
+      "selection_rate_when_offered_pct": 40.0,
+      "mean_paid_bid": 0.1388888888888889,
+      "selector_win_rate_pct": 23.61111111111111,
+      "controller_count_adjusted_excess_pp": -4.546696877149913
+    },
+    {
+      "event": "event.black-cloud",
+      "candidate_appearances": 158,
+      "selections": 64,
+      "selection_rate_when_offered_pct": 40.50632911392405,
+      "mean_paid_bid": 0.234375,
+      "selector_win_rate_pct": 23.958333333333336,
+      "controller_count_adjusted_excess_pp": -6.081054956693363
+    },
+    {
+      "event": "event.earth-first",
+      "candidate_appearances": 181,
+      "selections": 75,
+      "selection_rate_when_offered_pct": 41.43646408839779,
+      "mean_paid_bid": 0.2,
+      "selector_win_rate_pct": 25.333333333333336,
+      "controller_count_adjusted_excess_pp": -3.3746677843823103
+    },
+    {
+      "event": "event.prophecy",
+      "candidate_appearances": 170,
+      "selections": 70,
+      "selection_rate_when_offered_pct": 41.1764705882353,
+      "mean_paid_bid": 0.2714285714285714,
+      "selector_win_rate_pct": 27.380952380952383,
+      "controller_count_adjusted_excess_pp": -1.829004069694316
+    },
+    {
+      "event": "event.alliance",
+      "candidate_appearances": 172,
+      "selections": 70,
+      "selection_rate_when_offered_pct": 40.69767441860465,
+      "mean_paid_bid": 0.1,
+      "selector_win_rate_pct": 20.714285714285715,
+      "controller_count_adjusted_excess_pp": -5.116301746118758
+    }
+  ],
+  "interpretation": "Observational associations, not causal estimates. AI/card selection, correlated players within games, and matched/reused expansion setups limit balance conclusions. Residuals subtract the same controller/player-count average, which reduces but does not remove confounding."
+}

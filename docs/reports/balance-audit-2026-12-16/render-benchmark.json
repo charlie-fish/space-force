@@ -1,0 +1,97 @@
+{
+  "description": "Local JSDOM regression/operation-count benchmark; this is not a phone frame-rate measurement.",
+  "exactRenderedViewsPreserved": true,
+  "exactCoordinatesPreserved": 1210,
+  "samples": [
+    {
+      "players": 2,
+      "systems": 4,
+      "baselineStackTopReads": 21,
+      "currentStackTopReads": 12,
+      "reductionPct": 42.85714285714286,
+      "viewSHA256": {
+        "board": "282d3289419b65f08c5fcdafd3d4b60c6ef23755c479e3947e4322bfbfeadc28",
+        "actions": "4c85727c2865f5d928e3a18731ac9313315e27e17e9cd5d9abe607e9f0e5ea00",
+        "techs": "543ccb3c4987075cada294ab901268983aa24d183f7a7bd63bf0205530bf4b99",
+        "event": "b6aafa288da435a4dcfa0afc5455c29c8d807606f34f975b07b1d1f269bb7382",
+        "player_aid": "952dcdbb83d9d60628ec571ce45fcb760d94f6a3f0a225af8f90ec5a4694e00f"
+      }
+    },
+    {
+      "players": 3,
+      "systems": 6,
+      "baselineStackTopReads": 45,
+      "currentStackTopReads": 20,
+      "reductionPct": 55.55555555555556,
+      "viewSHA256": {
+        "board": "b110dcc948c9c0a3180743b8073b58bb9a3dd3d29867d32a04865a78083bc283",
+        "actions": "2f11e9987804ae502b577447528b031de3e953e898199efd55ec84b4982d0965",
+        "techs": "374da144af0d2a2398636c7016d6a995777ff0c78a1e436ef3c86e569325ee20",
+        "event": "23840459089b8522d69d50194f7555ea838437f3365b643c8e8f5f8f4fb89045",
+        "player_aid": "2373cfaf9c6f1de7312cca6889d13f34ca5a38b061341101cd2bfc84a12d2bd9"
+      }
+    },
+    {
+      "players": 4,
+      "systems": 8,
+      "baselineStackTopReads": 77,
+      "currentStackTopReads": 28,
+      "reductionPct": 63.63636363636363,
+      "viewSHA256": {
+        "board": "2bcc330997fdebbd21eb6eac017d0305b6aab0d8faa54f1e216c940ec10eef3c",
+        "actions": "feec66b7b7325fc6d57c2e0eb27aa4565f233f0dc9f433957b323e1338f36c47",
+        "techs": "9499a3e42ca9a3f48c1dbf3081a0de12eb48546e5f100ffee639f397ec24e830",
+        "event": "fe6bbf266f41c44bf56322afecea7da5f549403e8f8052b7fcd7cd007da859ad",
+        "player_aid": "efcff5470283a3057aa891cc092f960939523ab862fa4554f98f458a495dbf09"
+      }
+    },
+    {
+      "players": 5,
+      "systems": 10,
+      "baselineStackTopReads": 117,
+      "currentStackTopReads": 36,
+      "reductionPct": 69.23076923076923,
+      "viewSHA256": {
+        "board": "975e8b942ea7b80c9cce521e72350b5cf4e84b70fbea49867c907a6af8760300",
+        "actions": "ae3fdcd4b2804d21fecf29ddb15676e835f64bd324c2914765a9058535d58408",
+        "techs": "1f78b7a478033fa6b3303eedcd5e4b4f5b63850f225aa6c2ae10565ec915e433",
+        "event": "ac7fcb84db0911d67d9c671d4d440d4036c58eec716e7db15d5dbbca1f3a7f79",
+        "player_aid": "e68f3cd3ae0a63e6f62723974570fccdc59daeb3da9abb5a94db4c28fb43f7a9"
+      }
+    },
+    {
+      "players": 6,
+      "systems": 13,
+      "baselineStackTopReads": 176,
+      "currentStackTopReads": 44,
+      "reductionPct": 75,
+      "viewSHA256": {
+        "board": "febf37bff96f22e026315ad5e6421c8e03ec903b3629baed287db912e594abd7",
+        "actions": "1f2b6d607d83742625be646861fa6569fbca96b8b3e25a687d8d2c491c9ac856",
+        "techs": "6e32a1b5cf7ef5d1de97687f811bef5e98693fd598519f5c1ee1cf4cd05ee1bf",
+        "event": "42101ac866e646a05272a5d4cd1c7d6ef011ce1560bbf74dd8090f5b8ad3448d",
+        "player_aid": "8822cec7565090aef7351a3919eca1b2ea29741f438f95299eb68c9cb7b8e432"
+      }
+    },
+    {
+      "players": 7,
+      "systems": 13,
+      "baselineStackTopReads": 192,
+      "currentStackTopReads": 48,
+      "reductionPct": 75,
+      "viewSHA256": {
+        "board": "c77a2a5090e106da20ab6726ee37b7a8bdb1b6d728a7fc298580250cc95fe11d",
+        "actions": "f6ca55191e98aa1e6b70be8962a49f63e5be04a0a72ec46a7867e6b1cd7c7848",
+        "techs": "0ccd69546b332f820e9f475256496dd845f0fe0114fdbac23c2e490eab44ac99",
+        "event": "559ddea6966da2927bebbba27fe2d6ea329ddd2241afe426b58735c50cbda3e6",
+        "player_aid": "2b754463ebd362d7cbbdfd88318f32b8f6aff2d1694a3c53c8f24a904fad6dfc"
+      }
+    }
+  ],
+  "trigCallsPerPoint": {
+    "baseline": 4,
+    "current": 2
+  },
+  "baselineUI": "af7d52e385170a6d48b50511474365b5a4ccf87d4643c186ea09946db6b340ae",
+  "currentUI": "aa89a9e0ef89728941a22fa31e970e55626298a7665ffc9e38368839be55823c"
+}

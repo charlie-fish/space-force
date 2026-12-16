@@ -1,0 +1,570 @@
+{
+  "complete_studies": [
+    "ultron-2",
+    "cards-2",
+    "cards-3",
+    "cards-4",
+    "cards-5",
+    "cards-6",
+    "cards-7",
+    "cards-8"
+  ],
+  "complete_study_games": 11520,
+  "unique_full_state_records": 12164,
+  "results_only_smoke_games": 15,
+  "source_counts": {
+    "ultron-2": 1440,
+    "cards-2": 1440,
+    "cards-3": 1440,
+    "cards-4": 1440,
+    "cards-5": 1440,
+    "cards-6": 1440,
+    "cards-7": 1440,
+    "cards-8": 1440,
+    "ultron-2/strength-games.jsonl.gz": 198,
+    "development/training": 48,
+    "development/compare-a": 66,
+    "development/validation": 18,
+    "development/validation-final": 53,
+    "development/strength": 132,
+    "development/smoke": 7,
+    "development/smoke-c": 12,
+    "ultron-1-comparison": 48,
+    "local/balance": 62,
+    "initial-rules-smoke/results-only": 15
+  },
+  "duplicate_records_ignored": {
+    "local/compare-a": 66,
+    "local/smoke": 7,
+    "local/smoke-c": 12,
+    "local/strength": 132,
+    "local/training": 48,
+    "local/validation": 18,
+    "local/validation-final": 53
+  },
+  "unfinished_or_missing_final_ignored": {
+    "development/training": 1,
+    "development/smoke": 1,
+    "local/ultron2": 1,
+    "local/smoke": 1,
+    "local/training": 1
+  },
+  "sources": [
+    {
+      "source": "catalog/expansion/ultron-2/games.jsonl.gz",
+      "sha256": "8b42d51b357b78c776c1ebd58a757f705450c52113c49b3465891a2bbabd32b5"
+    },
+    {
+      "source": "catalog/expansion/cards-2/games.jsonl.gz",
+      "sha256": "90f566d1bd4be978576736402106b1baaf2420be5f820babde4e717df35b6cac"
+    },
+    {
+      "source": "catalog/expansion/cards-3/games.jsonl.gz",
+      "sha256": "dadfc862fc74682554681ff755f166bb73c98d93f088ffc3952ffeb9923a7fbd"
+    },
+    {
+      "source": "catalog/expansion/cards-4/games.jsonl.gz",
+      "sha256": "8c5c31d710da6438ad21feecc448f9187eb899d0bb117bb37f38c645df0b89da"
+    },
+    {
+      "source": "catalog/expansion/cards-5/games.jsonl.gz",
+      "sha256": "bf530a945d35c989c3357b145391dadfcb7b97aea4cf66aedc7a1335a41edb3f"
+    },
+    {
+      "source": "catalog/expansion/cards-6/games.jsonl.gz",
+      "sha256": "df72095c329357c30591a6e7f5be74b4eedb2e72a99c0f306641e65bf95418dd"
+    },
+    {
+      "source": "catalog/expansion/cards-7/games.jsonl.gz",
+      "sha256": "b2666e84924416d56a1fd2a57972696693865cd18aabac3fb2fb0d3c9d6f640f"
+    },
+    {
+      "source": "catalog/expansion/cards-8/games.jsonl.gz",
+      "sha256": "511c13902f202555bd13319fb16220d51b405ad1a22b5aab11b6f927c86202e6"
+    },
+    {
+      "source": "catalog/expansion/ultron-2/strength-games.jsonl.gz",
+      "sha256": "87e040278a892b8d3857b7dafb9af55260504aefe7aa5d1b72d8c92141ee1553"
+    },
+    {
+      "source": "catalog/expansion/ultron-2-development/local-development-games.jsonl.gz",
+      "sha256": "07818344b876bc45f79be860c250a2ff08e650000422a9ccd4e106aa7c22761d"
+    },
+    {
+      "source": "catalog/expansion/ultron-1-comparison.json.gz",
+      "sha256": "74e14feb6609ded8e173521ca86550a15c65a1439cc1abe04602f93b64215bdb"
+    },
+    {
+      "source": "expansion-local-supplement.jsonl.gz",
+      "records": 62,
+      "sha256": "235b2e03a27343c8aa6ef8f91391c24f724cbc4085e943fecd3d701bc0062ca2"
+    },
+    {
+      "source": "catalog/expansion/playtest-3.0.0-expansion.1.json",
+      "sha256": "03f030f07a3abf48e286d4fb08a1740203325ef0b0e302c51b9f231f62233257"
+    }
+  ],
+  "complete_study_extremes": [
+    {
+      "players": 2,
+      "tribe": "Fertile Pangolins",
+      "appearances": 48,
+      "wins_including_shared": 48,
+      "win_share": 48.0,
+      "never_won": false,
+      "always_won": true
+    },
+    {
+      "players": 3,
+      "tribe": "Threatening Elephants",
+      "appearances": 48,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 3,
+      "tribe": "Ubiquitous Minks",
+      "appearances": 48,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 4,
+      "tribe": "Diverse Ants",
+      "appearances": 64,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Amicable Chameleons",
+      "appearances": 40,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Amicable Dolphins",
+      "appearances": 40,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Cautious Chameleons",
+      "appearances": 40,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Diverse Minks",
+      "appearances": 40,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Economical Storks",
+      "appearances": 40,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Threatening Newts",
+      "appearances": 40,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Ubiquitous Ants",
+      "appearances": 40,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Ubiquitous Pangolins",
+      "appearances": 40,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Ubiquitous Storks",
+      "appearances": 40,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Wealthy Newts",
+      "appearances": 40,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 6,
+      "tribe": "Bright Elephants",
+      "appearances": 48,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 6,
+      "tribe": "Bright Newts",
+      "appearances": 48,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 6,
+      "tribe": "Economical Chameleons",
+      "appearances": 48,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 6,
+      "tribe": "Threatening Newts",
+      "appearances": 48,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 6,
+      "tribe": "Threatening Pangolins",
+      "appearances": 48,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 6,
+      "tribe": "Ubiquitous Chameleons",
+      "appearances": 48,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 6,
+      "tribe": "Wealthy Dolphins",
+      "appearances": 48,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 6,
+      "tribe": "Wealthy Pangolins",
+      "appearances": 48,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 7,
+      "tribe": "Amicable Dolphins",
+      "appearances": 56,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 7,
+      "tribe": "Diverse Ants",
+      "appearances": 56,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 7,
+      "tribe": "Diverse Minks",
+      "appearances": 56,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 7,
+      "tribe": "Invasive Rats",
+      "appearances": 56,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 7,
+      "tribe": "Ubiquitous Chameleons",
+      "appearances": 56,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 7,
+      "tribe": "Ubiquitous Elephants",
+      "appearances": 56,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    }
+  ],
+  "all_retained_extremes": [
+    {
+      "players": 2,
+      "tribe": "Fertile Pangolins",
+      "appearances": 48,
+      "wins_including_shared": 48,
+      "win_share": 48.0,
+      "never_won": false,
+      "always_won": true
+    },
+    {
+      "players": 3,
+      "tribe": "Threatening Elephants",
+      "appearances": 48,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 3,
+      "tribe": "Ubiquitous Minks",
+      "appearances": 48,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Amicable Chameleons",
+      "appearances": 40,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Cautious Chameleons",
+      "appearances": 46,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Economical Storks",
+      "appearances": 41,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Threatening Newts",
+      "appearances": 41,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Ubiquitous Ants",
+      "appearances": 41,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Ubiquitous Pangolins",
+      "appearances": 45,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 5,
+      "tribe": "Wealthy Newts",
+      "appearances": 58,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 6,
+      "tribe": "Bright Elephants",
+      "appearances": 48,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 6,
+      "tribe": "Bright Newts",
+      "appearances": 48,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 6,
+      "tribe": "Economical Chameleons",
+      "appearances": 48,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 6,
+      "tribe": "Threatening Newts",
+      "appearances": 49,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 6,
+      "tribe": "Threatening Pangolins",
+      "appearances": 55,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 6,
+      "tribe": "Ubiquitous Chameleons",
+      "appearances": 58,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 6,
+      "tribe": "Wealthy Dolphins",
+      "appearances": 49,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 6,
+      "tribe": "Wealthy Pangolins",
+      "appearances": 48,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 7,
+      "tribe": "Amicable Dolphins",
+      "appearances": 60,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 7,
+      "tribe": "Diverse Ants",
+      "appearances": 56,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 7,
+      "tribe": "Diverse Minks",
+      "appearances": 56,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 7,
+      "tribe": "Invasive Rats",
+      "appearances": 57,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    },
+    {
+      "players": 7,
+      "tribe": "Ubiquitous Elephants",
+      "appearances": 56,
+      "wins_including_shared": 0,
+      "win_share": 0.0,
+      "never_won": true,
+      "always_won": false
+    }
+  ]
+}

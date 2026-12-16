@@ -18,10 +18,12 @@ const hexInset = (y: number) =>
 export function rotatePoint(x: number, y: number, rotation: number): Point {
   const angle = (rotation * Math.PI) / 3,
     px = (x - 0.5) * HEX_WIDTH,
-    py = (y - 0.5) * 200;
+    py = (y - 0.5) * 200,
+    cosine = Math.cos(angle),
+    sine = Math.sin(angle);
   return {
-    x: px * Math.cos(angle) - py * Math.sin(angle),
-    y: px * Math.sin(angle) + py * Math.cos(angle),
+    x: px * cosine - py * sine,
+    y: px * sine + py * cosine,
   };
 }
 export function obstacles(s: System): Space[] {
