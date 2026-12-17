@@ -1,5 +1,11 @@
 # Change log
 
+## 4.4.0 — guarded Base Ultron endgame decisions
+
+- Keep the published Base policy frozen beneath a bounded public-information challenger for the final two own actions and final Tech purchase. Change a choice only for an outright predicted win across all three completed opponent-style hypotheses. Refuse hidden reveals, random draws, unresolved private frames, unsupported continuations and search failures.
+- Preserve the Government Incentives/Rapid Advance/Banking bans and Death Sun/Soylent Green ownership exclusion. Keep the rules, HAL, Skynet, Expansion Ultron, saves and human controls unchanged. Use no external AI service; record the new `ultron-base-3` identity.
+- Archive separate development/rejected candidates and a fresh paired comparison, including per-count HAL/Skynet/Ultron results, source snapshots, full command histories and exact replay checks. Verify identical-prefix paired replay against direct runs; keep research records outside the browser/server bundle.
+
 ## 4.3.1 — Base Ultron chooses one combat Tech
 
 - Make Death Sun and Soylent Green mutually exclusive acquisition choices for Base Ultron. Use the same selected option for purchase goals and the inherited planner; ownership keeps the other excluded even under Luddite Decree. Human, HAL, Skynet and Expansion purchases retain their existing rules/policies.

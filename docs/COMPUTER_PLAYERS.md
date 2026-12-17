@@ -60,11 +60,11 @@ Local games record `computerPlayers` and, when needed, `harderComputerPlayers` i
 
 ## Computer (Ultron) · v4.0.0
 
-Select Ultron as a third opponent in Pass-and-play, Live Online or Asynchronous Online, with either edition and either home layout. Ultron is optimised for expansion Objectives, Animal reactions and endgame planning. In Base games it uses the separate `ultron-base-2` policy described below. Its masked observation excludes hidden tiles, Explore outcomes, Event order without Foresight, the seed/RNG and opponents' sealed decisions.
+Select Ultron as a third opponent in Pass-and-play, Live Online or Asynchronous Online, with either edition and either home layout. Ultron is optimised for expansion Objectives, Animal reactions and endgame planning. In Base games it uses the separate `ultron-base-3` policy described below. Its masked observation excludes hidden tiles, Explore outcomes, Event order without Foresight, the seed/RNG and opponents' sealed decisions.
 
 The published policy reads Wealthy's seven-Credit target. It uses corrected Elephants Migration duplication; the current policy does not select Migration opt-out. Newts act last, Chameleon substitutions respect action slots and Event restrictions, and Tortoise placements preserve physical blue rockets. Local and server-held Lions rotations cap the two preferred starting-Tech groups; server rotations are committed with game starts so retries/concurrent rooms preserve the cap.
 
-Local/online games persist `ultronComputerPlayers` separately from HAL/Skynet metadata. Private records identify `ultron-base-2` for Base or the existing `ultron-2-live-3` policy for current Expansion rules (older Expansion records keep their prior label). Older saves/controllers keep their original identities. Historical self-play rankings describe the tested Ultron policy and are not calibrated promises against human players.
+Local/online games persist `ultronComputerPlayers` separately from HAL/Skynet metadata. Private records identify `ultron-base-3` for Base or the existing `ultron-2-live-3` policy for current Expansion rules (older records keep their prior label). Historical self-play rankings describe the tested Ultron policy and are not calibrated promises against human players.
 
 ## Base Ultron · v4.3.1
 
@@ -75,3 +75,11 @@ It selects one of Death Sun or Soylent Green while there are future actions to e
 The adapter receives the same masked observation as the other computers. It does not inspect seeds, hidden system faces, Explore results, sealed bids or unrevealed choices. All results are ordinary engine-validated commands, with no extra resources, actions or privileged routes. The Expansion policy's bodies are unchanged; 84 recorded decisions across 2–7 players and normal/simultaneous play serve as regressions.
 
 The v4.3.0 reports describe the previous `ultron-base-1` policy, before the mutually exclusive combat choice. The [paired Base comparison](reports/ultron-base-4.3.0/README.md) records development-independent validation against both the old unrestricted Ultron and an old planner with the new purchase restrictions. The [600-game score report](reports/base-score-spreads-4.1.0/README.md) describes the earlier study; those games were not rerun under the new policy.
+
+## Guarded Base endgame choices · v4.4.0
+
+The earlier Base policy remains byte-frozen beneath a bounded endgame challenger. In normal play, near the final two own actions, it can compare legal alternatives that avoid losing patrols, remove complete scoring targets or use Soylent Green effectively. At the final Tech purchase, in either action mode, it can also compare immediate scoring powers, Sabotage and passing. Earlier placements, bids, purchases and actions retain the published policy.
+
+The challenger uses three hypothetical opponent styles: the publicly declared computer mix, HAL and Skynet. It accepts an alternative only when every complete forecast predicts an outright sole win and none becomes worse. These predictions use an isolated, history-free copy of the masked observation through ordinary rules validation. Unknown reveals, random draws, unresolved private actions, future unmodelled Ultron choices, incomplete continuations and search failures cause it to keep the original move. Opponents' actual future choices are never queried. The fixed candidate and step limits bound the extra work.
+
+All shared rules, HAL, Skynet and Expansion Ultron retain their published source bytes. The existing Base acquisition restrictions remain in force. The [v4.4.0 comparison](reports/base-ultron-strength-4.4.0/README.md) separates fresh matched validation, simultaneous-play compatibility and rejected development candidates, retaining full states, command histories and source fingerprints. Accelerated paired testing reuses verified identical earlier commands only in the research runner; the shipped AI contains no archived-move lookup.

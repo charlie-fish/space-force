@@ -9,14 +9,17 @@ import {
   renameSync,
 } from "node:fs";
 import { resolve } from "node:path";
-const tag = "v4.2.0",
-  target = resolve(process.argv[2] ?? "work/ultron-base-before-4.2.0");
+const tag = process.argv[3] ?? "v4.2.0",
+  target = resolve(
+    process.argv[2] ?? `work/ultron-base-before-${tag.slice(1)}`,
+  );
+assert.match(tag, /^v\d+\.\d+\.\d+$/);
 if (existsSync(target)) {
   const version = readFileSync(`${target}/version.js`, "utf8");
-  assert.match(version, /RELEASE_VERSION = "4\.2\.0"/);
-  console.log("Published v4.2.0 comparison policy is already available.");
+  assert.ok(version.includes(`RELEASE_VERSION = "${tag.slice(1)}"`));
+  console.log(`Published ${tag} comparison policy is already available.`);
 } else {
-  const root = resolve("work/ultron-base-source-4.2.0");
+  const root = resolve(`work/ultron-base-source-${tag.slice(1)}`);
   mkdirSync(root, { recursive: true });
   const archive = resolve(root, "source.tar");
   execFileSync("git", [

@@ -33,7 +33,7 @@ import { reinforcementSystems } from "./expansion-engine.js";
 import type { ActionChoices, Command, Game, System } from "./types.js";
 import type { StrategyTools } from "./computer-search.js";
 
-export const ULTRON_BASE_VERSION = "ultron-base-2";
+export const ULTRON_BASE_VERSION = "ultron-base-3";
 export const ULTRON_BASE_FORBIDDEN = [
   "tech.government-incentives",
   "tech.rapid-advance",
@@ -446,7 +446,7 @@ function allocation(
 }
 
 /** Receives the same masked observation as HAL/Skynet. Restrictions affect this bot only. */
-export function ultronBaseCommand(
+function previousBasePolicy(
   observation: Game,
   policy: BaseUltronPolicy = ULTRON_BASE_POLICY,
 ): Command {
@@ -583,3 +583,25 @@ export function ultronBaseCommand(
     ? { type: "buy", tech: null }
     : ultronInputGuard(g, command);
 }
+
+// Guarded public-information endgame challenger. Earlier decisions stay frozen.
+import { guardedFinalDecision } from "./computer-ultron-endgame.js";
+/** Reuse of an exactly frozen baseline also supports auditable paired replay. */
+export function strengthenPublishedBaseMove(
+  observation: Game,
+  baseline: Command,
+  policy: BaseUltronPolicy = ULTRON_BASE_POLICY,
+): Command {
+  return guardedFinalDecision(
+    observation, baseline, view => previousBasePolicy(view, policy),
+    id => allowedTech(observation, id),
+  ) ?? baseline;
+}
+export function ultronBaseCommand(
+  observation: Game,
+  policy: BaseUltronPolicy = ULTRON_BASE_POLICY,
+): Command {
+  return strengthenPublishedBaseMove(observation, previousBasePolicy(observation, policy), policy);
+}
+/** Frozen public-information baseline for audit and optional continuations. */
+export { previousBasePolicy as publishedBaseCommand };
