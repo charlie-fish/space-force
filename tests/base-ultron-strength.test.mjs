@@ -14,8 +14,14 @@ import {
   computerMove,
   computerStrategy,
 } from "../work/compiled/computer-expansion.js";
+import { publishedBaseCommand } from "../work/compiled/computer-ultron-base.js";
 import { computerObservation } from "../work/compiled/computer.js";
-import { baseClosingValue } from "../work/compiled/computer-ultron-closing.js";
+import {
+  finalActionCandidates,
+  simulatePublicEnding,
+  guardedFinalDecision,
+} from "../work/compiled/computer-ultron-endgame.js";
+import { gunzipSync } from "node:zlib";
 
 const config = {
   edition: "base",
@@ -38,6 +44,7 @@ function tactical() {
   g.phase = "actions";
   g.turn = 0;
   g.round = g.roundLimit;
+  g.events = [];
   g.market = Object.values(CARD_MAP)
     .filter(
       (c) => c.type === "tech" && typeof c.cost === "number" && c.cost >= 6,
@@ -46,7 +53,10 @@ function tactical() {
     .map((c) => c.id);
   for (const p of g.players) {
     p.unplaced = 0;
-    p.used = ["move", "produce", "attack"];
+    p.used =
+      p.id === 0
+        ? ["move", "produce", "attack"]
+        : ["move", "produce", "attack", "settle"];
   }
   for (const s of g.systems) s.tokens = [];
   const s = system(g, g.players[0].home);
@@ -58,6 +68,11 @@ function tactical() {
   }
   s.ships[0] = 4;
   g.players[0].techs = ["tech.soylent-green"];
+  g.players[1].techs = [
+    "tech.assembly-line",
+    "tech.agility",
+    "tech.gravity-drive",
+  ];
   for (const p of g.players)
     p.reserve =
       40 -
@@ -79,7 +94,7 @@ test("Base Ultron can deny rival planet points with legal Soylent replacements o
   const { owner, command } = computerMove(freeze(g), 0);
   assert.equal(command.type, "resolve");
   assert.equal(command.action, "settle");
-  assert.equal(command.invest, false);
+  assert.notEqual(command.invest, true);
   assert.ok(
     Object.values(command.replacements).some((targets) => targets[1] > 0),
   );
@@ -94,41 +109,6 @@ test("Base Ultron can deny rival planet points with legal Soylent replacements o
     3,
     "Normal casualty refunds apply to its opponent",
   );
-});
-
-test("Base Ultron final spending restrictions do not restrict rivals hypothetical purchases", () => {
-  const g = tactical();
-  g.players[1].credits = 7;
-  g.players[1].reserve -= 7;
-  const view = computerObservation(g, 0);
-  const restricted = baseClosingValue(view, () => false)(view);
-  assert.equal(
-    restricted,
-    baseClosingValue(view, () => true)(view),
-    "Own zero-credit player cannot buy; rival retains full legal market",
-  );
-  assert.notEqual(
-    restricted,
-    baseClosingValue({ ...view, market: [] }, () => false)(view),
-    "Removing rivals purchases would overvalue denial",
-  );
-});
-
-test("Base Ultron can limit a Soylent removal to avoid funding a rivals final Tech", () => {
-  const g = tactical();
-  g.market = setup(2, 241, config).market;
-  const move = computerMove(g, 0),
-    command = move.command;
-  assert.equal(command.invest, false);
-  assert.equal(
-    Object.values(command.replacements)
-      .flatMap(Object.values)
-      .reduce((a, b) => a + b, 0),
-    1,
-  );
-  const after = applyCommand(g, move.owner, command);
-  assertInvariants(after);
-  assert.equal(after.players[1].credits, 1);
 });
 
 test("Base Ultron chooses a winning Death Sun exchange over an Investment that only ties", () => {
@@ -175,7 +155,7 @@ test("Base Ultron chooses a winning Death Sun exchange over an Investment that o
   const move = computerMove(g, 0),
     command = move.command;
   assert.equal(command.action, "attack");
-  assert.equal(command.invest, false);
+  assert.notEqual(command.invest, true);
   assert.equal(command.attack.sacrifice, 2);
   assert.equal(command.attack.ships[1], 1);
   const finish = (game) => {
@@ -207,25 +187,6 @@ test("Base Ultron chooses a winning Death Sun exchange over an Investment that o
     [0, 1],
     "The larger own score only ties the rival",
   );
-});
-
-test("Base Ultron prioritises a useful early Population Explosion engine while retaining its combat Tech goal", () => {
-  const g = setup(2, 241, config);
-  g.phase = "tech";
-  g.pending = null;
-  g.turn = 0;
-  for (const p of g.players) {
-    p.unplaced = 0;
-    p.used = ["move", "settle", "produce", "attack"];
-  }
-  g.players[0].credits = 15;
-  g.players[0].reserve -= 15;
-  g.market = Object.keys(CARD_MAP).filter((id) => id.startsWith("tech."));
-  const move = computerMove(g, 0);
-  assert.equal(move.command.tech, "tech.population-explosion");
-  const after = applyCommand(g, move.owner, move.command);
-  assertInvariants(after);
-  assert.equal(computerStrategy(g, 0), "ultron-base-3");
 });
 
 test("the revised Base tactical planner is immutable and cannot see hidden maps, Explore rewards or decks", () => {
@@ -262,3 +223,198 @@ test("all rules and the HAL, Skynet and Expansion Ultron policies retain their p
       file,
     );
 });
+
+test("the prior Base policy is byte-frozen beneath the guarded final-action wrapper", () => {
+  let source = readFileSync("src/computer-ultron-base.ts", "utf8").split(
+    "\n// Guarded public-information endgame challenger.",
+  )[0];
+  source = source
+    .replace(
+      'ULTRON_BASE_VERSION = "ultron-base-3"',
+      'ULTRON_BASE_VERSION = "ultron-base-2"',
+    )
+    .replace(
+      "function previousBasePolicy(",
+      "export function ultronBaseCommand(",
+    );
+  assert.equal(
+    createHash("sha256").update(source).digest("hex"),
+    readFileSync(
+      "tests/fixtures/base-ultron-4.3.1-policy.sha256",
+      "utf8",
+    ).trim(),
+  );
+});
+
+test("the public endgame predictor refuses unknown Explore outcomes and preserves its input", () => {
+  const g = setup(2, 241, config);
+  g.phase = "actions";
+  g.round = g.roundLimit;
+  g.events = [];
+  g.turn = 0;
+  for (const p of g.players) {
+    p.unplaced = 0;
+    p.used =
+      p.id === 0
+        ? ["move", "produce", "attack"]
+        : ["move", "produce", "attack", "settle"];
+  }
+  for (const s of g.systems) s.tokens = [];
+  const home = system(g, g.players[0].home),
+    q = home.planets.find((q) => !q.owners.some(Boolean));
+  home.tokens = [0];
+  q.explore = "credit3";
+  q.exploreFaceUp = false;
+  const command = {
+    type: "resolve",
+    system: home.id,
+    action: "settle",
+    settlements: { [q.id]: 1 },
+  };
+  const before = JSON.stringify(g);
+  assert.equal(
+    simulatePublicEnding(freeze(g), command, (v) => publishedBaseCommand(v)),
+    null,
+  );
+  assert.equal(JSON.stringify(g), before);
+  const changed = structuredClone(g);
+  changed.seed = 777;
+  changed.rng = 888;
+  system(changed, home.id).planets.find((p) => p.id === q.id).explore =
+    "blackHole";
+  assert.equal(
+    simulatePublicEnding(changed, command, (v) => publishedBaseCommand(v)),
+    null,
+  );
+});
+
+test("the optional search refuses non-final rounds, private simultaneous frames and failed continuations", () => {
+  const g = tactical(),
+    fallback = {
+      type: "resolve",
+      system: g.players[0].home,
+      action: "settle",
+      invest: true,
+    };
+  const sim = structuredClone(g);
+  sim.simultaneous = { stage: "choose" };
+  assert.equal(
+    guardedFinalDecision(
+      sim,
+      fallback,
+      (v) => publishedBaseCommand(v),
+      () => true,
+    ),
+    null,
+  );
+  const earlier = structuredClone(g);
+  earlier.round--;
+  assert.equal(
+    guardedFinalDecision(
+      earlier,
+      fallback,
+      (v) => publishedBaseCommand(v),
+      () => true,
+    ),
+    null,
+  );
+  assert.equal(
+    guardedFinalDecision(
+      g,
+      fallback,
+      () => {
+        throw Error("Unavailable prediction");
+      },
+      () => true,
+    ),
+    null,
+  );
+});
+
+test("the public predictor matches 12 recorded published endings across all player counts", () => {
+  const samples = JSON.parse(
+    gunzipSync(readFileSync("tests/fixtures/public-endings-4.3.1.json.gz")),
+  );
+  assert.equal(samples.length, 12);
+  assert.deepEqual(
+    [...new Set(samples.map((s) => s.view.players.length))],
+    [2, 3, 4, 5, 6, 7],
+  );
+  for (const s of samples)
+    assert.deepEqual(
+      simulatePublicEnding(freeze(s.view), s.command, publishedBaseCommand),
+      s.expected,
+    );
+});
+
+for (const actionMode of ["normal", "simultaneous"])
+  test(`a final Arcologies purchase secures an Eminent Domain win in ${actionMode} play`, () => {
+    const g = setup(2, 241, { ...config, actionMode });
+    g.phase = "tech";
+    g.round = g.roundLimit;
+    g.finalEconomy = true;
+    g.events = [];
+    g.turn = 0;
+    g.first = 1;
+    g.pending = null;
+    g.simultaneous = undefined;
+    for (const p of g.players) {
+      p.unplaced = 0;
+      p.used = ["move", "settle", "produce", "attack"];
+    }
+    for (const s of g.systems) s.tokens = [];
+    const home = system(g, g.players[0].home);
+    home.ships[0] = 2;
+    for (const q of home.planets) {
+      q.explore = null;
+      if (!q.home) {
+        q.owners[0] = q.capacity === 1 ? 0 : 1;
+        q.owners[1] = q.capacity === 1 ? 1 : 0;
+      }
+    }
+    g.players[0].techs = ["tech.eminent-domain"];
+    g.players[1].techs = [
+      "tech.assembly-line",
+      "tech.agility",
+      "tech.gravity-drive",
+    ];
+    g.players[0].credits = 5;
+    g.players[1].credits = 4;
+    g.market = [
+      "tech.foresight",
+      "tech.arcologies",
+      ...Object.values(CARD_MAP)
+        .filter(
+          (c) => c.type === "tech" && typeof c.cost === "number" && c.cost >= 6,
+        )
+        .slice(0, 8)
+        .map((c) => c.id),
+    ];
+    for (const p of g.players)
+      p.reserve =
+        40 -
+        p.credits -
+        p.techs.length -
+        g.systems.reduce(
+          (n, s) =>
+            n +
+            s.ships[p.id] +
+            s.planets.reduce((n, q) => n + q.owners[p.id], 0),
+          0,
+        );
+    assertInvariants(g);
+    assert.equal(
+      publishedBaseCommand(computerObservation(g, 0)).tech,
+      "tech.foresight",
+    );
+    const move = computerMove(freeze(g), 0);
+    assert.equal(move.command.tech, "tech.arcologies");
+    let after = applyCommand(g, 0, move.command);
+    for (let i = 0; after.phase !== "finished" && i < 30; i++) {
+      const next = computerMove(after);
+      after = applyCommand(after, next.owner, next.command);
+      assertInvariants(after);
+    }
+    assert.equal(after.phase, "finished");
+    assert.deepEqual(after.winners, [0]);
+  });

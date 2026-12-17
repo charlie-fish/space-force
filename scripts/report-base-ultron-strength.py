@@ -54,7 +54,7 @@ summary = dict(manifest=manifest, rows=rows, candidateGames=len(new_records), co
     ultronSeats=seats, previousUltronWinRate=old_wins/seats, candidateUltronWinRate=new_wins/seats,
     pairedWinRateChange=win_delta, pairedMeanScoreChange=score_delta,
     pairedWinRateChange95PercentInterval=interval, bootstrapReplicates=5000,
-    candidateUltronDecisionMs=dict(median=statistics.median(times), p95=times[int(len(times)*.95)], maximum=max(times)),
+    candidateTimingMethod="Paired replay reuses measured baseline-prefix samples and adds measured guard overhead. These are not independent full-decision speed measurements.",
     developmentStudies=[json.loads((p/'summary.json').read_text()) for p in development],
     compatibilityStudies=[json.loads((p/'summary.json').read_text()) for p in compatibility],
     rejectedPriorValidations=[p.name for p in development if json.loads((p/'manifest.json').read_text())['suite']=='validation'])
@@ -98,17 +98,19 @@ Across {seats} Ultron seat appearances per policy, the aggregate win rate change
 
 ## Changes and fairness
 
-The candidate prioritises an early Population Explosion engine, considers Soylent replacements on planets it already shares, and can choose a smaller replacement to avoid funding a rival's final purchase. In 2–3-player games it funds its chosen Tech from surplus production and retains part of that budget when bidding; at 4–7 players it preserves the previous fleet-growth and Event-bidding behaviour. Final-round decisions value the lead over the strongest rival, including the normal Credit tiebreak, rather than valuing own points more heavily than points denied to the leader. Final Economy estimates apply Ultron's purchasing restrictions only to Ultron; opponents retain their own legal market.
+The candidate preserves the published Base policy byte for byte beneath an optional endgame wrapper. Near the final two own actions, and at the final Tech purchase, it compares the existing choice with legal alternatives using three public-state opponent-style hypotheses. It changes the choice only for an outright predicted win in every completed hypothesis, with no hypothesis getting worse. It refuses predictions that would reveal an unknown system/Explore token, draw randomness, need an unmodelled future Ultron improvement, exceed the fixed step budget, or fail validation. Private simultaneous-action frames are excluded; final Tech purchases after those actions resolve can use the same check.
+
+The paired runner saves computation by reusing the verified identical control-command prefix until the challenger changes a move. It then runs actual current decisions. This is behavioural equivalence, checked by the frozen Base-policy prefix, shared-rule/policy hashes and direct-run comparison; the game engine still applies and replays every candidate command. Archived moves are used only by the test runner, never by the game AI.
 
 Base Ultron still excludes Government Incentives, Rapid Advance and Banking, and selects at most one of Death Sun or Soylent Green while the other is owned. It receives the existing masked observation: no seed/RNG access, hidden system face, hidden Explore outcome, undisclosed Event order, other players' sealed bid or unrevealed simultaneous selection. Its deterministic public-state forecasts do not run the authoritative engine or draw hidden cards. All actual commands are submitted to the same rules engine. There are no extra rockets, resources or actions, and no external AI service. HAL, Skynet, Expansion Ultron, game rules, saves and human controls are unchanged. Existing old ownership is preserved.
 
-Every reported game finished, passed rocket and capacity invariants, and exactly replayed all recorded commands. Source fingerprints are checked before and after each campaign. Regression checks cover immutable input, hidden-information substitution, existing Base Tech restrictions, frozen rule/policy files and 84 Expansion Ultron decisions. Validation maps were held aside during development, and validation outcomes were not used to tune the deployed policy. Development data are archived separately and are not included in the table.
+Every reported game finished, passed rocket and capacity invariants, and exactly replayed all recorded commands. Source fingerprints are checked before and after each campaign. Regression checks cover immutable input, hidden-information substitution, existing Base Tech restrictions, frozen rule/policy files, 12 real public endgame continuations, winning Attack/Arcologies examples and 84 Expansion Ultron decisions. Validation maps were held aside during development, and validation outcomes were not used to tune the deployed policy. Development data are archived separately and are not included in the table.
 
 A separate {sum(len(s['cases']) for s in summary['compatibilityStudies'])}-game simultaneous-play check covered all six player counts, also finishing and exactly replaying through the unchanged rules. It is excluded from the normal-turn strength results.
 
-The development archive also retains an earlier 360-game candidate comparison that reduced aggregate Ultron win rate from 52.5/270 to 49.5/270. That candidate was rejected and its results guided the next refinement. The table and confidence interval above use a new seed schedule, held apart from that rejected comparison. Original source hashes and the rejected records are preserved.
+The development archive retains two rejected candidate comparisons: aggregate Ultron wins fell from 52.5/270 to 49.5/270, and from 61/270 to 49.5/270. Neither candidate was deployed. Their source hashes and complete records are retained separately from this final cohort. Those results led to retaining the proven earlier policy and adding the guarded challenger instead of broader heuristic changes. Final validation uses a new seed schedule.
 
-Ultron decision time in these validation runs: median {statistics.median(times):.1f} ms, p95 {times[int(len(times)*.95)]:.1f} ms, maximum {max(times):.1f} ms. These are shared-environment timings, not phone performance guarantees.
+Decision timings in accelerated paired records are labelled: matching prefix samples reuse the control's measured cost plus the actual guard-check overhead; after divergence, decisions are measured directly. They must not be interpreted as an independently measured whole-game speed comparison.
 
 ## Audit and reproduction
 

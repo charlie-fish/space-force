@@ -38,6 +38,7 @@ import {
 } from "../work/compiled/computer.js";
 import {
   ultronBaseCommand,
+  strengthenPublishedBaseMove,
   ULTRON_BASE_POLICY,
   ULTRON_BASE_FORBIDDEN,
 } from "../work/compiled/computer-ultron-base.js";
@@ -61,6 +62,42 @@ const seedBase = Number(
   arg("seed", suite === "development" ? "171600031" : "271600063"),
 );
 const policies = JSON.parse(arg("policies", "{}"));
+const pairedReplay =
+  profiles.length === 2 &&
+  profiles.includes("previous") &&
+  profiles.includes("candidate") &&
+  Object.keys(policies).length === 0;
+if (pairedReplay) {
+  let frozen = readFileSync("src/computer-ultron-base.ts", "utf8").split(
+    "\n// Guarded public-information endgame challenger.",
+  )[0];
+  frozen = frozen
+    .replace(
+      'ULTRON_BASE_VERSION = "ultron-base-3"',
+      'ULTRON_BASE_VERSION = "ultron-base-2"',
+    )
+    .replace(
+      "function previousBasePolicy(",
+      "export function ultronBaseCommand(",
+    );
+  assert.equal(
+    createHash("sha256").update(frozen).digest("hex"),
+    readFileSync(
+      "tests/fixtures/base-ultron-4.3.1-policy.sha256",
+      "utf8",
+    ).trim(),
+  );
+  for (const [file, hash] of Object.entries(
+    JSON.parse(
+      readFileSync("tests/fixtures/base-ultron-4.3.1-unchanged.json", "utf8"),
+    ),
+  ))
+    assert.equal(
+      createHash("sha256").update(readFileSync(file)).digest("hex"),
+      hash,
+      file,
+    );
+}
 const types = ["easier", "harder", "ultron"];
 const labels = { easier: "HAL", harder: "Skynet", ultron: "Ultron" };
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -82,7 +119,7 @@ const sourceFiles = [
   "computer-expansion",
   "computer-ultron",
   "computer-ultron-base",
-  "computer-ultron-closing",
+  "computer-ultron-endgame",
   "computer-search",
   "computer-hard",
   "computer-opponents",
@@ -103,7 +140,7 @@ const fingerprints = Object.fromEntries(
         "scripts/benchmark-base-ultron-strength.mjs",
       ],
       sourceFiles
-        .filter((n) => n !== "computer-ultron-closing")
+        .filter((n) => n !== "computer-ultron-endgame")
         .map((n) => `work/ultron-base-before-4.3.1/${n}.js`),
     )
     .map((file) => [file, sha(readFileSync(file))]),
@@ -146,7 +183,7 @@ export function studyCases(games = repeats) {
   return cases;
 }
 
-function play(scenario) {
+function play(scenario, control) {
   const counts = { easier: 0, harder: 0, ultron: 0 };
   const names = scenario.controllers.map((type) =>
     computerName(type, ++counts[type]),
@@ -174,29 +211,56 @@ function play(scenario) {
   const decide = scenario.profile === "previous" ? previousMove : computerMove;
   const strategies = ids.map((id) => strategy(game, id));
   const timings = [],
-    purchases = [],
+    guardTimings = [];
+  let diverged = false;
+  const purchases = [],
     attacks = [];
   for (let i = 0; game.phase !== "finished" && i < 4000; i++) {
     const tick = performance.now();
-    const owner = computerDecisionOwner(game);
-    const move =
-      policies[scenario.profile] &&
-      owner !== null &&
-      scenario.controllers[owner] === "ultron" &&
-      !(
-        game.pending?.kind === "eventChoice" &&
-        game.pending.event === "event.multicultural-tension"
-      )
-        ? {
-            owner,
-            command: ultronBaseCommand(computerObservation(game, owner), {
-              ...ULTRON_BASE_POLICY,
-              ...policies[scenario.profile],
-            }),
-          }
-        : decide(game);
+    let move,
+      reusedMs = 0;
+    if (control && !diverged) {
+      const recorded = control.game.commands[i];
+      assert.ok(recorded, "Frozen prefix must exist");
+      const owner = computerDecisionOwner(game);
+      assert.equal(owner, recorded.actor);
+      const original = JSON.parse(JSON.stringify(recorded.command));
+      let command = original;
+      if (scenario.controllers[owner] === "ultron") {
+        const view = computerObservation(game, owner),
+          start = performance.now();
+        command = strengthenPublishedBaseMove(view, original);
+        guardTimings.push([
+          owner,
+          performance.now() - start,
+          game.phase,
+          game.round,
+        ]);
+      }
+      move = { owner, command };
+      reusedMs = control.timings[i][1];
+      diverged = JSON.stringify(command) !== JSON.stringify(original);
+    } else {
+      const owner = computerDecisionOwner(game);
+      move =
+        policies[scenario.profile] &&
+        owner !== null &&
+        scenario.controllers[owner] === "ultron" &&
+        !(
+          game.pending?.kind === "eventChoice" &&
+          game.pending.event === "event.multicultural-tension"
+        )
+          ? {
+              owner,
+              command: ultronBaseCommand(computerObservation(game, owner), {
+                ...ULTRON_BASE_POLICY,
+                ...policies[scenario.profile],
+              }),
+            }
+          : decide(game);
+    }
     if (move) {
-      timings.push([move.owner, performance.now() - tick]);
+      timings.push([move.owner, performance.now() - tick + reusedMs]);
       if (
         scenario.controllers[move.owner] === "ultron" &&
         (move.command.type === "buy" || move.command.type === "eventChoice") &&
@@ -239,6 +303,11 @@ function play(scenario) {
     scenario,
     identity,
     strategies,
+    timingMode: control
+      ? "Identical-prefix baseline timings are reused plus measured guard overhead; after divergence decisions are measured directly"
+      : "Direct decision measurements",
+    pairedReplay: Boolean(control),
+    guardTimings,
     timings,
     purchases,
     attacks,
@@ -294,12 +363,57 @@ function summary(records) {
 if (!isMainThread) {
   parentPort.on("message", (scenario) => {
     try {
-      const record = play(scenario);
-      writeFileSync(
-        resolve(workerData.output, `${scenario.id}.json.gz`),
-        gzipSync(JSON.stringify(record), { level: 6 }),
-      );
-      parentPort.postMessage({ id: scenario.id, elapsedMs: record.elapsedMs });
+      if (pairedReplay) {
+        const { missingCount, ...cleanScenario } = scenario;
+        const prior = {
+          ...cleanScenario,
+          profile: "previous",
+          id: scenario.id.replace(/-candidate$/, "-previous"),
+        };
+        const candidate = {
+          ...prior,
+          profile: "candidate",
+          id: prior.id.replace(/-previous$/, "-candidate"),
+        };
+        let control;
+        if (existsSync(resolve(workerData.output, `${prior.id}.json.gz`)))
+          control = JSON.parse(
+            gunzipSync(
+              readFileSync(resolve(workerData.output, `${prior.id}.json.gz`)),
+            ),
+          );
+        else {
+          control = play(prior);
+          writeFileSync(
+            resolve(workerData.output, `${prior.id}.json.gz`),
+            gzipSync(JSON.stringify(control), { level: 6 }),
+          );
+        }
+        if (
+          !existsSync(resolve(workerData.output, `${candidate.id}.json.gz`))
+        ) {
+          const record = play(candidate, control);
+          writeFileSync(
+            resolve(workerData.output, `${candidate.id}.json.gz`),
+            gzipSync(JSON.stringify(record), { level: 6 }),
+          );
+        }
+        parentPort.postMessage({
+          id: prior.id.replace(/-previous$/, "-pair"),
+          count: missingCount ?? 2,
+        });
+      } else {
+        const record = play(scenario);
+        writeFileSync(
+          resolve(workerData.output, `${scenario.id}.json.gz`),
+          gzipSync(JSON.stringify(record), { level: 6 }),
+        );
+        parentPort.postMessage({
+          id: scenario.id,
+          elapsedMs: record.elapsedMs,
+          count: 1,
+        });
+      }
     } catch (error) {
       parentPort.postMessage({
         id: scenario.id,
@@ -314,6 +428,7 @@ if (!isMainThread) {
   );
   mkdirSync(output, { recursive: true });
   const manifest = {
+    pairedReplay,
     suite,
     repeats,
     seedBase,
@@ -336,7 +451,7 @@ if (!isMainThread) {
       edition: "base",
     },
     method:
-      "Paired games use the same seeds, controllers and seats. Previous is published v4.3.1; candidate changes only Base Ultron. HAL/Skynet are frozen. Balanced controller populations and rotated seats; two-player games rotate all three pairings. Ties split one win equally; win rates use seat appearances. Every game uses the normal engine, finishes, passes invariants and exactly replays. All AI input is masked. Development seeds are separate from final validation seeds.",
+      "Paired games use the same seeds, controllers and seats. Previous is published v4.3.1; candidate changes only Base Ultron. HAL/Skynet are frozen. Balanced controller populations and rotated seats; two-player games rotate all three pairings. Ties split one win equally; win rates use seat appearances. Every game uses the normal engine, finishes, passes invariants and exactly replays. All AI input is masked. The candidate reuses the byte-frozen published policy prefix by replaying control commands until the optional public-state challenger changes a move, then runs actual current decisions. Shared rules, adapters and other policies are fingerprinted; baseline Core bytes are verified. Reused decision timing samples are labelled and are not independent speed measurements. Development seeds are separate from final validation seeds.",
   };
   const manifestFile = resolve(output, "manifest.json");
   if (existsSync(manifestFile))
@@ -378,12 +493,23 @@ if (!isMainThread) {
       identity,
     }),
   );
-  if (pending.length)
+  const jobs = pairedReplay
+    ? cases
+        .filter((s) => s.profile === "previous")
+        .flatMap((s) => {
+          const ids = [s.id, s.id.replace(/-previous$/, "-candidate")];
+          const missingCount = ids.filter(
+            (id) => !existsSync(resolve(output, `${id}.json.gz`)),
+          ).length;
+          return missingCount ? [{ ...s, missingCount }] : [];
+        })
+    : pending;
+  if (jobs.length)
     await new Promise((resolveAll, reject) => {
       const workers = [];
       const stop = () => workers.forEach((worker) => worker.terminate());
       const assign = (worker) => {
-        if (cursor < pending.length) worker.postMessage(pending[cursor++]);
+        if (cursor < jobs.length) worker.postMessage(jobs[cursor++]);
         else if (done === cases.length) {
           stop();
           resolveAll();
@@ -391,7 +517,7 @@ if (!isMainThread) {
       };
       for (
         let i = 0;
-        i < Math.min(2, availableParallelism(), pending.length);
+        i < Math.min(2, availableParallelism(), jobs.length);
         i++
       ) {
         const worker = new Worker(new URL(import.meta.url), {
@@ -409,7 +535,7 @@ if (!isMainThread) {
             reject(Error(result.error));
             return;
           }
-          done++;
+          done += result.count ?? 1;
           console.log(
             JSON.stringify({ completed: done, total: cases.length, ...result }),
           );

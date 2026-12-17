@@ -10,13 +10,8 @@ import {
   positionValue,
   searchRound,
 } from "./computer-search.js";
-import { baseClosingValue } from "./computer-ultron-closing.js";
-import {
-  fundedAttack,
-  hardTechValue,
-  rivalWeights,
-  scoringAttack,
-} from "./computer-hard.js";
+import { closingValue } from "./computer-closing.js";
+import { fundedAttack, hardTechValue, scoringAttack } from "./computer-hard.js";
 import {
   attackCost,
   availableSystems,
@@ -67,24 +62,13 @@ export interface BaseUltronPolicy {
   economy: number;
   pressure: number;
   bidSaving: number;
-  funding?: boolean;
-  closingAt?: number;
 }
 export const ULTRON_BASE_POLICY: Readonly<BaseUltronPolicy> = Object.freeze({
   planning: true,
   economy: 0.4,
   pressure: 0.35,
-  bidSaving: 0.65,
-  funding: true,
-  closingAt: 0,
+  bidSaving: 0,
 });
-/** Larger games need their existing fleet growth and Event-bidding budget. */
-export const ULTRON_BASE_CROWDED_POLICY: Readonly<BaseUltronPolicy> =
-  Object.freeze({
-    ...ULTRON_BASE_POLICY,
-    funding: false,
-    bidSaving: 0,
-  });
 
 function techValue(g: Game, id: string) {
   const p = g.players[g.turn],
@@ -112,9 +96,6 @@ function techValue(g: Game, id: string) {
   )
     value += left;
   if (preferred.has(id)) value += left ? 7 : 0.1;
-  // Establish an income-and-expansion engine before the expensive combat Tech.
-  // Population Explosion is especially useful without Government Incentives.
-  if (id === "tech.population-explosion" && left >= 2) value += left * 2;
   if (id === "tech.death-sun")
     value +=
       Math.min(
@@ -194,23 +175,32 @@ function shoppingMarket(g: Game) {
   );
 }
 function purchaseGoal(g: Game) {
-  const options = shopping(g);
-  return rank(options, (o) => o.value - o.cost * 0.32)[0]?.cost ?? 3;
+  const options = shopping(g),
+    priority = isFinalRound(g)
+      ? []
+      : options.filter((o) => preferred.has(o.id));
+  return (
+    rank(priority.length ? priority : options, (o) => o.value - o.cost * 0.4)[0]
+      ?.cost ?? 3
+  );
 }
 function shop(g: Game, fallback: () => Command): Command {
   const p = g.players[g.turn],
     options = shopping(g).filter((o) => !purchaseReason(g, o.id));
-  const best = rank(options, (o) =>
+  const priority = isFinalRound(g)
+    ? []
+    : options.filter((o) => preferred.has(o.id));
+  const best = rank(priority.length ? priority : options, (o) =>
     isFinalRound(g)
       ? hardTechValue(g, o.id, 4) - o.cost * 0.08
       : o.value - o.cost * 0.32,
   )[0];
-  if (!best || !preferred.has(best.id)) {
+  if (!priority.length) {
     const old = fallback();
     if (old.type === "buy" && old.tech === "tech.sabotage") return old;
   }
   if (!best) return { type: "buy", tech: null };
-  if (g.roundLimit - g.round >= 2 && best.id !== "tech.population-explosion") {
+  if (!priority.length && g.roundLimit - g.round >= 2) {
     const next = shopping(g).filter(
       (o) =>
         preferred.has(o.id) &&
@@ -241,18 +231,11 @@ function invasionOpportunity(g: Game) {
           (from) => from.ships[own] > 1 && canMove(g, own, from, s),
         )) &&
       ((soylent &&
-        s.planets.some((q) => q.owners.some((n, id) => id !== own && n > 0)) &&
-        s.planets
-          .filter((q) => !q.blocked)
-          .reduce(
-            (n, q) =>
-              n + Math.max(0, q.capacity - q.owners.reduce((a, b) => a + b, 0)),
-            0,
-          ) <
-          s.ships[own] +
-            g.systems
-              .filter((from) => canMove(g, own, from, s))
-              .reduce((n, from) => n + Math.max(0, from.ships[own] - 1), 0)) ||
+        canSoylent(g, s) &&
+        s.planets.some(
+          (q) =>
+            !q.owners[own] && q.owners.some((n, id) => id !== own && n > 0),
+        )) ||
         (death &&
           g.players.some(
             (p) =>
@@ -298,7 +281,7 @@ function pressure(g: Game) {
 }
 function evaluation(g: Game, policy: BaseUltronPolicy) {
   const base = isFinalRound(g)
-    ? baseClosingValue(g, (id) => allowedTech(g, id))
+    ? closingValue({ ...g, market: shoppingMarket(g) })
     : positionValue;
   const options = shopping(g),
     horizon = Math.max(0, g.roundLimit - g.round);
@@ -316,109 +299,11 @@ function evaluation(g: Game, policy: BaseUltronPolicy) {
     return base(state, topology) + saving + pressure(state) * policy.pressure;
   };
 }
-/** Enumerate legal Soylent choices using public ownership, never Explore outcomes.
- * Keep the patrol alternative, and consider removing a rival's last Settlement
- * even on an already-shared planet. Filling the system is a separate variant.
- */
-function settle(g: Game, s: System, variant: number): ActionChoices {
-  if (!hasTech(g, g.turn, "soylent-green"))
-    return ultronBodyChoices(g, s, "settle", Math.min(2, variant));
-  const work = copyPosition(g),
-    target = system(work, s.id),
-    own = g.turn;
-  const weights = rivalWeights(g),
-    keep = variant === 2 ? 0 : 1;
-  const settlements: Record<string, number> = {},
-    replacements: Record<string, Record<string, number>> = {};
-  let left = s.ships[own];
-  const add = (q: System["planets"][number], n: number) => {
-    q.owners[own] += n;
-    settlements[q.id] = (settlements[q.id] ?? 0) + n;
-    left -= n;
-  };
-  // One foothold per planet gives a point and unlocks later production.
-  for (const q of rank(
-    target.planets.filter(
-      (q) => !q.owners[own] && settlementSpace(work, q) > 0,
-    ),
-    (q) => 4 + Number(q.owners.reduce((a, b) => a + b, 0) + 1 >= q.capacity),
-  )) {
-    if (left <= keep) break;
-    add(q, 1);
-  }
-  if (variant === 4) {
-    const deficit = target.planets
-      .filter((q) => !q.blocked)
-      .reduce(
-        (n, q) =>
-          n + Math.max(0, q.capacity - q.owners.reduce((a, b) => a + b, 0)),
-        0,
-      );
-    if (deficit < left - keep)
-      for (const q of target.planets.filter((q) => !q.blocked))
-        add(q, Math.max(0, q.capacity - q.owners.reduce((a, b) => a + b, 0)));
-  }
-  if (canSoylent(g, s, own, settlements)) {
-    while (left > keep) {
-      const options = target.planets.flatMap((q) =>
-        g.players.flatMap((p) => {
-          if (p.id === own || !q.owners[p.id]) return [];
-          const counts = q.owners[own] ? [q.owners[p.id]] : [1, q.owners[p.id]];
-          return [...new Set(counts)]
-            .filter((n) => n <= left - keep)
-            .map((n) => ({
-              q,
-              owner: p.id,
-              n,
-              value:
-                (Number(!q.owners[own]) * 4 +
-                  Number(n === q.owners[p.id]) * weights[p.id] * 3) /
-                n,
-            }));
-        }),
-      );
-      const best = rank(options, (o) => o.value)[0];
-      if (!best) break;
-      const { q, owner, n } = best;
-      (replacements[q.id] ??= {})[owner] =
-        (replacements[q.id]?.[owner] ?? 0) + n;
-      q.owners[owner] -= n;
-      q.owners[own] += n;
-      left -= n;
-      // A larger removal can refund enough Credits to fund a rival's final
-      // Tech. Keep a single-target alternative for the score projection.
-      if (variant === 1) break;
-    }
-  }
-  // A production-oriented alternative can fill small planets without forcing it.
-  if (variant === 0)
-    for (const q of rank(
-      target.planets.filter((q) => !q.blocked),
-      (q) => -Math.max(0, q.capacity - q.owners.reduce((a, b) => a + b, 0)),
-    )) {
-      const n = Math.max(0, q.capacity - q.owners.reduce((a, b) => a + b, 0));
-      if (n && n <= left - keep) add(q, n);
-    }
-  return { settlements, replacements };
-}
 function invasion(g: Game, to: System): ActionChoices {
   const own = g.turn,
-    targets = hasTech(g, own, "soylent-green")
-      ? to.planets
-          .filter((q) => !q.blocked)
-          .reduce(
-            (n, q) =>
-              n + Math.max(0, q.capacity - q.owners.reduce((a, b) => a + b, 0)),
-            0,
-          ) +
-        Math.min(
-          5,
-          to.planets.reduce(
-            (n, q) =>
-              n + q.owners.filter((v, id) => id !== own && v > 0).length,
-            0,
-          ),
-        )
+    targets = canSoylent(g, to)
+      ? to.planets.filter((q) => !q.owners[own] && q.owners.some((v) => v > 0))
+          .length
       : 0;
   const enemies = to.ships.reduce((n, v, id) => n + (id === own ? 0 : v), 0);
   let wanted =
@@ -444,58 +329,6 @@ function invasion(g: Game, to: System): ActionChoices {
   }
   return { sources };
 }
-/** Fund the chosen Tech from surplus production while keeping a local settling
- * fleet. This changes a legal allocation, never the production total or stock.
- */
-function fundProduction(
-  g: Game,
-  command: Command,
-  policy: BaseUltronPolicy,
-): Command {
-  if (
-    !policy.funding ||
-    isFinalRound(g) ||
-    (command.type !== "resolve" && command.type !== "act") ||
-    command.invest
-  )
-    return command;
-  const action =
-    command.type === "resolve"
-      ? command.action
-      : g.pending?.kind === "action"
-        ? g.pending.action
-        : undefined;
-  if (action !== "produce") return command;
-  const target =
-    command.type === "resolve"
-      ? command.system
-      : g.pending?.kind === "action"
-        ? g.pending.system
-        : undefined;
-  if (!target) return command;
-  const s = system(g, target),
-    own = g.turn,
-    p = g.players[own];
-  const desired = purchaseGoal(g),
-    need = Math.max(0, desired - p.credits);
-  if (!need) return command;
-  const canSettle =
-    !p.used.includes("settle") || hasTech(g, own, "population-explosion");
-  const fleet = canSettle
-    ? Math.max(
-        0,
-        s.planets.filter((q) => !q.owners[own] && settlementSpace(g, q) > 0)
-          .length +
-          1 -
-          s.ships[own],
-      )
-    : 0;
-  const spare = Math.max(0, Math.min(p.reserve, production(g, s)) - fleet);
-  return {
-    ...command,
-    credits: Math.max(command.credits ?? 0, Math.min(need, spare)),
-  };
-}
 function planning(
   g: Game,
   policy: BaseUltronPolicy,
@@ -510,10 +343,7 @@ function planning(
     const key = `${s.id}:${action}:${variant}`;
     const found = row.get(key);
     if (found) return found;
-    let result =
-      action === "settle"
-        ? settle(state, s, variant)
-        : ultronBodyChoices(state, s, action, Math.min(2, variant));
+    let result = ultronBodyChoices(state, s, action, Math.min(2, variant));
     if (result.invest) {
       row.set(key, result);
       return result;
@@ -555,8 +385,6 @@ function planning(
     )
       values.push(3);
     if (action === "attack") values.push(4, 5);
-    if (action === "settle" && hasTech(state, state.turn, "soylent-green"))
-      values.push(4);
     if (
       action === "move" &&
       s.revealed &&
@@ -618,11 +446,9 @@ function allocation(
 }
 
 /** Receives the same masked observation as HAL/Skynet. Restrictions affect this bot only. */
-export function ultronBaseCommand(
+function previousBasePolicy(
   observation: Game,
-  policy: BaseUltronPolicy = observation.players.length >= 4
-    ? ULTRON_BASE_CROWDED_POLICY
-    : ULTRON_BASE_POLICY,
+  policy: BaseUltronPolicy = ULTRON_BASE_POLICY,
 ): Command {
   if (observation.config.edition === "expansion")
     throw Error("The Base Ultron policy cannot control an Expansion game.");
@@ -671,7 +497,7 @@ export function ultronBaseCommand(
   }
   if (!policy.planning) return ultronInputGuard(g, fallback());
   const invasionReady = invasionOpportunity(g);
-  const closing = isFinalRound(g) && p.used.length >= (policy.closingAt ?? 0);
+  const closing = isFinalRound(g) && p.used.length >= 2;
   if ((g.phase === "investments" || g.phase === "reinforce") && !pending)
     return isFinalRound(g) || invasionReady
       ? allocation(
@@ -681,7 +507,7 @@ export function ultronBaseCommand(
           policy,
         )
       : fallback();
-  if (g.phase === "plan" && !pending && (invasionReady || closing)) {
+  if (g.phase === "plan" && !pending && invasionReady) {
     const t = planning(g, policy),
       result = searchRound(g, t, true);
     if (result) return { type: "plan", system: result.placement };
@@ -714,22 +540,15 @@ export function ultronBaseCommand(
       const f = result.first;
       if (sim?.stage === "choose")
         return { type: "simSelect", system: f.system, slot: f.action };
-      return ultronInputGuard(
-        g,
-        fundProduction(
-          g,
-          {
-            type: "resolve",
-            system: f.system,
-            action: f.action,
-            ...(reserved ? { slot: reserved.slot } : {}),
-            bank: true,
-            ...t.choices(g, system(g, f.system), f.action, f.variant),
-            invest: f.invest,
-          },
-          policy,
-        ),
-      );
+      return ultronInputGuard(g, {
+        type: "resolve",
+        system: f.system,
+        action: f.action,
+        ...(reserved ? { slot: reserved.slot } : {}),
+        bank: true,
+        ...t.choices(g, system(g, f.system), f.action, f.variant),
+        invest: f.invest,
+      });
     }
   }
   if (pending?.kind === "action" && (invasionReady || closing)) {
@@ -753,21 +572,36 @@ export function ultronBaseCommand(
         ),
       ),
     )[0];
-    return ultronInputGuard(
-      g,
-      fundProduction(
-        g,
-        {
-          type: "act",
-          bank: true,
-          ...t.choices(g, target, pending.action, best),
-        },
-        policy,
-      ),
-    );
+    return ultronInputGuard(g, {
+      type: "act",
+      bank: true,
+      ...t.choices(g, target, pending.action, best),
+    });
   }
   const command = fallback();
   return command.type === "buy" && command.tech && !allowedTech(g, command.tech)
     ? { type: "buy", tech: null }
-    : ultronInputGuard(g, fundProduction(g, command, policy));
+    : ultronInputGuard(g, command);
 }
+
+// Guarded public-information endgame challenger. Earlier decisions stay frozen.
+import { guardedFinalDecision } from "./computer-ultron-endgame.js";
+/** Reuse of an exactly frozen baseline also supports auditable paired replay. */
+export function strengthenPublishedBaseMove(
+  observation: Game,
+  baseline: Command,
+  policy: BaseUltronPolicy = ULTRON_BASE_POLICY,
+): Command {
+  return guardedFinalDecision(
+    observation, baseline, view => previousBasePolicy(view, policy),
+    id => allowedTech(observation, id),
+  ) ?? baseline;
+}
+export function ultronBaseCommand(
+  observation: Game,
+  policy: BaseUltronPolicy = ULTRON_BASE_POLICY,
+): Command {
+  return strengthenPublishedBaseMove(observation, previousBasePolicy(observation, policy), policy);
+}
+/** Frozen public-information baseline for audit and optional continuations. */
+export { previousBasePolicy as publishedBaseCommand };
