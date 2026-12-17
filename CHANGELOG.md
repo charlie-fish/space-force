@@ -1,5 +1,9 @@
 # Change log
 
+## 4.4.1 — random PLAY NOW opponents
+
+- Choose each PLAY NOW computer opponent independently from HAL, Skynet and Ultron with equal probability. Keep numbered names attached to their controllers when seats are shuffled, preserve the existing game defaults, and refresh the offline ZIP.
+
 ## 4.4.0 — guarded Base Ultron endgame decisions
 
 - Keep the published Base policy frozen beneath a bounded public-information challenger for the final two own actions and final Tech purchase. Change a choice only for an outright predicted win across all three completed opponent-style hypotheses. Refuse hidden reveals, random draws, unresolved private frames, unsupported continuations and search failures.
