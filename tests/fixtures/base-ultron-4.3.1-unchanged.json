@@ -1,0 +1,21 @@
+{
+  "src/computer-ultron.ts": "29051ce103af07e1a3e07dc9dba7785236c3ed8de7a81a911024b3efcdbcf655",
+  "src/computer-expansion.ts": "7784e604f090177eb0a6b9ba32a2717d3c635455208423a174aff6d6fadff2ec",
+  "src/engine.ts": "b6ea7a7d90bb76732161f9ac58d602cccd7a540e07a6107443292c0bdd655c20",
+  "src/events.ts": "ce3d2ca5ffa6536af96c9f398e87312285d80e56c34307047006a5a411fab869",
+  "src/types.ts": "0250a389d76d475f6800ed3154d0bf0a0451e9e8f2f278a0b8cfbb4a63e743ea",
+  "src/simultaneous.ts": "c66627ef35b6e78817f4948cc820507a0f953f4b3990d12cad0ba5405199aa34",
+  "src/content.ts": "96cd3269af814e8de681778a7c21b83594ce32d5cc78b948b41efd7294f0f575",
+  "src/tribes.ts": "452ee7ed2e516d9567a24951be20dd44efc11b6f88d840892f0f56e9d842955f",
+  "src/expansion-engine.ts": "e1e16b60cac231966b084241097d74836fc2d018eaf086b8226bb8d7eff2c034",
+  "src/sparkly.ts": "0ca348aee675025f78086b4ed6429db4259b04e1d43ee93d9e065f5d1e7aae5c",
+  "src/rocket-trace.ts": "9fb81e5e1918b5b478c6546db185c0076a52405af8d9ecc04158ab92119b1fad",
+  "src/cards-data.json": "33eb95b1885f8914b87fcb9927a22cc0e3a92ba8166bad7337ce3857034304d4",
+  "src/computer.ts": "ea5fb70eb319e3222fc87416226105e50b462dd16b23efc6f8bd5e7e148a8a51",
+  "src/computer-search.ts": "722572c7ae9363c39b0984f4fa5631374bae5f399a27e551e76a0d8e7a098692",
+  "src/computer-hard.ts": "a309742ee483ba571a28175752745c41c88af9742ee036dcf5dc05859954fec6",
+  "src/computer-opponents.ts": "028604055ade3661bb2c1ec5b27605aa3b3296358a5b430d99b2d8b4a9c8ea46",
+  "src/computer-response.ts": "783837d4e3e17c3484175e9a5e23cc367847d59cd4a004e3466ca0685baef980",
+  "src/computer-territory.ts": "6872e37aadab8a49b056b5b239624c909904ba8537ee6bde1b94142e738111d0",
+  "src/computer-closing.ts": "019e6ee82f12822fbf06154eca9dee91bd19d3d0422fae2ddbac3dfd7c6280df"
+}
