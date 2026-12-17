@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { mountApp } from "../work/compiled/ui.js";
 
-export function harness(storage) {
+export function harness(storage, options = {}) {
   const dom = new JSDOM(
     '<!doctype html><html><body><div id="app"></div></body></html>',
     { url: "https://space-force.test/" },
@@ -10,7 +10,7 @@ export function harness(storage) {
   const { window } = dom;
   window.scrollTo = () => {};
   const root = window.document.querySelector("#app");
-  const app = mountApp(root, storage ?? window.localStorage);
+  const app = mountApp(root, storage ?? window.localStorage, options);
   const click = (selector) => {
     const el = root.querySelector(selector);
     assert.ok(el, `Missing control: ${selector}`);

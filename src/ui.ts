@@ -953,6 +953,7 @@ export function mountApp(
         draft.invest = forcedInvestment(loaded, loaded.pending.action);
         draft.bank = loaded.context?.bank ?? false;
       }
+      initializeSimultaneousDraft(loaded);
       error = "";
       render();
     } catch {
@@ -3520,7 +3521,7 @@ export function mountApp(
       previousSystem !== hit.system &&
       !game.pending &&
       game.phase === "actions" &&
-      remote?.snapshot.simultaneous?.stage !== "resolve"
+      (remote?.snapshot.simultaneous ?? game.simultaneous)?.stage !== "resolve"
     )
       draft = freshDraft();
     if (
@@ -5061,6 +5062,7 @@ export function mountApp(
       harderComputerSeats.add(id);
     for (const id of game.config.ultronComputerPlayers ?? [])
       ultronComputerSeats.add(id);
+    initializeSimultaneousDraft(game);
     save();
   }
   render();
@@ -5105,6 +5107,7 @@ export function mountApp(
         draft.invest = forcedInvestment(value, value.pending.action);
         draft.bank = value.context?.bank ?? false;
       }
+      initializeSimultaneousDraft(value);
       render();
     },
     destroy: () => {

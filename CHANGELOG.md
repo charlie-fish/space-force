@@ -1,5 +1,10 @@
 # Change log
 
+## 4.4.2 — simultaneous action drafts survive board inspection and resume
+
+- Preserve the locked action, slot, quantities and Invest choice when inspecting another hex during local simultaneous resolution. Initialise the locked draft on saved-game resume and existing-game mounting, preventing the null-slot Commit action deadlock.
+- Reproduce the seven-player Symmetrical Diverse Newts case with two humans, one HAL, two Skynets and two Ultrons. Cover Investment, empty ATTACK, paid Newt redirects, production allocation, resume and exact replay without changing rules or computer policies.
+
 ## 4.4.1 — random PLAY NOW opponents
 
 - Choose each PLAY NOW computer opponent independently from HAL, Skynet and Ultron with equal probability. Keep numbered names attached to their controllers when seats are shuffled, preserve the existing game defaults, and refresh the offline ZIP.
