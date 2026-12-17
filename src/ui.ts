@@ -714,10 +714,10 @@ export function mountApp(
       confirmation = null;
       if (
         snapshot.simultaneous &&
-        snapshot.decisionId === remoteDecision &&
-        snapshot.canAct
+        snapshot.decisionId !== null &&
+        snapshot.decisionId === remoteDecision
       ) {
-        // Another player's independent command must not erase this player's draft.
+        // Peer updates and table pauses must not erase this decision's draft.
         game = next;
       } else if (
         old.pending?.kind === "bid" &&
@@ -734,6 +734,9 @@ export function mountApp(
       }
     }
     if (game && next.revision === game.revision) game.events = next.events;
+    // Resuming a paused table need not change the game revision or decision ID.
+    if (game && !game.pending && !draft.action)
+      initializeSimultaneousDraft(game);
     if (next.pending?.kind === "bid" && snapshot.canAct)
       privateBidder = next.turn;
     if (!snapshot.canAct) privatePeek = false;

@@ -4,7 +4,7 @@ import { JSDOM } from "jsdom";
 import { createOnlineServer } from "../server/node.mjs";
 import { OnlineClient } from "../work/compiled/online/client.js";
 import { mountGameClient } from "../work/compiled/lobby.js";
-import { botCommand, setup, tech } from "./helpers.mjs";
+import { assertInvariants, botCommand, replayGame, setup, tech } from "./helpers.mjs";
 
 async function eventually(check) {
   for (let n = 0; n < 100; n++) {
@@ -360,8 +360,8 @@ async function startTwo(a, b, format = "live", actionMode = "normal") {
   return room;
 }
 
-async function startSimultaneous(a, b, s) {
-  const room = await startTwo(a, b, "async", "simultaneous");
+async function startSimultaneous(a, b, s, format = "async") {
+  const room = await startTwo(a, b, format, "simultaneous");
   for (const c of [a, b]) c.app.getSession().stop();
   let game = (await s.service.store.get(room)).game;
   while (["homes", "plan"].includes(game.phase)) {
@@ -611,6 +611,85 @@ test("two interfaces lock private choices, resolve immediately and keep an indep
     await s.close();
   }
 });
+
+async function lockProduceWave(a, b, s, format) {
+  const { room, game } = await startSimultaneous(a, b, s, format);
+  for (const [owner, c] of [a, b].entries()) {
+    c.click(`#galaxy .system[data-system="${game.players[owner].home}"]`);
+    c.click('[data-action="select-action"][data-kind="produce"]');
+    c.click('[data-action="sim-lock"]');
+    await eventually(() => c.app.getSession().snapshot.simultaneous.locked.includes(owner));
+    await b.app.getSession().refresh();
+  }
+  await a.app.getSession().refresh();
+  return { room, game: (await s.service.store.get(room)).game };
+}
+
+for (const format of ["live", "async"]) {
+  test(`${format} simultaneous action can commit after reopening the table while it is paused`, async () => {
+    const s = await server(), b = browser(s.base);
+    let a = browser(s.base);
+    try {
+      const { room, game } = await lockProduceWave(a, b, s, format);
+      const request = await a.app.getSession().action("pause");
+      await b.app.getSession().action("pause", { requestId: request.pauseRequest.id, agree: true });
+      await a.app.getSession().refresh();
+      const decision = a.app.getSession().snapshot.decisionId;
+      const savedSeats = structuredClone(a.client.seats), old = a;
+      a = browser(s.base, { savedSeats });
+      old.close();
+      await a.app.ready;
+      await a.app.open(await a.client.resume(room));
+      a.app.getSession().stop();
+      assert.equal(a.app.getSession().snapshot.paused, true);
+      assert.equal(a.root.querySelector('[data-action="commit-action"]'), null);
+      await b.app.getSession().action("pause", { resume: true });
+      await a.app.getSession().refresh();
+      assert.equal(a.app.getSession().snapshot.canAct, true);
+      assert.equal(a.app.getSession().snapshot.decisionId, decision);
+      assert.equal(a.app.getGameApp().getGame().revision, game.revision);
+      a.click('[data-check="invest"]');
+      a.click('[data-action="commit-action"]');
+      await eventually(() => a.app.getSession().snapshot.simultaneous.completed.includes(0));
+      const after = (await s.service.store.get(room)).game;
+      assert.equal(after.revision, game.revision + 1);
+      assert.equal(after.players[0].investedActions.includes("produce"), true);
+      assertInvariants(after);
+      assert.deepEqual(replayGame(after), after);
+    } finally { a.close(); b.close(); await s.close(); }
+  });
+
+  test(`${format} pause after an unseen peer action preserves the existing simultaneous production draft`, async () => {
+    const s = await server(), a = browser(s.base), b = browser(s.base);
+    try {
+      const { room, game } = await lockProduceWave(a, b, s, format);
+      if (a.root.querySelector('[data-action="online-turn-ok"]')) a.click('[data-action="online-turn-ok"]');
+      a.input('[data-number="produce-credits"]', 1, "change");
+      const decision = a.app.getSession().snapshot.decisionId;
+      await b.app.getSession().action("pause");
+      await a.app.getSession().refresh();
+      assert.ok(a.root.querySelector('[data-action="online-pause-agree"]'));
+      // The peer acts after the request appears, before this player agrees.
+      b.click('[data-check="invest"]');
+      b.click('[data-action="commit-action"]');
+      await eventually(() => b.app.getSession().snapshot.simultaneous.completed.includes(1));
+      a.click('[data-action="online-pause-agree"]');
+      await eventually(() => a.app.getSession().snapshot.paused);
+      assert.equal(a.app.getSession().snapshot.decisionId, decision);
+      assert.equal(a.app.getGameApp().getGame().revision, game.revision + 1);
+      await b.app.getSession().action("pause", { resume: true });
+      await a.app.getSession().refresh();
+      assert.equal(a.app.getSession().snapshot.canAct, true);
+      assert.equal(a.root.querySelector('[data-number="produce-credits"]')?.value, "1");
+      a.click('[data-action="commit-action"]');
+      await eventually(() => a.app.getSession().snapshot.simultaneous.wave === 2);
+      const after = (await s.service.store.get(room)).game;
+      assert.equal(after.players[0].credits, game.players[0].credits + 1);
+      assertInvariants(after);
+      assert.deepEqual(replayGame(after), after);
+    } finally { a.close(); b.close(); await s.close(); }
+  });
+}
 
 test("the lobby creates an asynchronous invitation and both devices accept its 24+24 policy before starting", async () => {
   const s = await server(),
