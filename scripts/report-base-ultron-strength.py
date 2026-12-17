@@ -50,8 +50,13 @@ interval = [samples[125], samples[4874]]
 new_records = [r for r in records if r['scenario']['profile'] == 'candidate']
 times = sorted(ms for r in new_records for owner, ms in r['timings'] if r['scenario']['controllers'][owner] == 'ultron')
 new_wins, old_wins, seats = (sum(performance(r)[index] for r in records if r['scenario']['profile'] == profile) for profile, index in [('candidate', 0), ('previous', 0), ('candidate', 2)])
+commands = lambda r: [(c['actor'], c['command']) for c in r['game']['commands']]
+changed_pairs = sum(commands(p['previous']) != commands(p['candidate']) for p in pairs.values())
+improved_pairs = sum(p['candidateWinShares'] > p['previousWinShares'] for p in paired)
+worsened_pairs = sum(p['candidateWinShares'] < p['previousWinShares'] for p in paired)
 summary = dict(manifest=manifest, rows=rows, candidateGames=len(new_records), comparisonGames=len(records),
     ultronSeats=seats, previousUltronWinRate=old_wins/seats, candidateUltronWinRate=new_wins/seats,
+    changedCommandPairs=changed_pairs, improvedUltronWinSharePairs=improved_pairs, worsenedUltronWinSharePairs=worsened_pairs,
     pairedWinRateChange=win_delta, pairedMeanScoreChange=score_delta,
     pairedWinRateChange95PercentInterval=interval, bootstrapReplicates=5000,
     candidateTimingMethod="Paired replay reuses measured baseline-prefix samples and adds measured guard overhead. These are not independent full-decision speed measurements.",
@@ -96,13 +101,15 @@ Win rate is wins divided by that AI's **player-seat appearances**, not all games
 
 Across {seats} Ultron seat appearances per policy, the aggregate win rate changed from **{pct(old_wins/seats)} to {pct(new_wins/seats)}**, a difference of **{win_delta*100:+.2f} percentage points**. Mean final score changed by **{score_delta:+.3f} points per Ultron seat**. A 5,000-replicate paired bootstrap, resampling complete matched games within each player count, gives a 95% interval of **{interval_text}**. {confidence_text}
 
+Commands changed in {changed_pairs} of the {len(pairs)} matched game pairs. The Ultron population's win share improved in {improved_pairs} pairs and declined in {worsened_pairs}. This is a modest endgame improvement; the five-, six- and seven-player win rates were unchanged in this cohort.
+
 ## Changes and fairness
 
 The candidate preserves the published Base policy byte for byte beneath an optional endgame wrapper. Near the final two own actions, and at the final Tech purchase, it compares the existing choice with legal alternatives using three public-state opponent-style hypotheses. It changes the choice only for an outright predicted win in every completed hypothesis, with no hypothesis getting worse. It refuses predictions that would reveal an unknown system/Explore token, draw randomness, need an unmodelled future Ultron improvement, exceed the fixed step budget, or fail validation. Private simultaneous-action frames are excluded; final Tech purchases after those actions resolve can use the same check.
 
 The paired runner saves computation by reusing the verified identical control-command prefix until the challenger changes a move. It then runs actual current decisions. This is behavioural equivalence, checked by the frozen Base-policy prefix, shared-rule/policy hashes and direct-run comparison; the game engine still applies and replays every candidate command. Archived moves are used only by the test runner, never by the game AI.
 
-Base Ultron still excludes Government Incentives, Rapid Advance and Banking, and selects at most one of Death Sun or Soylent Green while the other is owned. It receives the existing masked observation: no seed/RNG access, hidden system face, hidden Explore outcome, undisclosed Event order, other players' sealed bid or unrevealed simultaneous selection. Its deterministic public-state forecasts do not run the authoritative engine or draw hidden cards. All actual commands are submitted to the same rules engine. There are no extra rockets, resources or actions, and no external AI service. HAL, Skynet, Expansion Ultron, game rules, saves and human controls are unchanged. Existing old ownership is preserved.
+Base Ultron still excludes Government Incentives, Rapid Advance and Banking, and selects at most one of Death Sun or Soylent Green while the other is owned. It receives the existing masked observation: no seed/RNG access, hidden system face, hidden Explore outcome, undisclosed Event order, other players' sealed bid or unrevealed simultaneous selection. Hypothetical commands use the ordinary validation code on an isolated synthetic copy of that observation; they never inspect or modify the live state or draw hidden cards. All actual commands are submitted to the same rules engine. There are no extra rockets, resources or actions, and no external AI service. HAL, Skynet, Expansion Ultron, game rules, saves and human controls are unchanged. Existing old ownership is preserved.
 
 Every reported game finished, passed rocket and capacity invariants, and exactly replayed all recorded commands. Source fingerprints are checked before and after each campaign. Regression checks cover immutable input, hidden-information substitution, existing Base Tech restrictions, frozen rule/policy files, 12 real public endgame continuations, winning Attack/Arcologies examples and 84 Expansion Ultron decisions. Validation maps were held aside during development, and validation outcomes were not used to tune the deployed policy. Development data are archived separately and are not included in the table.
 
@@ -122,6 +129,8 @@ Decision timings in accelerated paired records are labelled: matching prefix sam
 - `compatibility-games.ndjson.gz`: separate simultaneous-play checks.
 - `recorded-sources.json.gz`: source snapshots retained by the final and compatibility campaigns and later development runs, including the published comparison policy. Earlier development records retain their hashes and complete replayable commands.
 - `SHA256SUMS.txt`: checksums for the report bundle.
+
+The manifest's `baseCommit` records the worktree's parent when the campaign began. Exact tested source and compiled-file fingerprints, together with the archived source snapshots, identify the candidate even when its final commit was created after the campaign started.
 
 From this source revision, run `npm ci`, `node scripts/prepare-ultron-base-study.mjs work/ultron-base-before-4.3.1 v4.3.1`, `npx tsc -p tsconfig.tests.json`, then `node scripts/benchmark-base-ultron-strength.mjs --suite=validation --games={manifest['repeats']} --seed={manifest['seedBase']}`. This writes a new fingerprinted study under `work/`; it does not use production data. Use `scripts/report-base-ultron-strength.py` with its validation directory and retained development directories to rebuild this report. Timing values vary between runs; deterministic game decisions and final scores should match.
 '''

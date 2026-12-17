@@ -4,6 +4,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import {
   setup,
+  createGame,
+  replayGame,
   system,
   applyCommand,
   assertInvariants,
@@ -14,7 +16,10 @@ import {
   computerMove,
   computerStrategy,
 } from "../work/compiled/computer-expansion.js";
-import { publishedBaseCommand } from "../work/compiled/computer-ultron-base.js";
+import {
+  publishedBaseCommand,
+  strengthenPublishedBaseMove,
+} from "../work/compiled/computer-ultron-base.js";
 import { computerObservation } from "../work/compiled/computer.js";
 import {
   finalActionCandidates,
@@ -418,3 +423,45 @@ for (const actionMode of ["normal", "simultaneous"])
     assert.equal(after.phase, "finished");
     assert.deepEqual(after.winners, [0]);
   });
+
+test("paired prefix replay exactly matches a full direct run when the challenger changes a real recorded game", () => {
+  const record = JSON.parse(
+    gunzipSync(
+      readFileSync("tests/fixtures/guarded-counterfactual-4.3.1.json.gz"),
+    ),
+  );
+  const initial = () =>
+    createGame(
+      record.players.length,
+      record.seed,
+      record.players.map((p) => p.name),
+      record.config,
+    );
+  let direct = initial();
+  for (let i = 0; direct.phase !== "finished" && i < 4000; i++) {
+    const move = computerMove(direct);
+    direct = applyCommand(direct, move.owner, move.command);
+  }
+  let replay = initial(),
+    diverged = false;
+  for (let i = 0; replay.phase !== "finished" && i < 4000; i++) {
+    let move;
+    if (!diverged) {
+      const recorded = record.commands[i];
+      assert.ok(recorded);
+      let command = recorded.command;
+      if (replay.config.ultronComputerPlayers.includes(recorded.actor))
+        command = strengthenPublishedBaseMove(
+          computerObservation(replay, recorded.actor),
+          recorded.command,
+        );
+      diverged = JSON.stringify(command) !== JSON.stringify(recorded.command);
+      move = { owner: recorded.actor, command };
+    } else move = computerMove(replay);
+    replay = applyCommand(replay, move.owner, move.command);
+  }
+  assert.ok(diverged);
+  assert.equal(direct.phase, "finished");
+  assert.deepEqual(replay, direct);
+  assert.deepEqual(replayGame(replay), replay);
+});
