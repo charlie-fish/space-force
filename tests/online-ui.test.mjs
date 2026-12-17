@@ -380,7 +380,7 @@ async function startSimultaneous(a, b, s) {
   return { room, game };
 }
 
-test("PLAY NOW sits below Subscribe, defaults to two opponents and saves a shuffled local game without a network request", async () => {
+test("PLAY NOW sits below Subscribe, defaults to two opponents and saves a shuffled local game without a network request", async (t) => {
   const calls = [];
   const b = browser("/api", { fetcher: (...args) => { calls.push(args); throw new Error("Unexpected network request"); } });
   try {
@@ -393,12 +393,15 @@ test("PLAY NOW sits below Subscribe, defaults to two opponents and saves a shuff
     assert.equal(select.value, "2");
     assert.deepEqual([...select.options].map(o => o.value), ["1", "2", "3", "4", "5", "6"]);
     assert.equal(quick.querySelector("button").textContent, "PLAY NOW against 2 computer opponents");
+    const draws = [0.8, 0.1];
+    t.mock.method(Math, "random", () => draws.shift() ?? 0.999);
     b.click('[data-lobby-action="quick-play"]');
     const g = b.app.getGameApp().getGame();
     assert.equal(g.players.length, 3);
-    assert.deepEqual(g.players.map(p => p.name).sort(), ["HAL 1", "Human Player", "Skynet 1"]);
+    assert.deepEqual(g.players.map(p => p.name).sort(), ["HAL 1", "Human Player", "Ultron 1"]);
     assert.equal(g.config.computerPlayers.length, 2);
-    assert.equal(g.config.harderComputerPlayers.length, 1);
+    assert.equal(g.config.harderComputerPlayers.length, 0);
+    assert.equal(g.config.ultronComputerPlayers.length, 1);
     assert.equal(g.config.homeSystems, "normal");
     assert.equal(g.config.techPreset, "random");
     assert.equal(g.config.events, "full");
@@ -414,19 +417,22 @@ test("PLAY NOW sits below Subscribe, defaults to two opponents and saves a shuff
   } finally { b.close(); }
 });
 
-test("PLAY NOW can start a seven-player portable game with three HAL and three Skynet opponents", async () => {
+test("PLAY NOW can start a seven-player portable game with HAL, Skynet and Ultron opponents", async (t) => {
   const b = browser("/api", { url: "file:///tmp/space-force/index.html", fetcher: () => { throw new Error("Offline"); } });
   try {
     await b.app.ready;
     b.input("[data-quick-opponents]", "1", "change");
     assert.equal(b.root.querySelector(".quick-play-button").textContent, "PLAY NOW against 1 computer opponent");
     b.input("[data-quick-opponents]", "6", "change");
+    const draws = [0.1, 0.5, 0.8, 0.1, 0.5, 0.8];
+    t.mock.method(Math, "random", () => draws.shift() ?? 0.999);
     b.click('[data-lobby-action="quick-play"]');
     const g = b.app.getGameApp().getGame();
     assert.equal(g.players.length, 7);
     assert.equal(g.config.computerPlayers.length, 6);
-    assert.equal(g.config.harderComputerPlayers.length, 3);
-    assert.deepEqual(g.players.map(p => p.name).sort(), ["HAL 1", "HAL 2", "HAL 3", "Human Player", "Skynet 1", "Skynet 2", "Skynet 3"]);
+    assert.equal(g.config.harderComputerPlayers.length, 2);
+    assert.equal(g.config.ultronComputerPlayers.length, 2);
+    assert.deepEqual(g.players.map(p => p.name).sort(), ["HAL 1", "HAL 2", "Human Player", "Skynet 1", "Skynet 2", "Ultron 1", "Ultron 2"]);
   } finally { b.close(); }
 });
 
