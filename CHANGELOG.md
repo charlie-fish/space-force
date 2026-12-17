@@ -1,5 +1,10 @@
 # Change log
 
+## 4.4.3 — online simultaneous drafts survive pauses
+
+- Restore a missing locked action when an online table resumes without a game revision change. Preserve an existing draft when a peer update and pause agreement arrive together for the same decision. Keep private choices, paused-table restrictions and Tech-effect drafts intact.
+- Reproduce paused reopening and delayed peer updates in both Live and Asynchronous Online play, with real local service sessions, command submission and exact replay.
+
 ## 4.4.2 — simultaneous action drafts survive board inspection and resume
 
 - Preserve the locked action, slot, quantities and Invest choice when inspecting another hex during local simultaneous resolution. Initialise the locked draft on saved-game resume and existing-game mounting, preventing the null-slot Commit action deadlock.
