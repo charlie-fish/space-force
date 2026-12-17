@@ -8,6 +8,7 @@ import {
   applyCommand,
   assertInvariants,
   CARD_MAP,
+  scoreGame,
 } from "./helpers.mjs";
 import {
   computerMove,
@@ -15,7 +16,6 @@ import {
 } from "../work/compiled/computer-expansion.js";
 import { computerObservation } from "../work/compiled/computer.js";
 import { baseClosingValue } from "../work/compiled/computer-ultron-closing.js";
-import { closingValue } from "../work/compiled/computer-closing.js";
 
 const config = {
   edition: "base",
@@ -104,12 +104,12 @@ test("Base Ultron final spending restrictions do not restrict rivals hypothetica
   const restricted = baseClosingValue(view, () => false)(view);
   assert.equal(
     restricted,
-    closingValue(view)(view),
+    baseClosingValue(view, () => true)(view),
     "Own zero-credit player cannot buy; rival retains full legal market",
   );
   assert.notEqual(
     restricted,
-    closingValue({ ...view, market: [] })(view),
+    baseClosingValue({ ...view, market: [] }, () => false)(view),
     "Removing rivals purchases would overvalue denial",
   );
 });
@@ -129,6 +129,84 @@ test("Base Ultron can limit a Soylent removal to avoid funding a rivals final Te
   const after = applyCommand(g, move.owner, command);
   assertInvariants(after);
   assert.equal(after.players[1].credits, 1);
+});
+
+test("Base Ultron chooses a winning Death Sun exchange over an Investment that only ties", () => {
+  const g = setup(2, 241, config);
+  g.phase = "actions";
+  g.round = g.roundLimit;
+  g.events = [];
+  g.turn = 0;
+  g.market = Object.values(CARD_MAP)
+    .filter(
+      (c) => c.type === "tech" && typeof c.cost === "number" && c.cost >= 6,
+    )
+    .slice(0, 10)
+    .map((c) => c.id);
+  for (const p of g.players) {
+    p.unplaced = 0;
+    p.used = ["move", "settle", "produce"];
+  }
+  for (const s of g.systems) {
+    s.tokens = [];
+    s.ships[0] = 0;
+  }
+  const target = system(g, g.players[1].home);
+  target.tokens = [0];
+  target.ships[0] = 2;
+  target.ships[1] = 1;
+  for (const [i, q] of target.planets.entries()) {
+    q.owners[1] = i < 2 ? 1 : 0;
+    q.explore = null;
+  }
+  g.players[0].techs = ["tech.death-sun"];
+  g.players[1].techs = ["tech.patrol"];
+  for (const p of g.players)
+    p.reserve =
+      40 -
+      p.credits -
+      p.techs.length -
+      g.systems.reduce(
+        (n, s) =>
+          n + s.ships[p.id] + s.planets.reduce((n, q) => n + q.owners[p.id], 0),
+        0,
+      );
+  assertInvariants(g);
+  const move = computerMove(g, 0),
+    command = move.command;
+  assert.equal(command.action, "attack");
+  assert.equal(command.invest, false);
+  assert.equal(command.attack.sacrifice, 2);
+  assert.equal(command.attack.ships[1], 1);
+  const finish = (game) => {
+    for (let i = 0; game.phase !== "finished" && i < 30; i++) {
+      const next = computerMove(game);
+      game = applyCommand(game, next.owner, next.command);
+      assertInvariants(game);
+    }
+    assert.equal(game.phase, "finished");
+    return game;
+  };
+  const before = scoreGame(g)[0].total;
+  const win = finish(applyCommand(g, move.owner, command));
+  assert.deepEqual(win.winners, [0]);
+  assert.ok(
+    win.scores[0].total < before,
+    "Trading one own point can secure the win",
+  );
+  const invest = finish(
+    applyCommand(g, 0, {
+      type: "resolve",
+      system: target.id,
+      action: "attack",
+      invest: true,
+    }),
+  );
+  assert.deepEqual(
+    invest.winners,
+    [0, 1],
+    "The larger own score only ties the rival",
+  );
 });
 
 test("Base Ultron prioritises a useful early Population Explosion engine while retaining its combat Tech goal", () => {

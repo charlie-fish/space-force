@@ -3,7 +3,8 @@ import csv, gzip, hashlib, html, json, random, statistics, sys
 from pathlib import Path
 
 validation = Path(sys.argv[1])
-development = [Path(p) for p in sys.argv[2:]]
+development = [Path(p) for p in sys.argv[2:] if not p.startswith('--compatibility=')]
+compatibility = [Path(p.split('=', 1)[1]) for p in sys.argv[2:] if p.startswith('--compatibility=')]
 output = Path('docs/reports/base-ultron-strength-4.4.0')
 output.mkdir(parents=True, exist_ok=True)
 manifest = json.loads((validation / 'manifest.json').read_text())
@@ -54,15 +55,22 @@ summary = dict(manifest=manifest, rows=rows, candidateGames=len(new_records), co
     pairedWinRateChange=win_delta, pairedMeanScoreChange=score_delta,
     pairedWinRateChange95PercentInterval=interval, bootstrapReplicates=5000,
     candidateUltronDecisionMs=dict(median=statistics.median(times), p95=times[int(len(times)*.95)], maximum=max(times)),
-    developmentStudies=[json.loads((p/'summary.json').read_text()) for p in development])
+    developmentStudies=[json.loads((p/'summary.json').read_text()) for p in development],
+    compatibilityStudies=[json.loads((p/'summary.json').read_text()) for p in compatibility],
+    rejectedPriorValidations=[p.name for p in development if json.loads((p/'manifest.json').read_text())['suite']=='validation'])
 (output/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
 for name, data in [('comparison.csv', rows), ('paired-results.csv', paired)]:
     with (output/name).open('w', newline='') as f:
         writer=csv.DictWriter(f, fieldnames=list(data[0])); writer.writeheader(); writer.writerows(data)
-for name, data in [('games.ndjson.gz', records), ('development-games.ndjson.gz', [json.loads(gzip.decompress((p/(c['id']+'.json.gz')).read_bytes())) for p in development for c in json.loads((p/'manifest.json').read_text())['cases']])]:
+for name, data in [('games.ndjson.gz', records), ('development-games.ndjson.gz', [json.loads(gzip.decompress((p/(c['id']+'.json.gz')).read_bytes())) for p in development for c in json.loads((p/'manifest.json').read_text())['cases']]),
+    ('compatibility-games.ndjson.gz', [json.loads(gzip.decompress((p/(c['id']+'.json.gz')).read_bytes())) for p in compatibility for c in json.loads((p/'manifest.json').read_text())['cases']])]:
     with (output/name).open('wb') as target:
         with gzip.GzipFile(fileobj=target, mode='wb', mtime=0) as zipped:
             for r in data: zipped.write((json.dumps(r,separators=(',',':'))+'\n').encode())
+source_archives = {p.name:json.loads(gzip.decompress((p/'sources.json.gz').read_bytes())) for p in [validation,*development,*compatibility] if (p/'sources.json.gz').exists()}
+with (output/'recorded-sources.json.gz').open('wb') as target:
+    with gzip.GzipFile(fileobj=target, mode='wb', mtime=0) as zipped:
+        zipped.write(json.dumps(source_archives,separators=(',',':')).encode())
 
 pct = lambda n: f'{n*100:.1f}%'
 counts = sorted({r['players'] for r in rows})
@@ -72,7 +80,9 @@ for n in counts:
     old = by_key[n,'previous','Ultron']
     performance_table += f'| {n} | {row[0]["games"]} | {pct(row[0]["winRate"])} | {pct(row[1]["winRate"])} | {pct(row[2]["winRate"])} | {pct(old["winRate"])} | {row[2]["seats"]} |\n'
 interval_text = f'{interval[0]*100:+.2f} to {interval[1]*100:+.2f} percentage points'
-confidence_text = 'This interval excludes zero, supporting an overall improvement in this test population.' if interval[0] > 0 else 'The interval includes zero; these tests do not establish an overall win-rate improvement with 95% confidence.'
+confidence_text = ('This interval excludes zero, supporting an overall improvement in this test population.' if interval[0] > 0 else
+    'This interval is below zero, indicating an overall decline in this test population.' if interval[1] < 0 else
+    'The interval includes zero; these tests do not establish an overall win-rate improvement with 95% confidence.')
 text = f'''# Base Ultron strength — v4.4.0
 
 Recorded 17 December 2026. This study is separate from all historical Base and Expansion cohorts.
@@ -88,11 +98,15 @@ Across {seats} Ultron seat appearances per policy, the aggregate win rate change
 
 ## Changes and fairness
 
-The candidate funds its chosen Tech from surplus production while retaining a settling fleet, prioritises an early Population Explosion engine, considers Soylent replacements on planets it already shares, and can choose a smaller replacement to avoid funding a rival's final purchase. Final Economy estimates apply Ultron's purchasing restrictions only to Ultron; opponents retain their own legal market.
+The candidate prioritises an early Population Explosion engine, considers Soylent replacements on planets it already shares, and can choose a smaller replacement to avoid funding a rival's final purchase. In 2–3-player games it funds its chosen Tech from surplus production and retains part of that budget when bidding; at 4–7 players it preserves the previous fleet-growth and Event-bidding behaviour. Final-round decisions value the lead over the strongest rival, including the normal Credit tiebreak, rather than valuing own points more heavily than points denied to the leader. Final Economy estimates apply Ultron's purchasing restrictions only to Ultron; opponents retain their own legal market.
 
 Base Ultron still excludes Government Incentives, Rapid Advance and Banking, and selects at most one of Death Sun or Soylent Green while the other is owned. It receives the existing masked observation: no seed/RNG access, hidden system face, hidden Explore outcome, undisclosed Event order, other players' sealed bid or unrevealed simultaneous selection. Its deterministic public-state forecasts do not run the authoritative engine or draw hidden cards. All actual commands are submitted to the same rules engine. There are no extra rockets, resources or actions, and no external AI service. HAL, Skynet, Expansion Ultron, game rules, saves and human controls are unchanged. Existing old ownership is preserved.
 
-Every reported game finished, passed rocket and capacity invariants, and exactly replayed all recorded commands. Source fingerprints are checked before and after each campaign. Regression checks cover immutable input, hidden-information substitution, existing Base Tech restrictions, frozen rule/policy files and 84 Expansion Ultron decisions. Validation seeds were fixed after development and were not used to tune the deployed policy. Development data are archived separately and are not included in the table.
+Every reported game finished, passed rocket and capacity invariants, and exactly replayed all recorded commands. Source fingerprints are checked before and after each campaign. Regression checks cover immutable input, hidden-information substitution, existing Base Tech restrictions, frozen rule/policy files and 84 Expansion Ultron decisions. Validation maps were held aside during development, and validation outcomes were not used to tune the deployed policy. Development data are archived separately and are not included in the table.
+
+A separate {sum(len(s['cases']) for s in summary['compatibilityStudies'])}-game simultaneous-play check covered all six player counts, also finishing and exactly replaying through the unchanged rules. It is excluded from the normal-turn strength results.
+
+The development archive also retains an earlier 360-game candidate comparison that reduced aggregate Ultron win rate from 52.5/270 to 49.5/270. That candidate was rejected and its results guided the next refinement. The table and confidence interval above use a new seed schedule, held apart from that rejected comparison. Original source hashes and the rejected records are preserved.
 
 Ultron decision time in these validation runs: median {statistics.median(times):.1f} ms, p95 {times[int(len(times)*.95)]:.1f} ms, maximum {max(times):.1f} ms. These are shared-environment timings, not phone performance guarantees.
 
@@ -103,6 +117,8 @@ Ultron decision time in these validation runs: median {statistics.median(times):
 - `paired-results.csv`: matched Ultron outcomes and scores.
 - `games.ndjson.gz`: every validation/control final state, command history, timing and strategy identity.
 - `development-games.ndjson.gz`: tuning records, kept separate.
+- `compatibility-games.ndjson.gz`: separate simultaneous-play checks.
+- `recorded-sources.json.gz`: source snapshots retained by the final and compatibility campaigns and later development runs, including the published comparison policy. Earlier development records retain their hashes and complete replayable commands.
 - `SHA256SUMS.txt`: checksums for the report bundle.
 
 From this source revision, run `npm ci`, `node scripts/prepare-ultron-base-study.mjs work/ultron-base-before-4.3.1 v4.3.1`, `npx tsc -p tsconfig.tests.json`, then `node scripts/benchmark-base-ultron-strength.mjs --suite=validation --games={manifest['repeats']} --seed={manifest['seedBase']}`. This writes a new fingerprinted study under `work/`; it does not use production data. Use `scripts/report-base-ultron-strength.py` with its validation directory and retained development directories to rebuild this report. Timing values vary between runs; deterministic game decisions and final scores should match.

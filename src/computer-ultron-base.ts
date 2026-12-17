@@ -78,6 +78,13 @@ export const ULTRON_BASE_POLICY: Readonly<BaseUltronPolicy> = Object.freeze({
   funding: true,
   closingAt: 0,
 });
+/** Larger games need their existing fleet growth and Event-bidding budget. */
+export const ULTRON_BASE_CROWDED_POLICY: Readonly<BaseUltronPolicy> =
+  Object.freeze({
+    ...ULTRON_BASE_POLICY,
+    funding: false,
+    bidSaving: 0,
+  });
 
 function techValue(g: Game, id: string) {
   const p = g.players[g.turn],
@@ -613,7 +620,9 @@ function allocation(
 /** Receives the same masked observation as HAL/Skynet. Restrictions affect this bot only. */
 export function ultronBaseCommand(
   observation: Game,
-  policy: BaseUltronPolicy = ULTRON_BASE_POLICY,
+  policy: BaseUltronPolicy = observation.players.length >= 4
+    ? ULTRON_BASE_CROWDED_POLICY
+    : ULTRON_BASE_POLICY,
 ): Command {
   if (observation.config.edition === "expansion")
     throw Error("The Base Ultron policy cannot control an Expansion game.");

@@ -2,7 +2,7 @@
 
 ## 4.4.0 — stronger Base Ultron decisions
 
-- Improve Base Ultron’s early income engine, production funding, Event-bid budgeting and final-round planning. Consider Soylent Green replacements on already-shared planets and smaller removals that avoid funding a rival’s final Tech. Forecast rivals’ full legal market while preserving Ultron’s own Tech restrictions.
+- Improve Base Ultron’s early income engine and final-round planning around the winning score margin and Credit tiebreak. Refine production funding and Event-bid budgeting at 2–3 players; retain existing fleet growth and bid budgeting at 4–7. Consider Soylent Green replacements on already-shared planets and smaller removals that avoid funding a rival’s final Tech. Forecast rivals’ full legal market while preserving Ultron’s own Tech restrictions.
 - Retain the Government Incentives/Rapid Advance/Banking bans and the Death Sun/Soylent Green ownership exclusion. Keep the rules, HAL, Skynet, Expansion Ultron, saves and human controls unchanged; no hidden information or external AI service. Record the new `ultron-base-3` policy identity.
 - Archive separate development and fresh paired validation games, per-player-count HAL/Skynet/Ultron results, source fingerprints, full command histories and replay checks.
 

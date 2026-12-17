@@ -229,6 +229,16 @@ export function baseClosingValue(root: Game, allowed: (id: string) => boolean) {
       rivals = estimates.filter(
         (_, id) => id !== own && !g.players[id].forfeited,
       );
+    // The winner is decided by the lead over the strongest rival, then Credits.
+    // A point denied to the leader matters as much as a point gained ourselves.
+    const leader = rivals.reduce(
+      (best, p) =>
+        p.points > best.points ||
+        (p.points === best.points && p.credits > best.credits)
+          ? p
+          : best,
+      { points: 0, credits: 0 },
+    );
     const flexible =
       !g.players[own].used.includes("move") ||
       !g.players[own].used.includes("settle") ||
@@ -242,9 +252,8 @@ export function baseClosingValue(root: Game, allowed: (id: string) => boolean) {
       : 0;
     return (
       estimates[own].points * 4 -
-      Math.max(0, ...rivals.map((p) => p.points)) *
-        (g.players.length === 2 ? 2.5 : 1.7) +
-      estimates[own].credits * 0.035 +
+      leader.points * 4 +
+      (estimates[own].credits - leader.credits) * 0.035 +
       fleet
     );
   };
